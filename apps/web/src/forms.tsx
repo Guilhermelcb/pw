@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   kinds,
   newLayer,
@@ -10,8 +10,9 @@ import {
   type Scenario,
 } from '../../../packages/domain/model.js';
 import { readGeoJSON, toGeoJSON } from '../../../packages/domain/gis.js';
+import { editFeatureProperties, featurePropertyEditor } from '../../../packages/domain/feature-properties.js';
 import { sandbox } from '../../../packages/domain/sandbox.js';
-import { change, open, list, flush, duplicate, removeScenario } from './store.js';
+import { change, editFeature, open, list, duplicate, removeScenario } from './store.js';
 export type Screen = 'layers' | 'newLayer' | 'scenario' | 'import' | 'export' | 'feature';
 type Props = {
   screen: Screen;
@@ -36,11 +37,15 @@ export function download(name: string, data: unknown) {
 }
 export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Props) {
   const ref = useRef<HTMLDialogElement>(null),
+    fileSequence = useRef(0),
     [err, setErr] = useState(''),
     [saved, setSaved] = useState<Scenario[]>([]),
     [raw, setRaw] = useState<unknown>(),
     [file, setFile] = useState(''),
     [target, setTarget] = useState(l?.editable ? l.id : 'new'),
+    [nameField, setNameField] = useState(''),
+    [sourceField, setSourceField] = useState(''),
+    [importKind, setImportKind] = useState<Layer['kind']>('Custom'),
     [kind, setKind] = useState<Layer['kind']>(screen === 'layers' && l ? l.kind : 'Custom'),
     [scope, setScope] = useState('scenario');
   useEffect(() => {
@@ -58,21 +63,20 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
     }
   };
   const isScenario = !!raw && typeof raw === 'object' && 'schemaVersion' in raw;
-  let preview: ReturnType<typeof readGeoJSON> | undefined,
-    parseError = '';
-  if (raw !== undefined) {
+  const importPreview = useMemo((): {
+    preview?: ReturnType<typeof readGeoJSON>;
+    scenario?: Scenario;
+    parseError?: string;
+  } => {
+    if (raw === undefined) return {};
     try {
-      if (isScenario) parseScenario(raw);
-      else
-        preview = readGeoJSON(
-          raw,
-          target,
-          s.features.map((f) => f.id)
-        );
+      if (isScenario) return { scenario: parseScenario(raw) };
+      return { preview: readGeoJSON(raw, '', s.features.map((f) => f.id), nameField) };
     } catch (e) {
-      parseError = message(e);
+      return { parseError: message(e) };
     }
-  }
+  }, [raw, isScenario, s.features, nameField]);
+  const { preview, parseError } = importPreview;
   const title = {
     scenario: 'Scenario files',
     layers: 'Layer settings',
@@ -81,6 +85,10 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
     export: 'Export data',
     feature: 'Edit feature',
   }[screen];
+  const featureKind = l?.kind ?? 'Custom';
+  const propertyEditor = screen === 'feature' && f
+    ? featurePropertyEditor(featureKind, f.properties)
+    : undefined;
   function layerForm(data: FormData) {
     const name = String(data.get('name')).trim();
     if (!name) throw Error('Enter a layer name.');
@@ -101,11 +109,18 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
         description: String(data.get('description')),
         date: String(data.get('date')),
         attribution: layer.source,
+        endDate: String(data.get('endDate') ?? '') || undefined,
+        region: String(data.get('region') ?? '').trim() || undefined,
+        scale: String(data.get('scale') ?? '').trim() || undefined,
+        collection: String(data.get('collection') ?? '').trim() || undefined,
+        sourceMinZoom: Number(data.get('sourceMin')),
+        sourceMaxZoom: Number(data.get('sourceMax')),
       };
     }
     change((n) => {
       const i = n.layers.findIndex((it) => it.id === layer.id);
-      if (i < 0) n.layers.unshift(layer);
+      if (i < 0 && layer.raster) n.layers.push(layer);
+      else if (i < 0) n.layers.unshift(layer);
       else n.layers[i] = layer;
     });
     select(layer.id);
@@ -114,37 +129,61 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
     const data = new FormData(form);
     if (screen === 'layers' || screen === 'newLayer') layerForm(data);
     if (screen === 'feature' && f) {
-      const props = JSON.parse(String(data.get('props')));
-      if (!props || typeof props !== 'object' || Array.isArray(props))
-        throw Error('Properties must be a JSON object.');
-      change((n) => {
-        const a = n.features.find((v) => v.id === f.id)!;
-        a.name = String(data.get('name')).trim();
-        a.geometry = geometry.parse(JSON.parse(String(data.get('geometry'))));
-        a.properties = props;
-        a.color = String(data.get('color'));
-        a.updatedAt = new Date().toISOString();
+      const props = editFeatureProperties(featureKind, f.properties, String(data.get('props')), (key) =>
+        String(data.get(`property:${key}`) ?? '')
+      );
+      const geometryText = String(data.get('geometry'));
+      const color = String(data.get('color'));
+      editFeature(f.id, {
+        name: String(data.get('name')).trim(),
+        ...(geometryText === JSON.stringify(f.geometry) ? {} : { geometry: geometry.parse(JSON.parse(geometryText)) }),
+        properties: props,
+        ...(color === (f.color ?? l?.color) ? {} : { color }),
       });
     }
     if (screen === 'import') {
       if (isScenario) {
-        const parsed = parseScenario(raw);
-        await open(duplicate(parsed, parsed.name), true);
+        const parsed = importPreview.scenario;
+        if (!parsed) throw Error('Choose a valid scenario file.');
+        if (!(await open(duplicate(parsed, parsed.name), true))) return;
       } else {
         if (!preview?.features.length)
           throw Error('Choose a file with at least one valid feature.');
-        const dest =
-          target === 'new'
-            ? newLayer(String(data.get('layerName')).trim())
-            : s.layers.find((v) => v.id === target && v.editable);
-        if (!dest) throw Error('Choose an editable layer.');
-        const items = preview.features.map((v) => ({ ...v, layerId: dest.id }));
+        const newLayers: Layer[] = [];
+        const originalLayers = new Map<string, Layer>();
+        let defaultLayer = target === 'new'
+          ? newLayer(String(data.get('layerName')).trim(), importKind)
+          : s.layers.find((v) => v.id === target && v.editable);
+        if (target === 'new' && defaultLayer) newLayers.push(defaultLayer);
+        if (target === 'restore') {
+          const usedIds = new Set(s.layers.map((layer) => layer.id));
+          const present = new Set(preview.features.map((feature) => feature.layerId));
+          for (const source of preview.sourceLayers.filter((layer) => present.has(layer.id))) {
+            const layer = { ...newLayer(source.name, source.kind), source: source.source };
+            if (!usedIds.has(source.id)) layer.id = source.id;
+            usedIds.add(layer.id);
+            originalLayers.set(source.id, layer);
+            newLayers.push(layer);
+          }
+          if (preview.features.some((feature) => !originalLayers.has(feature.layerId))) {
+            defaultLayer = newLayer('Imported geography');
+            newLayers.push(defaultLayer);
+          }
+        }
+        const items = preview.features.map((feature) => {
+          const layer = originalLayers.get(feature.layerId) ?? defaultLayer;
+          if (!layer) throw Error('Choose an editable layer.');
+          const source = sourceField && Object.hasOwn(feature.properties, sourceField) ? feature.properties[sourceField] : undefined;
+          const properties = typeof source === 'string' && source && !Object.hasOwn(feature.properties, 'source')
+            ? { ...feature.properties, source } : feature.properties;
+          return { ...feature, layerId: layer.id, properties };
+        });
         change((n) => {
-          if (target === 'new') n.layers.unshift(dest);
-          else n.layers.find((x) => x.id === dest.id)!.visible = true;
+          if (newLayers.length) n.layers.unshift(...newLayers);
+          else if (defaultLayer) n.layers.find((x) => x.id === defaultLayer.id)!.visible = true;
           n.features.push(...items);
         });
-        select(dest.id);
+        select(items[0].layerId);
         fit(items);
       }
     }
@@ -158,7 +197,7 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
       download(
         (scope === 'layer' ? l?.name : scope === 'feature' ? f?.name : s.name) +
           (scope === 'scenario' ? '.pw4.json' : '.geojson'),
-        scope === 'scenario' ? s : toGeoJSON(items)
+        scope === 'scenario' ? s : toGeoJSON(items, scope === 'atlas' ? s.layers : undefined)
       );
     }
     if (screen === 'scenario') {
@@ -218,7 +257,7 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
                 />
               </label>
               <label>
-                Min zoom
+                Display min zoom
                 <input
                   type="number"
                   min="0"
@@ -228,7 +267,7 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
                 />
               </label>
               <label>
-                Max zoom
+                Display max zoom
                 <input
                   type="number"
                   min="1"
@@ -261,9 +300,30 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
                   />
                 </label>
                 <label>
-                  Historical date
+                  Historical start date
                   <input type="date" name="date" defaultValue={l?.raster?.date} />
                 </label>
+                <label>
+                  Historical end date
+                  <input type="date" name="endDate" defaultValue={l?.raster?.endDate} />
+                </label>
+                <div className="formrow">
+                  <label>
+                    Source min zoom
+                    <input type="number" name="sourceMin" required min="0" max="22"
+                      defaultValue={l?.raster?.sourceMinZoom ?? l?.minZoom ?? 0} />
+                  </label>
+                  <label>
+                    Source max zoom
+                    <input type="number" name="sourceMax" required min="0" max="22"
+                      defaultValue={l?.raster?.sourceMaxZoom ?? l?.maxZoom ?? 18} />
+                  </label>
+                </div>
+                <div className="formrow">
+                  <label>Region <input name="region" defaultValue={l?.raster?.region} /></label>
+                  <label>Original map scale <input name="scale" placeholder="1:250,000" defaultValue={l?.raster?.scale} /></label>
+                </div>
+                <label>Collection <input name="collection" defaultValue={l?.raster?.collection} /></label>
                 <label>
                   Description
                   <input name="description" defaultValue={l?.raster?.description} />
@@ -289,7 +349,7 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
             )}
           </>
         )}
-        {screen === 'feature' && f && (
+        {screen === 'feature' && f && propertyEditor && (
           <>
             <label>
               Name
@@ -299,14 +359,55 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
               Color
               <input type="color" name="color" defaultValue={f.color ?? l?.color} />
             </label>
-            <label>
-              Properties (JSON)
-              <textarea
-                name="props"
-                rows={4}
-                defaultValue={JSON.stringify(f.properties, null, 2)}
-              />
-            </label>
+            {propertyEditor.fields.map((field) => (
+              <div key={field.key}>
+                <label>
+                  {field.label}
+                  {field.type === 'boolean' ? (
+                    <select name={`property:${field.key}`} defaultValue={field.input}>
+                      <option value="">Unspecified</option>
+                      <option value="true">Yes</option>
+                      <option value="false">No</option>
+                    </select>
+                  ) : field.type === 'longtext' ? (
+                    <textarea name={`property:${field.key}`} defaultValue={field.input} rows={2} />
+                  ) : (
+                    <input
+                      name={`property:${field.key}`}
+                      type={field.type === 'timestamp' ? 'text' : field.type}
+                      defaultValue={field.input}
+                      min={field.type === 'number' ? field.min : undefined}
+                      step={field.type === 'number' ? (field.integer ? 1 : 'any') : undefined}
+                    />
+                  )}
+                </label>
+                {field.hasImportedValue && (
+                  <small>The existing value is in Additional properties. Enter a value to replace it.</small>
+                )}
+              </div>
+            ))}
+            {propertyEditor.fields.length ? (
+              <details>
+                <summary>Additional properties</summary>
+                <label>
+                  Additional properties (JSON)
+                  <textarea
+                    name="props"
+                    rows={4}
+                    defaultValue={JSON.stringify(propertyEditor.additional, null, 2)}
+                  />
+                </label>
+              </details>
+            ) : (
+              <label>
+                Properties (JSON)
+                <textarea
+                  name="props"
+                  rows={4}
+                  defaultValue={JSON.stringify(propertyEditor.additional, null, 2)}
+                />
+              </label>
+            )}
             <label>
               Geometry (GeoJSON)
               <textarea name="geometry" rows={5} defaultValue={JSON.stringify(f.geometry)} />
@@ -322,11 +423,17 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
               accept=".json,.geojson"
               onChange={(e) => {
                 const v = e.target.files?.[0];
+                const sequence = ++fileSequence.current;
                 setRaw(undefined);
                 setErr('');
+                setNameField('');
+                setSourceField('');
+                if (target === 'restore') setTarget('new');
                 if (v)
                   void run(async () => {
-                    const json = JSON.parse(await v.text());
+                    const text = await v.text();
+                    if (fileSequence.current !== sequence) return;
+                    const json = JSON.parse(text);
                     setFile(v.name);
                     setRaw(json);
                   });
@@ -346,6 +453,7 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
                   Destination layer
                   <select value={target} onChange={(e) => setTarget(e.target.value)}>
                     <option value="new">Create a layer</option>
+                    {!!preview?.sourceLayers.length && <option value="restore">Restore exported layers</option>}
                     {s.layers
                       .filter((v) => v.editable)
                       .map((v) => (
@@ -356,16 +464,34 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
                   </select>
                 </label>
                 {target === 'new' && (
-                  <label>
-                    New layer name
-                    <input
-                      key={file}
-                      name="layerName"
-                      defaultValue={file.replace(/\.[^.]+$/, '') || 'Imported geography'}
-                      required
-                    />
-                  </label>
+                  <>
+                    <label>
+                      New layer name
+                      <input key={file} name="layerName"
+                        defaultValue={file.replace(/\.[^.]+$/, '') || 'Imported geography'} required />
+                    </label>
+                    <label>
+                      Layer category
+                      <select value={importKind} onChange={(e) => setImportKind(e.target.value as Layer['kind'])}>
+                        {kinds.filter((kind) => kind !== 'Historical raster').map((kind) => <option key={kind}>{kind}</option>)}
+                      </select>
+                    </label>
+                  </>
                 )}
+                {!!preview?.fields.length && <>
+                  <label>Feature name field
+                    <select value={nameField} onChange={(event) => setNameField(event.target.value)}>
+                      <option value="">Automatic</option>
+                      {preview.fields.map((field) => <option key={field}>{field}</option>)}
+                    </select>
+                  </label>
+                  <label>Copy attribute to Source
+                    <select value={sourceField} onChange={(event) => setSourceField(event.target.value)}>
+                      <option value="">None</option>
+                      {preview.fields.map((field) => <option key={field}>{field}</option>)}
+                    </select>
+                  </label>
+                </>}
               </>
             )}
             {!!preview?.errors.length && (
@@ -374,6 +500,10 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
                 <p>{preview.errors.slice(0, 20).join('\n')}</p>
               </details>
             )}
+            {!!preview?.warnings.length && <details>
+              <summary>{preview.warnings.length} features need review</summary>
+              <p>{preview.warnings.slice(0, 20).join('\n')}</p>
+            </details>}
           </>
         )}
         {screen === 'export' && (
@@ -382,6 +512,7 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
             <select value={scope} onChange={(e) => setScope(e.target.value)}>
               <option value="scenario">Complete scenario · JSON</option>
               <option value="all">All editable layers · GeoJSON</option>
+              <option value="atlas">All editable layers · Pacific Atlas GeoJSON</option>
               {l?.editable && <option value="layer">Active layer · GeoJSON</option>}
               {f && <option value="feature">Selected feature · GeoJSON</option>}
             </select>
@@ -414,12 +545,7 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
                 key={v.id}
                 onClick={() =>
                   void run(async () => {
-                    await flush().catch(() => {});
-                    const current = (await list()).find((x) => x.id === v.id);
-                    if (current) {
-                      await open(current);
-                      close();
-                    }
+                    if (await open(v)) close();
                   })
                 }
               >
@@ -435,16 +561,17 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
                     void run(async () => {
                       if (a === 'Delete') {
                         if (!confirm('Delete this saved scenario?')) return;
-                        await removeScenario(s);
+                        if (!(await removeScenario(s))) return;
                       } else if (a === 'Fresh sandbox') {
-                        await open(sandbox(), true);
+                        if (!(await open(sandbox(), true))) return;
                       } else {
                         const name = prompt(
                           'Scenario name',
                           a === 'New' ? 'Untitled scenario' : s.name + ' copy'
                         )?.trim();
                         if (!name) return;
-                        await open(a === 'New' ? newScenario(name) : duplicate(s, name), true);
+                        if (!(await open(a === 'New' ? newScenario(name) : duplicate(s, name), true)))
+                          return;
                       }
                       close();
                     })

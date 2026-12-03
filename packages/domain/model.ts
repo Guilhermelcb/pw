@@ -55,7 +55,13 @@ const bounds = z
     z.number().min(-180).max(180),
     z.number().min(-85.0511).max(85.0511),
   ])
-  .refine(([w, s, e, n]) => w < e && s < n, 'Bounds must be west, south, east, north.');
+  .refine(([w, s, e, n]) => w !== e && !(w === 180 && e === -180) && s < n,
+    'Bounds must be west, south, east, north. West may exceed east across the Date Line.');
+export const splitRasterBounds = ([w, s, e, n]: z.infer<typeof bounds>): z.infer<typeof bounds>[] =>
+  w < e ? [[w, s, e, n]] : [
+    ...(w < 180 ? [[w, s, 180, n] as const] : []),
+    ...(e > -180 ? [[-180, s, e, n] as const] : []),
+  ].map(([west, south, east, north]) => [west, south, east, north]);
 const raster = z.object({
   url: z
     .string()
@@ -68,7 +74,15 @@ const raster = z.object({
   attribution: z.string(),
   description: z.string(),
   date: z.string(),
-});
+  endDate: z.string().optional(),
+  region: z.string().optional(),
+  scale: z.string().optional(),
+  collection: z.string().optional(),
+  sourceMinZoom: z.number().int().min(0).max(22).optional(),
+  sourceMaxZoom: z.number().int().min(0).max(22).optional(),
+}).refine((r) => r.sourceMinZoom === undefined || r.sourceMaxZoom === undefined || r.sourceMinZoom <= r.sourceMaxZoom,
+  'Minimum source zoom must be at or below maximum source zoom.')
+  .refine((r) => !r.date || !r.endDate || r.date <= r.endDate, 'The end date must follow the start date.');
 export const layerSchema = z
   .object({
     id: title,
@@ -91,7 +105,7 @@ export const layerSchema = z
     'Invalid zoom range or raster settings.'
   );
 export type Layer = z.infer<typeof layerSchema>;
-const featureSchema = z.object({
+export const featureSchema = z.object({
   id: title,
   layerId: title,
   name: title,

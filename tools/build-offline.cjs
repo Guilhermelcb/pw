@@ -5,7 +5,7 @@ const base=path.resolve(__dirname,'..'),dest=path.join(base,'dist');
 fs.mkdirSync(dest,{recursive:true});
 fs.cpSync(path.join(base,'apps/web/public'),dest,{recursive:true});
 const aliases={'react':'React','react-dom/client':'ReactDOM','maplibre-gl':'maplibregl','@turf/turf':'turf','dexie':'Dexie'};
-const names={'react':['useEffect','useState','useRef','useSyncExternalStore'],'react-dom/client':['createRoot'],'@turf/turf':['area','length','feature']};
+const names={'react':['useEffect','useState','useMemo','useRef','useSyncExternalStore'],'react-dom/client':['createRoot'],'@turf/turf':['area','length','booleanPointInPolygon','intersect','kinks','lineIntersect']};
 const imports={'zod':'/tools/offline/zod/index.js','zustand/vanilla':'/tools/offline/zustand.js'};
 for(const [pkg,global] of Object.entries(aliases)){
  const target='/vendor/'+global+'-module.js';imports[pkg]=target;
@@ -27,7 +27,9 @@ for(const dir of ['apps/web/src','packages','tools/offline'])compile(dir);
 fs.copyFileSync(path.join(base,'apps/web/src/style.css'),path.join(dest,'style.css'));
 const scripts=['react','react-dom','maplibre','dexie','turf'].map(f=>'<script src="/vendor/'+f+'.js"></script>').join('');
 const html=fs.readFileSync(path.join(base,'apps/web/index.html'),'utf8').replace('</head>','<link rel="stylesheet" href="/style.css"></head>').replace('<script type="module" src="/src/main.tsx"></script>',scripts+'<script type="importmap">'+JSON.stringify({imports})+'</script><script type="module" src="/apps/web/src/main.js"></script>');
-fs.writeFileSync(path.join(dest,'index.html'),html);console.log('Built local static editor in dist/');
+fs.writeFileSync(path.join(dest,'offline.html'),html);
+if(!fs.existsSync(path.join(dest,'index.html')))fs.writeFileSync(path.join(dest,'index.html'),html);
+console.log('Built local static editor in dist/offline.html');
 // A file-openable copy for development hosts that cannot bind a local HTTP port.
 const modules=[];
 function bundle(dir){

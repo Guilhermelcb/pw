@@ -481,6 +481,39 @@ dialog input[type='color'] {
   flex: 1;
   min-width: 0;
 }
+.canvas:not([data-basemap='offline']) .maplabel {
+  display: none;
+}
+.reference-controls {
+  padding: 0.55rem 0.75rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+.reference-controls summary { cursor: pointer; }
+.reference-controls label, .reference-controls small { display: block; margin-top: 0.35rem; }
+.reference-controls select {
+  width: 100%;
+  margin-top: 0.5rem;
+  background: #15242c;
+  color: inherit;
+}
+.reference-controls input[type='range'] { width: 100%; }
+.modern-toggle { text-transform: capitalize; }
+.attribution a { color: inherit; }
+.layer-group > summary {
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+.feature-search {
+  width: 100%;
+  margin: 0.5rem 0;
+  padding: 0.35rem;
+  background: #15242c;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
 dialog footer {
   justify-content: flex-end;
   gap: 0.5rem;

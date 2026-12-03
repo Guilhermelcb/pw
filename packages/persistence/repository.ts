@@ -5,6 +5,11 @@ export interface ScenarioRepository {
   save(value: Scenario, expected: string | null): Promise<void>;
   remove(id: string, expected: string): Promise<void>;
 }
+export class ScenarioConflict extends Error {
+  constructor() {
+    super('Another tab changed this scenario. Export your edits or reopen the saved version.');
+  }
+}
 export class LocalRepository extends Dexie implements ScenarioRepository {
   declare scenarios: Table<Scenario, string>;
   constructor(name = 'pacific-atlas-v1') {
@@ -21,16 +26,14 @@ export class LocalRepository extends Dexie implements ScenarioRepository {
     await this.transaction('rw', this.scenarios, async () => {
       const old = await this.scenarios.get(valid.id);
       if ((old?.updatedAt ?? null) !== expected)
-        throw Error(
-          'Another tab changed this scenario. Reopen the saved version before continuing.'
-        );
+        throw new ScenarioConflict();
       await this.scenarios.put(valid);
     });
   }
   async remove(id: string, expected: string) {
     await this.transaction('rw', this.scenarios, async () => {
       if ((await this.scenarios.get(id))?.updatedAt !== expected)
-        throw Error('The saved scenario changed. Reopen it first.');
+        throw new ScenarioConflict();
       await this.scenarios.delete(id);
     });
   }

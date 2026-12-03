@@ -2,6 +2,7 @@ import { test, expect, chromium, type Page } from '@playwright/test';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import type { Scenario } from '../../packages/domain/model.js';
 
 const fixture = new URL('../fixtures/fictional-survey.geojson', import.meta.url);
 const editedGeometry = { type: 'LineString', coordinates: [[179.5, 17], [-179, 18], [-178, 19]] };
@@ -23,6 +24,7 @@ test('Vector import warnings, edited geometry, browser restart and interchange',
   const options = { viewport: { width: 1400, height: 900 }, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] };
   let context = await chromium.launchPersistentContext(profile, options);
   try {
+    await context.addInitScript(() => localStorage.setItem('atlas.reference.v1', '{"mode":"offline"}'));
     let page = await context.newPage();
     const errors: string[] = [];
     context.on('weberror', e => errors.push(e.error().message));
@@ -81,4 +83,48 @@ test('Vector import warnings, edited geometry, browser restart and interchange',
     await context.close();
     await rm(profile, { recursive: true, force: true });
   }
+});
+
+test('Road property fields preserve extra data and allow replacing imported values', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('atlas.reference.v1', '{"mode":"offline"}'));
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Import', exact: true }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Destination layer').selectOption({ label: 'Roads' });
+  const properties = { name: 'Survey road', lanes: 'unknown', source: 'Survey notes', survey: { verified: true } };
+  await dialog.getByLabel('Import file').setInputFiles({
+    name: 'survey-road.geojson',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({
+      type: 'Feature',
+      id: 'test-road',
+      properties,
+      geometry: { type: 'LineString', coordinates: [[130, 17], [131, 18]] },
+    })),
+  });
+  await dialog.getByRole('button', { name: 'Import', exact: true }).click();
+  await page.getByRole('button', { name: 'Show inspector', exact: true }).click();
+  await page.getByRole('button', { name: 'Survey road', exact: true }).click();
+  const edit = page.getByRole('button', { name: 'Edit details', exact: true });
+  await edit.click();
+  await expect(dialog.getByLabel('Number of lanes')).toHaveValue('');
+  await expect(dialog.getByLabel('Source', { exact: true })).toHaveValue('Survey notes');
+  await dialog.getByLabel('Road surface').fill('Gravel');
+  const save = dialog.getByRole('button', { name: 'Save', exact: true });
+  await save.click();
+  const saved: Scenario = await exportData(page);
+  expect(saved.features.find((feature) => feature.id === 'test-road')?.properties)
+    .toEqual({ ...properties, surface: 'Gravel' });
+
+  await edit.click();
+  await dialog.getByLabel('Number of lanes').fill('0');
+  await save.click();
+  await expect(dialog).toBeVisible();
+  await dialog.getByLabel('Number of lanes').fill('2');
+  await save.click();
+  await expect(page.getByText('Saved locally', { exact: true })).toBeVisible();
+  await page.reload();
+  const reopened: Scenario = await exportData(page);
+  expect(reopened.features.find((feature) => feature.id === 'test-road')?.properties)
+    .toEqual({ ...properties, lanes: 2, surface: 'Gravel' });
 });

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { createRoot } from 'react-dom/client';
 import maplibregl, { type Map as GLMap, type MapMouseEvent, type Marker } from 'maplibre-gl';
 import {
@@ -9,9 +9,15 @@ import {
   newFeature,
   geometry,
 } from '../../../packages/domain/model.js';
-import { metric, paths, wrap } from '../../../packages/domain/gis.js';
-import { createMap, fit, home, renderDraft, renderScenario } from './map.js';
-import { boot, change, state, travel } from './store.js';
+import { checkTopology, metric, paths, wrap } from '../../../packages/domain/gis.js';
+import { createMap, fit, fitRaster, home, offlineStyle, renderDraft } from './map.js';
+import { renderScenario } from './scenario-renderer.js';
+import { LayerGroups, layerGroup } from './layers.js';
+import { FeatureList } from './feature-list.js';
+import { applyReferenceVisibility, elevationId, fetchBasemap, referenceKey, referencePreferences,
+  type BasemapMode, type ReferencePreferences } from './basemap.js';
+import { ReferenceControls } from './reference-controls.js';
+import { boot, change, editFeature, editLayer, retrySave, state, travel } from './store.js';
 import { Dialog, message, type Screen } from './forms.js';
 import { Icon } from './icons.js';
 import './style.css';
@@ -23,6 +29,7 @@ const modes = {
   distance: 'Distance',
   area: 'Area',
 } as const;
+const vertexHandleLimit = 500;
 type Mode = keyof typeof modes;
 function tool(id: string, title: string, click: () => void, disabled = false, active = false) {
   return (
@@ -70,7 +77,13 @@ function Editor({ s }: { s: Scenario }) {
   const db = useSyncExternalStore(state.subscribe, state.getState);
   const canvas = useRef<HTMLDivElement>(null),
     map = useRef<GLMap | null>(null),
-    [ready, loaded] = useState(false);
+    [ready, loaded] = useState(0);
+  const styleReady = useRef(false), liveMode = useRef<BasemapMode>('offline');
+  const [prefs, setPrefs] = useState(referencePreferences),
+    [activeBasemap, setActiveBasemap] = useState<BasemapMode>('offline'),
+    [basemapNotice, setBasemapNotice] = useState(''),
+    [basemapAttempt, setBasemapAttempt] = useState(0),
+    [terrainNotice, setTerrainNotice] = useState('');
   const [lid, layerId] = useState(s.layers[0]?.id ?? ''),
     [fid, featureId] = useState(''),
     [mode, setMode] = useState<Mode>('select'),
@@ -83,10 +96,26 @@ function Editor({ s }: { s: Scenario }) {
     [zoom, setZoom] = useState(s.camera.zoom),
     [err, error] = useState(''),
     [group, setGroup] = useState(true),
-    [showLand, setLand] = useState(true);
+    [showLand, setLand] = useState(true),
+    [opacityPreview, setOpacityPreview] = useState<{ id: string; value: number } | null>(null);
+  const featuresByLayer = useMemo(() => {
+    const index = new Map<string, Feature[]>();
+    for (const feature of s.features) {
+      if (!index.has(feature.layerId)) index.set(feature.layerId, []);
+      index.get(feature.layerId)!.push(feature);
+    }
+    return index;
+  }, [s.features]);
+  const counts = useMemo(() => new Map([...featuresByLayer].map(([id, items]) => [id, items.length])), [featuresByLayer]);
   const l = s.layers.find((x) => x.id === lid) ?? s.layers[0],
     f = s.features.find((x) => x.id === fid),
-    layerFeatures = s.features.filter((x) => x.layerId === l?.id);
+    layerFeatures = featuresByLayer.get(l?.id ?? '') ?? [];
+  const vertexCount = useMemo(() => f ? paths(f.geometry).reduce((sum, path) => sum + path.length, 0) : 0, [f?.geometry]);
+  const siblings = l ? s.layers.filter((layer) => layerGroup(layer) === layerGroup(l)) : [];
+  const layerOpacity = l && opacityPreview?.id === l.id ? opacityPreview.value : l?.opacity ?? 1;
+  const raster = l?.raster;
+  const rasterDetails = raster ? [raster.collection, raster.region, raster.scale,
+    [raster.date, raster.endDate].filter(Boolean).join(' – ')].filter(Boolean).join(' · ') : '';
   const chooseLayer = (id: string) => {
     layerId(id);
     featureId('');
@@ -119,6 +148,7 @@ function Editor({ s }: { s: Scenario }) {
       if (!l?.editable || !l.visible) throw Error('Select a visible editable layer first.');
       const g = geometry.parse(draftGeometry(mode, p)),
         v = newFeature(l.id, 'New ' + mode, g);
+      checkTopology(g);
       change((n) => n.features.push(v));
       choose('select');
       selectFeature(v);
@@ -153,8 +183,26 @@ function Editor({ s }: { s: Scenario }) {
     m.on('mousemove', onMove);
     m.on('zoomend', () => setZoom(m.getZoom()));
     m.on('click', (e) => handler.current(e));
-    m.on('load', () => loaded(true));
-    m.on('error', (e) => error(e.error?.message ?? 'Map source failed.'));
+    m.on('style.load', () => {
+      styleReady.current = true;
+      loaded((version) => version + 1);
+    });
+    m.on('error', (e) => {
+      const source = 'sourceId' in e ? e.sourceId : undefined;
+      if (source === elevationId) {
+        setTerrainNotice('Elevation tiles are unavailable.');
+      } else if (liveMode.current !== 'offline' &&
+        (source === 'openmaptiles' || source === 'ne2_shaded' || !source)) {
+        console.warn('Online basemap failed:', e.error);
+        liveMode.current = 'offline';
+        styleReady.current = false;
+        setActiveBasemap('offline');
+        setBasemapNotice('Online basemap unavailable. Showing offline geography.');
+        m.setStyle(offlineStyle, { diff: false });
+      } else {
+        error(e.error?.message ?? 'Map source failed.');
+      }
+    });
     const ro = new ResizeObserver(() => m.resize());
     ro.observe(canvas.current);
     return () => {
@@ -164,21 +212,58 @@ function Editor({ s }: { s: Scenario }) {
     };
   }, []);
   useEffect(() => {
-    if (ready && map.current) {
-      renderScenario(map.current, s, fid);
+    const m = map.current;
+    if (!m) return;
+    const request = new AbortController();
+    const switchStyle = (mode: BasemapMode, style: typeof offlineStyle) => {
+      liveMode.current = mode;
+      styleReady.current = false;
+      setActiveBasemap(mode);
+      m.setStyle(style, { diff: false });
+    };
+    setBasemapNotice('');
+    if (prefs.mode === 'offline') {
+      if (liveMode.current !== 'offline') switchStyle('offline', offlineStyle);
+    } else {
+      const mode = prefs.mode;
+      setBasemapNotice('Loading online geography…');
+      const timer = window.setTimeout(() => request.abort(), 8000);
+      let obsolete = false;
+      void fetchBasemap(mode, request.signal).then((style) => {
+        if (obsolete) return;
+        setBasemapNotice('');
+        switchStyle(mode, style);
+      }).catch(() => {
+        if (obsolete) return;
+        if (liveMode.current !== 'offline') switchStyle('offline', offlineStyle);
+        setBasemapNotice('Online basemap unavailable. Showing offline geography.');
+      }).finally(() => window.clearTimeout(timer));
+      return () => { obsolete = true; request.abort(); window.clearTimeout(timer); };
     }
-  }, [ready, s, fid]);
+  }, [prefs.mode, basemapAttempt]);
+  const updateReference = (patch: Partial<ReferencePreferences>) => {
+    if ('hillshade' in patch) setTerrainNotice('');
+    const next = { ...prefs, ...patch };
+    setPrefs(next);
+    try { localStorage.setItem(referenceKey, JSON.stringify(next)); } catch { /* optional preferences */ }
+  };
   useEffect(() => {
-    if (ready && map.current)
+    if (styleReady.current && map.current) {
+      const layers = opacityPreview ? s.layers.map((layer) => layer.id === opacityPreview.id
+        ? { ...layer, opacity: opacityPreview.value } : layer) : s.layers;
+      renderScenario(map.current, layers === s.layers ? s : { ...s, layers }, fid);
+    }
+  }, [ready, s, fid, opacityPreview]);
+  useEffect(() => {
+    if (styleReady.current && map.current)
       renderDraft(map.current, draft, mode === 'area' || mode === 'polygon');
-  }, [ready, s, fid, draft, mode]);
+  }, [ready, draft, mode]);
   useEffect(() => {
-    if (!ready || !map.current) return;
-    for (const id of ['shelf', 'coast', 'land', 'lakes'])
-      map.current.setLayoutProperty(id, 'visibility', showLand ? 'visible' : 'none');
-  }, [ready, showLand]);
+    if (styleReady.current && map.current)
+      applyReferenceVisibility(map.current, activeBasemap, prefs, showLand);
+  }, [ready, activeBasemap, prefs, showLand]);
   useEffect(() => {
-    if (!ready || !vertex || !f || !l?.editable || !l.visible || !map.current) return;
+    if (!ready || !vertex || !f || !l?.editable || !l.visible || !map.current || vertexCount > vertexHandleLimit) return;
     const m = map.current,
       markers: Marker[] = [];
     const polygon = f.geometry.type.includes('Polygon');
@@ -188,22 +273,19 @@ function Editor({ s }: { s: Scenario }) {
       operation: 'move' | 'insert' | 'remove',
       p?: Position
     ) {
-      attempt(() =>
-        change((n) => {
-          const a = n.features.find((v) => v.id === f!.id)!;
-          if (a.geometry.type === 'Point') {
-            if (p) a.geometry.coordinates = p;
+      attempt(() => {
+          const next = structuredClone(f!.geometry);
+          if (next.type === 'Point') {
+            if (p) next.coordinates = p;
           } else {
-            const ring = paths(a.geometry)[path];
+            const ring = paths(next)[path];
             if (operation === 'remove') ring.splice(index, 1);
             if (operation === 'insert' && p) ring.splice(index, 0, p);
             if (operation === 'move' && p) ring[index] = p;
-            if (polygon) ring[ring.length - 1] = [...ring[0]];
+            if (polygon && ring.length) ring[ring.length - 1] = [...ring[0]];
           }
-          a.updatedAt = new Date().toISOString();
-          geometry.parse(a.geometry);
-        })
-      );
+          editFeature(f!.id, { geometry: next });
+      });
     }
     paths(f.geometry).forEach((ring, r) => {
       const count = polygon ? ring.length - 1 : ring.length;
@@ -218,7 +300,7 @@ function Editor({ s }: { s: Scenario }) {
         markers.push(mark);
         mark.on('dragend', () => {
           const a = mark.getLngLat();
-          update(r, i, 'move', [wrap(a.lng), a.lat]);
+          update(r, i, 'move', [wrap(a.lng), a.lat, ...p.slice(2)]);
           mark.setLngLat([p[0], p[1]]);
         });
         el.oncontextmenu = (e) => {
@@ -231,6 +313,7 @@ function Editor({ s }: { s: Scenario }) {
           const el2 = document.createElement('button');
           el2.className = 'midpoint';
           el2.title = 'Insert vertex';
+          el2.setAttribute('aria-label', `Insert vertex after vertex ${i + 1}`);
           el2.onclick = (e) => {
             e.stopPropagation();
             update(r, i + 1, 'insert', middle);
@@ -242,7 +325,7 @@ function Editor({ s }: { s: Scenario }) {
       });
     });
     return () => markers.forEach((v) => v.remove());
-  }, [ready, vertex, f, l]);
+  }, [ready, vertex, f, l, vertexCount]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (
@@ -275,11 +358,17 @@ function Editor({ s }: { s: Scenario }) {
   };
   const order = (d: number) => {
     if (!l) return;
+    const neighbor = siblings[siblings.indexOf(l) + d];
+    if (!neighbor) return;
     change((n) => {
       const i = n.layers.findIndex((v) => v.id === l.id);
-      const [a] = n.layers.splice(i, 1);
-      n.layers.splice(i + d, 0, a);
+      const j = n.layers.findIndex((v) => v.id === neighbor.id);
+      [n.layers[i], n.layers[j]] = [n.layers[j], n.layers[i]];
     });
+  };
+  const commitOpacity = (value: string) => {
+    if (l && l.opacity !== Number(value) / 100) editLayer(l.id, { opacity: Number(value) / 100 });
+    setOpacityPreview(null);
   };
   const measure =
     (mode === 'area' && draft.length >= 3) || (mode === 'distance' && draft.length >= 2);
@@ -328,74 +417,55 @@ function Editor({ s }: { s: Scenario }) {
               {group ? '▾' : '▸'} Scenario layers <span>{s.layers.length}</span>
             </button>
             {group && (
-              <div className="layers">
-                {s.layers.map((a) => (
-                  <div key={a.id} className={'layer ' + (a.id === l?.id ? 'chosen' : '')}>
-                    <button className="layerName" onClick={() => chooseLayer(a.id)}>
-                      <i style={{ background: a.color }} />
-                      {a.name}
-                      <small>{s.features.filter((x) => x.layerId === a.id).length}</small>
-                    </button>
-                    {tool(a.visible ? 'eye' : 'off', (a.visible ? 'Hide ' : 'Show ') + a.name, () =>
-                      change((n) => {
-                        const it = n.layers.find((x) => x.id === a.id)!;
-                        it.visible = !it.visible;
-                      })
-                    )}
-                  </div>
-                ))}
-              </div>
+              <div className="layers"><LayerGroups layers={s.layers} counts={counts} selected={l?.id}
+                select={chooseLayer} toggle={(layer) => editLayer(layer.id, { visible: !layer.visible })} /></div>
             )}
-            <div className="group static">Reference</div>
-            <div className="layer">
-              <span className="layerName">
-                <Icon name="layers" />
-                Physical geography
-              </span>
-              {tool(showLand ? 'eye' : 'off', 'Toggle physical geography', () =>
-                setLand(!showLand)
-              )}
-            </div>
+            <ReferenceControls prefs={prefs} update={updateReference} active={activeBasemap} notice={basemapNotice}
+              terrainNotice={terrainNotice} showLand={showLand} setLand={setLand}
+              retry={() => setBasemapAttempt((attempt) => attempt + 1)} />
             {l && (
               <section className="layercontrols">
                 <div className="row">
                   <strong>{l.name}</strong>
                   {tool('settings', 'Layer settings', () => setScreen('layers'))}
                 </div>
+                {rasterDetails && <p>{rasterDetails}</p>}
                 <label className="range">
-                  Opacity <span>{Math.round(l.opacity * 100)}%</span>
+                  Opacity <span>{Math.round(layerOpacity * 100)}%</span>
                   <input
                     aria-label="Layer opacity"
                     type="range"
                     min={0}
                     max={100}
-                    value={Math.round(l.opacity * 100)}
-                    onChange={(e) =>
-                      change((n) => {
-                        n.layers.find((x) => x.id === l.id)!.opacity = Number(e.target.value) / 100;
-                      })
-                    }
+                    value={Math.round(layerOpacity * 100)}
+                    onChange={(e) => setOpacityPreview({ id: l.id, value: Number(e.target.value) / 100 })}
+                    onPointerUp={(e) => commitOpacity(e.currentTarget.value)}
+                    onKeyUp={(e) => commitOpacity(e.currentTarget.value)}
+                    onBlur={(e) => commitOpacity(e.currentTarget.value)}
                   />
                 </label>
                 <div className="actions">
-                  <button disabled={s.layers[0] === l} onClick={() => order(-1)}>
+                  <button disabled={siblings[0] === l} onClick={() => order(-1)}>
                     Raise
                   </button>
-                  <button disabled={s.layers.at(-1) === l} onClick={() => order(1)}>
+                  <button disabled={siblings.at(-1) === l} onClick={() => order(1)}>
                     Lower
                   </button>
-                  {tool('fit', 'Fit layer', () => showFit(layerFeatures), !layerFeatures.length)}
+                  {tool('fit', 'Fit layer', () => {
+                    if (l.raster && map.current) fitRaster(map.current, l.raster);
+                    else showFit(layerFeatures);
+                  }, !l.raster && !layerFeatures.length)}
                 </div>
               </section>
             )}
             <div className="sidefoot">
               <span>Scenario editor</span>
-              <small>v0.1.0</small>
+              <small>v0.1.1</small>
             </div>
           </aside>
         )}
         <section className="mapstage">
-          <div ref={canvas} className="canvas" aria-label="Interactive Pacific map" />
+          <div ref={canvas} className="canvas" aria-label="Interactive Pacific map" data-basemap={activeBasemap} />
           <div className="maptop">
             <div className="tools">
               {tool('panel', left ? 'Collapse layers' : 'Show layers', () => setLeft(!left))}
@@ -442,7 +512,12 @@ function Editor({ s }: { s: Scenario }) {
             </div>
           )}
           <div className="attribution">
-            Natural Earth
+            {activeBasemap === 'offline' ? 'Natural Earth' : <>
+              <a href="https://openfreemap.org/" target="_blank" rel="noreferrer">OpenFreeMap</a> ·{' '}
+              <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">© OpenMapTiles</a> ·{' '}
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>
+            </>}
+            {prefs.hillshade && <> · <a href="https://mapterhorn.com/attribution/" target="_blank" rel="noreferrer">Mapterhorn elevation sources</a></>}
             {s.layers
               .filter((x) => x.visible && x.raster?.attribution)
               .map((x) => ' · ' + x.raster!.attribution)}
@@ -474,7 +549,7 @@ function Editor({ s }: { s: Scenario }) {
                     Edit details
                   </button>
                   <button
-                    disabled={!l?.editable || !l.visible}
+                    disabled={!l?.editable || !l.visible || vertexCount > vertexHandleLimit}
                     onClick={() => {
                       choose('select');
                       editVertices(!vertex);
@@ -483,6 +558,7 @@ function Editor({ s }: { s: Scenario }) {
                     {vertex ? 'Finish vertices' : 'Edit vertices'}
                   </button>
                 </div>
+                {vertexCount > vertexHandleLimit && <p>This feature has over {vertexHandleLimit} coordinates. Edit its GeoJSON in Details or use QGIS.</p>}
                 {vertex && (
                   <p>
                     Drag a vertex to move it, click a midpoint to insert, or right-click a vertex to
@@ -510,48 +586,25 @@ function Editor({ s }: { s: Scenario }) {
                 <h2>{l?.name ?? 'No layer'}</h2>
               </section>
             )}
-            <section>
-              <h3>
-                Features <small>{layerFeatures.length}</small>
-              </h3>
-              {layerFeatures.map((v) => (
-                <button
-                  className={'entry ' + (f === v ? 'current' : '')}
-                  key={v.id}
-                  onClick={() => {
-                    selectFeature(v);
-                    showFit([v]);
-                  }}
-                >
-                  <Icon
-                    name={
-                      v.geometry.type === 'Point'
-                        ? 'point'
-                        : v.geometry.type.includes('Polygon')
-                        ? 'polygon'
-                        : 'line'
-                    }
-                  />
-                  {v.name}
-                </button>
-              ))}
-              {!layerFeatures.length && <p>This layer has no features.</p>}
-            </section>
+            <FeatureList key={l?.id} features={layerFeatures} selected={f?.id} select={(feature) => {
+              selectFeature(feature);
+              showFit([feature]);
+            }} />
           </aside>
         )}
       </div>
       {(err || db.error) && (
         <div className="alert" role="alert">
           {db.error || err}
-          <button onClick={() => error('')} aria-label="Dismiss message">
-            ×
-          </button>
+          {db.status === 'failed' && <button onClick={retrySave}>Retry save</button>}
+          {db.status === 'conflict' && <button onClick={() => setScreen('scenario')}>Scenario files</button>}
+          {!db.error && <button onClick={() => error('')} aria-label="Dismiss message">×</button>}
         </div>
       )}
       <div className="status">
         <span className="saved">
           <Icon name="check" size={14} />
-          {db.error ? 'Save failed' : db.saving ? 'Saving…' : 'Saved locally'}
+          {{ clean: 'Saved locally', dirty: 'Unsaved changes', saving: 'Saving…', failed: 'Save failed', conflict: 'Save conflict' }[db.status]}
         </span>
         <span>{s.features.length} features</span>
         <span className="flex" />
@@ -575,11 +628,17 @@ function Editor({ s }: { s: Scenario }) {
   );
 }
 function App() {
-  const { scenario } = useSyncExternalStore(state.subscribe, state.getState),
+  const { scenario, status } = useSyncExternalStore(state.subscribe, state.getState),
     [err, setErr] = useState('');
   useEffect(() => {
     boot().catch((e) => setErr(message(e)));
   }, []);
+  useEffect(() => {
+    if (status === 'clean') return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [status]);
   return scenario ? (
     <Editor key={scenario.id} s={scenario} />
   ) : (

@@ -135,6 +135,43 @@ export function cases({ model, gis, history, sample }) {
       const m = gis.metric(g);
       assert.ok(m.value > 24000 && m.value < 25500);
     },
+    'Date Line topology preserves multipart polygons, holes and original coordinates'() {
+      const outer = [[178, 10], [-178, 10], [-178, 14], [178, 14], [178, 10]];
+      const hole = [[179, 11], [179, 13], [-179, 13], [-179, 11], [179, 11]];
+      const split = [[[-175, 10], [-174, 10], [-174, 11], [-175, 10]]];
+      const g = { type: 'MultiPolygon', coordinates: [[outer, hole], split] };
+      const stored = JSON.stringify(g);
+      assert.equal(gis.checkTopology(g), undefined);
+      assert.equal(JSON.stringify(g), stored);
+      assert.equal(gis.displayGeometry(g).coordinates[0][1][2][0], 181);
+      assert.equal(gis.readGeoJSON(geo('crossing', g), 'x').errors.length, 0);
+      assert.equal(JSON.stringify(model.splitRasterBounds([170, 10, -175, 20])),
+        JSON.stringify([[170, 10, 180, 20], [-180, 10, -175, 20]]));
+    },
+    'Invalid rings are rejected and explained'() {
+      const bow = [[0, 0], [2, 3], [0, 2], [2, 0], [0, 0]];
+      const flat = [[0, 0], [1, 0], [2, 0], [0, 0]];
+      const outer = [[0, 0], [3, 0], [3, 3], [0, 3], [0, 0]];
+      const outside = [[2, 2], [4, 2], [4, 3], [2, 2]];
+      const polygon = (...coordinates) => ({ type: 'Polygon', coordinates });
+      assert.throws(() => gis.checkTopology(polygon(bow)), /intersects itself|zero area/);
+      assert.throws(() => gis.checkTopology(polygon(flat)), /zero area/);
+      assert.throws(() => gis.checkTopology(polygon(outer, outside)), /entirely inside/);
+      assert.throws(() => gis.checkTopology({ type: 'MultiPolygon', coordinates: [[outer], [outside]] }), /overlap/);
+    },
+    'Clean and Atlas-aware interchange preserve original name and data'() {
+      const layer = model.newLayer('Survey roads', 'Roads');
+      const f = gis.readGeoJSON(geo('stable'), layer.id).features[0];
+      f.name = 'Internal title';
+      f.properties.pacificAtlas = { source: 'Original arbitrary field' };
+      assert.equal(gis.toGeoJSON([f]).features[0].properties.name, 'Test');
+      const roundTrip = gis.readGeoJSON(gis.toGeoJSON([f], [layer]), 'other');
+      assert.equal(roundTrip.features[0].name, 'Internal title');
+      assert.equal(roundTrip.features[0].layerId, layer.id);
+      assert.equal(roundTrip.features[0].id, f.id);
+      assert.equal(roundTrip.features[0].properties.pacificAtlas.source, 'Original arbitrary field');
+      assert.equal(roundTrip.sourceLayers[0].kind, 'Roads');
+    },
     'Undo and redo restore creation and deletion'() {
       const h = new history.History(2);
       const s = model.newScenario('Trial'),

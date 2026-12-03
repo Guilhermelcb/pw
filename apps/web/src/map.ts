@@ -1,8 +1,9 @@
-import maplibregl, { type Map as GLMap, type StyleSpecification } from 'maplibre-gl';
+import maplibregl, { type GeoJSONSource, type Map as GLMap, type StyleSpecification } from 'maplibre-gl';
 import { displayGeometry, extent } from '../../../packages/domain/gis.js';
 import {
   homeCamera,
   type Feature,
+  type Layer,
   type Scenario,
   type Position,
 } from '../../../packages/domain/model.js';
@@ -19,7 +20,7 @@ for (let j = -80; j <= 80; j += 5)
     [60, j],
     [180, j],
   ]);
-const style: StyleSpecification = {
+export const offlineStyle: StyleSpecification = {
   version: 8,
   sources: {
     land: { type: 'geojson', data: '/geography/land.json' },
@@ -82,7 +83,7 @@ const labels: [string, number, number, string][] = [
 export function createMap(el: HTMLElement, cam: Scenario['camera']) {
   const map = new maplibregl.Map({
     container: el,
-    style,
+    style: offlineStyle,
     center: [cam.center[0], cam.center[1]],
     zoom: cam.zoom,
     minZoom: 1,
@@ -102,95 +103,16 @@ export function createMap(el: HTMLElement, cam: Scenario['camera']) {
 }
 export function fit(map: GLMap, features: Pick<Feature, 'geometry'>[]) {
   const box = extent(features);
-  if (box) map.fitBounds(box, { padding: 55, maxZoom: 9, duration: 350 });
+  if (box) map.fitBounds(box, { padding: 55, maxZoom: 16, duration: 350 });
 }
 export const home = (map: GLMap) => map.easeTo(homeCamera);
-export function renderScenario(map: GLMap, s: Scenario, selected: string) {
-  const old = map.getStyle();
-  for (const l of old.layers.slice().reverse()) if (l.id.startsWith('edit:')) map.removeLayer(l.id);
-  for (const id of Object.keys(old.sources)) if (id.startsWith('edit:')) map.removeSource(id);
-  for (const layer of [...s.layers].reverse()) {
-    if (!layer.visible) continue;
-    const id = 'edit:' + layer.id,
-      limits = { minzoom: layer.minZoom, maxzoom: layer.maxZoom };
-    if (layer.raster) {
-      map.addSource(id, {
-        type: 'raster',
-        tiles: [layer.raster.url],
-        tileSize: 256,
-        bounds: layer.raster.bounds,
-        minzoom: layer.minZoom,
-        maxzoom: layer.maxZoom,
-      });
-      map.addLayer({
-        id,
-        type: 'raster',
-        source: id,
-        ...limits,
-        paint: { 'raster-opacity': layer.opacity },
-      });
-      continue;
-    }
-    map.addSource(id, {
-      type: 'geojson',
-      data: {
-        type: 'FeatureCollection',
-        features: s.features
-          .filter((f) => f.layerId === layer.id)
-          .map((f) => ({
-            type: 'Feature',
-            id: f.id,
-            geometry: displayGeometry(f.geometry),
-            properties: {
-              fid: f.id,
-              color: f.id === selected ? '#fff1c7' : f.color ?? layer.color,
-            },
-          })),
-      },
-    });
-    map.addLayer({
-      id: id + ':area',
-      source: id,
-      type: 'fill',
-      ...limits,
-      filter: ['==', ['geometry-type'], 'Polygon'],
-      paint: { 'fill-color': ['get', 'color'], 'fill-opacity': 0.22 * layer.opacity },
-    });
-    map.addLayer({
-      id: id + ':line',
-      source: id,
-      type: 'line',
-      ...limits,
-      filter: ['!=', ['geometry-type'], 'Point'],
-      paint: {
-        'line-color': ['get', 'color'],
-        'line-opacity': layer.opacity,
-        'line-width': 2,
-        'line-dasharray': layer.kind === 'Sea lanes' ? [3, 2] : [1],
-      },
-    });
-    map.addLayer({
-      id: id + ':point',
-      type: 'circle',
-      source: id,
-      ...limits,
-      filter: ['==', ['geometry-type'], 'Point'],
-      paint: {
-        'circle-color': ['get', 'color'],
-        'circle-radius': 5.5,
-        'circle-stroke-width': 2,
-        'circle-stroke-color': '#243a43',
-        'circle-opacity': layer.opacity,
-        'circle-stroke-opacity': layer.opacity,
-      },
-    });
-  }
+export function fitRaster(map: GLMap, raster: NonNullable<Layer['raster']>) {
+  const [west, south, east, north] = raster.bounds;
+  map.fitBounds([west, south, east < west ? east + 360 : east, north], { padding: 45, maxZoom: 13 });
 }
 export function renderDraft(map: GLMap, p: Position[], closed: boolean) {
-  for (const id of ['draft-point', 'draft-line', 'draft-fill'])
-    if (map.getLayer(id)) map.removeLayer(id);
-  if (map.getSource('draft')) map.removeSource('draft');
-  if (!p.length) return;
+  const source = map.getSource<GeoJSONSource>('draft');
+  if (!p.length && !source) return;
   const features: GeoJSON.Feature[] = p.map((c) => ({
     type: 'Feature',
     properties: {},
@@ -206,7 +128,9 @@ export function renderDraft(map: GLMap, p: Position[], closed: boolean) {
           : { type: 'LineString', coordinates: p }
       ),
     });
-  map.addSource('draft', { type: 'geojson', data: { type: 'FeatureCollection', features } });
+  const data = { type: 'FeatureCollection' as const, features };
+  if (source) { source.setData(data); return; }
+  map.addSource('draft', { type: 'geojson', data });
   map.addLayer({
     id: 'draft-fill',
     type: 'fill',
