@@ -1,6 +1,6 @@
 # Pacific Atlas · pw4
 
-A local geographical scenario editor for the Pacific War campaign. The first visit opens a fictional Western Pacific sandbox centered at 130° E, 17° N on December 8, 1941. The web editor offers historical campaign and modern reference styles from OpenFreeMap, with bundled Natural Earth geography as a fallback. Hillshade is optional and uses Mapterhorn elevation tiles.
+A local geographical and military scenario editor for the Pacific War campaign. The first visit opens a fictional Western Pacific geography sandbox centered at 130° E, 17° N on December 8, 1941. The web editor offers historical campaign and modern reference styles from OpenFreeMap, with bundled Natural Earth geography as a fallback. Hillshade is optional and uses Mapterhorn elevation tiles.
 
 ## Open the local build
 
@@ -19,6 +19,7 @@ Open **http://127.0.0.1:4173/Pacific-Atlas.html** for the bundled standalone edi
 3. Choose **Edit vertices** in the inspector. Drag a handle to move it, click a midpoint to insert a vertex, or right-click a handle to remove it. Undo and redo apply to completed edits.
 4. Use **Import** to preview a WGS 84 GeoJSON file. Choose a destination layer or create one with a category, inspect the preview, then import. Choose **Pacific Atlas GeoJSON** when exchanging several layers and their categories.
 5. The scenario name in the header opens local files. Create, duplicate, rename, delete, or start a fresh sandbox there. Use **Use current map view on reopen** to save a preferred opening camera.
+6. Choose **Military sandbox** in the scenario menu for a fictional order of battle, or open **Military** in any scenario to author factions, commands, units, installations and templates. Search for a record and use **Locate** to inspect its position on the map.
 
 ## Develop
 
@@ -46,4 +47,4 @@ The offline builder can also use an installed TypeScript compiler via the `TYPES
 
 ## Project guide
 
-See the [map workflow](docs/MAP_SYSTEM.md), [architecture](docs/ARCHITECTURE.md), [data format](docs/DATA_MODEL.md), and [v0.1.1 report](docs/V0_1_1_REPORT.md). Third-party notices are in `licenses/`.
+See the [military editor guide](docs/MILITARY_DOMAIN.md), [map workflow](docs/MAP_SYSTEM.md), [architecture](docs/ARCHITECTURE.md), [data format](docs/DATA_MODEL.md), and [v0.2.0 report](docs/V0_2_0_REPORT.md). Third-party notices are in `licenses/`.
