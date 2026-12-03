@@ -7,7 +7,7 @@ permissions:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       PW_DISABLE_TS_ESM: '1'
     steps:
