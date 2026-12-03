@@ -161,6 +161,8 @@ export function RecordForm({ kind, original, initial, records, location, resolve
     {kind === 'ship' && <p>Use an inventory row with resource ID <code>ship-fuel</code> and unit <code>t</code> or <code>kg</code> for current fuel.</p>}
     {(kind === 'ground' || kind === 'ground-template') && rows('equipment', 'Equipment', [ref('templateId', 'Equipment type', 'equipment-type'),
       field('quantity', 'Quantity', 'number'), field('note', 'Note')], { quantity: 0 })}
+    {kind === 'ground' && rows('reportedEquipment', 'Reported subtree equipment', [ref('templateId', 'Equipment type', 'equipment-type'),
+      field('quantity', 'Quantity', 'number'), field('note', 'Note')], { quantity: 0 })}
     {kind === 'air' && rows('aircraft', 'Aircraft composition', [ref('templateId', 'Aircraft type', 'aircraft-type'),
       field('quantity', 'Quantity', 'number'), field('authorized', 'Authorized', 'number'), field('present', 'Present', 'number'),
       field('operational', 'Operational', 'number'), field('damaged', 'Damaged', 'number'), field('note', 'Note')], {})}
@@ -183,6 +185,7 @@ export function RecordForm({ kind, original, initial, records, location, resolve
         {original && <p>{records.filter((item) => ('templateId' in item && item.templateId === original.id) ||
           ('aircraft' in item && item.aircraft.some((entry) => entry.templateId === original.id)) ||
           ('equipment' in item && item.equipment.some((entry) => entry.templateId === original.id)) ||
+          (item.kind === 'ground' && item.reportedEquipment?.some((entry) => entry.templateId === original.id)) ||
           ('capabilities' in item && item.capabilities.some((entry) => entry.templateId === original.id))).length} records reference this template.</p>}
       </>}
     </details>

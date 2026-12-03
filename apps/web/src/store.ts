@@ -6,6 +6,10 @@ import { checkTopology } from '../../../packages/domain/gis.js';
 import { validateMilitary } from '../../../packages/domain/military/operations.js';
 import type { Military } from '../../../packages/domain/military/schema.js';
 import { describeTransaction, type EventKind } from '../../../packages/domain/military/journal.js';
+import { administrativeEvent } from '../../../packages/domain/military/journal.js';
+import { branchScenario, orderEvent } from '../../../packages/domain/movement/history.js';
+import { saveOrder } from '../../../packages/domain/movement/orders.js';
+import { modeSchema, type MovementMode, type MovementOrder } from '../../../packages/domain/movement/schema.js';
 import { LocalRepository, ScenarioConflict } from '../../../packages/persistence/repository.js';
 const repo = new LocalRepository(),
   history = new History<Scenario>();
@@ -95,11 +99,11 @@ export async function boot() {
 export function change(edit: (s: Scenario) => void) {
   const s = state.getState().scenario;
   if (!s) return;
-  const next = structuredClone({ ...s, journal: [], military: { records: [], capacityPolicy: 'Warn' as const } });
+  const next = structuredClone({ ...s, orders: [], journal: [], military: { records: [], capacityPolicy: 'Warn' as const } });
   edit(next);
   next.updatedAt = nextStamp(s);
   const valid = parseScenario(next);
-  commit(s, { ...valid, military: s.military, journal: s.journal });
+  commit(s, { ...valid, military: s.military, journal: s.journal, orders: s.orders });
 }
 
 export function changeMilitary(military: Military, context?: { type?: EventKind; summary?: string; reason?: string }) {
@@ -147,7 +151,13 @@ export function travel(direction: 'undo' | 'redo') {
     const event = describeTransaction(s.military, prev.military, {
       scenarioId: s.id, campaignDate: s.campaignDate, type: direction === 'undo' ? 'Undo' : 'Redo',
     });
-    persist({ ...prev, journal: event ? [...s.journal, event] : s.journal, updatedAt: nextStamp(s) });
+    const old = new Map(s.orders.map((order) => [order.id, order]));
+    const next = new Map(prev.orders.map((order) => [order.id, order]));
+    const type = direction === 'undo' ? 'Undo' : 'Redo';
+    const events = [...new Set([...old.keys(), ...next.keys()])].flatMap((id) => old.get(id) === next.get(id)
+      ? [] : [orderEvent(s, old.get(id), next.get(id), type)]);
+    if (event) events.push(event);
+    persist({ ...prev, journal: events.length ? [...s.journal, ...events] : s.journal, updatedAt: nextStamp(s) });
   }
 }
 export async function removeScenario(s: Scenario) {
@@ -157,7 +167,33 @@ export async function removeScenario(s: Scenario) {
   await activate(all[0] ?? sandbox(), !all.length);
   return true;
 }
-export function duplicate(s: Scenario, name: string) {
-  const t = now();
-  return { ...structuredClone(s), id: crypto.randomUUID(), name, createdAt: t, updatedAt: t };
+export const duplicate = (s: Scenario, name: string) => branchScenario(s, name, 'Duplicated');
+export const importScenario = (s: Scenario) => branchScenario(s, s.name, 'Imported');
+
+export function updateOrder(input: MovementOrder, status: MovementOrder['status'], expected?: string) {
+  const s = state.getState().scenario;
+  if (!s) return;
+  const before = s.orders.find((item) => item.id === input.id);
+  if (before?.revision !== expected) throw Error('This order changed. Reopen it before saving.');
+  const after = saveOrder(s, input, status);
+  const orders = before ? s.orders.map((item) => item.id === after.id ? after : item) : [...s.orders, after];
+  commit(s, { ...s, orders, journal: [...s.journal, orderEvent(s, before, after)], updatedAt: nextStamp(s) });
+  return after;
+}
+
+export function deleteOrder(id: string) {
+  const s = state.getState().scenario, before = s?.orders.find((order) => order.id === id);
+  if (!s || !before) return;
+  commit(s, { ...s, orders: s.orders.filter((order) => order.id !== id),
+    journal: [...s.journal, orderEvent(s, before)], updatedAt: nextStamp(s) });
+}
+
+export function updateMovementModes(modes: MovementMode[]) {
+  const s = state.getState().scenario;
+  if (!s) return;
+  const movementModes = modeSchema.array().min(1).parse(modes);
+  if (new Set(movementModes.map((mode) => mode.id)).size !== movementModes.length) throw Error('Mode IDs must be unique.');
+  const event = administrativeEvent({ scenarioId: s.id, campaignDate: s.campaignDate }, 'Settings', 'Movement mode settings',
+    [{ recordId: s.id, name: 'Movement modes', fields: { modes: { before: s.movementModes, after: movementModes } } }]);
+  commit(s, { ...s, movementModes, journal: [...s.journal, event], updatedAt: nextStamp(s) });
 }

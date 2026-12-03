@@ -104,3 +104,30 @@ test('Journal and records commit atomically and an entity deletion preserves its
     expect((await repo.get(scenario.id))?.journal[2].changes.some((change) => change.recordId === 'morning')).toBe(true);
   } finally { await repo.delete(); }
 });
+
+test('Movement orders update granularly and roll back with their journal append', async () => {
+  const { movementSandbox } = await import('../../packages/domain/movement/sandbox.js');
+  const { orderEvent } = await import('../../packages/domain/movement/history.js');
+  const scenario = movementSandbox(), repo = new LocalRepository(crypto.randomUUID());
+  try {
+    await repo.save(scenario, null);
+    const geo = await repo.scenarios.get(scenario.id);
+    const [before, ...rest] = scenario.orders;
+    const after = { ...before, name: 'Revised local draft', revision: crypto.randomUUID(), status: 'Draft' as const };
+    const updated = { ...scenario, orders: [after, ...rest], journal: [...scenario.journal, orderEvent(scenario, before, after)],
+      updatedAt: new Date(Date.parse(scenario.updatedAt) + 1).toISOString() };
+    const fail = () => { throw Error('Journal rejected the order'); };
+    repo.journal.hook('creating', fail);
+    await expect(repo.save(updated, scenario.updatedAt, scenario)).rejects.toThrow(/Journal rejected/);
+    expect(await repo.getOrder(scenario.id, before.id)).toEqual(before);
+    repo.journal.hook('creating').unsubscribe(fail);
+    const writes = vi.fn();
+    repo.orders.hook('updating', writes);
+    await repo.save(updated, scenario.updatedAt, scenario);
+    expect(writes).toHaveBeenCalledTimes(1);
+    expect(await repo.getOrder(scenario.id, before.id)).toEqual(after);
+    expect(await repo.scenarios.get(scenario.id)).toEqual(geo);
+    expect(await repo.save(updated, scenario.updatedAt, scenario).catch((error) => error.message)).toMatch(/Another tab/);
+    expect((await repo.get(scenario.id))?.journal.at(-1)?.changes[0].recordId).toBe(before.id);
+  } finally { await repo.delete(); }
+});

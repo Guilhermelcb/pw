@@ -110,3 +110,54 @@ export function aggregateFormation(records: MilitaryRecord[], settings?: Militar
   return { formations, units, personnel: knownGround ? personnel : undefined, knownGround, ground,
     reportedGround, reportedEquipment, equipment, aircraft: knownAir ? aircraft : undefined, knownAir, air, airTypes, shipTypes, statuses, inventory };
 }
+
+export function hierarchicalStrength(root: MilitaryRecord, children: ReadonlyMap<string, MilitaryRecord[]>) {
+  type Totals = { personnel?: number; equipment: Map<string, number> };
+  const totals = new Map<string, Totals>();
+  const queue = [root];
+  const visited = new Set([root.id]);
+  let modeled: number | undefined, equipment = new Map<string, number>();
+  const add = (total: number | undefined, value: number | undefined) => value === undefined ? total : (total ?? 0) + value;
+  const merge = (target: Map<string, number>, source: Map<string, number>) => {
+    for (const [kind, count] of source) target.set(kind, (target.get(kind) ?? 0) + count);
+  };
+  for (let i = 0; i < queue.length; i++) {
+    for (const child of children.get(queue[i].id) ?? []) {
+      if (visited.has(child.id)) continue;
+      visited.add(child.id);
+      queue.push(child);
+    }
+  }
+  const modeledEquipment = new Map<string, number>();
+  for (const item of queue.reverse()) {
+    const group = item.kind === 'ground' ? item : undefined;
+    const report = group?.strength.basis === 'Aggregate';
+    const reported = group?.strength.reportedPresent ?? (report ? group?.strength.present : undefined);
+    const reportedEquipment = group?.reportedEquipment ?? (report ? group?.equipment : undefined);
+    equipment = new Map();
+    let known = report ? undefined : group?.strength.present;
+    if (!report && group) {
+      modeled = add(modeled, known);
+      for (const part of group.equipment) equipment.set(part.templateId, (equipment.get(part.templateId) ?? 0) + part.quantity);
+      merge(modeledEquipment, equipment);
+    }
+    for (const child of children.get(item.id) ?? []) {
+      const total = totals.get(child.id);
+      if (total) { known = add(known, total.personnel); merge(equipment, total.equipment); }
+    }
+    const preferReport = !!group && (group.strength.authority === 'Reported' ||
+      (group.strength.authority !== 'Modeled' && group.strength.coverage !== 'Complete'));
+    if (preferReport && reportedEquipment?.length) {
+      const byType = new Map<string, number>();
+      for (const part of reportedEquipment) byType.set(part.templateId, (byType.get(part.templateId) ?? 0) + part.quantity);
+      for (const [id, count] of byType) equipment.set(id, count);
+    }
+    totals.set(item.id, { personnel: preferReport && reported !== undefined ? reported : known, equipment });
+  }
+  const reported = root.kind === 'ground'
+    ? root.strength.reportedPresent ?? (root.strength.basis === 'Aggregate' ? root.strength.present : undefined) : undefined;
+  return { ...totals.get(root.id)!, modeled, modeledEquipment, reported,
+    remainder: reported !== undefined && modeled !== undefined ? Math.max(0, reported - modeled) : undefined,
+    conflict: reported !== undefined && modeled !== undefined && (modeled > reported ||
+      (root.kind === 'ground' && root.strength.coverage === 'Complete' && modeled !== reported)) };
+}

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { aggregateFormation } from '../../../../packages/domain/military/statistics.js';
+import { aggregateFormation, hierarchicalStrength } from '../../../../packages/domain/military/statistics.js';
 import { validateMilitary } from '../../../../packages/domain/military/operations.js';
 import { assignMany, createFormation, descendants, organizationIndex, type Assignment, type Perspective } from '../../../../packages/domain/military/organization.js';
 import { eventKinds, type JournalEvent } from '../../../../packages/domain/military/journal.js';
@@ -14,25 +14,30 @@ export function AggregatePanel({ id, military, perspective }: { id: string; mili
   const result = useMemo(() => {
     if (!show) return;
     const index = organizationIndex(military.records);
-    return { index, value: aggregateFormation(descendants(id, index.children(perspective)), military.settings, military.records) };
+    const children = index.children(perspective);
+    const root = index.byId.get(id);
+    return { index, value: aggregateFormation(descendants(id, children), military.settings, military.records),
+      coverage: root && hierarchicalStrength(root, children) };
   }, [id, military, perspective, show]);
   return <details className="mil-section" onToggle={(event) => setShow(event.currentTarget.open)}>
     <summary>Aggregate statistics</summary>
     {result && (() => {
-      const { index, value } = result;
-      const owner = index.byId.get(id);
-      const person = owner?.kind === 'ground' && owner.strength.basis === 'Aggregate' ? owner.strength.present : undefined;
+      const { index, value, coverage } = result;
+      const person = coverage?.reported;
       return <div>
         <p>{perspective} descendants · {value.formations} formations · {value.units} units</p>
         <dl>
           {person !== undefined && <><dt>Reported formation personnel</dt><dd>{person}</dd></>}
-          <dt>Derived direct personnel</dt><dd>{value.personnel ?? 'Unknown'} · {value.knownGround}/{value.ground} reporting</dd>
+          {coverage && <><dt>Hierarchical personnel estimate</dt><dd>{coverage.personnel ?? 'Unknown'}</dd>
+            <dt>Known modeled personnel</dt><dd>{coverage.modeled ?? 'Unknown'}{coverage.remainder !== undefined && ' · ' + coverage.remainder + ' outside the modeled subtotal'}</dd>
+            {coverage.conflict && <><dt>Strength discrepancy</dt><dd>Reported and modeled strength conflict.</dd></>}</>}
+          <dt>Direct descendant personnel</dt><dd>{value.personnel ?? 'Unknown'} · {value.knownGround}/{value.ground} reporting</dd>
           <dt>Subordinate reported aggregates</dt><dd>{value.reportedGround} personnel records · {value.reportedEquipment} equipment records</dd>
           <dt>Aircraft present</dt><dd>{value.aircraft ?? 'Unknown'} · {value.knownAir}/{value.air} reporting</dd>
           {[...value.statuses].map(([status, number]) => <React.Fragment key={status}><dt>{status}</dt><dd>{number}</dd></React.Fragment>)}
         </dl>
         <details><summary>Equipment, vessels and inventory</summary>
-          {[...value.equipment].map(([kind, number]) => <p key={kind}>{index.byId.get(kind)?.name ?? kind} · {number} directly assigned</p>)}
+          {[...(coverage?.equipment ?? value.equipment)].map(([kind, number]) => <p key={kind}>{index.byId.get(kind)?.name ?? kind} · {number} covered by hierarchy</p>)}
           {[...value.shipTypes].map(([kind, number]) => <p key={kind}>{index.byId.get(kind)?.name ?? kind} · {number} ships</p>)}
           {[...value.airTypes].map(([kind, count]) => <p key={kind}>{index.byId.get(kind)?.name ?? kind} · Present {count.present ?? 'unknown'} · Operational {count.operational ?? 'unknown'}
             {' · Damaged ' + (count.damaged ?? 'unknown') + ' · ' + count.unknown + ' unknown present rows'}</p>)}
@@ -96,6 +101,7 @@ export function OrganizationSettings({ military, commit }: { military: Military;
   const profile = military.settings?.zoom ?? defaultZoomProfile;
   const [perspective, setPerspective] = useState(profile.perspective);
   const [distance, setDistance] = useState(String(profile.dispersionKm));
+  const [dispersion, setDispersion] = useState(JSON.stringify(profile.dispersionOverrides ?? {}, null, 2));
   const [thresholds, setThresholds] = useState(JSON.stringify(profile.thresholds, null, 2));
   const [organization, setOrganization] = useState(military.settings?.organization ?? 'Warn');
   const [rules, setRules] = useState(JSON.stringify(military.settings?.compatibility ?? {}, null, 2));
@@ -106,7 +112,7 @@ export function OrganizationSettings({ military, commit }: { military: Military;
     event.preventDefault();
     try {
       const settings = militarySettings.parse({ organization, compatibility: JSON.parse(rules), resources: JSON.parse(resources), layouts: JSON.parse(layouts),
-        zoom: { perspective, dispersionKm: Number(distance), thresholds: JSON.parse(thresholds) } });
+        zoom: { perspective, dispersionKm: Number(distance), thresholds: JSON.parse(thresholds), dispersionOverrides: JSON.parse(dispersion) } });
       commit({ ...military, settings }, { type: 'Settings' });
       setFeedback('Organization settings saved.');
     } catch (failure) { setFeedback(failure instanceof Error ? failure.message : String(failure)); }
@@ -121,6 +127,8 @@ export function OrganizationSettings({ military, commit }: { military: Military;
     </div>
     <p>Use domain, kind, or level keys such as <code>domain:naval</code>, <code>kind:ship</code> and <code>level:division</code>. Values are map zooms from 0 to 22.</p>
     <label>Zoom thresholds (JSON)<textarea value={thresholds} onChange={(event) => setThresholds(event.target.value)} rows={5} /></label>
+    <label>Dispersion overrides in km (JSON)<textarea value={dispersion} onChange={(event) => setDispersion(event.target.value)} rows={4} /></label>
+    <p>Use keys such as <code>record:survey-group</code>, <code>kind:naval</code> or <code>domain:ground</code>.</p>
     <label>Compatibility rules (JSON)<textarea value={rules} onChange={(event) => setRules(event.target.value)} rows={5} /></label>
     <p>Use keys such as <code>Administrative:naval</code> with an array of allowed child kinds.</p>
     <label>Resource definitions (JSON)<textarea value={resources} onChange={(event) => setResources(event.target.value)} rows={6} /></label>

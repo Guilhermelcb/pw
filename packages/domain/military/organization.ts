@@ -128,7 +128,7 @@ export function duplicateFormation(state: Military, id: string, mode: 'record' |
         copy.inventories = [];
         copy.lastInventoryAdjustment = undefined;
         copy.readiness = undefined;
-        if (item.kind === 'ground') { copy.strength = { basis: 'Direct' }; copy.equipment = []; }
+        if (item.kind === 'ground') { copy.strength = { basis: 'Direct' }; copy.equipment = []; copy.reportedEquipment = undefined; }
       }
     }
     return copy;

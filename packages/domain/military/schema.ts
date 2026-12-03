@@ -42,13 +42,16 @@ const entity = managing.extend({
   customValues: details.optional(),
   inventories: z.array(inventory).default([]),
   minZoom: z.number().min(0).max(22).optional(),
+  independentMinZoom: z.number().min(0).max(22).optional(),
+  mapVisibility: z.enum(['Automatic', 'Always visible', 'Hidden']).optional(),
   lastInventoryAdjustment: z.object({ resource: recordId, unit: recordId, previous: numeric, current: numeric, at: iso }).optional(),
 });
 const composition = z.object({ templateId: recordId, quantity: count, note: optionalText });
 const airComposition = composition.omit({ quantity: true }).extend({
   quantity: count.optional(), authorized: count.optional(), present: count.optional(), operational: count.optional(), damaged: count.optional(),
 });
-const groundStrength = z.object({ basis: z.enum(['Aggregate', 'Direct']).default('Direct'), authorized: count.optional(), present: count.optional(), casualties: count.optional() });
+const groundStrength = z.object({ basis: z.enum(['Aggregate', 'Direct']).default('Direct'), authorized: count.optional(), present: count.optional(), casualties: count.optional(),
+  reportedPresent: count.optional(), coverage: z.enum(['Complete', 'Partial', 'Unknown']).optional(), authority: z.enum(['Reported', 'Modeled']).optional() });
 const capability = z.object({
   category: recordId, templateId: recordId.optional(), aviation: z.boolean().optional(), aircraftCapacity: count.optional(),
   runwayMeters: numeric.optional(), berths: count.optional(), capacity: numeric.optional(), unit: optionalText,
@@ -79,8 +82,8 @@ export const militaryRecordSchema = z.discriminatedUnion('kind', [
     relation: z.enum(['Allied', 'Friendly', 'Neutral', 'Hostile', 'Unknown']) }),
   managing.extend({ kind: z.literal('command'), classification: optionalText, playerAssignmentLabel: optionalText }),
   entity.extend({ kind: z.literal('ground'), echelon: optionalText, role: optionalText, strength: groundStrength.default({ basis: 'Direct' }),
-    equipment: z.array(composition).default([]), templateId: recordId.optional(), veterancy: optionalText, fatigue: rating.optional(),
-    morale: rating.optional(), mobility: optionalText, mechanization: optionalText, supply: optionalText }),
+    equipment: z.array(composition).default([]), reportedEquipment: z.array(composition).optional(), templateId: recordId.optional(), veterancy: optionalText, fatigue: rating.optional(),
+    morale: rating.optional(), mobility: optionalText, mechanization: optionalText, movementProfile: optionalText, supply: optionalText }),
   entity.extend({ kind: z.literal('naval'), echelon: optionalText, ...orientation }),
   entity.extend({ kind: z.literal('ship'), templateId: recordId.optional(), availableOn: date.optional(), fuelTonnes: numeric.optional(),
     ...orientation, fuelReview: z.object({ formerFuelTonnes: numeric, candidates: z.array(inventory) }).optional(),
@@ -110,7 +113,7 @@ const layout = z.object({
 export const militarySettings = z.object({
   organization: z.enum(['Warn', 'Enforce', 'Allow']).optional(),
   compatibility: z.record(z.array(z.string())).optional(),
-  zoom: z.object({ perspective: z.enum(representationPolicies), dispersionKm: numeric, thresholds: z.record(z.number().finite().min(0).max(22)) }).optional(),
+  zoom: z.object({ perspective: z.enum(representationPolicies), dispersionKm: numeric, dispersionOverrides: z.record(numeric).optional(), thresholds: z.record(z.number().finite().min(0).max(22)) }).optional(),
   resources: z.array(resourceDefinition).optional(),
   layouts: z.array(layout).optional(),
 });

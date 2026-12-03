@@ -133,7 +133,7 @@ export function renderScenario(map: GLMap, scenario: Scenario, selected: string)
   const expected = [...entries.values()].flatMap((entry) => entry.ids);
   const order = map.getLayersOrder();
   const actual = order.filter((id) => id.startsWith('edit:'));
-  const draft = order.find((id) => id.startsWith('military:') || id === 'draft-fill');
+  const draft = order.find((id) => id === 'route:lines' || id.startsWith('military:') || id === 'draft-fill');
   const movedAboveDraft = draft && order.slice(order.indexOf(draft) + 1).some((id) => id.startsWith('edit:'));
   if (movedAboveDraft || expected.some((id, index) => id !== actual[index])) {
     for (const id of expected) map.moveLayer(id, draft);

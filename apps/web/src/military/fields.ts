@@ -14,12 +14,17 @@ const faction = ref('factionId', 'Faction', 'faction');
 const parents: RecordKind[] = ['command', 'ground', 'naval'];
 const relationships = [faction, ref('parentId', 'Organizational parent', ...parents),
   ref('operationalId', 'Operational attachment', ...parents), ref('commandId', 'Command assignment', 'command')];
-const entity = [field('designation', 'Designation'), field('classification', 'Classification'),
-  { key: 'status', label: 'Status', choices: statuses }, num('readiness', 'Readiness (%)'), num('minZoom', 'Individual representation zoom'), ...relationships];
+const entity = [
+  num('independentMinZoom', 'Independent representation zoom'),
+  { key: 'mapVisibility', label: 'Map visibility', choices: ['Automatic', 'Always visible', 'Hidden'] },
+  field('designation', 'Designation'), field('classification', 'Classification'),
+  { key: 'status', label: 'Status', choices: statuses }, num('readiness', 'Readiness (%)'), num('minZoom', 'Expansion zoom'), ...relationships];
 const orientation = [num('heading', 'Absolute heading (° true)'), num('headingOffset', 'Relative heading (°)')];
 const strength = [
   { key: 'strength.basis', label: 'Strength basis', choices: ['Direct', 'Aggregate'] },
-  num('strength.authorized', 'Personnel authorized'), num('strength.present', 'Personnel present'), num('strength.casualties', 'Casualties'),
+  { key: 'strength.coverage', label: 'Modeled coverage', choices: ['Complete', 'Partial', 'Unknown'] },
+  { key: 'strength.authority', label: 'Subtree strength authority', choices: ['Reported', 'Modeled'] },
+  num('strength.authorized', 'Personnel authorized'), num('strength.present', 'Personnel present'), num('strength.reportedPresent', 'Reported subtree personnel'), num('strength.casualties', 'Casualties'),
 ];
 const personnel = [field('veterancy', 'Veterancy'), num('fatigue', 'Fatigue (%)'), num('morale', 'Morale (%)')];
 const shipSpecs = (prefix: string) => [
@@ -44,7 +49,7 @@ export const byKind: Record<RecordKind, Field[]> = {
     { key: 'relation', label: 'Relationship', choices: ['Allied', 'Friendly', 'Neutral', 'Hostile', 'Unknown'] }],
   command: [field('classification', 'Command level'), ...relationships, field('playerAssignmentLabel', 'Player assignment note')],
   ground: [...entity, field('echelon', 'Echelon'), field('role', 'Role'), ...strength, ...personnel,
-    field('mobility', 'Mobility'), field('mechanization', 'Mechanization'), field('supply', 'Supply status'),
+    field('mobility', 'Mobility'), field('mechanization', 'Mechanization'), field('movementProfile', 'Movement profile reference'), field('supply', 'Supply status'),
     ref('templateId', 'Ground composition template', 'ground-template')],
   naval: [...entity, field('echelon', 'Formation level'), ...orientation],
   ship: [...entity, ref('templateId', 'Ship class template', 'ship-class'), field('availableOn', 'Availability date', 'date'),

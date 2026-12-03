@@ -28,6 +28,8 @@ import { representationPolicies } from '../../../packages/domain/military/schema
 import { defaultZoomProfile, type Expansion, type ZoomProfile } from '../../../packages/domain/military/representation.js';
 import { descendants, organizationIndex } from '../../../packages/domain/military/organization.js';
 import type { Draft } from './military/fields.js';
+import { useRoutePlanner } from './movement/planner.js';
+import { OrderInspector, OrderWorkspace, RouteLayers } from './movement/panels.js';
 import { Icon } from './icons.js';
 import './style.css';
 const modes = {
@@ -122,6 +124,7 @@ function Editor({ s }: { s: Scenario }) {
     [group, setGroup] = useState(true),
     [showLand, setLand] = useState(true),
     [opacityPreview, setOpacityPreview] = useState<{ id: string; value: number } | null>(null);
+  const plan = useRoutePlanner(s, map.current, ready, styleReady, militaryId, () => setRight(true));
   const representationOptions = useMemo(() => ({
     zoom, profile: perspective ? { ...zoomProfile, perspective } : zoomProfile, overrides, isolate,
   }), [zoom, zoomProfile, perspective, overrides, isolate]);
@@ -152,6 +155,7 @@ function Editor({ s }: { s: Scenario }) {
     setMode('select');
   };
   const selectFeature = (v: Feature) => {
+    if (!plan.draft) plan.clear();
     setMilitaryId('');
     featureId(v.id);
     layerId(v.layerId);
@@ -159,6 +163,7 @@ function Editor({ s }: { s: Scenario }) {
     editVertices(false);
   };
   const choose = (m: Mode) => {
+    if (m !== 'select') plan.setPlot(false);
     setPlacement('');
     setMode(m);
     setDraft([]);
@@ -193,6 +198,7 @@ function Editor({ s }: { s: Scenario }) {
     }
     if (mode === 'select') {
       if (vertex) return;
+      if (plan.handleClick(e)) return;
       const hit = map.current
         .queryRenderedFeatures(e.point)
         .find((v) => (v.layer.id.startsWith('military:') && v.properties.militaryId) ||
@@ -309,13 +315,17 @@ function Editor({ s }: { s: Scenario }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (
-        screen || militaryOpen ||
+        screen || militaryOpen || plan.workspace ||
         e.target instanceof HTMLInputElement ||
         e.target instanceof HTMLTextAreaElement ||
         e.target instanceof HTMLSelectElement
       )
         return;
-      if (e.key === 'Escape') { setPlacement(''); choose('select'); }
+      if (e.key === 'Escape') {
+        if (plan.draft && plan.placement) plan.setPlacement(undefined);
+        else if (plan.draft) plan.setPlot(false);
+        setPlacement(''); choose('select');
+      }
       if (e.key === 'Enter' && ['line', 'polygon'].includes(mode)) finish();
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
         e.preventDefault();
@@ -324,7 +334,7 @@ function Editor({ s }: { s: Scenario }) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [screen, militaryOpen, mode, draft, l]);
+  }, [screen, militaryOpen, mode, draft, l, plan.workspace, plan.draft, plan.placement]);
   const saveCamera = () => {
     const m = map.current;
     if (!m) return;
@@ -353,6 +363,7 @@ function Editor({ s }: { s: Scenario }) {
   const measure =
     (mode === 'area' && draft.length >= 3) || (mode === 'distance' && draft.length >= 2);
   const selectMilitary = (id: string) => {
+    if (!plan.draft) plan.clear();
     setMilitaryId(id);
     featureId('');
     setRight(true);
@@ -363,7 +374,7 @@ function Editor({ s }: { s: Scenario }) {
     const point = locations.get(id);
     if (point && map.current) map.current.easeTo({ center: point, zoom: Math.max(6, map.current.getZoom()) });
   };
-  const beginPlacement = (id: string) => { locateMilitary(id); setPlacement(id); };
+  const beginPlacement = (id: string) => { plan.setPlot(false); locateMilitary(id); setPlacement(id); };
   const fitMilitary = (id: string) => {
     const militaryIndex = organizationIndex(s.military.records);
     const ids = [id, ...descendants(id, militaryIndex.physical).map((item) => item.id)];
@@ -375,6 +386,14 @@ function Editor({ s }: { s: Scenario }) {
     selectMilitary(id);
   };
   const expandMap = (mode: Expansion) => setOverrides((old) => new Map(old).set(militaryId, mode));
+  const planMilitary = (id: string) => attempt(() => {
+    if (plan.draft) throw Error('Finish the active route edit first.');
+    choose('select');
+    plan.create(id);
+    const point = locations.get(id);
+    if (point && map.current) map.current.easeTo({ center: point, zoom: Math.max(7, map.current.getZoom()) });
+    setMilitaryOpen(false);
+  });
   const openMilitary = (record?: MilitaryRecord) => {
     setMilitaryEdit(record ? { kind: record.kind, original: record } : undefined);
     setMilitaryOpen(true);
@@ -418,6 +437,7 @@ function Editor({ s }: { s: Scenario }) {
           })}
         </span>
         <button onClick={() => openMilitary()}>Military</button>
+        <button onClick={() => { choose('select'); plan.setWorkspace(true); }}>Movement orders</button>
         <button onClick={() => setScreen('import')}>
           <Icon name="import" />
           Import
@@ -441,6 +461,7 @@ function Editor({ s }: { s: Scenario }) {
               <div className="layers"><LayerGroups layers={s.layers} counts={counts} selected={l?.id}
                 select={chooseLayer} toggle={(layer) => editLayer(layer.id, { visible: !layer.visible })} /></div>
             )}
+            <RouteLayers s={s} plan={plan} />
             <ReferenceControls prefs={prefs} update={updateReference} active={activeBasemap} notice={basemapNotice}
               terrainNotice={terrainNotice} showLand={showLand} setLand={setLand}
               retry={() => setBasemapAttempt((attempt) => attempt + 1)} />
@@ -496,7 +517,7 @@ function Editor({ s }: { s: Scenario }) {
             )}
             <div className="sidefoot">
               <span>Scenario editor</span>
-              <small>v0.3.0</small>
+              <small>v0.4.0</small>
             </div>
           </aside>
         )}
@@ -562,16 +583,23 @@ function Editor({ s }: { s: Scenario }) {
           </div>
         </section>
         {right && (
-          <aside className="right">
+          <aside className={'right' + (plan.current ? ' route-sidebar' : '')}>
             <div className="panelhead">
               <h2>Inspector</h2>
-              {tool('close', 'Close inspector', () => setRight(false))}
+              {tool('close', 'Close inspector', () => { plan.setPlot(false); plan.setPlacement(undefined); setRight(false); })}
             </div>
-            {militaryRecord ? <><MilitaryInspector record={militaryRecord} records={s.military.records}
+            {plan.current ? <OrderInspector key={plan.current.id} s={s} plan={plan}
+              locate={(point) => map.current?.easeTo({ center: point })}
+              openSubject={(id) => { const record = s.military.records.find((item) => item.id === id);
+                if (record) { setMilitaryId(id); openMilitary(); } }} />
+            : militaryRecord ? <><MilitaryInspector record={militaryRecord} records={s.military.records}
               location={locations.get(militaryId)} open={() => openMilitary(militaryRecord)}
               locate={() => locateMilitary(militaryId)} reposition={() => beginPlacement(militaryId)} select={selectMilitary} />
               <section>
                 <button type="button" onClick={() => openMilitary()}>Open in order of battle</button>
+                {(militaryRecord.kind === 'ground' || militaryRecord.kind === 'naval' || militaryRecord.kind === 'ship') &&
+                  militaryRecord.position.mode === 'independent' &&
+                  <button type="button" onClick={() => planMilitary(militaryRecord.id)}>Plan movement</button>}
                 <details className="mil-section"><summary>Formation display</summary>
                   <div className="actions">
                     <button type="button" onClick={() => expandMap('one')}>Expand one level</button>
@@ -685,9 +713,10 @@ function Editor({ s }: { s: Scenario }) {
           warn={setWarning}
         />
       )}
+      {plan.workspace && <OrderWorkspace s={s} plan={plan} />}
       {militaryOpen && <MilitaryWorkspace military={s.military} journal={s.journal} initialSelected={militaryId} initialEdit={militaryEdit}
         center={militaryCenter} commit={changeMilitary} close={() => setMilitaryOpen(false)} download={download}
-        locate={locateMilitary} reposition={beginPlacement} fitPhysical={fitMilitary} />}
+        locate={locateMilitary} reposition={beginPlacement} fitPhysical={fitMilitary} planMovement={planMilitary} />}
     </main>
   );
 }

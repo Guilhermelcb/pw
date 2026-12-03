@@ -3,7 +3,8 @@ import type { Military, MilitaryRecord } from './schema.js';
 
 export const eventKinds = ['Create', 'Modify', 'Delete', 'Administrative reassignment', 'Operational reassignment',
   'Command reassignment', 'Physical attachment', 'Physical detachment', 'Reposition', 'Rotation',
-  'Template modification', 'Inventory adjustment', 'Bulk import', 'Undo', 'Redo', 'Settings'] as const;
+  'Template modification', 'Inventory adjustment', 'Bulk import', 'Undo', 'Redo', 'Settings', 'Scenario branch',
+  'Order created', 'Route modified', 'Transportation mode changed', 'Route validated', 'Order prepared', 'Order cancelled', 'Order deleted', 'Route imported'] as const;
 export const journalEvent = z.object({
   version: z.literal(1), id: z.string().min(1), scenarioId: z.string().min(1), transactionId: z.string().min(1),
   actor: z.string(), recordedAt: z.string().datetime(), campaignDate: z.string().datetime(),
@@ -17,7 +18,7 @@ const ignored = new Set(['id', 'createdAt', 'updatedAt', 'lastAction', 'revision
 function changesFor(previous?: MilitaryRecord, next?: MilitaryRecord): JournalEvent['changes'][number] {
   const item = next ?? previous!;
   const old = (previous ?? {}) as Record<string, unknown>, current = (next ?? {}) as Record<string, unknown>;
-  const keys = previous && next ? new Set([...Object.keys(old), ...Object.keys(current)]) : new Set(['kind', 'name']);
+  const keys = previous && next ? new Set([...Object.keys(old), ...Object.keys(current)]) : new Set(Object.keys(next ?? previous ?? {}));
   const fields: JournalEvent['changes'][number]['fields'] = {};
   for (const key of keys) {
     if (ignored.has(key) || Object.is(old[key], current[key]) || JSON.stringify(old[key]) === JSON.stringify(current[key])) continue;
@@ -74,4 +75,11 @@ export function describeTransaction(before: Military, after: Military, context: 
     actor: 'Local administrator', recordedAt: new Date().toISOString(), type, codes: [...codes], changes,
     reason: context.reason?.trim() || undefined,
     summary: context.summary ?? (changes.length === 1 ? type + ' · ' + changes[0].name : type + ' · ' + changes.length + ' records') };
+}
+
+export function administrativeEvent(context: { scenarioId: string; campaignDate: string }, type: EventKind, summary: string,
+  changes: JournalEvent['changes'], reason?: string, codes: EventKind[] = [type]): JournalEvent {
+  const id = crypto.randomUUID();
+  return { id, transactionId: id, version: 1, ...context, recordedAt: new Date().toISOString(),
+    actor: 'Local administrator', type, codes, summary, changes, reason };
 }

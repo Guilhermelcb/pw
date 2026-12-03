@@ -112,9 +112,9 @@ export function MilitaryInspector({ record, records, location, open, locate, rep
   </section>;
 }
 
-export function MilitaryWorkspace({ military, journal, initialSelected, initialEdit, center, commit, locate, reposition, fitPhysical, close, download }: {
+export function MilitaryWorkspace({ military, journal, initialSelected, initialEdit, center, commit, locate, reposition, fitPhysical, planMovement, close, download }: {
   military: Military; journal: JournalEvent[]; initialSelected?: string; initialEdit?: Edit; center: Location; commit: MilitaryCommit;
-  locate: (id: string) => void; reposition: (id: string) => void; fitPhysical: (id: string) => void;
+  locate: (id: string) => void; reposition: (id: string) => void; fitPhysical: (id: string) => void; planMovement: (id: string) => void;
   close: () => void; download: (name: string, data: unknown) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -255,6 +255,8 @@ export function MilitaryWorkspace({ military, journal, initialSelected, initialE
               <button type="button" onClick={() => setBatch(new Set((children.get(record.id) ?? []).filter(isManaged).map((item) => item.id)))}>Select immediate subordinates</button>
               <AggregatePanel id={record.id} military={military} perspective={perspective} />
             </div>}
+            {(record.kind === 'ground' || record.kind === 'naval' || record.kind === 'ship') && record.position.mode === 'independent' &&
+              <button type="button" onClick={() => planMovement(record.id)}>Plan movement</button>}
             {record.kind === 'naval' && <FormationPanel key={record.id} military={military}
               id={record.id} commit={commit} fit={() => { fitPhysical(record.id); close(); }}
               move={() => { reposition(record.id); close(); }} />}

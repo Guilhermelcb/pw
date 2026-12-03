@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { militarySchema } from './military/schema.js';
 import { validateMilitary } from './military/operations.js';
 import { journalEvent } from './military/journal.js';
+import { modeSchema, orderSchema, provenanceSchema } from './movement/schema.js';
 import { normalizeFuel } from './military/statistics.js';
 
 export const position = z
@@ -122,7 +123,7 @@ export const featureSchema = z.object({
 export type Feature = z.infer<typeof featureSchema>;
 export const scenarioSchema = z
   .object({
-    schemaVersion: z.literal(3),
+    schemaVersion: z.literal(4),
     id: title,
     name: title,
     description: z.string(),
@@ -133,6 +134,9 @@ export const scenarioSchema = z
     layers: z.array(layerSchema),
     features: z.array(featureSchema),
     military: militarySchema,
+    orders: z.array(orderSchema).default([]),
+    movementModes: z.array(modeSchema).optional(),
+    provenance: provenanceSchema.default({ type: 'Original' }),
     journal: z.array(journalEvent).default([]),
   })
   .superRefine((s, ctx) => {
@@ -142,6 +146,10 @@ export const scenarioSchema = z
       new Set(s.features.map((f) => f.id)).size !== s.features.length
     )
       ctx.addIssue({ code: 'custom', message: 'Duplicate layer or feature ID.' });
+    if (new Set(s.orders.map((order) => order.id)).size !== s.orders.length || s.orders.some((order) => order.scenarioId !== s.id))
+      ctx.addIssue({ code: 'custom', message: 'Duplicate or foreign movement order.' });
+    if (s.movementModes && new Set(s.movementModes.map((mode) => mode.id)).size !== s.movementModes.length)
+      ctx.addIssue({ code: 'custom', message: 'Duplicate movement mode ID.' });
     for (const f of s.features) {
       const layer = ids.get(f.layerId);
       if (!layer || layer.raster)
@@ -168,7 +176,7 @@ export function newLayer(name: string, kind: Layer['kind'] = 'Custom', color = '
 export function newScenario(name: string): Scenario {
   const t = now();
   return {
-    schemaVersion: 3,
+    schemaVersion: 4,
     id: uid(),
     name,
     description: '',
@@ -180,6 +188,8 @@ export function newScenario(name: string): Scenario {
     features: [],
     military: { records: [], capacityPolicy: 'Warn' },
     journal: [],
+    orders: [],
+    provenance: { type: 'Original' },
   };
 }
 export function newFeature(
@@ -202,9 +212,9 @@ export function newFeature(
 export const homeCamera = { center: [130, 17] as [number, number], zoom: 3.25 };
 export function parseScenario(raw: unknown): Scenario {
   if (typeof raw === 'object' && raw !== null && 'schemaVersion' in raw) {
-    if (raw.schemaVersion === 1) raw = { ...raw, schemaVersion: 3, military: { records: [], capacityPolicy: 'Warn' } };
-    else if (raw.schemaVersion === 2) raw = { ...raw, schemaVersion: 3 };
-    else if (raw.schemaVersion !== 3) throw Error('Unsupported scenario version. This editor reads versions 1 through 3.');
+    if (raw.schemaVersion === 1) raw = { ...raw, schemaVersion: 4, military: { records: [], capacityPolicy: 'Warn' } };
+    else if (raw.schemaVersion === 2 || raw.schemaVersion === 3) raw = { ...raw, schemaVersion: 4 };
+    else if (raw.schemaVersion !== 4) throw Error('Unsupported scenario version. This editor reads versions 1 through 4.');
   }
   const scenario = scenarioSchema.parse(raw);
   scenario.military.records = scenario.military.records.map(normalizeFuel);

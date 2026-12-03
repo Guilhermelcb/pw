@@ -126,7 +126,7 @@ export function prepareMilitaryImport(state: Military, rows: ImportRow[], strate
   };
   const convert = (row: ImportRow, category = row.kind): ImportRow => {
     const next = { ...row };
-    const template = { ship: 'ship-class', ground: 'ground-template', aircraft: 'aircraft-type', equipment: 'equipment-type', capabilities: 'capability-template' };
+    const template = { ship: 'ship-class', ground: 'ground-template', aircraft: 'aircraft-type', equipment: 'equipment-type', reportedEquipment: 'equipment-type', capabilities: 'capability-template' };
     const parents = ['command', 'ground', 'naval'];
     const refs: Record<string, string[]> = {
       factionId: ['faction'], controllerId: ['faction'], firstFactionId: ['faction'], secondFactionId: ['faction'],
@@ -136,7 +136,7 @@ export function prepareMilitaryImport(state: Military, rows: ImportRow[], strate
     };
     for (const [key, expected] of Object.entries(refs)) if (key in next) next[key] = resolve(next[key], expected);
     if (Array.isArray(next.memberIds)) next.memberIds = next.memberIds.map((value) => resolve(value, ['faction']));
-    for (const key of ['aircraft', 'equipment', 'capabilities']) if (Array.isArray(next[key])) next[key] = (next[key] as unknown[]).map((part) => convert(object(part), key));
+    for (const key of ['aircraft', 'equipment', 'reportedEquipment', 'capabilities']) if (Array.isArray(next[key])) next[key] = (next[key] as unknown[]).map((part) => convert(object(part), key));
     if (next.position) next.position = convert(object(next.position), category);
     return next;
   };

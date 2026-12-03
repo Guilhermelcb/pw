@@ -687,3 +687,24 @@ dialog footer {
     margin-left: auto;
   }
 }
+
+.right.route-sidebar { width: min(350px, 43vw); }
+.route-inspector { display: grid; gap: 0.5rem; }
+.route-inspector .actions { flex-wrap: wrap; }
+.route-inspector details, .route-layers {
+  border-top: 1px solid var(--line);
+  padding-block: 0.45rem;
+}
+.route-inspector summary, .route-layers summary { cursor: pointer; }
+.route-inspector label, .route-layers label, .order-workspace label { display: block; margin-block: 0.35rem; }
+.route-inspector :is(input:not([type='checkbox']), select, textarea), .route-layers select,
+.order-workspace :is(input:not([type='checkbox']), select, textarea) { width: 100%; }
+.route-inspector .entry { text-align: start; width: 100%; }
+.route-point { padding: 0.4rem; border-left: 2px solid var(--line); }
+.route-snap { color: #fcdb86; }
+.order-workspace { width: min(46rem, 95vw); max-height: 90vh; }
+.order-workspace-body { padding: 1rem; display: grid; gap: 0.6rem; }
+.route-layers { padding-inline: 0.8rem; }
+@media (max-width: 660px) {
+  .right.route-sidebar { width: min(300px, 76vw); }
+}

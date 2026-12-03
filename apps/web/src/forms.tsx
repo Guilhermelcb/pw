@@ -10,10 +10,11 @@ import {
   type Scenario,
 } from '../../../packages/domain/model.js';
 import { inspectScenarioTopology, readGeoJSON, toGeoJSON } from '../../../packages/domain/gis.js';
+import { movementSandbox } from '../../../packages/domain/movement/sandbox.js';
 import { formationSandbox, militarySandbox } from '../../../packages/domain/military/sandbox.js';
 import { editFeatureProperties, featurePropertyEditor } from '../../../packages/domain/feature-properties.js';
 import { sandbox } from '../../../packages/domain/sandbox.js';
-import { change, editFeature, open, list, duplicate, removeScenario } from './store.js';
+import { change, editFeature, open, list, duplicate, importScenario, removeScenario } from './store.js';
 export type Screen = 'layers' | 'newLayer' | 'scenario' | 'import' | 'export' | 'feature';
 type Props = {
   screen: Screen;
@@ -152,7 +153,7 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit, warn }
       if (isScenario) {
         const parsed = importPreview.scenario;
         if (!parsed) throw Error('Choose a valid scenario file.');
-        if (!(await open(duplicate(parsed, parsed.name), true))) return;
+        if (!(await open(importScenario(parsed), true))) return;
       } else {
         if (!preview?.features.length)
           throw Error('Choose a file with at least one valid feature.');
@@ -566,7 +567,7 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit, warn }
               </button>
             ))}
             <div className="actions">
-              {['New', 'Duplicate', 'Fresh sandbox', 'Military sandbox', 'Formation sandbox', 'Delete'].map((a) => (
+              {['New', 'Duplicate', 'Fresh sandbox', 'Military sandbox', 'Formation sandbox', 'Movement sandbox', 'Delete'].map((a) => (
                 <button
                   type="button"
                   key={a}
@@ -579,6 +580,8 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit, warn }
                         if (!(await open(sandbox(), true))) return;
                       } else if (a === 'Military sandbox') {
                         if (!(await open(militarySandbox(), true))) return;
+                      } else if (a === 'Movement sandbox') {
+                        if (!(await open(movementSandbox(), true))) return;
                       } else if (a === 'Formation sandbox') {
                         if (!(await open(formationSandbox(), true))) return;
                       } else {

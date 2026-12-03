@@ -1,0 +1,86 @@
+import type { ExpressionSpecification, FilterSpecification, GeoJSONSource, Map as GLMap } from 'maplibre-gl';
+import type { Feature, FeatureCollection, Geometry } from 'geojson';
+import { atDistance, continuousLine, routeMetrics } from '../../../../packages/domain/movement/geometry.js';
+import type { Location } from '../../../../packages/domain/military/positions.js';
+import type { MovementOrder } from '../../../../packages/domain/movement/schema.js';
+import type { SnapCandidate } from '../../../../packages/domain/movement/infrastructure.js';
+
+function feature(id: string, geometry: Geometry, properties: Record<string, string | number | boolean>): Feature {
+  return { type: 'Feature', id, geometry, properties };
+}
+const routeColor: ExpressionSpecification = ['match', ['get', 'state'], 'Ready', '#70d5bd', 'Requires review', '#ff995e',
+  'Cancelled', '#9198a4', 'Preview', '#fcdb86', '#b8caff'];
+const color = { preview: '#fcdb86' };
+function put(map: GLMap, id: string, features: Feature[]) {
+  const collection: FeatureCollection = { type: 'FeatureCollection', features };
+  const source = map.getSource<GeoJSONSource>(id);
+  if (source) source.setData(collection);
+  else map.addSource(id, { type: 'geojson', data: collection });
+}
+
+function routeFeatures(order: MovementOrder, state: string, selected: boolean) {
+  const route = routeMetrics(order);
+  const featureList: Feature[] = [];
+  for (const { leg, vertices, start, length } of route.legs) {
+    if (vertices.length < 2) continue;
+    const shared = { orderId: order.id, state, selected, mode: leg.mode };
+    featureList.push(feature(order.id + ':' + leg.id, { type: 'LineString', coordinates: continuousLine(vertices) }, shared));
+    const direction = atDistance(order, start + length * 0.55);
+    if (direction && length > 100) featureList.push(feature(order.id + ':' + leg.id + '-heading',
+      { type: 'Point', coordinates: direction.point }, { ...shared, marker: 'direction', bearing: direction.bearing }));
+  }
+  for (const [i, waypoint] of order.waypoints.entries()) {
+    if (!selected && i > 0 && i < order.waypoints.length - 1) continue;
+    featureList.push(feature(order.id + ':' + waypoint.id, { type: 'Point', coordinates: waypoint.coordinates },
+      { orderId: order.id, state, selected, waypointId: waypoint.id, marker: 'waypoint', terminal: !i || i === order.waypoints.length - 1 }));
+  }
+  return featureList;
+}
+
+export function drawOrders(map: GLMap, orders: { order: MovementOrder; state: string }[], selected: string, draft?: MovementOrder) {
+  const id = 'movement-orders';
+  if (!map.getSource(id) && !orders.length && !draft) return;
+  put(map, id, [...orders.flatMap(({ order, state }) => order.id === draft?.id ? [] : routeFeatures(order, state, order.id === selected)),
+    ...(draft ? routeFeatures(draft, 'Preview', true) : [])]);
+  if (map.getLayer('route:lines')) return;
+  const before = map.getStyle().layers.find((layer) => layer.id.startsWith('military:') || layer.id.startsWith('draft'))?.id;
+  const lineFilter: FilterSpecification = ['==', ['geometry-type'], 'LineString'];
+  map.addLayer({ id: 'route:lines', type: 'line', source: id, filter: lineFilter,
+    layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: { 'line-color': routeColor, 'line-width': ['case', ['get', 'selected'], 4, 2],
+      'line-opacity': ['case', ['==', ['get', 'state'], 'Cancelled'], 0.45, 0.94] } }, before);
+  map.addLayer({ id: 'route:mode', type: 'line', source: id, filter: ['all', lineFilter, ['in', ['get', 'mode'], ['literal', ['road', 'railway', 'sea-lane', 'navigable-river']]]],
+    paint: { 'line-color': ['match', ['get', 'mode'], 'railway', '#e875c6', 'road', '#efb36d', 'navigable-river', '#85dbff', '#8ca6fa'],
+      'line-width': 1.7, 'line-dasharray': [2, 2] } }, before);
+  const bitmap = document.createElement('canvas');
+  bitmap.width = bitmap.height = 14;
+  const ctx = bitmap.getContext('2d');
+  if (ctx && !map.hasImage('movement-bearing')) {
+    ctx.strokeStyle = '#fff3cc';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(2, 11); ctx.lineTo(7, 3); ctx.lineTo(12, 11); ctx.stroke();
+    map.addImage('movement-bearing', ctx.getImageData(0, 0, 14, 14));
+  }
+  map.addLayer({ id: 'route:direction', type: 'symbol', source: id,
+    filter: ['all', ['==', ['get', 'marker'], 'direction'], ['get', 'selected']],
+    layout: { 'icon-image': 'movement-bearing', 'icon-allow-overlap': true,
+      'icon-rotation-alignment': 'map', 'icon-rotate': ['get', 'bearing'] } }, before);
+  map.addLayer({ id: 'route:handles', type: 'circle', source: id, filter: ['==', ['get', 'marker'], 'waypoint'],
+    paint: { 'circle-color': routeColor, 'circle-stroke-color': '#192735', 'circle-stroke-width': 2,
+      'circle-radius': ['case', ['get', 'terminal'], 6, 4] } });
+}
+
+export function drawSnap(map: GLMap, snap?: SnapCandidate, from?: Location) {
+  const id = 'movement-cursor';
+  if (!snap && !map.getSource(id)) return;
+  put(map, id, snap ? [
+    ...(from ? [feature('cursor-leg', { type: 'LineString', coordinates: continuousLine([from, snap.coordinates]) }, {})] : []),
+    feature('cursor', { type: 'Point', coordinates: snap.coordinates }, {}),
+  ] : []);
+  if (!map.getLayer('route:cursor')) {
+    map.addLayer({ id: 'route:cursor-line', type: 'line', source: id, filter: ['==', ['geometry-type'], 'LineString'],
+      paint: { 'line-color': color.preview, 'line-width': 2, 'line-dasharray': [2, 2] } });
+    map.addLayer({ id: 'route:cursor', type: 'circle', source: id, filter: ['==', ['geometry-type'], 'Point'],
+      paint: { 'circle-radius': 9, 'circle-opacity': 0, 'circle-stroke-color': color.preview, 'circle-stroke-width': 2 } });
+  }
+}

@@ -103,6 +103,8 @@ export function validateMilitary(state: Military): string[] {
     }
     const composition = 'equipment' in item ? item.equipment : 'aircraft' in item ? item.aircraft : [];
     for (const part of composition) check(item, part.templateId, [composedKinds[item.kind]], 'composition template');
+    if (item.kind === 'ground') for (const part of item.reportedEquipment ?? [])
+      check(item, part.templateId, ['equipment-type'], 'reported equipment template');
     if (isTemplate(item)) {
       if (new Set(item.fields.map((field) => field.key)).size !== item.fields.length) throw Error(`${item.name}: duplicate custom field key.`);
       for (const field of item.fields) {

@@ -99,11 +99,18 @@ export function representation(records: MilitaryRecord[], options: Representatio
     const explicit = options.overrides?.get(record.id);
     const pose = poses.get(record.id), coordinates = pose?.coordinates ?? anchors.get(record.id);
     let visibleAnchor = anchor;
-    if (coordinates) {
-      const near = anchor && geographicOffset(anchor.coordinates, coordinates).distance <= profile.dispersionKm * 1000 &&
+    const visibility = isEntity(record) ? record.mapVisibility : undefined;
+    if (coordinates && visibility !== 'Hidden') {
+      const limits = profile.dispersionOverrides ?? {};
+      const limit = anchor ? limits['record:' + anchor.id] ?? limits['kind:' + anchor.record.kind] ??
+        limits['domain:' + domains[anchor.record.kind]] ?? profile.dispersionKm : profile.dispersionKm;
+      const near = anchor && geographicOffset(anchor.coordinates, coordinates).distance <= limit * 1000 &&
         (perspective === 'Physical' || (record.kind !== 'ship' && record.kind !== 'naval') || sharesPhysicalFormation(record, anchor.id));
       const forced = manual === 'one' || manual === 'all' || !!explicit;
-      const collapse = anchor && near && ((manual === 'collapse' && !explicit) || (!single && !forced && options.zoom < zoomThreshold(record, profile)));
+      const threshold = isEntity(record) && record.position.mode === 'independent'
+        ? record.independentMinZoom ?? zoomThreshold(record, profile) : zoomThreshold(record, profile);
+      const collapse = anchor && near && visibility !== 'Always visible' &&
+        ((manual === 'collapse' && !explicit) || (!single && !forced && options.zoom < threshold));
       if (collapse) {
         anchor.represented++;
         hidden.set(record.id, anchor.id);
