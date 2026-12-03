@@ -9,3 +9,4 @@ playwright-report/
 
 # Downloaded terrain source rasters (see tools/terrain/fetch-pilot.sh)
 .terrain-cache/
+__pycache__/
