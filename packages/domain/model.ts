@@ -1,0 +1,185 @@
+import { z } from 'zod';
+
+export const position = z
+  .tuple([z.number().finite().min(-180).max(180), z.number().finite().min(-90).max(90)])
+  .rest(z.number().finite());
+export type Position = z.infer<typeof position>;
+const line = z
+  .array(position)
+  .min(2)
+  .refine(
+    (p) => new Set(p.map((v) => v.slice(0, 2).join(','))).size > 1,
+    'A line needs two distinct positions.'
+  );
+const ring = z
+  .array(position)
+  .min(4)
+  .refine(
+    (p) =>
+      p.length >= 4 &&
+      p[0][0] === p.at(-1)![0] &&
+      p[0][1] === p.at(-1)![1] &&
+      new Set(p.map((v) => v.slice(0, 2).join(','))).size >= 3,
+    'A ring needs three distinct vertices and a matching endpoint.'
+  );
+const polygon = z.array(ring).min(1);
+export const geometry = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('Point'), coordinates: position }),
+  z.object({ type: z.literal('LineString'), coordinates: line }),
+  z.object({ type: z.literal('Polygon'), coordinates: polygon }),
+  z.object({ type: z.literal('MultiLineString'), coordinates: z.array(line).min(1) }),
+  z.object({ type: z.literal('MultiPolygon'), coordinates: z.array(polygon).min(1) }),
+]);
+export type Geometry = z.infer<typeof geometry>;
+export const kinds = [
+  'Territories',
+  'Occupation',
+  'Contested areas',
+  'Roads',
+  'Railways',
+  'Rivers',
+  'Sea lanes',
+  'Resources',
+  'Regions',
+  'Installations',
+  'Custom',
+  'Historical raster',
+] as const;
+const color = z.string().regex(/^#[0-9a-f]{6}$/i);
+const title = z.string().trim().min(1).max(240);
+const timestamp = z.string().datetime();
+const bounds = z
+  .tuple([
+    z.number().min(-180).max(180),
+    z.number().min(-85.0511).max(85.0511),
+    z.number().min(-180).max(180),
+    z.number().min(-85.0511).max(85.0511),
+  ])
+  .refine(([w, s, e, n]) => w < e && s < n, 'Bounds must be west, south, east, north.');
+const raster = z.object({
+  url: z
+    .string()
+    .url()
+    .refine(
+      (s) => /^https?:\/\//i.test(s) && ['{x}', '{y}', '{z}'].every((k) => s.includes(k)),
+      'Use an HTTP(S) XYZ template.'
+    ),
+  bounds,
+  attribution: z.string(),
+  description: z.string(),
+  date: z.string(),
+});
+export const layerSchema = z
+  .object({
+    id: title,
+    name: title,
+    kind: z.enum(kinds),
+    visible: z.boolean(),
+    opacity: z.number().min(0).max(1),
+    color,
+    editable: z.boolean(),
+    minZoom: z.number().min(0).max(22),
+    maxZoom: z.number().min(0).max(22),
+    source: z.string(),
+    raster: raster.optional(),
+  })
+  .refine(
+    (l) =>
+      l.minZoom < l.maxZoom &&
+      (l.kind === 'Historical raster') === !!l.raster &&
+      !(l.raster && l.editable),
+    'Invalid zoom range or raster settings.'
+  );
+export type Layer = z.infer<typeof layerSchema>;
+const featureSchema = z.object({
+  id: title,
+  layerId: title,
+  name: title,
+  geometry,
+  properties: z.record(z.unknown()),
+  color: color.optional(),
+  createdAt: timestamp,
+  updatedAt: timestamp,
+});
+export type Feature = z.infer<typeof featureSchema>;
+export const scenarioSchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    id: title,
+    name: title,
+    description: z.string(),
+    campaignDate: timestamp,
+    createdAt: timestamp,
+    updatedAt: timestamp,
+    camera: z.object({ center: position, zoom: z.number().min(0).max(20) }),
+    layers: z.array(layerSchema),
+    features: z.array(featureSchema),
+  })
+  .superRefine((s, ctx) => {
+    const ids = new Map(s.layers.map((l) => [l.id, l]));
+    if (
+      ids.size !== s.layers.length ||
+      new Set(s.features.map((f) => f.id)).size !== s.features.length
+    )
+      ctx.addIssue({ code: 'custom', message: 'Duplicate layer or feature ID.' });
+    for (const f of s.features) {
+      const layer = ids.get(f.layerId);
+      if (!layer || layer.raster)
+        ctx.addIssue({ code: 'custom', message: 'Feature references an invalid layer.' });
+    }
+  });
+export type Scenario = z.infer<typeof scenarioSchema>;
+export const uid = () => crypto.randomUUID();
+export const now = () => new Date().toISOString();
+export function newLayer(name: string, kind: Layer['kind'] = 'Custom', color = '#eab16a'): Layer {
+  return {
+    id: uid(),
+    name,
+    kind,
+    color,
+    visible: true,
+    opacity: 1,
+    editable: true,
+    minZoom: 0,
+    maxZoom: 22,
+    source: '',
+  };
+}
+export function newScenario(name: string): Scenario {
+  const t = now();
+  return {
+    schemaVersion: 1,
+    id: uid(),
+    name,
+    description: '',
+    campaignDate: '1941-12-08T00:00:00.000Z',
+    createdAt: t,
+    updatedAt: t,
+    camera: { center: [130, 17], zoom: 3.25 },
+    layers: [newLayer('Field notes')],
+    features: [],
+  };
+}
+export function newFeature(
+  layerId: string,
+  name: string,
+  g: Geometry,
+  properties: Record<string, unknown> = {}
+): Feature {
+  const t = now();
+  return {
+    id: uid(),
+    layerId,
+    name,
+    geometry: geometry.parse(g),
+    properties,
+    createdAt: t,
+    updatedAt: t,
+  };
+}
+export const homeCamera = { center: [130, 17] as [number, number], zoom: 3.25 };
+export function parseScenario(raw: unknown): Scenario {
+  if (typeof raw === 'object' && raw !== null && 'schemaVersion' in raw && raw.schemaVersion !== 1)
+    throw Error('Unsupported scenario version. This editor reads version 1.');
+  return scenarioSchema.parse(raw);
+}

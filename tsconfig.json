@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "noEmit": true,
+    // Turf 6.5 ships declarations but omits them from its package exports.
+    "paths": {
+      "@turf/turf": ["./node_modules/@turf/turf/index.d.ts"]
+    }
+  },
+  "include": ["apps/web/src", "packages", "tests"]
+}
