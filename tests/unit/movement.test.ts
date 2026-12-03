@@ -8,7 +8,7 @@ import { newScenario, parseScenario } from '../../packages/domain/model.js';
 import { atDistance, continuousLine, metresBetween, portableLine, routeMetrics } from '../../packages/domain/movement/geometry.js';
 import { branchScenario } from '../../packages/domain/movement/history.js';
 import { infrastructureIndex, snapCandidates, traceBetween } from '../../packages/domain/movement/infrastructure.js';
-import { captureTrace, editWaypoints, newOrder, refreshOrder, reverseRoute, reviewState, saveOrder, validateOrder } from '../../packages/domain/movement/orders.js';
+import { acknowledge, captureTrace, editWaypoints, newOrder, refreshOrder, reverseRoute, reviewState, saveOrder, validateOrder } from '../../packages/domain/movement/orders.js';
 import { movementSandbox } from '../../packages/domain/movement/sandbox.js';
 import { describeSubject } from '../../packages/domain/movement/subjects.js';
 
@@ -111,7 +111,7 @@ test('Portable branches preserve inherited event identities and migration starts
   const { orders, provenance, ...geography } = newScenario('Old');
   expect(orders).toEqual([]);
   expect(provenance.type).toBe('Original');
-  for (const version of [1, 2, 3]) expect(parseScenario({ ...geography, schemaVersion: version }).orders).toEqual([]);
+  for (const version of [1, 2, 3, 4]) expect(parseScenario({ ...geography, schemaVersion: version }).orders).toEqual([]);
   const event = describeTransaction({ ...s.military, records: [] }, s.military, { scenarioId: s.id, campaignDate: s.campaignDate });
   expect(event?.changes.find((change) => change.recordId === 'sundial')?.fields.inventories.after).toBeDefined();
 });
@@ -130,5 +130,8 @@ test('Reported coverage can coexist with direct personnel and source availabilit
     ? { ...item, properties: { ...item.properties, condition: 'Closed' } } : item) };
   expect(reviewState(disrupted, order)).toBe('Requires review');
   expect(() => saveOrder(disrupted, order, 'Ready')).toThrow(/acknowledgement/);
-  expect(saveOrder(disrupted, { ...order, acknowledgement: 'Fictional exception reviewed.' }, 'Ready').status).toBe('Ready');
+  // A legacy generic note never authorizes a warning.
+  expect(() => saveOrder(disrupted, { ...order, acknowledgement: 'Fictional exception reviewed.' }, 'Ready')).toThrow(/acknowledgement/);
+  const warning = validateOrder(disrupted, order).find((issue) => issue.code === 'availability')!;
+  expect(saveOrder(disrupted, acknowledge(order, warning, 'Fictional exception reviewed.'), 'Ready').status).toBe('Ready');
 });

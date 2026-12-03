@@ -31,5 +31,6 @@ export function branchScenario(scenario: Scenario, name: string, type: 'Duplicat
     type + ' scenario · ' + scenario.name, [{ recordId: id, name, fields: { provenance: { after: provenance } } }]);
   return { ...structuredClone(scenario), id, name, provenance, createdAt: time, updatedAt: time,
     orders: scenario.orders.map((order) => ({ ...structuredClone(order), scenarioId: id })),
+    executions: scenario.executions.map((execution) => ({ ...structuredClone(execution), scenarioId: id })),
     journal: [...scenario.journal, event] };
 }

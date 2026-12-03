@@ -109,7 +109,7 @@ test('Rail traces survive a basemap switch and changed source geometry requires 
   await dialog.getByRole('button', { name: 'Import', exact: true }).click();
   await expect(page.getByRole('button', { name, exact: true })).toBeVisible();
   const reopened = await selectOrder(page, 'Willow road and railway survey');
-  await expect(reopened.getByText('Requires review', { exact: true })).toBeVisible();
+  await expect(reopened.locator('.eyebrow')).toHaveText('Requires review');
   await expect(reopened.getByText(/captured trace no longer matches/)).toBeVisible();
   expect((await portable(page)).orders.find((order) => order.name === before.orders.find((order) => order.name.startsWith('Willow road'))?.name)?.legs)
     .toEqual(before.orders.find((order) => order.name.startsWith('Willow road'))?.legs);
@@ -126,7 +126,7 @@ test('The Date Line route prepares without moving the fleet and a division repos
   await naval.getByLabel('Waypoint longitude', { exact: true }).fill('-179.45');
   await naval.getByLabel('Waypoint longitude', { exact: true }).press('Tab');
   await naval.getByRole('button', { name: 'Mark ready', exact: true }).click();
-  await expect(naval.getByText('Ready', { exact: true })).toBeVisible();
+  await expect(naval.locator('.eyebrow')).toHaveText('Ready');
   const ready = await portable(page);
   expect(ready.orders.find((order) => order.name === 'Date Line survey crossing')?.waypoints[1].coordinates[0]).toBe(-179.45);
   expect(ready.military).toEqual(before.military);

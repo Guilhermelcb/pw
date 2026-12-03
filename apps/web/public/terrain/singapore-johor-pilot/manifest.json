@@ -1,0 +1,77 @@
+{
+  "id": "singapore-johor-pilot",
+  "name": "Singapore and southern Johor analytical pilot (modern baseline)",
+  "revision": "wc2021v200-glo90-d1c7f7c1",
+  "kind": "raster-tiles",
+  "provides": [
+    "surface",
+    "landFraction",
+    "landCover",
+    "elevationMeters",
+    "elevationMinMeters",
+    "elevationMaxMeters",
+    "slopeDegrees",
+    "slopeMaxDegrees",
+    "ruggedness"
+  ],
+  "evidence": "Modern baseline",
+  "bounds": [
+    103.5,
+    1.2,
+    104.0,
+    1.8
+  ],
+  "resolutionMeters": 220,
+  "cellDegrees": 0.002,
+  "tileCells": 50,
+  "url": "/terrain/singapore-johor-pilot/{column}/{row}.paat",
+  "classes": [
+    "open-ground",
+    "grassland",
+    "scrub",
+    "agricultural",
+    "plantation",
+    "forest",
+    "dense-forest",
+    "wetland",
+    "swamp",
+    "mangrove",
+    "urban",
+    "bare",
+    "sand",
+    "rocky",
+    "snow-ice",
+    "inland-water",
+    "coastal-water",
+    "open-sea",
+    "unknown"
+  ],
+  "sources": [
+    {
+      "name": "ESA WorldCover 10 m 2021 v200",
+      "version": "v200",
+      "license": "CC BY 4.0",
+      "attribution": "\u00a9 ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "url": "https://esa-worldcover.org/",
+      "observed": "2021",
+      "note": "Tile ESA_WorldCover_10m_2021_v200_N00E102_Map.tif, sha256 24f5c220bc195e2d9e136666901cafad26b8e16790ac19a9a6d7016199c1bfdf"
+    },
+    {
+      "name": "Copernicus DEM GLO-90",
+      "version": "2021_1 COG",
+      "license": "Copernicus DEM licence (free use with attribution)",
+      "attribution": "Produced using Copernicus WorldDEM-90 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "url": "https://registry.opendata.aws/copernicus-dem/",
+      "observed": "2011-2015",
+      "note": "Tile Copernicus_DSM_COG_30_N01_00_E103_00_DEM.tif, sha256 598a0c08b6182c06ec21c2061c66f9d9f1b7a132dd5999de75c13387d17950a3"
+    }
+  ],
+  "limitations": [
+    "Modern landscape: 2021 land cover and 2011-2015 surface elevation, not 1941 conditions.",
+    "GLO-90 is a surface model: buildings and tree canopy raise elevation and slope.",
+    "WorldCover water does not separate sea from inland water; water connected to the pilot boundary is classed as coastal water.",
+    "Modern land reclamation (for example along the Singapore coast) appears as land; correct it with historical terrain corrections.",
+    "Seasonal water is not provided."
+  ],
+  "createdAt": "2026-12-03T00:00:00.000Z"
+}

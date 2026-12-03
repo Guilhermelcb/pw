@@ -4,6 +4,10 @@ import { validateMilitary } from './military/operations.js';
 import { journalEvent } from './military/journal.js';
 import { modeSchema, orderSchema, provenanceSchema } from './movement/schema.js';
 import { normalizeFuel } from './military/statistics.js';
+import { infrastructureConditionSchema } from './movement/characteristics.js';
+import { assessmentSchema, executionSchema } from './movement/records.js';
+import { mobilitySchema } from './mobility/schema.js';
+import { datasetManifestSchema } from './terrain/schema.js';
 
 export const position = z
   .tuple([z.number().finite().min(-180).max(180), z.number().finite().min(-90).max(90)])
@@ -49,6 +53,8 @@ export const kinds = [
   'Installations',
   'Custom',
   'Historical raster',
+  'Terrain corrections',
+  'Campaign terrain',
 ] as const;
 const color = z.string().regex(/^#[0-9a-f]{6}$/i);
 const title = z.string().trim().min(1).max(240);
@@ -123,7 +129,7 @@ export const featureSchema = z.object({
 export type Feature = z.infer<typeof featureSchema>;
 export const scenarioSchema = z
   .object({
-    schemaVersion: z.literal(4),
+    schemaVersion: z.literal(5),
     id: title,
     name: title,
     description: z.string(),
@@ -138,6 +144,12 @@ export const scenarioSchema = z
     movementModes: z.array(modeSchema).optional(),
     provenance: provenanceSchema.default({ type: 'Original' }),
     journal: z.array(journalEvent).default([]),
+    /** v5: analytical dataset manifests the scenario depends on. Raster tiles stay external. */
+    terrain: z.object({ datasets: z.array(datasetManifestSchema).default([]) }).default({}),
+    infrastructureConditions: z.array(infrastructureConditionSchema).default([]),
+    mobility: mobilitySchema.default({}),
+    assessments: z.array(assessmentSchema).default([]),
+    executions: z.array(executionSchema).default([]),
   })
   .superRefine((s, ctx) => {
     const ids = new Map(s.layers.map((l) => [l.id, l]));
@@ -150,6 +162,17 @@ export const scenarioSchema = z
       ctx.addIssue({ code: 'custom', message: 'Duplicate or foreign movement order.' });
     if (s.movementModes && new Set(s.movementModes.map((mode) => mode.id)).size !== s.movementModes.length)
       ctx.addIssue({ code: 'custom', message: 'Duplicate movement mode ID.' });
+    const orderIds = new Set(s.orders.map((order) => order.id));
+    if (new Set(s.executions.map((item) => item.id)).size !== s.executions.length ||
+      s.executions.some((item) => item.scenarioId !== s.id || !orderIds.has(item.orderId)))
+      ctx.addIssue({ code: 'custom', message: 'Duplicate execution or execution without its movement order.' });
+    const open = s.executions.filter((item) => item.status === 'Active' || item.status === 'Paused');
+    if (new Set(open.map((item) => item.orderId)).size !== open.length)
+      ctx.addIssue({ code: 'custom', message: 'A movement order has more than one open execution.' });
+    if (new Set(s.mobility.profiles.map((item) => item.id)).size !== s.mobility.profiles.length)
+      ctx.addIssue({ code: 'custom', message: 'Duplicate mobility profile ID.' });
+    if (new Set(s.infrastructureConditions.map((item) => item.id)).size !== s.infrastructureConditions.length)
+      ctx.addIssue({ code: 'custom', message: 'Duplicate infrastructure condition ID.' });
     for (const f of s.features) {
       const layer = ids.get(f.layerId);
       if (!layer || layer.raster)
@@ -176,7 +199,7 @@ export function newLayer(name: string, kind: Layer['kind'] = 'Custom', color = '
 export function newScenario(name: string): Scenario {
   const t = now();
   return {
-    schemaVersion: 4,
+    schemaVersion: 5,
     id: uid(),
     name,
     description: '',
@@ -190,8 +213,14 @@ export function newScenario(name: string): Scenario {
     journal: [],
     orders: [],
     provenance: { type: 'Original' },
+    terrain: { datasets: [] },
+    infrastructureConditions: [],
+    mobility: { profiles: [], rules: movementRulesDefaults() },
+    assessments: [],
+    executions: [],
   };
 }
+const movementRulesDefaults = () => mobilitySchema.parse({}).rules;
 export function newFeature(
   layerId: string,
   name: string,
@@ -210,11 +239,15 @@ export function newFeature(
   };
 }
 export const homeCamera = { center: [130, 17] as [number, number], zoom: 3.25 };
+/**
+ * Reads versions 1 through 5. See docs/DATA_MODEL.md for the v5 migration. Older documents gain empty terrain,
+ * mobility, assessment and execution collections; legacy order acknowledgements are retained but never authorize.
+ */
 export function parseScenario(raw: unknown): Scenario {
   if (typeof raw === 'object' && raw !== null && 'schemaVersion' in raw) {
-    if (raw.schemaVersion === 1) raw = { ...raw, schemaVersion: 4, military: { records: [], capacityPolicy: 'Warn' } };
-    else if (raw.schemaVersion === 2 || raw.schemaVersion === 3) raw = { ...raw, schemaVersion: 4 };
-    else if (raw.schemaVersion !== 4) throw Error('Unsupported scenario version. This editor reads versions 1 through 4.');
+    if (raw.schemaVersion === 1) raw = { ...raw, schemaVersion: 5, military: { records: [], capacityPolicy: 'Warn' } };
+    else if (raw.schemaVersion === 2 || raw.schemaVersion === 3 || raw.schemaVersion === 4) raw = { ...raw, schemaVersion: 5 };
+    else if (raw.schemaVersion !== 5) throw Error('Unsupported scenario version. This editor reads versions 1 through 5.');
   }
   const scenario = scenarioSchema.parse(raw);
   scenario.military.records = scenario.military.records.map(normalizeFuel);

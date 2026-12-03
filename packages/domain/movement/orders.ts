@@ -2,12 +2,17 @@ import type { Scenario } from '../model.js';
 import type { Location } from '../military/positions.js';
 import { metresBetween, routeMetrics } from './geometry.js';
 import { atJunction, coordinateAt, getComponent, infrastructureIndex, traceBetween } from './infrastructure.js';
-import { defaultModes, orderSchema, type Leg, type MovementOrder, type Waypoint } from './schema.js';
+import { defaultModes, orderSchema, type Acknowledgement, type Leg, type MovementOrder, type Waypoint } from './schema.js';
 import { describeSubject } from './subjects.js';
+import { fingerprint } from '../hash.js';
+import { effectiveInfrastructure } from './characteristics.js';
 
 const uid = () => crypto.randomUUID();
 const now = () => new Date().toISOString();
-export type MovementContext = Pick<Scenario, 'id' | 'campaignDate' | 'military' | 'features' | 'layers' | 'orders' | 'movementModes'>;
+export type MovementContext = Pick<Scenario, 'id' | 'campaignDate' | 'military' | 'features' | 'layers' | 'orders' | 'movementModes'>
+  & Partial<Pick<Scenario, 'executions' | 'infrastructureConditions'>>;
+/** Executions that still hold their participants. */
+export const openExecution = (status: string) => status === 'Active' || status === 'Paused';
 export const modesFor = (scenario: MovementContext) => scenario.movementModes ?? defaultModes;
 const modeSignature = (scenario: MovementContext, order: MovementOrder) => JSON.stringify(modesFor(scenario)
   .filter((mode) => order.legs.some((leg) => leg.mode === mode.id)).sort((a, b) => a.id.localeCompare(b.id)));
@@ -17,7 +22,7 @@ export function newOrder(scenario: MovementContext, subjectId: string): Movement
   const timestamp = now(), coordinates = subject.pose.coordinates;
   return { id: uid(), revision: uid(), scenarioId: scenario.id, subjectId, name: subject.record.name + ' route', status: 'Draft',
     origin: { type: 'Current position', coordinates }, plannedFrom: coordinates,
-    waypoints: [{ id: uid(), coordinates }], legs: [],
+    waypoints: [{ id: uid(), coordinates }], legs: [], acknowledgements: [],
     snapshot: { signature: subject.signature, participantIds: [...subject.active, ...subject.passive].map((item) => item.id), modes: '[]' }, createdAt: timestamp, updatedAt: timestamp };
 }
 
@@ -66,7 +71,38 @@ export function captureTrace(scenario: MovementContext, order: MovementOrder, le
 export type Diagnostic = {
   code: string; severity: 'error' | 'warning' | 'info'; message: string;
   legId?: string; waypointId?: string; featureId?: string; entityId?: string;
+  /** Present on warnings that an administrator may acknowledge. Changes whenever the underlying condition changes. */
+  fingerprint?: string;
 };
+/** Diagnostic codes that can be acknowledged. Errors are never acknowledgeable. */
+export const acknowledgeableCodes = new Set(['availability', 'future-origin']);
+const targetOf = (issue: Diagnostic) => ({ legId: issue.legId, waypointId: issue.waypointId, entityId: issue.entityId, featureId: issue.featureId });
+const sameTarget = (a: Acknowledgement['target'], b: Acknowledgement['target']) =>
+  (a.legId ?? '') === (b.legId ?? '') && (a.waypointId ?? '') === (b.waypointId ?? '') &&
+  (a.entityId ?? '') === (b.entityId ?? '') && (a.featureId ?? '') === (b.featureId ?? '');
+export const acknowledges = (ack: Acknowledgement, issue: Diagnostic) => issue.severity === 'warning' && !!issue.fingerprint &&
+  acknowledgeableCodes.has(issue.code) && ack.code === issue.code && ack.fingerprint === issue.fingerprint && sameTarget(ack.target, targetOf(issue));
+/** Warnings that still need a matching, current acknowledgement. */
+export const unacknowledged = (order: MovementOrder, issues: Diagnostic[]) => issues.filter((issue) =>
+  issue.severity === 'warning' && acknowledgeableCodes.has(issue.code) && !(order.acknowledgements ?? []).some((ack) => acknowledges(ack, issue)));
+/** Record an acknowledgement for one current diagnostic. */
+export function acknowledge(order: MovementOrder, issue: Diagnostic, reason: string, actor = 'Local administrator'): MovementOrder {
+  if (issue.severity !== 'warning' || !issue.fingerprint || !acknowledgeableCodes.has(issue.code))
+    throw Error('Only reviewable warnings can be acknowledged. Integrity errors must be corrected.');
+  if (!reason.trim()) throw Error('Record a reason for the acknowledgement.');
+  const ack: Acknowledgement = { id: uid(), code: issue.code, target: targetOf(issue), fingerprint: issue.fingerprint, actor,
+    reason: reason.trim(), at: now() };
+  return { ...order, acknowledgements: [...(order.acknowledgements ?? []).filter((item) => !sameTarget(item.target, ack.target) || item.code !== ack.code), ack] };
+}
+/** Acknowledgements whose condition no longer matches a current diagnostic. They are retained but no longer authorize. */
+export const staleAcknowledgements = (order: MovementOrder, issues: Diagnostic[]) =>
+  (order.acknowledgements ?? []).filter((ack) => !issues.some((issue) => acknowledges(ack, issue)));
+
+/** Physical participants of an order, recomputed from authoritative records and unioned with its stored snapshot. */
+export function heldParticipants(scenario: MovementContext, subjectId: string, stored: string[] = []) {
+  const subject = describeSubject(scenario.military.records, subjectId);
+  return new Set([subjectId, ...stored, ...(subject ? [subject.record.id, ...subject.active, ...subject.passive].map((item) => typeof item === 'string' ? item : item.id) : [])]);
+}
 export function validateOrder(scenario: MovementContext, order: MovementOrder, checkConflicts = true) {
   const issues: Diagnostic[] = [];
   const add = (code: string, severity: Diagnostic['severity'], message: string, link: Partial<Diagnostic> = {}) =>
@@ -78,12 +114,22 @@ export function validateOrder(scenario: MovementContext, order: MovementOrder, c
   if (order.waypoints.length < 2) add('waypoints', 'error', 'Place a destination waypoint.');
   const first = order.waypoints[0];
   if (!first || metresBetween(first.coordinates, order.origin.coordinates) > 1) add('origin', 'error', 'The first waypoint must match the planned origin.');
-  if (subject?.pose && (metresBetween(subject.pose.coordinates, order.plannedFrom) > 1 ||
+  // Once execution has started, the subject leaves the origin by design; execution review tracks position instead.
+  const execution = scenario.executions?.find((item) => item.orderId === order.id && item.status !== 'Cancelled');
+  if (!execution && subject?.pose && (metresBetween(subject.pose.coordinates, order.plannedFrom) > 1 ||
     (order.origin.type === 'Current position' && metresBetween(subject.pose.coordinates, order.origin.coordinates) > 1)))
     add('stale-origin', 'error', 'The subject position changed. Rebase or choose an explicit planned departure.');
-  if (order.snapshot && (subject?.signature !== order.snapshot.signature || (order.status === 'Ready' && modeSignature(scenario, order) !== order.snapshot.modes)))
+  if (order.snapshot && ((execution ? subject?.structureSignature !== execution.structureSignature : subject?.signature !== order.snapshot.signature) ||
+    (order.status === 'Ready' && modeSignature(scenario, order) !== order.snapshot.modes)))
     add('stale-subject', 'error', 'Participants, headings, templates or modes changed. Review and refresh the snapshot.');
-  if (order.origin.type === 'Planned departure') add('future-origin', 'warning', 'Review the future departure location against the current subject position.');
+  if (order.origin.type === 'Planned departure' && !execution) add('future-origin', 'warning', 'Review the future departure location against the current subject position.',
+    { entityId: order.subjectId, fingerprint: fingerprint(['future-origin', order.origin.coordinates, subject?.pose?.coordinates ?? null, order.requestedDeparture ?? null]) });
+  if (order.snapshot && subject) {
+    const recomputed = new Set([...subject.active, ...subject.passive].map((item) => item.id));
+    const stored = new Set(order.snapshot.participantIds);
+    if (recomputed.size !== stored.size || [...recomputed].some((id) => !stored.has(id)))
+      add('snapshot-participants', 'error', 'The stored participant list does not match the recomputed physical group. Refresh participants.', { entityId: order.subjectId });
+  }
   const modes = new Map(modesFor(scenario).map((mode) => [mode.id, mode]));
   const hasInfrastructure = order.legs.some((leg) => leg.trace) || order.waypoints.some((point) => point.infrastructure);
   const index = hasInfrastructure ? infrastructureIndex(scenario.features, scenario.layers) : undefined;
@@ -117,14 +163,12 @@ export function validateOrder(scenario: MovementContext, order: MovementOrder, c
       const { start: from, end: to } = leg.trace, component = getComponent(index!, from);
       let captured: Location[] | undefined;
       try { captured = traceBetween(index!, from, to); } catch { /* diagnostics preserve the planned geometry */ }
-      const metadata = component?.feature.properties;
-      const effective = metadata?.effectiveDate;
-      const condition = typeof metadata?.condition === 'string' ? metadata.condition.trim().toLowerCase() : undefined;
-      const beforeAvailable = typeof effective === 'string' && /^\d{4}-\d{2}-\d{2}/.test(effective) &&
-        (order.requestedDeparture ?? scenario.campaignDate).slice(0, 10) < effective.slice(0, 10);
-      if (beforeAvailable || condition === 'closed' || condition === 'destroyed')
+      const date = order.requestedDeparture ?? scenario.campaignDate;
+      const state = component && effectiveInfrastructure(scenario, component.feature, date);
+      if (state && (!state.available || state.condition === 'Closed' || state.condition === 'Destroyed'))
         add('availability', 'warning', 'The source is marked closed, destroyed or unavailable on the planning date.',
-          { legId: leg.id, featureId: from.featureId });
+          { legId: leg.id, featureId: from.featureId, fingerprint: fingerprint(['availability', component.revision, state.condition, state.availableFrom ?? null,
+            state.availableUntil ?? null, state.conditionId ?? null, state.conditionRevision ?? null, date.slice(0, 10)]) });
       if (!leg.vertices || !captured || captured.length !== vertices.length ||
         captured.some((point, j) => metresBetween(point, vertices[j]) > 1) ||
         (mode?.infrastructure && mode.infrastructure !== component?.kind))
@@ -133,19 +177,25 @@ export function validateOrder(scenario: MovementContext, order: MovementOrder, c
     }
   }
   if (checkConflicts && subject) {
-    const moving = new Set([...subject.active, ...subject.passive].map((item) => item.id));
+    const moving = heldParticipants(scenario, order.subjectId);
     for (const other of scenario.orders) {
-      if (other.id !== order.id && other.status === 'Ready' && other.snapshot?.participantIds.some((id) => moving.has(id)) &&
-        !validateOrder(scenario, other, false).some((issue) => issue.severity === 'error'))
+      if (other.id === order.id || other.status !== 'Ready') continue;
+      const held = heldParticipants(scenario, other.subjectId, other.snapshot?.participantIds);
+      if ([...held].some((id) => moving.has(id)) && !validateOrder(scenario, other, false).some((issue) => issue.severity === 'error'))
         add('conflict', 'error', 'Ready order overlaps physical participants: ' + other.name, { entityId: other.subjectId });
+    }
+    for (const execution of scenario.executions ?? []) {
+      if (execution.orderId === order.id || !openExecution(execution.status)) continue;
+      const held = heldParticipants(scenario, execution.subjectId, execution.participantIds);
+      if ([...held].some((id) => moving.has(id)))
+        add('execution-conflict', 'error', 'A participant is already moving under another active or paused execution.', { entityId: execution.subjectId });
     }
   }
   add('terrain-unknown', 'info', 'Historical land, water and terrain feasibility are unverified.');
   return issues;
 }
 
-const requiresAcknowledgement = (order: MovementOrder, issues: Diagnostic[]) =>
-  !order.acknowledgement && issues.some((issue) => issue.code === 'availability' || issue.code === 'future-origin');
+const requiresAcknowledgement = (order: MovementOrder, issues: Diagnostic[]) => unacknowledged(order, issues).length > 0;
 
 export function reviewState(scenario: MovementContext, order: MovementOrder) {
   if (order.status !== 'Ready') return order.status;
@@ -179,7 +229,7 @@ export function saveOrder(scenario: MovementContext, input: MovementOrder, statu
     const errors = issues.filter((issue) => issue.severity === 'error');
     if (errors.length) throw Error(errors.map((issue) => issue.message).join(' '));
     if (requiresAcknowledgement(value, issues))
-      throw Error('Record an acknowledgement for the planned departure or source availability warning.');
+      throw Error('Record a condition-specific acknowledgement for each planned departure or source availability warning.');
     const { snapshot } = refreshOrder(scenario, value);
     value = { ...value, snapshot };
   }

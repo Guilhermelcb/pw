@@ -25,7 +25,14 @@ const transport: Field[] = [
   condition, { key: 'capacity', label: 'Transport capacity', type: 'number', min: 0 },
   { key: 'capacityUnit', label: 'Capacity unit', type: 'text' }, source, notes,
 ];
-const landTransport: Field[] = [...transport,
+const availability: Field[] = [
+  { key: 'effectiveDate', label: 'Available from', type: 'date' },
+  { key: 'endDate', label: 'Available until', type: 'date' },
+  { key: 'crossing', label: 'Crossing type (bridge, ford, ferry, tunnel, none)', type: 'text' },
+  { key: 'bridgeId', label: 'Bridge ID', type: 'text' },
+  { key: 'confidence', label: 'Source confidence (documented, interpreted, provisional, fictional)', type: 'text' },
+];
+const landTransport: Field[] = [...transport, ...availability,
   { key: 'startNodeId', label: 'Start junction ID', type: 'text' },
   { key: 'endNodeId', label: 'End junction ID', type: 'text' },
 ];
@@ -48,7 +55,7 @@ const fieldsByCategory: Partial<Record<Layer['kind'], readonly Field[]>> = {
     ...transport,
   ],
   Railways: landTransport,
-  Rivers: transport,
+  Rivers: [...transport, ...availability],
   Territories: territory,
   Occupation: territory,
   'Contested areas': territory,

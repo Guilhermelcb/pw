@@ -30,6 +30,11 @@ import { descendants, organizationIndex } from '../../../packages/domain/militar
 import type { Draft } from './military/fields.js';
 import { useRoutePlanner } from './movement/planner.js';
 import { OrderInspector, OrderWorkspace, RouteLayers } from './movement/panels.js';
+import { drawProgress, type PreviewDisplay } from './movement/map.js';
+import { useTerrainEnvironment } from './terrain/environment.js';
+import { ConditionPanel, CorrectionForm, TerrainInspector, TerrainPanel, conditionLayer } from './terrain/panels.js';
+import { drawTerrainGrid, terrainGrid, type TerrainMode } from './terrain/map.js';
+import { overrideIndex, overrideLayers } from '../../../packages/domain/terrain/overrides.js';
 import { Icon } from './icons.js';
 import './style.css';
 const modes = {
@@ -125,6 +130,10 @@ function Editor({ s }: { s: Scenario }) {
     [showLand, setLand] = useState(true),
     [opacityPreview, setOpacityPreview] = useState<{ id: string; value: number } | null>(null);
   const plan = useRoutePlanner(s, map.current, ready, styleReady, militaryId, () => setRight(true));
+  const terrain = useTerrainEnvironment(s);
+  const [terrainMode, setTerrainMode] = useState<TerrainMode>('Off'), [probing, setProbing] = useState(false),
+    [probe, setProbe] = useState<Position>(), [preview, setPreview] = useState<PreviewDisplay>(), [view, setView] = useState(0);
+  const terrainOverrides = useMemo(() => overrideIndex(s.features, s.layers), [s.features, s.layers]);
   const representationOptions = useMemo(() => ({
     zoom, profile: perspective ? { ...zoomProfile, perspective } : zoomProfile, overrides, isolate,
   }), [zoom, zoomProfile, perspective, overrides, isolate]);
@@ -191,6 +200,10 @@ function Editor({ s }: { s: Scenario }) {
   const handleClick = (e: MapMouseEvent) => {
     if (!map.current) return;
     const p: Position = [wrap(e.lngLat.lng), e.lngLat.lat];
+    if (probing && mode === 'select') {
+      setProbe(p); setRight(true);
+      return;
+    }
     if (placement) {
       attempt(() => changeMilitary(reposition(s.military, placement, [p[0], p[1]])));
       setPlacement('');
@@ -225,6 +238,7 @@ function Editor({ s }: { s: Scenario }) {
     const onMove = (e: MapMouseEvent) => setCoords([wrap(e.lngLat.lng), e.lngLat.lat]);
     m.on('mousemove', onMove);
     m.on('zoomend', () => setZoom(m.getZoom()));
+    m.on('moveend', () => setView((n) => n + 1));
     m.on('click', (e) => handler.current(e));
     m.on('style.load', () => {
       styleReady.current = true;
@@ -311,6 +325,24 @@ function Editor({ s }: { s: Scenario }) {
     if (styleReady.current && map.current)
       applyReferenceVisibility(map.current, activeBasemap, prefs, showLand);
   }, [ready, activeBasemap, prefs, showLand]);
+  useEffect(() => {
+    const m = map.current;
+    if (!styleReady.current || !m) return;
+    if (terrainMode === 'Off') { drawTerrainGrid(m, []); return; }
+    const b = m.getBounds(), bounds: [number, number, number, number] = [wrap(b.getWest()), Math.max(-85, b.getSouth()), wrap(b.getEast()), Math.min(85, b.getNorth())];
+    let live = true;
+    void terrain.ensure(bounds).then(() => { if (live && map.current) drawTerrainGrid(map.current, terrainGrid(bounds, terrainMode, terrain.env.sources, terrainOverrides, s.campaignDate)); });
+    return () => { live = false; };
+  }, [ready, view, terrainMode, terrain.env, terrainOverrides, s.campaignDate]);
+  useEffect(() => {
+    const m = map.current;
+    if (!styleReady.current || !m) return;
+    const items = s.executions.flatMap((item) => {
+      const order = s.orders.find((entry) => entry.id === item.orderId);
+      return order && item.distanceMeters > 0 ? [{ order, distance: item.distanceMeters, status: item.status }] : [];
+    });
+    drawProgress(m, items, preview && s.orders.some((order) => order.id === preview.order.id) ? preview : undefined);
+  }, [ready, s.executions, s.orders, preview]);
   useVertexHandles(map.current, f, !!(ready && vertex && l?.editable && l.visible && vertexCount <= vertexHandleLimit), setWarning, error);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -462,6 +494,8 @@ function Editor({ s }: { s: Scenario }) {
                 select={chooseLayer} toggle={(layer) => editLayer(layer.id, { visible: !layer.visible })} /></div>
             )}
             <RouteLayers s={s} plan={plan} />
+            <TerrainPanel terrain={terrain} mode={terrainMode} setMode={setTerrainMode} probing={probing}
+              setProbing={(on) => { setProbing(on); if (on) { choose('select'); setRight(true); } }} />
             <ReferenceControls prefs={prefs} update={updateReference} active={activeBasemap} notice={basemapNotice}
               terrainNotice={terrainNotice} showLand={showLand} setLand={setLand}
               retry={() => setBasemapAttempt((attempt) => attempt + 1)} />
@@ -517,7 +551,7 @@ function Editor({ s }: { s: Scenario }) {
             )}
             <div className="sidefoot">
               <span>Scenario editor</span>
-              <small>v0.4.0</small>
+              <small>v0.5.0</small>
             </div>
           </aside>
         )}
@@ -588,7 +622,9 @@ function Editor({ s }: { s: Scenario }) {
               <h2>Inspector</h2>
               {tool('close', 'Close inspector', () => { plan.setPlot(false); plan.setPlacement(undefined); setRight(false); })}
             </div>
-            {plan.current ? <OrderInspector key={plan.current.id} s={s} plan={plan}
+            {probe && <TerrainInspector s={s} terrain={terrain} point={[probe[0], probe[1]]} locate={(point) => map.current?.easeTo({ center: point })}
+              close={() => { setProbe(undefined); setProbing(false); }} />}
+            {plan.current ? <OrderInspector key={plan.current.id} s={s} plan={plan} terrain={terrain} setPreview={setPreview}
               locate={(point) => map.current?.easeTo({ center: point })}
               openSubject={(id) => { const record = s.military.records.find((item) => item.id === id);
                 if (record) { setMilitaryId(id); openMilitary(); } }} />
@@ -643,6 +679,8 @@ function Editor({ s }: { s: Scenario }) {
                     {vertex ? 'Finish vertices' : 'Edit vertices'}
                   </button>
                 </div>
+                {l && l.kind in overrideLayers && <CorrectionForm key={f.id} feature={f} layer={l} />}
+                {conditionLayer(l) && <ConditionPanel key={f.id} s={s} feature={f} />}
                 {l?.kind === 'Installations' && f.geometry.type === 'Point' && <button type="button"
                   onClick={() => convertInstallation(f)}>Create military installation</button>}
                 {vertexCount > vertexHandleLimit && <p>This feature has over {vertexHandleLimit} coordinates. Edit its GeoJSON in Details or use QGIS.</p>}
