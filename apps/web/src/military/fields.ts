@@ -1,0 +1,91 @@
+import { statuses, type RecordKind } from '../../../../packages/domain/military/schema.js';
+
+export const recordLabels: Record<RecordKind, string> = {
+  faction: 'Faction', alliance: 'Alliance', diplomacy: 'Diplomatic relationship', command: 'Command',
+  ground: 'Ground formation', naval: 'Naval formation', ship: 'Ship', air: 'Air squadron', installation: 'Installation',
+  'ship-class': 'Ship class', 'aircraft-type': 'Aircraft type', 'equipment-type': 'Ground equipment',
+  'ground-template': 'Ground composition', 'capability-template': 'Installation capability',
+};
+export type Field = { key: string; label: string; type?: 'text' | 'number' | 'date' | 'color' | 'boolean' | 'notes'; choices?: readonly string[]; refs?: readonly RecordKind[]; multiple?: boolean };
+export const field = (key: string, label: string, type?: Field['type']): Field => ({ key, label, type });
+export const ref = (key: string, label: string, ...refs: RecordKind[]): Field => ({ key, label, refs });
+const num = (key: string, label: string) => field(key, label, 'number');
+const faction = ref('factionId', 'Faction', 'faction');
+const parents: RecordKind[] = ['command', 'ground', 'naval'];
+const relationships = [faction, ref('parentId', 'Organizational parent', ...parents),
+  ref('operationalId', 'Operational attachment', ...parents), ref('commandId', 'Command assignment', 'command')];
+const entity = [field('designation', 'Designation'), field('classification', 'Classification'),
+  { key: 'status', label: 'Status', choices: statuses }, num('readiness', 'Readiness (%)'), ...relationships];
+const strength = [
+  { key: 'strength.basis', label: 'Strength basis', choices: ['Direct', 'Aggregate'] },
+  num('strength.authorized', 'Personnel authorized'), num('strength.present', 'Personnel present'), num('strength.casualties', 'Casualties'),
+];
+const personnel = [field('veterancy', 'Veterancy'), num('fatigue', 'Fatigue (%)'), num('morale', 'Morale (%)')];
+const shipSpecs = (prefix: string) => [
+  field(prefix + '.category', 'Ship category'), num(prefix + '.standardTonnes', 'Standard displacement (t)'),
+  num(prefix + '.fullLoadTonnes', 'Full-load displacement (t)'), num(prefix + '.maximumKnots', 'Maximum speed (kn)'),
+  num(prefix + '.cruisingKnots', 'Cruising speed (kn)'), field(prefix + '.fuelType', 'Fuel type'),
+  num(prefix + '.fuelCapacityTonnes', 'Fuel capacity (t)'), num(prefix + '.crew', 'Crew complement'),
+  field(prefix + '.carrierCapable', 'Carrier capable', 'boolean'), num(prefix + '.aircraftCapacity', 'Aircraft capacity'),
+  num(prefix + '.cargoTonnes', 'Cargo capacity (t)'), field(prefix + '.armor', 'Armor description'),
+  field(prefix + '.sensors', 'Sensors'), field(prefix + '.armamentNotes', 'Armament notes', 'notes'),
+];
+const capabilityFields = [
+  field('category', 'Capability category'), field('aviation', 'Can host aircraft', 'boolean'), num('aircraftCapacity', 'Aircraft capacity'),
+  num('runwayMeters', 'Runway length (m)'), num('berths', 'Berths'), num('capacity', 'Capacity'), field('unit', 'Capacity unit'),
+  { key: 'status', label: 'Capability status', choices: statuses },
+];
+export const byKind: Record<RecordKind, Field[]> = {
+  faction: [field('symbol', 'Abbreviation'), field('color', 'Faction color', 'color'), field('nationality', 'Nationality or identity'),
+    field('flag', 'Flag URL'), field('description', 'Description', 'notes')],
+  alliance: [{ ...ref('memberIds', 'Alliance members', 'faction'), multiple: true }, field('description', 'Description', 'notes')],
+  diplomacy: [ref('firstFactionId', 'First faction', 'faction'), ref('secondFactionId', 'Second faction', 'faction'),
+    { key: 'relation', label: 'Relationship', choices: ['Allied', 'Friendly', 'Neutral', 'Hostile', 'Unknown'] }],
+  command: [field('classification', 'Command level'), ...relationships, field('playerAssignmentLabel', 'Player assignment note')],
+  ground: [...entity, field('echelon', 'Echelon'), field('role', 'Role'), ...strength, ...personnel,
+    field('mobility', 'Mobility'), field('mechanization', 'Mechanization'), field('supply', 'Supply status'),
+    ref('templateId', 'Ground composition template', 'ground-template')],
+  naval: [...entity, field('echelon', 'Formation level')],
+  ship: [...entity, ref('templateId', 'Ship class template', 'ship-class'), field('availableOn', 'Availability date', 'date'),
+    num('fuelTonnes', 'Current fuel (t)'), num('crewPresent', 'Crew present'), num('damage', 'Damage (%)'),
+    field('condition', 'Condition'), field('cargo', 'Cargo notes', 'notes')],
+  air: [...entity, num('authorizedAircraft', 'Aircraft authorized'), num('presentAircraft', 'Aircraft present'),
+    num('operationalAircraft', 'Aircraft operational'), num('damagedAircraft', 'Aircraft damaged'), num('pilots', 'Pilots'),
+    ...personnel, field('payloads', 'Available payload notes', 'notes')],
+  installation: [...entity, ref('controllerId', 'Current controller', 'faction'), num('damage', 'Damage (%)'),
+    field('condition', 'Condition'), field('showOrigin', 'Show original GIS marker', 'boolean')],
+  'ship-class': [faction, field('nationality', 'Nationality'), ...shipSpecs('specs')],
+  'aircraft-type': [faction, field('nationality', 'Nationality'), field('specs.variant', 'Variant'),
+    field('specs.manufacturer', 'Manufacturer'), field('specs.role', 'Role'), num('specs.crew', 'Crew'),
+    num('specs.maximumKnots', 'Maximum speed (kn)'), num('specs.cruisingKnots', 'Cruising speed (kn)'),
+    num('specs.ferryKm', 'Ferry range (km)'), num('specs.combatRadiusKm', 'Combat radius (km)'),
+    num('specs.enduranceHours', 'Endurance (h)'), num('specs.payloadKg', 'Payload (kg)'),
+    field('specs.armamentNotes', 'Armament notes', 'notes'), field('specs.carrierCapable', 'Carrier capable', 'boolean'),
+    field('specs.availableOn', 'Availability date', 'date')],
+  'equipment-type': [faction, field('category', 'Equipment category'), field('unit', 'Inventory unit'), num('massKg', 'Mass (kg)')],
+  'ground-template': [faction, field('echelon', 'Echelon'), ...strength],
+  'capability-template': [faction, ...capabilityFields.map((entry) => ({ ...entry, key: 'capability.' + entry.key }))],
+};
+export const overrideFields = shipSpecs('overrides');
+export const inventoryFields = [field('resource', 'Resource'), num('quantity', 'Quantity'), field('unit', 'Unit'),
+  num('capacity', 'Capacity'), field('source', 'Inventory source')];
+export const installationFields = [ref('templateId', 'Capability template', 'capability-template'), ...capabilityFields];
+export const commonFields = [field('shortName', 'Short label'), field('source', 'Source'), field('sourceId', 'Source identifier'), field('notes', 'Notes', 'notes')];
+
+export type Draft = Record<string, unknown>;
+export function readPath(input: Draft, path: string): unknown {
+  return path.split('.').reduce<unknown>((current, key) =>
+    current && typeof current === 'object' && Object.hasOwn(current, key) ? (current as Draft)[key] : undefined, input);
+}
+export function writePath(input: Draft, path: string, value: unknown): Draft {
+  const [first, ...remaining] = path.split('.');
+  const next = { ...input };
+  if (!remaining.length) {
+    if (value === undefined) delete next[first];
+    else next[first] = value;
+  } else {
+    const current = next[first];
+    next[first] = writePath(typeof current === 'object' && current !== null ? current as Draft : {}, remaining.join('.'), value);
+  }
+  return next;
+}

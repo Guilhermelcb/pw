@@ -514,6 +514,89 @@ dialog input[type='color'] {
   border: 1px solid var(--line);
   border-radius: 4px;
 }
+.mil-workspace {
+  width: min(1000px, 96vw);
+}
+.mil-body {
+  padding: 1rem;
+}
+.mil-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.mil-tabs [aria-pressed='true'],
+.mil-row .current {
+  background: #435a5f;
+}
+.mil-columns {
+  display: grid;
+  grid-template-columns: minmax(220px, 34%) minmax(0, 1fr);
+  gap: 1rem;
+}
+.mil-list {
+  border-right: 1px solid var(--line);
+  padding-right: 0.8rem;
+}
+.mil-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  align-items: end;
+  gap: 0 0.65rem;
+}
+.mil-form-grid button {
+  align-self: center;
+}
+.mil-body input[type='checkbox'] {
+  display: inline;
+  width: auto;
+}
+.mil-tree {
+  max-height: 44vh;
+  overflow: auto;
+  margin: 0.6rem 0;
+}
+.mil-row {
+  display: flex;
+  gap: 0.3rem;
+  margin-bottom: 0.2rem;
+}
+.mil-row button:last-child {
+  flex: 1;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.mil-row small {
+  opacity: 0.75;
+  display: block;
+}
+.mil-workspace form {
+  padding: 0;
+}
+.mil-workspace fieldset {
+  min-width: 0;
+  border: 1px solid var(--line);
+  margin: 0.65rem 0;
+}
+.mil-section {
+  border-top: 1px solid var(--line);
+  padding: 0.5rem 0;
+}
+.mil-section summary {
+  cursor: pointer;
+}
+.mil-detail .actions,
+.mil-inspector .actions {
+  flex-wrap: wrap;
+  margin: 0.45rem 0;
+}
+@media (max-width: 660px) {
+  .mil-columns { grid-template-columns: 1fr; }
+  .mil-list { border-right: none; }
+  .mil-tree { max-height: 24vh; }
+}
 dialog footer {
   justify-content: flex-end;
   gap: 0.5rem;

@@ -3,6 +3,8 @@ import { History } from '../../../packages/domain/history.js';
 import { featureSchema, layerSchema, now, parseScenario, type Feature, type Layer, type Scenario } from '../../../packages/domain/model.js';
 import { sandbox } from '../../../packages/domain/sandbox.js';
 import { checkTopology } from '../../../packages/domain/gis.js';
+import { validateMilitary } from '../../../packages/domain/military/operations.js';
+import type { Military } from '../../../packages/domain/military/schema.js';
 import { LocalRepository, ScenarioConflict } from '../../../packages/persistence/repository.js';
 const repo = new LocalRepository(),
   history = new History<Scenario>();
@@ -15,6 +17,7 @@ export const state = createStore<{
 }>(() => ({ scenario: null, status: 'clean', error: '', undo: false, redo: false }));
 let pending: Promise<void> = Promise.resolve();
 let savedTimestamp: string | null = null;
+let savedScenario: Scenario | undefined;
 function nextStamp(s: Scenario) {
   return new Date(Math.max(Date.now(), Date.parse(s.updatedAt) + 1)).toISOString();
 }
@@ -25,8 +28,9 @@ function persist(s: Scenario) {
     .then(async () => {
       if (state.getState().scenario !== s) return;
       state.setState({ status: 'saving' });
-      await repo.save(s, savedTimestamp);
+      await repo.save(s, savedTimestamp, savedScenario);
       savedTimestamp = s.updatedAt;
+      savedScenario = s;
       if (state.getState().scenario === s) state.setState({ status: 'clean', error: '' });
     })
     .catch((error: unknown) => {
@@ -60,6 +64,7 @@ async function allowLeaving() {
 async function activate(s: Scenario, fresh: boolean) {
   history.clear();
   savedTimestamp = fresh ? null : s.updatedAt;
+  savedScenario = fresh ? undefined : s;
   state.setState({ scenario: s, status: 'clean', error: '', undo: false, redo: false });
   localStorage.setItem('atlas.last', s.id);
   if (fresh) {
@@ -70,25 +75,38 @@ async function activate(s: Scenario, fresh: boolean) {
 
 export async function open(s: Scenario, fresh = false) {
   if (!(await allowLeaving())) return false;
-  const current = fresh ? s : (await repo.list()).find((item) => item.id === s.id);
+  const current = fresh ? s : await repo.get(s.id);
   if (!current) throw Error('This saved scenario was deleted in another tab.');
   await activate(current, fresh);
   return true;
 }
 export const list = () => repo.list();
 export async function boot() {
+  const active = localStorage.getItem('atlas.last');
+  if (active) {
+    const saved = await repo.get(active);
+    if (saved) { await activate(saved, false); return; }
+  }
   const all = await list();
-  const s = all.find((it) => it.id === localStorage.getItem('atlas.last')) ?? all[0];
+  const s = all[0];
   await activate(s ?? sandbox(), !s);
 }
 export function change(edit: (s: Scenario) => void) {
   const s = state.getState().scenario;
   if (!s) return;
-  const next = structuredClone(s);
+  const next = structuredClone({ ...s, military: { records: [], capacityPolicy: 'Warn' as const } });
   edit(next);
   next.updatedAt = nextStamp(s);
   const valid = parseScenario(next);
-  commit(s, valid);
+  commit(s, { ...valid, military: s.military });
+}
+
+export function changeMilitary(military: Military) {
+  const s = state.getState().scenario;
+  if (!s) return;
+  validateMilitary(military);
+  const records = military.records === s.military.records ? military.records : [...military.records].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  commit(s, { ...s, military: { ...military, records }, updatedAt: nextStamp(s) });
 }
 
 function commit(s: Scenario, next: Scenario) {
@@ -107,14 +125,16 @@ export function editLayer(id: string, patch: Partial<Pick<Layer, 'opacity' | 'vi
 export function editFeature(id: string, patch: Partial<Pick<Feature, 'name' | 'geometry' | 'properties' | 'color'>>) {
   const s = state.getState().scenario;
   if (!s) return;
+  let warning: string | undefined;
   const features = s.features.map((feature) => {
     if (feature.id !== id) return feature;
     const updated = featureSchema.parse({ ...feature, ...patch, updatedAt: now() });
-    if (patch.geometry) checkTopology(updated.geometry);
+    if (patch.geometry) warning = checkTopology(updated.geometry);
     else updated.geometry = feature.geometry;
     return updated;
   });
   commit(s, { ...s, features, updatedAt: nextStamp(s) });
+  return warning;
 }
 export function travel(direction: 'undo' | 'redo') {
   const s = state.getState().scenario;

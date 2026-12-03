@@ -9,7 +9,8 @@ import {
   type Layer,
   type Scenario,
 } from '../../../packages/domain/model.js';
-import { readGeoJSON, toGeoJSON } from '../../../packages/domain/gis.js';
+import { inspectScenarioTopology, readGeoJSON, toGeoJSON } from '../../../packages/domain/gis.js';
+import { militarySandbox } from '../../../packages/domain/military/sandbox.js';
 import { editFeatureProperties, featurePropertyEditor } from '../../../packages/domain/feature-properties.js';
 import { sandbox } from '../../../packages/domain/sandbox.js';
 import { change, editFeature, open, list, duplicate, removeScenario } from './store.js';
@@ -23,6 +24,7 @@ type Props = {
   close: () => void;
   select: (id: string) => void;
   fit: (f: Feature[]) => void;
+  warn: (message: string) => void;
 };
 export const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 export function download(name: string, data: unknown) {
@@ -35,7 +37,7 @@ export function download(name: string, data: unknown) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
-export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Props) {
+export function Dialog({ screen, s, l, f, saveCamera, close, select, fit, warn }: Props) {
   const ref = useRef<HTMLDialogElement>(null),
     fileSequence = useRef(0),
     [err, setErr] = useState(''),
@@ -67,10 +69,14 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
     preview?: ReturnType<typeof readGeoJSON>;
     scenario?: Scenario;
     parseError?: string;
+    topologyWarnings?: string[];
   } => {
     if (raw === undefined) return {};
     try {
-      if (isScenario) return { scenario: parseScenario(raw) };
+      if (isScenario) {
+        const scenario = parseScenario(raw);
+        return { scenario, topologyWarnings: inspectScenarioTopology(scenario) };
+      }
       return { preview: readGeoJSON(raw, '', s.features.map((f) => f.id), nameField) };
     } catch (e) {
       return { parseError: message(e) };
@@ -134,12 +140,13 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
       );
       const geometryText = String(data.get('geometry'));
       const color = String(data.get('color'));
-      editFeature(f.id, {
+      const warning = editFeature(f.id, {
         name: String(data.get('name')).trim(),
         ...(geometryText === JSON.stringify(f.geometry) ? {} : { geometry: geometry.parse(JSON.parse(geometryText)) }),
         properties: props,
         ...(color === (f.color ?? l?.color) ? {} : { color }),
       });
+      if (warning) warn(warning);
     }
     if (screen === 'import') {
       if (isScenario) {
@@ -504,6 +511,10 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
               <summary>{preview.warnings.length} features need review</summary>
               <p>{preview.warnings.slice(0, 20).join('\n')}</p>
             </details>}
+            {!!importPreview.topologyWarnings?.length && <details>
+              <summary>{importPreview.topologyWarnings.length} scenario features need review</summary>
+              <p>{importPreview.topologyWarnings.slice(0, 20).join('\n')}</p>
+            </details>}
           </>
         )}
         {screen === 'export' && (
@@ -553,7 +564,7 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
               </button>
             ))}
             <div className="actions">
-              {['New', 'Duplicate', 'Fresh sandbox', 'Delete'].map((a) => (
+              {['New', 'Duplicate', 'Fresh sandbox', 'Military sandbox', 'Delete'].map((a) => (
                 <button
                   type="button"
                   key={a}
@@ -564,6 +575,8 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit }: Prop
                         if (!(await removeScenario(s))) return;
                       } else if (a === 'Fresh sandbox') {
                         if (!(await open(sandbox(), true))) return;
+                      } else if (a === 'Military sandbox') {
+                        if (!(await open(militarySandbox(), true))) return;
                       } else {
                         const name = prompt(
                           'Scenario name',

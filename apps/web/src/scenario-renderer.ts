@@ -1,6 +1,7 @@
 import type { ExpressionSpecification, GeoJSONSource, LayerSpecification, Map as GLMap } from 'maplibre-gl';
 import { displayGeometry } from '../../../packages/domain/gis.js';
 import { splitRasterBounds, type Feature, type Layer, type Scenario } from '../../../packages/domain/model.js';
+import { layerPriority } from './layers.js';
 
 type Rendered = { ids: string[]; layer: Layer; features: Feature[]; selection: string; rasterKey: string };
 const renderedLayers = new WeakMap<GLMap, Map<string, Rendered>>();
@@ -66,8 +67,7 @@ export function renderScenario(map: GLMap, scenario: Scenario, selected: string)
     indexedFeatures.set(scenario.features, index);
   }
   const selectedLayer = index.byId.get(selected)?.layerId;
-  const ordered = [...scenario.layers].reverse();
-  const layers = [...ordered.filter((layer) => layer.raster), ...ordered.filter((layer) => !layer.raster)];
+  const layers = [...scenario.layers].reverse().sort((a, b) => layerPriority(a) - layerPriority(b));
   const keep = new Set(layers.map(layerKey));
   for (const [id, entry] of previous) if (!keep.has(id)) remove(map, id, entry);
 
@@ -133,7 +133,7 @@ export function renderScenario(map: GLMap, scenario: Scenario, selected: string)
   const expected = [...entries.values()].flatMap((entry) => entry.ids);
   const order = map.getLayersOrder();
   const actual = order.filter((id) => id.startsWith('edit:'));
-  const draft = map.getLayer('draft-fill') ? 'draft-fill' : undefined;
+  const draft = order.find((id) => id.startsWith('military:') || id === 'draft-fill');
   const movedAboveDraft = draft && order.slice(order.indexOf(draft) + 1).some((id) => id.startsWith('edit:'));
   if (movedAboveDraft || expected.some((id, index) => id !== actual[index])) {
     for (const id of expected) map.moveLayer(id, draft);

@@ -3,6 +3,8 @@ import type { Layer, Scenario } from '../../../packages/domain/model.js';
 import { Icon } from './icons.js';
 
 type LayerGroup = 'Historical maps' | 'Territorial control' | 'Infrastructure' | 'Resources' | 'Game regions' | 'Installations' | 'Other geography';
+const drawingOrder: LayerGroup[] = ['Historical maps', 'Other geography', 'Territorial control', 'Infrastructure', 'Resources', 'Game regions', 'Installations'];
+export const layerPriority = (layer: Layer) => drawingOrder.indexOf(layerGroup(layer));
 export function layerGroup(layer: Layer): LayerGroup {
   switch (layer.kind) {
     case 'Historical raster': return 'Historical maps';
@@ -28,7 +30,7 @@ export function LayerGroups({ layers, counts, selected, select, toggle }: {
     if (!groups.has(group)) groups.set(group, []);
     groups.get(group)!.push(layer);
   }
-  return <>{[...groups].map(([group, children]) => (
+  return <>{[...groups].sort(([a], [b]) => drawingOrder.indexOf(b) - drawingOrder.indexOf(a)).map(([group, children]) => (
     <details className="layer-group" key={group} open>
       <summary>{group}</summary>
       {children.map((layer) => (

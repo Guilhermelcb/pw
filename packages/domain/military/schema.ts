@@ -1,0 +1,112 @@
+import { z } from 'zod';
+
+export const recordId = z.string().trim().min(1).max(240);
+const optionalText = z.string().optional();
+const numeric = z.number().finite().nonnegative();
+const count = numeric.int().safe();
+const rating = numeric.max(100);
+const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD.').refine((value) => {
+  const parsed = new Date(value);
+  return Number.isFinite(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value;
+});
+const iso = z.string().datetime();
+const details = z.record(z.unknown()).default({});
+export const coordinates = z.tuple([z.number().finite().min(-180).max(180), z.number().finite().min(-90).max(90)]);
+const independent = z.object({ mode: z.literal('independent'), coordinates });
+export const militaryPosition = z.discriminatedUnion('mode', [
+  independent,
+  z.object({ mode: z.literal('formation-relative'), formationId: recordId, offsetMeters: z.object({
+    east: z.number().finite().min(-20000000).max(20000000).default(0),
+    north: z.number().finite().min(-20000000).max(20000000).default(0),
+  }).optional() }),
+  z.object({ mode: z.literal('hosted'), hostId: recordId }),
+]);
+export type MilitaryPosition = z.infer<typeof militaryPosition>;
+
+const base = z.object({
+  id: recordId, name: recordId, shortName: optionalText, notes: optionalText, source: optionalText,
+  sourceId: optionalText, createdAt: iso, updatedAt: iso, revision: recordId,
+  lastAction: z.enum(['create', 'edit', 'import', 'duplicate', 'reposition', 'detach', 'inventory']).optional(),
+  additional: details,
+});
+const inventory = z.object({ resource: recordId, quantity: numeric, unit: recordId, capacity: numeric.optional(), source: optionalText });
+const managing = base.extend({
+  factionId: recordId.optional(), parentId: recordId.optional(), operationalId: recordId.optional(), commandId: recordId.optional(),
+});
+export const statuses = ['Available', 'Limited', 'Inactive', 'Unavailable'] as const;
+const entity = managing.extend({
+  designation: optionalText, classification: optionalText, status: z.enum(statuses).default('Available'),
+  readiness: rating.optional(), position: militaryPosition,
+  inventories: z.array(inventory).default([]),
+  lastInventoryAdjustment: z.object({ resource: recordId, unit: recordId, previous: numeric, current: numeric, at: iso }).optional(),
+});
+const composition = z.object({ templateId: recordId, quantity: count, note: optionalText });
+const groundStrength = z.object({ basis: z.enum(['Aggregate', 'Direct']).default('Direct'), authorized: count.optional(), present: count.optional(), casualties: count.optional() });
+const capability = z.object({
+  category: recordId, templateId: recordId.optional(), aviation: z.boolean().optional(), aircraftCapacity: count.optional(),
+  runwayMeters: numeric.optional(), berths: count.optional(), capacity: numeric.optional(), unit: optionalText,
+  status: z.enum(statuses).optional(), details,
+});
+export const shipCharacteristics = z.object({
+  category: optionalText, standardTonnes: numeric.optional(), fullLoadTonnes: numeric.optional(), maximumKnots: numeric.optional(),
+  cruisingKnots: numeric.optional(), fuelType: optionalText, fuelCapacityTonnes: numeric.optional(), crew: count.optional(),
+  carrierCapable: z.boolean().optional(), aircraftCapacity: count.optional(), cargoTonnes: numeric.optional(),
+  armor: optionalText, sensors: optionalText, armamentNotes: optionalText,
+  fuelProfile: z.array(z.object({ knots: numeric, tonnesPerHour: numeric })).optional(),
+});
+const aircraftCharacteristics = z.object({
+  variant: optionalText, manufacturer: optionalText, role: optionalText, crew: count.optional(), maximumKnots: numeric.optional(),
+  cruisingKnots: numeric.optional(), ferryKm: numeric.optional(), combatRadiusKm: numeric.optional(), enduranceHours: numeric.optional(),
+  payloadKg: numeric.optional(), armamentNotes: optionalText, carrierCapable: z.boolean().optional(), availableOn: date.optional(),
+  profiles: z.array(z.object({ label: recordId, radiusKm: numeric.optional(), enduranceHours: numeric.optional(), payloadKg: numeric.optional() })).optional(),
+});
+const customField = z.object({ key: recordId, label: recordId, type: z.enum(['text', 'number', 'boolean']), unit: optionalText,
+  minimum: z.number().finite().optional(), maximum: z.number().finite().optional(), default: z.union([z.string(), z.number().finite(), z.boolean()]).optional(), description: optionalText });
+const template = base.extend({ nationality: optionalText, factionId: recordId.optional(), fields: z.array(customField).default([]), values: details });
+export const militaryRecordSchema = z.discriminatedUnion('kind', [
+  base.extend({ kind: z.literal('faction'), color: z.string().regex(/^#[0-9a-f]{6}$/i).default('#8dc6cc'), symbol: optionalText,
+    nationality: optionalText, flag: z.string().url().optional(), description: optionalText }),
+  base.extend({ kind: z.literal('alliance'), memberIds: z.array(recordId).default([]), description: optionalText }),
+  base.extend({ kind: z.literal('diplomacy'), firstFactionId: recordId, secondFactionId: recordId,
+    relation: z.enum(['Allied', 'Friendly', 'Neutral', 'Hostile', 'Unknown']) }),
+  managing.extend({ kind: z.literal('command'), classification: optionalText, playerAssignmentLabel: optionalText }),
+  entity.extend({ kind: z.literal('ground'), echelon: optionalText, role: optionalText, strength: groundStrength.default({ basis: 'Direct' }),
+    equipment: z.array(composition).default([]), templateId: recordId.optional(), veterancy: optionalText, fatigue: rating.optional(),
+    morale: rating.optional(), mobility: optionalText, mechanization: optionalText, supply: optionalText }),
+  entity.extend({ kind: z.literal('naval'), echelon: optionalText }),
+  entity.extend({ kind: z.literal('ship'), templateId: recordId.optional(), availableOn: date.optional(), fuelTonnes: numeric.optional(),
+    crewPresent: count.optional(), condition: optionalText, damage: rating.optional(), cargo: optionalText, overrides: shipCharacteristics.default({}) }),
+  entity.extend({ kind: z.literal('air'), aircraft: z.array(composition).default([]), authorizedAircraft: count.optional(), presentAircraft: count.optional(),
+    operationalAircraft: count.optional(), damagedAircraft: count.optional(), pilots: count.optional(), veterancy: optionalText,
+    morale: rating.optional(), fatigue: rating.optional(), payloads: optionalText }),
+  entity.extend({ kind: z.literal('installation'), position: independent, controllerId: recordId.optional(), condition: optionalText,
+    damage: rating.optional(), capabilities: z.array(capability).default([]), originFeatureId: recordId.optional(), showOrigin: z.boolean().default(false),
+    sourceProperties: details }),
+  template.extend({ kind: z.literal('ship-class'), specs: shipCharacteristics.default({}) }),
+  template.extend({ kind: z.literal('aircraft-type'), specs: aircraftCharacteristics.default({}) }),
+  template.extend({ kind: z.literal('equipment-type'), category: optionalText, unit: optionalText, massKg: numeric.optional() }),
+  template.extend({ kind: z.literal('ground-template'), echelon: optionalText, strength: groundStrength.default({ basis: 'Direct' }), equipment: z.array(composition).default([]) }),
+  template.extend({ kind: z.literal('capability-template'), capability: capability.omit({ templateId: true }) }),
+]);
+
+export const militarySchema = z.object({
+  records: z.array(militaryRecordSchema).default([]),
+  capacityPolicy: z.enum(['Warn', 'Enforce']).default('Warn'),
+});
+export type Military = z.infer<typeof militarySchema>;
+export type MilitaryRecord = z.infer<typeof militaryRecordSchema>;
+export type RecordKind = MilitaryRecord['kind'];
+export type MilitaryEntity = Extract<MilitaryRecord, { position: MilitaryPosition }>;
+export const entityKinds = ['ground', 'naval', 'ship', 'air', 'installation'] as const;
+export const templateKinds = ['ship-class', 'aircraft-type', 'equipment-type', 'ground-template', 'capability-template'] as const;
+export const militaryKinds = [...entityKinds, 'faction', 'alliance', 'diplomacy', 'command', ...templateKinds] as const;
+export const isEntity = (record: MilitaryRecord): record is MilitaryEntity => 'position' in record;
+export const isManaged = (record: MilitaryRecord): record is MilitaryEntity | Extract<MilitaryRecord, { kind: 'command' }> =>
+  isEntity(record) || record.kind === 'command';
+export const isTemplate = (record: MilitaryRecord): record is Extract<MilitaryRecord, { fields: unknown }> => 'fields' in record;
+
+export function recordMetadata(action: NonNullable<MilitaryRecord['lastAction']>, previous?: MilitaryRecord) {
+  const time = new Date().toISOString();
+  return { id: previous?.id ?? crypto.randomUUID(), createdAt: previous?.createdAt ?? time, updatedAt: time,
+    revision: crypto.randomUUID(), lastAction: action };
+}

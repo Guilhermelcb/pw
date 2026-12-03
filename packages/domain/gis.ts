@@ -1,6 +1,6 @@
 import { area, booleanPointInPolygon, intersect, kinks, length, lineIntersect } from '@turf/turf';
 import { z } from 'zod';
-import { geometry, kinds, newFeature, uid, type Feature, type Geometry, type Layer, type Position } from './model.js';
+import { geometry, kinds, newFeature, uid, type Feature, type Geometry, type Layer, type Position, type Scenario } from './model.js';
 
 export function paths(g: Geometry): Position[][] {
   switch (g.type) {
@@ -143,6 +143,19 @@ const atlasLayer = z.object({
   kind: z.enum(kinds).refine((kind) => kind !== 'Historical raster'),
   source: z.string().default(''),
 });
+
+export function inspectScenarioTopology(scenario: Scenario) {
+  const warnings: string[] = [];
+  for (const feature of scenario.features) {
+    try {
+      const warning = checkTopology(feature.geometry);
+      if (warning) warnings.push(feature.name + ': ' + warning);
+    } catch (error) {
+      throw Error(feature.name + ': ' + (error instanceof Error ? error.message : String(error)));
+    }
+  }
+  return warnings;
+}
 const atlasCollection = z.object({ version: z.literal(1), layers: z.array(atlasLayer) });
 const atlasFeature = z.object({ layerId: z.string(), displayName: z.string().trim().min(1).max(240) });
 const legacyCrs = z.object({ type: z.literal('name').optional(), properties: z.object({ name: z.string() }) });

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { createRoot } from 'react-dom/client';
-import maplibregl, { type Map as GLMap, type MapMouseEvent, type Marker } from 'maplibre-gl';
+import type { Map as GLMap, MapMouseEvent } from 'maplibre-gl';
 import {
   type Position,
   type Geometry,
@@ -14,11 +14,17 @@ import { createMap, fit, fitRaster, home, offlineStyle, renderDraft } from './ma
 import { renderScenario } from './scenario-renderer.js';
 import { LayerGroups, layerGroup } from './layers.js';
 import { FeatureList } from './feature-list.js';
+import { useVertexHandles, vertexHandleLimit } from './vertex-handles.js';
 import { applyReferenceVisibility, elevationId, fetchBasemap, referenceKey, referencePreferences,
   type BasemapMode, type ReferencePreferences } from './basemap.js';
 import { ReferenceControls } from './reference-controls.js';
-import { boot, change, editFeature, editLayer, retrySave, state, travel } from './store.js';
-import { Dialog, message, type Screen } from './forms.js';
+import { boot, change, changeMilitary, editLayer, retrySave, state, travel } from './store.js';
+import { Dialog, download, message, type Screen } from './forms.js';
+import { MilitaryInspector, MilitaryWorkspace } from './military/workspace.js';
+import { defaultMilitaryMapPrefs, groupLabel, militaryGroups, renderMilitary } from './military/map.js';
+import { reposition, resolvePositions, type Location } from '../../../packages/domain/military/operations.js';
+import type { MilitaryRecord, RecordKind } from '../../../packages/domain/military/schema.js';
+import type { Draft } from './military/fields.js';
 import { Icon } from './icons.js';
 import './style.css';
 const modes = {
@@ -29,7 +35,6 @@ const modes = {
   distance: 'Distance',
   area: 'Area',
 } as const;
-const vertexHandleLimit = 500;
 type Mode = keyof typeof modes;
 function tool(id: string, title: string, click: () => void, disabled = false, active = false) {
   return (
@@ -79,6 +84,18 @@ function Editor({ s }: { s: Scenario }) {
     map = useRef<GLMap | null>(null),
     [ready, loaded] = useState(0);
   const styleReady = useRef(false), liveMode = useRef<BasemapMode>('offline');
+  const [militaryPrefs, setMilitaryPrefs] = useState(defaultMilitaryMapPrefs),
+    [militaryOpen, setMilitaryOpen] = useState(false),
+    [militaryId, setMilitaryId] = useState(''),
+    [militaryEdit, setMilitaryEdit] = useState<{ kind: RecordKind; original?: MilitaryRecord; initial?: Draft }>(),
+    [placement, setPlacement] = useState(''),
+    [warning, setWarning] = useState('');
+  const militaryRecord = s.military.records.find((item) => item.id === militaryId);
+  const locations = useMemo(() => resolvePositions(s.military.records), [s.military.records]);
+  const hiddenOrigins = useMemo(() => new Set(s.military.records.flatMap((item) =>
+    item.kind === 'installation' && item.originFeatureId && !item.showOrigin ? [item.originFeatureId] : [])), [s.military.records]);
+  const renderedFeatures = useMemo(() => hiddenOrigins.size ? s.features.filter((feature) => !hiddenOrigins.has(feature.id)) : s.features,
+    [hiddenOrigins, s.features]);
   const [prefs, setPrefs] = useState(referencePreferences),
     [activeBasemap, setActiveBasemap] = useState<BasemapMode>('offline'),
     [basemapNotice, setBasemapNotice] = useState(''),
@@ -119,17 +136,20 @@ function Editor({ s }: { s: Scenario }) {
   const chooseLayer = (id: string) => {
     layerId(id);
     featureId('');
+    setMilitaryId('');
     editVertices(false);
     setDraft([]);
     setMode('select');
   };
   const selectFeature = (v: Feature) => {
+    setMilitaryId('');
     featureId(v.id);
     layerId(v.layerId);
     setRight(true);
     editVertices(false);
   };
   const choose = (m: Mode) => {
+    setPlacement('');
     setMode(m);
     setDraft([]);
     editVertices(false);
@@ -148,7 +168,7 @@ function Editor({ s }: { s: Scenario }) {
       if (!l?.editable || !l.visible) throw Error('Select a visible editable layer first.');
       const g = geometry.parse(draftGeometry(mode, p)),
         v = newFeature(l.id, 'New ' + mode, g);
-      checkTopology(g);
+      setWarning(checkTopology(g) ?? '');
       change((n) => n.features.push(v));
       choose('select');
       selectFeature(v);
@@ -156,14 +176,21 @@ function Editor({ s }: { s: Scenario }) {
   const handleClick = (e: MapMouseEvent) => {
     if (!map.current) return;
     const p: Position = [wrap(e.lngLat.lng), e.lngLat.lat];
+    if (placement) {
+      attempt(() => changeMilitary(reposition(s.military, placement, [p[0], p[1]])));
+      setPlacement('');
+      return;
+    }
     if (mode === 'select') {
       if (vertex) return;
       const hit = map.current
         .queryRenderedFeatures(e.point)
-        .find((v) => v.layer.id.startsWith('edit:') && v.properties.fid);
+        .find((v) => (v.layer.id.startsWith('military:') && v.properties.militaryId) ||
+          (v.layer.id.startsWith('edit:') && v.properties.fid));
+      if (hit?.properties.militaryId) { selectMilitary(String(hit.properties.militaryId)); return; }
       const v = s.features.find((x) => x.id === hit?.properties.fid);
       if (v) selectFeature(v);
-      else featureId('');
+      else { featureId(''); setMilitaryId(''); }
     } else if (mode === 'point') finish([p]);
     else setDraft((prev) => [...prev, p]);
   };
@@ -191,6 +218,9 @@ function Editor({ s }: { s: Scenario }) {
       const source = 'sourceId' in e ? e.sourceId : undefined;
       if (source === elevationId) {
         setTerrainNotice('Elevation tiles are unavailable.');
+      } else if (liveMode.current !== 'offline' && 'tile' in e &&
+        (source === 'openmaptiles' || source === 'ne2_shaded' || !source)) {
+        setBasemapNotice('Some online map tiles are unavailable.');
       } else if (liveMode.current !== 'offline' &&
         (source === 'openmaptiles' || source === 'ne2_shaded' || !source)) {
         console.warn('Online basemap failed:', e.error);
@@ -251,9 +281,12 @@ function Editor({ s }: { s: Scenario }) {
     if (styleReady.current && map.current) {
       const layers = opacityPreview ? s.layers.map((layer) => layer.id === opacityPreview.id
         ? { ...layer, opacity: opacityPreview.value } : layer) : s.layers;
-      renderScenario(map.current, layers === s.layers ? s : { ...s, layers }, fid);
+      renderScenario(map.current, { ...s, layers, features: renderedFeatures }, fid);
     }
-  }, [ready, s, fid, opacityPreview]);
+  }, [ready, s.layers, fid, opacityPreview, renderedFeatures]);
+  useEffect(() => {
+    if (styleReady.current && map.current) renderMilitary(map.current, s.military.records, militaryId, militaryPrefs);
+  }, [ready, s.military.records, militaryId, militaryPrefs]);
   useEffect(() => {
     if (styleReady.current && map.current)
       renderDraft(map.current, draft, mode === 'area' || mode === 'polygon');
@@ -262,80 +295,17 @@ function Editor({ s }: { s: Scenario }) {
     if (styleReady.current && map.current)
       applyReferenceVisibility(map.current, activeBasemap, prefs, showLand);
   }, [ready, activeBasemap, prefs, showLand]);
-  useEffect(() => {
-    if (!ready || !vertex || !f || !l?.editable || !l.visible || !map.current || vertexCount > vertexHandleLimit) return;
-    const m = map.current,
-      markers: Marker[] = [];
-    const polygon = f.geometry.type.includes('Polygon');
-    function update(
-      path: number,
-      index: number,
-      operation: 'move' | 'insert' | 'remove',
-      p?: Position
-    ) {
-      attempt(() => {
-          const next = structuredClone(f!.geometry);
-          if (next.type === 'Point') {
-            if (p) next.coordinates = p;
-          } else {
-            const ring = paths(next)[path];
-            if (operation === 'remove') ring.splice(index, 1);
-            if (operation === 'insert' && p) ring.splice(index, 0, p);
-            if (operation === 'move' && p) ring[index] = p;
-            if (polygon && ring.length) ring[ring.length - 1] = [...ring[0]];
-          }
-          editFeature(f!.id, { geometry: next });
-      });
-    }
-    paths(f.geometry).forEach((ring, r) => {
-      const count = polygon ? ring.length - 1 : ring.length;
-      ring.slice(0, count).forEach((p, i) => {
-        const el = document.createElement('button');
-        el.className = 'vertex';
-        el.title = 'Drag vertex; right-click to remove';
-        el.setAttribute('aria-label', 'Vertex ' + (i + 1));
-        const mark = new maplibregl.Marker({ element: el, draggable: true })
-          .setLngLat([p[0], p[1]])
-          .addTo(m);
-        markers.push(mark);
-        mark.on('dragend', () => {
-          const a = mark.getLngLat();
-          update(r, i, 'move', [wrap(a.lng), a.lat, ...p.slice(2)]);
-          mark.setLngLat([p[0], p[1]]);
-        });
-        el.oncontextmenu = (e) => {
-          e.preventDefault();
-          if (f.geometry.type !== 'Point') update(r, i, 'remove');
-        };
-        const next = ring[i + 1];
-        if (next) {
-          const middle: Position = [wrap(p[0] + wrap(next[0] - p[0]) / 2), (p[1] + next[1]) / 2];
-          const el2 = document.createElement('button');
-          el2.className = 'midpoint';
-          el2.title = 'Insert vertex';
-          el2.setAttribute('aria-label', `Insert vertex after vertex ${i + 1}`);
-          el2.onclick = (e) => {
-            e.stopPropagation();
-            update(r, i + 1, 'insert', middle);
-          };
-          markers.push(
-            new maplibregl.Marker({ element: el2 }).setLngLat([middle[0], middle[1]]).addTo(m)
-          );
-        }
-      });
-    });
-    return () => markers.forEach((v) => v.remove());
-  }, [ready, vertex, f, l, vertexCount]);
+  useVertexHandles(map.current, f, !!(ready && vertex && l?.editable && l.visible && vertexCount <= vertexHandleLimit), setWarning, error);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (
-        screen ||
+        screen || militaryOpen ||
         e.target instanceof HTMLInputElement ||
         e.target instanceof HTMLTextAreaElement ||
         e.target instanceof HTMLSelectElement
       )
         return;
-      if (e.key === 'Escape') choose('select');
+      if (e.key === 'Escape') { setPlacement(''); choose('select'); }
       if (e.key === 'Enter' && ['line', 'polygon'].includes(mode)) finish();
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
         e.preventDefault();
@@ -344,7 +314,7 @@ function Editor({ s }: { s: Scenario }) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [screen, mode, draft, l]);
+  }, [screen, militaryOpen, mode, draft, l]);
   const saveCamera = () => {
     const m = map.current;
     if (!m) return;
@@ -372,6 +342,35 @@ function Editor({ s }: { s: Scenario }) {
   };
   const measure =
     (mode === 'area' && draft.length >= 3) || (mode === 'distance' && draft.length >= 2);
+  const selectMilitary = (id: string) => {
+    setMilitaryId(id);
+    featureId('');
+    setRight(true);
+    choose('select');
+  };
+  const locateMilitary = (id: string) => {
+    selectMilitary(id);
+    const point = locations.get(id);
+    if (point && map.current) map.current.easeTo({ center: point, zoom: Math.max(6, map.current.getZoom()) });
+  };
+  const beginPlacement = (id: string) => { locateMilitary(id); setPlacement(id); };
+  const openMilitary = (record?: MilitaryRecord) => {
+    setMilitaryEdit(record ? { kind: record.kind, original: record } : undefined);
+    setMilitaryOpen(true);
+  };
+  const convertInstallation = (feature: Feature) => {
+    if (feature.geometry.type !== 'Point') return;
+    const existing = s.military.records.find((item) => item.kind === 'installation' && item.originFeatureId === feature.id);
+    if (existing) { selectMilitary(existing.id); openMilitary(existing); return; }
+    const [lon, lat] = feature.geometry.coordinates;
+    setMilitaryEdit({ kind: 'installation', initial: {
+      name: feature.name, source: typeof feature.properties.source === 'string' ? feature.properties.source : undefined,
+      position: { mode: 'independent', coordinates: [lon, lat] }, sourceProperties: feature.properties, originFeatureId: feature.id,
+    } });
+    setMilitaryOpen(true);
+  };
+  const center = map.current?.getCenter();
+  const militaryCenter: Location = center ? [wrap(center.lng), center.lat] : [s.camera.center[0], s.camera.center[1]];
   return (
     <main>
       <header>
@@ -397,6 +396,7 @@ function Editor({ s }: { s: Scenario }) {
             timeZone: 'UTC',
           })}
         </span>
+        <button onClick={() => openMilitary()}>Military</button>
         <button onClick={() => setScreen('import')}>
           <Icon name="import" />
           Import
@@ -423,6 +423,13 @@ function Editor({ s }: { s: Scenario }) {
             <ReferenceControls prefs={prefs} update={updateReference} active={activeBasemap} notice={basemapNotice}
               terrainNotice={terrainNotice} showLand={showLand} setLand={setLand}
               retry={() => setBasemapAttempt((attempt) => attempt + 1)} />
+            {!!s.military.records.length && <details className="reference-controls">
+              <summary>Military layers</summary>
+              {militaryGroups.map((group) => <label key={group}><input type="checkbox" checked={militaryPrefs[group]}
+                onChange={(event) => setMilitaryPrefs({ ...militaryPrefs, [group]: event.target.checked })} /> {groupLabel[group]}</label>)}
+              <label><input type="checkbox" checked={militaryPrefs.labels} onChange={(event) => setMilitaryPrefs({ ...militaryPrefs, labels: event.target.checked })} /> Unit labels</label>
+              <label><input type="checkbox" checked={militaryPrefs.attached} onChange={(event) => setMilitaryPrefs({ ...militaryPrefs, attached: event.target.checked })} /> Attached and hosted units</label>
+            </details>}
             {l && (
               <section className="layercontrols">
                 <div className="row">
@@ -460,7 +467,7 @@ function Editor({ s }: { s: Scenario }) {
             )}
             <div className="sidefoot">
               <span>Scenario editor</span>
-              <small>v0.1.1</small>
+              <small>v0.2.0</small>
             </div>
           </aside>
         )}
@@ -511,6 +518,8 @@ function Editor({ s }: { s: Scenario }) {
               <button onClick={() => choose('select')}>{measure ? 'Clear' : 'Cancel'}</button>
             </div>
           )}
+          {placement && <div className="drawbar"><span>Click the map to set the administrative position.</span>
+            <button type="button" onClick={() => setPlacement('')}>Cancel repositioning</button></div>}
           <div className="attribution">
             {activeBasemap === 'offline' ? 'Natural Earth' : <>
               <a href="https://openfreemap.org/" target="_blank" rel="noreferrer">OpenFreeMap</a> ·{' '}
@@ -529,7 +538,10 @@ function Editor({ s }: { s: Scenario }) {
               <h2>Inspector</h2>
               {tool('close', 'Close inspector', () => setRight(false))}
             </div>
-            {f ? (
+            {militaryRecord ? <MilitaryInspector record={militaryRecord} records={s.military.records}
+              location={locations.get(militaryId)} open={() => openMilitary(militaryRecord)}
+              locate={() => locateMilitary(militaryId)} reposition={() => beginPlacement(militaryId)} select={selectMilitary} />
+            : f ? (
               <section>
                 <span className="eyebrow">{f.geometry.type}</span>
                 <h2>{f.name}</h2>
@@ -558,6 +570,8 @@ function Editor({ s }: { s: Scenario }) {
                     {vertex ? 'Finish vertices' : 'Edit vertices'}
                   </button>
                 </div>
+                {l?.kind === 'Installations' && f.geometry.type === 'Point' && <button type="button"
+                  onClick={() => convertInstallation(f)}>Create military installation</button>}
                 {vertexCount > vertexHandleLimit && <p>This feature has over {vertexHandleLimit} coordinates. Edit its GeoJSON in Details or use QGIS.</p>}
                 {vertex && (
                   <p>
@@ -586,10 +600,10 @@ function Editor({ s }: { s: Scenario }) {
                 <h2>{l?.name ?? 'No layer'}</h2>
               </section>
             )}
-            <FeatureList key={l?.id} features={layerFeatures} selected={f?.id} select={(feature) => {
+            {!militaryRecord && <FeatureList key={l?.id} features={layerFeatures} selected={f?.id} select={(feature) => {
               selectFeature(feature);
               showFit([feature]);
-            }} />
+            }} />}
           </aside>
         )}
       </div>
@@ -601,6 +615,7 @@ function Editor({ s }: { s: Scenario }) {
           {!db.error && <button onClick={() => error('')} aria-label="Dismiss message">×</button>}
         </div>
       )}
+      {warning && <div className="alert" role="status">{warning}<button type="button" onClick={() => setWarning('')}>Dismiss warning</button></div>}
       <div className="status">
         <span className="saved">
           <Icon name="check" size={14} />
@@ -622,8 +637,12 @@ function Editor({ s }: { s: Scenario }) {
           close={() => setScreen(null)}
           select={chooseLayer}
           fit={showFit}
+          warn={setWarning}
         />
       )}
+      {militaryOpen && <MilitaryWorkspace military={s.military} initialSelected={militaryId} initialEdit={militaryEdit}
+        center={militaryCenter} commit={changeMilitary} close={() => setMilitaryOpen(false)} download={download}
+        locate={locateMilitary} reposition={beginPlacement} />}
     </main>
   );
 }
