@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { importRows, parseCsv, prepareMilitaryImport } from '../../../../packages/domain/military/interchange.js';
+import { importRows, parseCsv, prepareMilitaryImport, type ImportStrategy } from '../../../../packages/domain/military/interchange.js';
 import { entityKinds, militaryKinds, type Military, type RecordKind } from '../../../../packages/domain/military/schema.js';
 import { byKind, commonFields, recordLabels, writePath, type Draft } from './fields.js';
 
@@ -8,7 +8,7 @@ export function MilitaryImport({ military, commit }: { military: Military; commi
   const [kind, setKind] = useState<RecordKind>('ground');
   const [mapping, setMapping] = useState<Record<string, string>>({});
   const [factor, setFactor] = useState<Record<string, string>>({});
-  const [skip, setSkip] = useState(true);
+  const [strategy, setStrategy] = useState('skip');
   const [message, setMessage] = useState('');
   const sequence = useRef(0);
   const source = useMemo(() => {
@@ -52,9 +52,10 @@ export function MilitaryImport({ military, commit }: { military: Military; commi
           return draft;
         });
       }
-      return rows ? { results: prepareMilitaryImport(military, rows, skip), names: rows.slice(0, 8).map((row) => String(row.name ?? 'Unnamed')) } : {};
+      const mode: ImportStrategy = strategy === 'skip' ? true : strategy === 'new' ? false : strategy as ImportStrategy;
+      return rows ? { results: prepareMilitaryImport(military, rows, mode), names: rows.slice(0, 8).map((row) => String(row.name ?? 'Unnamed')) } : {};
     } catch (error) { return { error: error instanceof Error ? error.message : String(error) }; }
-  }, [source, fields, mapping, located, kind, factor, military, skip]);
+  }, [source, fields, mapping, located, kind, factor, military, strategy]);
   return <section className="mil-import">
     <label>Military data file <input type="file" accept=".csv,.json" onChange={async (event) => {
       const selected = event.target.files?.[0], run = ++sequence.current;
@@ -79,10 +80,18 @@ export function MilitaryImport({ military, commit }: { military: Military; commi
           placeholder="1" value={factor[entry.key] ?? ''} onChange={(event) => setFactor({ ...factor, [entry.key]: event.target.value })} /></label>}</div>
       )}</div></details>
     </>}
-    {file && <label><input type="checkbox" checked={skip} onChange={(event) => setSkip(event.target.checked)} /> Skip existing IDs and source identifiers</label>}
+    {file && <label>Import strategy<select aria-label="Import strategy" value={strategy} onChange={(event) => setStrategy(event.target.value)}>
+      <option value="skip">Create new and skip matching records</option>
+      <option value="new">Create new and reject matches</option>
+      <option value="update-templates">Update matched templates</option>
+      <option value="update-entities">Update matched entity records</option>
+    </select></label>}
     {(source.error || preview.error) && <p className="error" role="alert">{source.error || preview.error}</p>}
     {preview.results && <>
       <p>{preview.results.count} records ready · {preview.results.skipped} skipped</p>
+      {!!preview.results.updated && <p>{preview.results.created} created · {preview.results.updated} updated</p>}
+      {!!preview.results.remapped.length && <details><summary>{preview.results.remapped.length} remapped references</summary>
+        <ul>{preview.results.remapped.slice(0, 15).map(([from, to]) => <li key={from}>{from} → {to}</li>)}</ul></details>}
       <ul>{preview.names?.map((name, i) => <li key={i}>{name}</li>)}</ul>
       {preview.results.warnings.map((warning) => <p key={warning}>{warning}</p>)}
       <button type="button" className="primary" disabled={!preview.results.count} onClick={() => {

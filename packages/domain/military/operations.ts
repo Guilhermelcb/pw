@@ -1,10 +1,9 @@
 import { isEntity, isManaged, isTemplate, militaryRecordSchema, militarySchema, recordMetadata,
   type Military, type MilitaryEntity, type MilitaryRecord, type RecordKind } from './schema.js';
 
-export type Location = [number, number];
-const positionParent = (item: MilitaryRecord) => !isEntity(item) ? undefined
-  : item.position.mode === 'hosted' ? item.position.hostId
-    : item.position.mode === 'formation-relative' ? item.position.formationId : undefined;
+import { physicalParent as positionParent, resolvePoses, type Location } from './positions.js';
+import { aircraftStrength, effectiveCustomValues, fuelQuantity, inventoryBasis, normalizeFuel, shipFuelResource } from './statistics.js';
+export { resolvePositions, type Location } from './positions.js';
 
 export function effectiveShip(ship: Extract<MilitaryRecord, { kind: 'ship' }>, template?: MilitaryRecord) {
   return { ...(template?.kind === 'ship-class' ? template.specs : {}), ...ship.overrides };
@@ -61,12 +60,29 @@ export function validateMilitary(state: Military): string[] {
   const warnings: string[] = [];
   const diplomaticPairs = new Set<string>();
   const hosted = new Map<string, { amount: number; limit: number }>();
+  const resources = state.settings?.resources ?? [];
+  const layouts = state.settings?.layouts ?? [];
+  if (new Set(layouts.map((layout) => layout.id)).size !== layouts.length)
+    throw Error('Layout presets must have unique IDs.');
+  if (new Set(resources.map((resource) => resource.id)).size !== resources.length ||
+      resources.some((resource) => resource.id === shipFuelResource)) throw Error('Resource definitions must have unique IDs. Ship fuel has a built-in definition.');
   for (const item of state.records) {
     if ('factionId' in item) check(item, item.factionId, ['faction'], 'faction');
     if (isManaged(item)) {
-      check(item, item.parentId, parents, 'organizational parent');
-      check(item, item.operationalId, parents, 'operational attachment');
+      const administrative = check(item, item.parentId, parents, 'organizational parent');
+      const operational = check(item, item.operationalId, parents, 'operational attachment');
       check(item, item.commandId, ['command'], 'command');
+      if (state.settings?.organization !== 'Allow') {
+        for (const [name, parent] of [['Administrative', administrative], ['Operational', operational]] as const) {
+          if (!parent) continue;
+          const usual = state.settings?.compatibility?.[name + ':' + parent.kind] ??
+            (parent.kind === 'naval' ? ['naval', 'ship'] : parent.kind === 'ground' ? ['ground'] : undefined);
+          if (!usual || usual.includes(item.kind)) continue;
+          const warning = item.name + ': ' + name.toLowerCase() + ' assignment under ' + parent.name + ' is outside the organization policy.';
+          if (state.settings?.organization === 'Enforce') throw Error(warning);
+          warnings.push(warning);
+        }
+      }
     }
     if (item.kind === 'alliance') {
       if (item.memberIds.length !== new Set(item.memberIds).size) throw Error(`${item.name}: duplicate alliance member.`);
@@ -101,27 +117,72 @@ export function validateMilitary(state: Military): string[] {
       }
     }
     if (!isEntity(item)) continue;
+    const template = 'templateId' in item ? index.get(item.templateId ?? '') : undefined;
+    if (template && isTemplate(template) && item.customValues) {
+      const values = effectiveCustomValues(item, template);
+      for (const field of template.fields) {
+        const value = values[field.key];
+        if (value === undefined) continue;
+        const expected = field.type === 'text' ? 'string' : field.type;
+        if (typeof value !== expected || (typeof value === 'number' && (!Number.isFinite(value) ||
+            value < (field.minimum ?? -Infinity) || value > (field.maximum ?? Infinity))))
+          throw Error(item.name + ': invalid override for ' + field.label + '.');
+      }
+    }
     const keys = new Set<string>();
     for (const row of item.inventories) {
-      const key = JSON.stringify([row.resource.toLowerCase(), row.unit.toLowerCase()]);
-      if (keys.has(key) || (row.capacity !== undefined && row.quantity > row.capacity)) throw Error(`${item.name}: duplicate inventory row or quantity exceeds capacity.`);
+      const basis = inventoryBasis(row, resources);
+      if (row.resourceId && !basis) throw Error(item.name + ': incompatible resource unit or unknown resource ID.');
+      const key = row.resourceId ?? JSON.stringify([row.resource.toLowerCase(), row.unit.toLowerCase()]);
+      if (keys.has(key) || (row.capacity !== undefined && row.quantity > row.capacity && !row.capacityException)) throw Error(`${item.name}: duplicate inventory row or quantity exceeds capacity.`);
       keys.add(key);
     }
-    if (item.kind === 'air' && item.presentAircraft !== undefined &&
-        (item.operationalAircraft ?? 0) + (item.damagedAircraft ?? 0) > item.presentAircraft)
-      throw Error(`${item.name}: operational and damaged aircraft exceed aircraft present.`);
+    if (item.kind === 'ship') {
+      const template = effectiveShip(item, index.get(item.templateId ?? ''));
+      const fuel = item.inventories.find((row) => row.resourceId === shipFuelResource);
+      if (item.fuelReview) warnings.push(item.name + ': former ship fuel and inventory require review. The designated inventory row is authoritative.');
+      if (fuel && !fuel.capacityException && template.fuelCapacityTonnes !== undefined && fuelQuantity(fuel)! > template.fuelCapacityTonnes)
+        warnings.push(item.name + ': fuel exceeds the class capacity.');
+      if (item.crewPresent !== undefined && template.crew !== undefined && item.crewPresent > template.crew)
+        warnings.push(item.name + ': crew present exceeds the class complement.');
+      if (template.cruisingKnots !== undefined && template.maximumKnots !== undefined && template.cruisingKnots > template.maximumKnots)
+        warnings.push(item.name + ': cruising speed exceeds the class maximum.');
+    }
+    let present: number | undefined;
+    if (item.kind === 'air') {
+      const totals = aircraftStrength(item);
+      present = totals.present.value;
+      for (const row of item.aircraft) {
+        if (row.present !== undefined && (row.operational ?? 0) + (row.damaged ?? 0) > row.present)
+          throw Error(item.name + ': aircraft composition states exceed the present count.');
+        if (row.present !== undefined && row.quantity !== undefined && row.present !== row.quantity)
+          warnings.push(item.name + ': a previously imported quantity differs from the detailed aircraft present count.');
+      }
+      if (present !== undefined && (totals.operational.value ?? 0) + (totals.damaged.value ?? 0) > present)
+        throw Error(item.name + ': operational and damaged aircraft exceed aircraft present.');
+      for (const [key, total] of Object.entries(totals)) if (total.conflict)
+        warnings.push(item.name + ': reported and complete composition totals differ for ' + key + ' aircraft.');
+    }
+    if ('heading' in item && item.heading !== undefined && 'headingOffset' in item && item.headingOffset !== undefined)
+      throw Error(item.name + ': choose either absolute heading or heading offset.');
     if (item.position.mode === 'formation-relative') {
       const kinds: RecordKind[] = item.kind === 'ground' ? ['ground'] : item.kind === 'ship' || item.kind === 'naval' ? ['naval'] : [];
       check(item, item.position.formationId, kinds, 'physical formation');
+      const offset = item.position.offsetMeters;
+      if (item.position.frame === 'formation-local' && (item.kind === 'ground' || offset?.east !== undefined || offset?.north !== undefined))
+        throw Error(item.name + ': formation-local offsets use forward and starboard for naval entities.');
+      if (item.position.frame !== 'formation-local' && (offset?.forward !== undefined || offset?.starboard !== undefined))
+        throw Error(item.name + ': geographic offsets use east and north.');
     } else if (item.position.mode === 'hosted') {
       const host = check(item, item.position.hostId, ['ship', 'installation'], 'host');
       const limit = host && aviationCapacity(host, index);
       if (!host || item.kind !== 'air' || limit === undefined) throw Error(`${item.name}: select a compatible aviation host.`);
       if (host.kind === 'ship' && item.aircraft.some((part) => {
         const type = index.get(part.templateId);
-        return type?.kind === 'aircraft-type' && type.specs.carrierCapable === false && part.quantity > 0;
+        return type?.kind === 'aircraft-type' && type.specs.carrierCapable === false && (part.present ?? part.quantity ?? 1) > 0;
       })) throw Error(item.name + ': a listed aircraft type is incompatible with carriers.');
-      const amount = (hosted.get(host.id)?.amount ?? 0) + (item.presentAircraft ?? item.aircraft.reduce((sum, part) => sum + part.quantity, 0));
+      if (present === undefined) warnings.push(item.name + ': present aircraft are unknown for host capacity.');
+      const amount = (hosted.get(host.id)?.amount ?? 0) + (present ?? aircraftStrength(item).present.detailed ?? 0);
       hosted.set(host.id, { limit, amount });
     }
   }
@@ -139,57 +200,13 @@ export function validateMilitary(state: Military): string[] {
 
 export function parseMilitary(input: unknown): Military {
   const parsed = militarySchema.parse(input);
+  parsed.records = parsed.records.map(normalizeFuel);
   validateMilitary(parsed);
   return parsed;
 }
 
-function addOffset([longitude, latitude]: Location, { east, north }: { east: number; north: number }): Location {
-  const radians = Math.PI / 180;
-  const distance = Math.hypot(east, north) / 6371008.8;
-  const bearing = Math.atan2(east, north), lat = latitude * radians;
-  const outputLat = Math.asin(Math.min(1, Math.max(-1, Math.sin(lat) * Math.cos(distance) + Math.cos(lat) * Math.sin(distance) * Math.cos(bearing))));
-  const delta = Math.atan2(Math.sin(bearing) * Math.sin(distance) * Math.cos(lat), Math.cos(distance) - Math.sin(lat) * Math.sin(outputLat));
-  return [(((longitude + delta / radians + 180) % 360) + 360) % 360 - 180, outputLat / radians];
-}
-
-const positionsByRecords = new WeakMap<MilitaryRecord[], Map<string, Location>>();
-let lastPositions: { entities: MilitaryEntity[]; locations: Map<string, Location> } | undefined;
-export function resolvePositions(records: MilitaryRecord[]) {
-  const cached = positionsByRecords.get(records);
-  if (cached) return cached;
-  const entities = records.filter(isEntity);
-  if (lastPositions?.entities.length === entities.length &&
-      entities.every((item, index) => item.id === lastPositions!.entities[index].id && item.position === lastPositions!.entities[index].position)) {
-    positionsByRecords.set(records, lastPositions.locations);
-    return lastPositions.locations;
-  }
-  const index = new Map(records.map((item) => [item.id, item]));
-  const resolved = new Map<string, Location>();
-  for (const record of entities) {
-    if (resolved.has(record.id)) continue;
-    const path: MilitaryEntity[] = [];
-    const seen = new Set<string>();
-    let current: MilitaryRecord | undefined = record;
-    while (current && isEntity(current) && !resolved.has(current.id) && !seen.has(current.id)) {
-      if (current.position.mode === 'independent') { resolved.set(current.id, current.position.coordinates); break; }
-      path.push(current);
-      seen.add(current.id);
-      current = index.get(positionParent(current) ?? '');
-    }
-    let location = current && resolved.get(current.id);
-    for (const item of path.reverse()) {
-      if (!location) break;
-      if (item.position.mode === 'formation-relative' && item.position.offsetMeters) location = addOffset(location, item.position.offsetMeters);
-      resolved.set(item.id, location);
-    }
-  }
-  lastPositions = { entities, locations: resolved };
-  positionsByRecords.set(records, resolved);
-  return resolved;
-}
-
 export function installRecord(state: Military, input: unknown): Military {
-  const item = militaryRecordSchema.parse(input);
+  const item = normalizeFuel(militaryRecordSchema.parse(input));
   const old = state.records.find((record) => record.id === item.id);
   if (old && old.kind !== item.kind) throw Error('An existing record cannot change its category.');
   if (old && isEntity(old) && isEntity(item) && JSON.stringify(old.position) === JSON.stringify(item.position))
@@ -210,7 +227,7 @@ export function reposition(state: Military, id: string, location: Location): Mil
 export function removeMilitaryRecord(state: Military, id: string, replacementId?: string): Military {
   const removed = state.records.find((record) => record.id === id);
   if (!removed) throw Error('The record is unavailable.');
-  const positions = resolvePositions(state.records);
+  const positions = resolvePoses(state.records);
   const records = state.records.filter((item) => item.id !== id).flatMap((item) => {
     if (item.kind === 'diplomacy' && (item.firstFactionId === id || item.secondFactionId === id)) return [];
     const patch: Record<string, unknown> = {};
@@ -221,7 +238,8 @@ export function removeMilitaryRecord(state: Military, id: string, replacementId?
     if (isEntity(item) && positionParent(item) === id) {
       const location = positions.get(item.id);
       if (!location) throw Error(`Cannot detach ${item.name} without a resolved position.`);
-      patch.position = { mode: 'independent', coordinates: location };
+      patch.position = { mode: 'independent', coordinates: location.coordinates };
+      if (item.kind === 'ship' || item.kind === 'naval') { patch.heading = location.heading; patch.headingOffset = undefined; }
     }
     return [Object.keys(patch).length ? militaryRecordSchema.parse({ ...item, ...patch, ...recordMetadata('detach', item) }) : item];
   });

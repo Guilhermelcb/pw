@@ -15,7 +15,8 @@ const parents: RecordKind[] = ['command', 'ground', 'naval'];
 const relationships = [faction, ref('parentId', 'Organizational parent', ...parents),
   ref('operationalId', 'Operational attachment', ...parents), ref('commandId', 'Command assignment', 'command')];
 const entity = [field('designation', 'Designation'), field('classification', 'Classification'),
-  { key: 'status', label: 'Status', choices: statuses }, num('readiness', 'Readiness (%)'), ...relationships];
+  { key: 'status', label: 'Status', choices: statuses }, num('readiness', 'Readiness (%)'), num('minZoom', 'Individual representation zoom'), ...relationships];
+const orientation = [num('heading', 'Absolute heading (° true)'), num('headingOffset', 'Relative heading (°)')];
 const strength = [
   { key: 'strength.basis', label: 'Strength basis', choices: ['Direct', 'Aggregate'] },
   num('strength.authorized', 'Personnel authorized'), num('strength.present', 'Personnel present'), num('strength.casualties', 'Casualties'),
@@ -45,13 +46,13 @@ export const byKind: Record<RecordKind, Field[]> = {
   ground: [...entity, field('echelon', 'Echelon'), field('role', 'Role'), ...strength, ...personnel,
     field('mobility', 'Mobility'), field('mechanization', 'Mechanization'), field('supply', 'Supply status'),
     ref('templateId', 'Ground composition template', 'ground-template')],
-  naval: [...entity, field('echelon', 'Formation level')],
+  naval: [...entity, field('echelon', 'Formation level'), ...orientation],
   ship: [...entity, ref('templateId', 'Ship class template', 'ship-class'), field('availableOn', 'Availability date', 'date'),
-    num('fuelTonnes', 'Current fuel (t)'), num('crewPresent', 'Crew present'), num('damage', 'Damage (%)'),
+    ...orientation, num('crewPresent', 'Crew present'), num('damage', 'Damage (%)'),
     field('condition', 'Condition'), field('cargo', 'Cargo notes', 'notes')],
   air: [...entity, num('authorizedAircraft', 'Aircraft authorized'), num('presentAircraft', 'Aircraft present'),
     num('operationalAircraft', 'Aircraft operational'), num('damagedAircraft', 'Aircraft damaged'), num('pilots', 'Pilots'),
-    ...personnel, field('payloads', 'Available payload notes', 'notes')],
+    field('compositionComplete', 'Composition complete', 'boolean'), ...personnel, field('payloads', 'Available payload notes', 'notes')],
   installation: [...entity, ref('controllerId', 'Current controller', 'faction'), num('damage', 'Damage (%)'),
     field('condition', 'Condition'), field('showOrigin', 'Show original GIS marker', 'boolean')],
   'ship-class': [faction, field('nationality', 'Nationality'), ...shipSpecs('specs')],
@@ -68,7 +69,7 @@ export const byKind: Record<RecordKind, Field[]> = {
 };
 export const overrideFields = shipSpecs('overrides');
 export const inventoryFields = [field('resource', 'Resource'), num('quantity', 'Quantity'), field('unit', 'Unit'),
-  num('capacity', 'Capacity'), field('source', 'Inventory source')];
+  field('resourceId', 'Resource ID'), num('capacity', 'Capacity'), field('capacityException', 'Allow capacity exception', 'boolean'), field('source', 'Inventory source')];
 export const installationFields = [ref('templateId', 'Capability template', 'capability-template'), ...capabilityFields];
 export const commonFields = [field('shortName', 'Short label'), field('source', 'Source'), field('sourceId', 'Source identifier'), field('notes', 'Notes', 'notes')];
 

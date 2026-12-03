@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { entityKinds, isEntity, isManaged, isTemplate, recordMetadata, templateKinds,
+import { entityKinds, isEntity, isManaged, isTemplate, perspectives, recordMetadata, templateKinds,
   type Military, type MilitaryRecord, type RecordKind } from '../../../../packages/domain/military/schema.js';
 import { effectiveShip, installRecord, removeMilitaryRecord, resolvePositions, validateMilitary,
   type Location } from '../../../../packages/domain/military/operations.js';
@@ -7,27 +7,35 @@ import { templatePackage } from '../../../../packages/domain/military/interchang
 import { RecordForm } from './record-form.js';
 import { MilitaryImport } from './import-panel.js';
 import { recordLabels, type Draft } from './fields.js';
+import { ancestry, descendants, duplicateFormation, organizationIndex, parentIn, type Perspective } from '../../../../packages/domain/military/organization.js';
+import { resolvePoses } from '../../../../packages/domain/military/positions.js';
+import { aircraftStrength, fuelQuantity, shipFuelResource } from '../../../../packages/domain/military/statistics.js';
+import type { JournalEvent } from '../../../../packages/domain/military/journal.js';
+import { FormationPanel, type MilitaryCommit } from './formation-panel.js';
+import { AggregatePanel, JournalPanel, MultiPanel, OrganizationSettings } from './organization-panels.js';
 
 const pageSize = 60;
 const panes = {
-  'Order of battle': ['command', 'ground', 'naval', 'ship', 'air'],
+  'Order of battle': ['command', 'ground', 'naval', 'ship', 'air', 'installation'],
   Installations: ['installation'],
   Templates: templateKinds,
   'Factions and commands': ['faction', 'alliance', 'diplomacy', 'command'],
   'Import military data': [],
+  'Organization settings': [],
+  'Event journal': [],
 } satisfies Record<string, readonly RecordKind[]>;
 type Pane = keyof typeof panes;
 type Edit = { kind: RecordKind; original?: MilitaryRecord; initial?: Draft };
 const independent = (position: Location) => ({ mode: 'independent', coordinates: position });
 const parentOf = (record: MilitaryRecord) => 'parentId' in record ? record.parentId : undefined;
 
-function rows(records: MilitaryRecord[], open: Set<string>, flat: boolean) {
+function rows(records: MilitaryRecord[], open: Set<string>, flat: boolean, perspective: Perspective) {
   const sorted = [...records].sort((a, b) => a.name.localeCompare(b.name));
   if (flat) return sorted.map((record) => ({ record, depth: 0, hasChildren: false }));
   const ids = new Set(records.map((record) => record.id));
   const children = new Map<string | undefined, MilitaryRecord[]>();
   for (const record of sorted) {
-    const parent = parentOf(record);
+    const parent = parentIn(record, perspective);
     const key = parent && ids.has(parent) ? parent : undefined;
     if (!children.has(key)) children.set(key, []);
     children.get(key)!.push(record);
@@ -54,6 +62,8 @@ export function MilitaryInspector({ record, records, location, open, locate, rep
     (item.position.mode === 'hosted' && item.position.hostId === record.id ||
       item.position.mode === 'formation-relative' && item.position.formationId === record.id));
   const ship = record.kind === 'ship' ? effectiveShip(record, index.get(record.templateId ?? '')) : undefined;
+  const fuel = record.kind === 'ship' ? record.inventories.find((entry) => entry.resourceId === shipFuelResource) : undefined;
+  const air = record.kind === 'air' ? aircraftStrength(record) : undefined;
   return <section className="mil-inspector">
     <span className="eyebrow">{recordLabels[record.kind]}</span>
     <h2>{record.name}</h2>
@@ -75,13 +85,15 @@ export function MilitaryInspector({ record, records, location, open, locate, rep
         <dd>{record.strength.present ?? '—'} present / {record.strength.authorized ?? '—'} authorized</dd>
         {record.supply && <><dt>Supply</dt><dd>{record.supply}</dd></>}
         {record.equipment.map((item, i) => <React.Fragment key={i}><dt>{name(item.templateId)}</dt><dd>{item.quantity}</dd></React.Fragment>)}</>}
-      {record.kind === 'ship' && <><dt>Class</dt><dd>{name(record.templateId)}</dd><dt>Fuel</dt><dd>{record.fuelTonnes ?? '—'} t</dd>
+      {record.kind === 'ship' && <><dt>Class</dt><dd>{name(record.templateId)}</dd><dt>Fuel</dt><dd>{fuel ? (fuelQuantity(fuel) ?? 'Unknown') + ' t' : 'Unknown'}</dd>
+        {record.fuelReview && <><dt>Imported fuel review</dt><dd>Former fuel field {record.fuelReview.formerFuelTonnes} t</dd></>}
         <dt>Condition</dt><dd>{record.condition || 'Unspecified'}{record.damage !== undefined ? ' · ' + record.damage + '% damage' : ''}</dd>
         {ship?.maximumKnots !== undefined && <><dt>Class maximum speed</dt><dd>{ship.maximumKnots} kn</dd></>}
         {ship?.aircraftCapacity !== undefined && <><dt>Aircraft capacity</dt><dd>{ship.aircraftCapacity}</dd></>}</>}
-      {record.kind === 'air' && <><dt>Aircraft present / operational</dt><dd>{record.presentAircraft ?? '—'} / {record.operationalAircraft ?? '—'}</dd>
+      {record.kind === 'air' && air && <><dt>Aircraft present / operational</dt><dd>{air.present.value ?? 'Unknown'} / {air.operational.value ?? 'Unknown'}</dd>
+        <dt>Composition</dt><dd>{air.present.complete ? 'Complete detail' : 'Partial detail'}{air.present.conflict ? ' · reported total ' + air.present.reported : ''}</dd>
         {record.aircraft.map((part, i) => { const template = index.get(part.templateId); return <React.Fragment key={i}>
-          <dt>{name(part.templateId)}</dt><dd>{part.quantity}{template?.kind === 'aircraft-type' && template.specs.ferryKm !== undefined ? ' · Ferry ' + template.specs.ferryKm + ' km' : ''}</dd></React.Fragment>; })}
+          <dt>{name(part.templateId)}</dt><dd>{part.present ?? part.quantity ?? 'Unknown'}{template?.kind === 'aircraft-type' && template.specs.ferryKm !== undefined ? ' · Ferry ' + template.specs.ferryKm + ' km' : ''}</dd></React.Fragment>; })}
         {record.payloads && <><dt>Payloads</dt><dd>{record.payloads}</dd></>}</>}
       {record.kind === 'installation' && <><dt>Controller</dt><dd>{name(record.controllerId)}</dd>
         <dt>Capabilities</dt><dd>{record.capabilities.map((cap) => cap.category).join(', ') || 'None'}</dd>
@@ -100,9 +112,10 @@ export function MilitaryInspector({ record, records, location, open, locate, rep
   </section>;
 }
 
-export function MilitaryWorkspace({ military, initialSelected, initialEdit, center, commit, locate, reposition, close, download }: {
-  military: Military; initialSelected?: string; initialEdit?: Edit; center: Location; commit: (data: Military) => void;
-  locate: (id: string) => void; reposition: (id: string) => void; close: () => void; download: (name: string, data: unknown) => void;
+export function MilitaryWorkspace({ military, journal, initialSelected, initialEdit, center, commit, locate, reposition, fitPhysical, close, download }: {
+  military: Military; journal: JournalEvent[]; initialSelected?: string; initialEdit?: Edit; center: Location; commit: MilitaryCommit;
+  locate: (id: string) => void; reposition: (id: string) => void; fitPhysical: (id: string) => void;
+  close: () => void; download: (name: string, data: unknown) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [pane, setPane] = useState<Pane>(initialEdit?.kind === 'installation' ? 'Installations' : 'Order of battle');
@@ -113,7 +126,12 @@ export function MilitaryWorkspace({ military, initialSelected, initialEdit, cent
   const [faction, setFaction] = useState('');
   const [typeFilter, setTypeFilter] = useState('');
   const [unassigned, setUnassigned] = useState(false);
-  const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
+  const [perspective, setPerspective] = useState<Perspective>('Administrative');
+  const [expanded, setExpanded] = useState<Set<string>>(() => new Set(
+    initialSelected ? ancestry(initialSelected, military.records, 'Administrative').slice(0, -1).map((item) => item.id) : []));
+  const [batch, setBatch] = useState<Set<string>>(() => new Set());
+  const [detached, setDetached] = useState(false);
+  const [copyMode, setCopyMode] = useState<'record' | 'structure' | 'all'>('record');
   const [page, setPage] = useState(0);
   const [error, setError] = useState('');
   const [deleting, setDeleting] = useState(false);
@@ -121,17 +139,24 @@ export function MilitaryWorkspace({ military, initialSelected, initialEdit, cent
   useEffect(() => { dialog.current?.showModal(); }, []);
   const kinds: readonly RecordKind[] = panes[pane];
   const record = military.records.find((item) => item.id === selection);
+  const index = useMemo(() => organizationIndex(military.records), [military.records]);
+  const lineage = record ? ancestry(record.id, military.records, perspective) : [];
+  const children = index.children(perspective);
+  const nested = useMemo(() => selection ? descendants(selection, children) : [], [selection, children]);
   const positions = useMemo(() => resolvePositions(military.records), [military.records]);
   const warnings = useMemo(() => validateMilitary(military), [military]);
   const visible = useMemo(() => {
     const term = query.trim().toLowerCase();
     return rows(military.records.filter((item) => kinds.includes(item.kind) && (!typeFilter || item.kind === typeFilter) &&
       (!faction || ('factionId' in item && item.factionId === faction)) &&
-      (!unassigned || (isManaged(item) && !item.parentId && !item.commandId)) &&
-      (!term || [item.name, item.shortName, recordLabels[item.kind], 'designation' in item ? item.designation : undefined]
+      (!unassigned || !parentIn(item, perspective)) &&
+      (!detached || (isManaged(item) && !!item.operationalId && item.operationalId !== item.parentId)) &&
+      (!term || [item.name, item.shortName, recordLabels[item.kind], 'designation' in item ? item.designation : undefined,
+        isManaged(item) ? index.byId.get(item.commandId ?? '')?.name : undefined,
+        'factionId' in item ? index.byId.get(item.factionId ?? '')?.name : undefined]
         .some((part) => part?.toLowerCase().includes(term)))),
-    expanded, pane !== 'Order of battle' || !!term || !!typeFilter || !!faction || unassigned);
-  }, [military.records, kinds, typeFilter, faction, unassigned, query, expanded, pane]);
+    expanded, pane !== 'Order of battle' || !!term || !!typeFilter || !!faction || unassigned || detached, perspective);
+  }, [military.records, kinds, typeFilter, faction, unassigned, detached, query, expanded, pane, perspective, index]);
   const lastPage = Math.max(0, Math.ceil(visible.length / pageSize) - 1);
   const activePage = Math.min(lastPage, page);
   const factionRecords = military.records.filter((item) => item.kind === 'faction');
@@ -146,9 +171,12 @@ export function MilitaryWorkspace({ military, initialSelected, initialEdit, cent
       <div className="modalhead"><h2>Military workspace</h2><button type="button" onClick={close} aria-label="Close military workspace">×</button></div>
       <nav aria-label="Military sections" className="mil-tabs">{(Object.keys(panes) as Pane[]).map((tab) =>
         <button type="button" key={tab} aria-pressed={pane === tab} onClick={() => {
-          setPane(tab); setKind(panes[tab][0] ?? 'ground'); setPage(0); setTypeFilter(''); setFaction(''); setUnassigned(false); select('');
+          setPane(tab); setKind(panes[tab][0] ?? 'ground'); setPage(0); setTypeFilter(''); setFaction(''); setUnassigned(false); setDetached(false); setBatch(new Set()); select('');
         }}>{tab}</button>)}</nav>
-      {pane === 'Import military data' ? <MilitaryImport military={military} commit={commit} /> : <div className="mil-columns">
+      {pane === 'Import military data' ? <MilitaryImport military={military} commit={(next) => commit(next, { type: 'Bulk import' })} />
+        : pane === 'Event journal' ? <JournalPanel journal={journal} military={military} />
+        : pane === 'Organization settings' ? <OrganizationSettings military={military} commit={commit} />
+        : <div className="mil-columns">
         <section className="mil-list">
           <label>Search records <input type="search" value={query} onChange={(event) => { setQuery(event.target.value); setPage(0); }} /></label>
           <div className="mil-form-grid">
@@ -160,6 +188,13 @@ export function MilitaryWorkspace({ military, initialSelected, initialEdit, cent
             </select></label>}
           </div>
           {pane === 'Order of battle' && <label><input type="checkbox" checked={unassigned} onChange={(event) => { setUnassigned(event.target.checked); setPage(0); }} /> Unassigned records</label>}
+          {pane === 'Order of battle' && <>
+            <label>Organization perspective<select aria-label="Organization perspective" value={perspective}
+              onChange={(event) => { setPerspective(event.target.value as Perspective); setPage(0); }}>
+              {perspectives.map((item) => <option key={item}>{item}</option>)}
+            </select></label>
+            <label><input type="checkbox" checked={detached} onChange={(event) => { setDetached(event.target.checked); setPage(0); }} /> Operationally detached</label>
+          </>}
           <div className="mil-form-grid">
             <label>Record type <select aria-label="Record type" value={kind} onChange={(event) => setKind(event.target.value as RecordKind)}>
               {kinds.map((value) => <option value={value} key={value}>{recordLabels[value]}</option>)}
@@ -174,21 +209,31 @@ export function MilitaryWorkspace({ military, initialSelected, initialEdit, cent
           <div className="mil-tree">
             {visible.slice(activePage * pageSize, (activePage + 1) * pageSize).map(({ record: item, depth, hasChildren }) => <div className="mil-row"
               style={{ paddingInlineStart: Math.min(depth, 8) * 12 }} key={item.id}>
+              {pane === 'Order of battle' && isManaged(item) && <input type="checkbox" aria-label={'Select for batch ' + item.name}
+                checked={batch.has(item.id)} onChange={(event) => {
+                  const next = new Set(batch);
+                  if (event.target.checked) next.add(item.id); else next.delete(item.id);
+                  setBatch(next);
+                }} />}
               {hasChildren && <button type="button" aria-label={(expanded.has(item.id) ? 'Collapse ' : 'Expand ') + item.name} aria-expanded={expanded.has(item.id)}
                 onClick={() => { const next = new Set(expanded); if (next.has(item.id)) next.delete(item.id); else next.add(item.id); setExpanded(next); }}>
                 {expanded.has(item.id) ? '▾' : '▸'}
               </button>}
               <button type="button" className={selection === item.id ? 'current' : ''} onClick={() => select(item.id)}>
                 {item.name} <small>{recordLabels[item.kind]}</small></button>
+              {isManaged(item) && item.operationalId && item.operationalId !== item.parentId && <small title="Operationally detached">Detached</small>}
             </div>)}
           </div>
           {lastPage > 0 && <div className="actions"><button type="button" disabled={activePage === 0} onClick={() => setPage(activePage - 1)}>Previous</button>
             <span>{activePage + 1} / {lastPage + 1}</span><button type="button" disabled={activePage === lastPage} onClick={() => setPage(activePage + 1)}>Next</button></div>}
         </section>
         <section className="mil-detail">
+          {!!batch.size && !edit && <MultiPanel key={[...batch].join(':')} military={military} ids={[...batch]} center={center}
+            commit={commit} applied={(id) => { setBatch(new Set()); if (id) select(id); }} />}
           {edit ? <RecordForm key={(edit.original?.id ?? 'new') + ':' + edit.kind} kind={edit.kind}
             original={edit.original} initial={edit.initial} records={military.records}
             location={positions.get(edit.original?.id ?? '') ?? center}
+            resolvedHeading={resolvePoses(military.records).get(edit.original?.id ?? '')?.heading}
             cancel={() => setEdit(undefined)} save={(input) => {
               const next = installRecord(military, input);
               commit(next);
@@ -199,15 +244,36 @@ export function MilitaryWorkspace({ military, initialSelected, initialEdit, cent
               select(id);
             }} />
           : record ? <>
+            {lineage.length > 1 && <nav aria-label="Organization breadcrumb" className="actions">
+              {lineage.map((item) => <button type="button" key={item.id} onClick={() => select(item.id)}>{item.name}</button>)}
+            </nav>}
             <MilitaryInspector record={record} records={military.records} location={positions.get(record.id)} select={select}
               open={() => setEdit({ kind: record.kind, original: record })} locate={() => { locate(record.id); close(); }}
               reposition={() => { reposition(record.id); close(); }} />
+            {nested.length > 0 && <div>
+              <p>{children.get(record.id)?.length ?? 0} immediate · {nested.length} total descendants</p>
+              <button type="button" onClick={() => setBatch(new Set((children.get(record.id) ?? []).filter(isManaged).map((item) => item.id)))}>Select immediate subordinates</button>
+              <AggregatePanel id={record.id} military={military} perspective={perspective} />
+            </div>}
+            {record.kind === 'naval' && <FormationPanel key={record.id} military={military}
+              id={record.id} commit={commit} fit={() => { fitPhysical(record.id); close(); }}
+              move={() => { reposition(record.id); close(); }} />}
             <div className="actions">
               {['command', 'ground', 'naval'].includes(record.kind) && pane === 'Order of battle' && <button type="button" onClick={() => setEdit({
                 kind, initial: { parentId: record.id, factionId: 'factionId' in record ? record.factionId : undefined,
                   ...(entityKinds.some((value) => value === kind) ? { position: independent(positions.get(record.id) ?? center) } : {}) },
               })}>Create child</button>}
-              {record.kind !== 'diplomacy' && <button type="button" onClick={() => run(() => {
+              {['command', 'ground', 'naval'].includes(record.kind) && <>
+                <label>Duplication mode<select value={copyMode} onChange={(event) => setCopyMode(event.target.value as typeof copyMode)}>
+                  <option value="record">Formation only</option><option value="structure">Structure without individual units</option>
+                  <option value="all">Complete subordinate records</option></select></label>
+                <button type="button" onClick={() => run(() => {
+                  if (!window.confirm('Duplicate ' + record.name + ' using the selected mode?')) return;
+                  const copy = duplicateFormation(military, record.id, copyMode);
+                  commit(copy.state); select(copy.id);
+                })}>Duplicate formation</button>
+              </>}
+              {!['diplomacy', 'command', 'ground', 'naval'].includes(record.kind) && <button type="button" onClick={() => run(() => {
                 const copy = { ...record, ...recordMetadata('duplicate'), name: record.name.slice(0, 233) + ' copy', sourceId: undefined,
                   ...(record.kind === 'installation' ? { originFeatureId: undefined } : {}) };
                 commit(installRecord(military, copy)); select(copy.id);

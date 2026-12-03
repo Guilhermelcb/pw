@@ -6,6 +6,7 @@ import { newScenario } from '../../packages/domain/model.js';
 import { militarySandbox } from '../../packages/domain/military/sandbox.js';
 import { reposition } from '../../packages/domain/military/operations.js';
 import { recordMetadata } from '../../packages/domain/military/schema.js';
+import { describeTransaction } from '../../packages/domain/military/journal.js';
 test('A second connection reads the scenario and rejects stale writes', async () => {
   const name = crypto.randomUUID(),
     a = new LocalRepository(name),
@@ -73,5 +74,33 @@ test('A database upgraded from version 1 retains a military-only first save', as
     await repo.save(edited, migrated.updatedAt, migrated);
     expect((await repo.scenarios.get(old.id))?.schemaVersion).toBe(1);
     expect(await repo.get(old.id)).toEqual(edited);
+  } finally { await repo.delete(); }
+});
+
+test('Journal and records commit atomically and an entity deletion preserves its events', async () => {
+  const repo = new LocalRepository(crypto.randomUUID());
+  try {
+    const scenario = militarySandbox();
+    await repo.save(scenario, null);
+    const military = reposition(scenario.military, 'survey-group', [133, 19]);
+    const base = { scenarioId: scenario.id, campaignDate: scenario.campaignDate };
+    const event = describeTransaction(scenario.military, military, base)!;
+    const updated = { ...scenario, military, journal: [event], updatedAt: new Date(Date.parse(scenario.updatedAt) + 1).toISOString() };
+    const fail = () => { throw Error('Journal unavailable'); };
+    repo.journal.hook('creating', fail);
+    await expect(repo.save(updated, scenario.updatedAt, scenario)).rejects.toThrow('Journal unavailable');
+    expect(await repo.get(scenario.id)).toEqual(scenario);
+    repo.journal.hook('creating').unsubscribe(fail);
+    await repo.save(updated, scenario.updatedAt, scenario);
+    const undo = describeTransaction(military, scenario.military, { ...base, type: 'Undo' })!;
+    const compensated = { ...scenario, journal: [event, undo], updatedAt: new Date(Date.parse(updated.updatedAt) + 1).toISOString() };
+    await repo.save(compensated, updated.updatedAt, updated);
+    expect((await repo.get(scenario.id))?.journal.map((entry) => entry.type)).toEqual(['Reposition', 'Undo']);
+    const remaining = { ...military, records: military.records.filter((record) => record.id !== 'sundial' && record.id !== 'morning') };
+    const deletion = describeTransaction(compensated.military, remaining, base)!;
+    const deleted = { ...compensated, military: remaining, journal: [event, undo, deletion],
+      updatedAt: new Date(Date.parse(compensated.updatedAt) + 1).toISOString() };
+    await repo.save(deleted, compensated.updatedAt, compensated);
+    expect((await repo.get(scenario.id))?.journal[2].changes.some((change) => change.recordId === 'morning')).toBe(true);
   } finally { await repo.delete(); }
 });

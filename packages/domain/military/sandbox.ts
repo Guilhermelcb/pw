@@ -1,6 +1,7 @@
 import { sandbox } from '../sandbox.js';
 import { parseScenario } from '../model.js';
 import { recordMetadata, type RecordKind } from './schema.js';
+import { describeTransaction } from './journal.js';
 
 export function militarySandbox() {
   const working = sandbox();
@@ -36,4 +37,43 @@ export function militarySandbox() {
       record('air', 'tanager-three', 'Tanager Flight Three', { factionId: 'lantern', position: hosted('signal-field'), presentAircraft: 5 }),
     ] },
   });
+}
+
+export function formationSandbox() {
+  const scenario = militarySandbox();
+  const coordinate = (lon: number, lat: number) => ({ mode: 'independent', coordinates: [lon, lat] });
+  const attached = (formationId: string, forward: number, starboard: number) =>
+    ({ mode: 'formation-relative', frame: 'formation-local', formationId, offsetMeters: { forward, starboard } });
+  const add = (kind: RecordKind, id: string, name: string, fields: object) =>
+    ({ ...recordMetadata('create'), id, kind, name, factionId: 'lantern', ...fields });
+  const records: unknown[] = scenario.military.records.map((item) => {
+    if (item.id === 'survey-group') return { ...item, heading: 35 };
+    if (item.id === 'sundial') return { ...item, parentId: 'lantern-corps' };
+    if (item.id === 'petrel') return { ...item, position: attached('sounding-group', 1200, 300) };
+    if (item.id === 'tanager-one') return { ...item, compositionComplete: true };
+    if (item.id === 'kelp') return { ...item, operationalId: 'shoal-fleet', fuelTonnes: 26,
+      inventories: [{ resource: 'Ship fuel', resourceId: 'ship-fuel', quantity: 22, unit: 't' }] };
+    if (item.id === 'tanager-three') return { ...item, parentId: 'harbor-air-command' };
+    if (item.id === 'tanager-two') return { ...item, parentId: 'harbor-air-command' };
+    return item;
+  });
+  records.push(
+    add('ground', 'lantern-army', 'Lantern Field Army', { parentId: 'island-command', echelon: 'Army', position: coordinate(124, 17) }),
+    add('ground', 'lantern-corps', 'Lantern Survey Corps', { parentId: 'lantern-army', echelon: 'Corps', position: coordinate(124.2, 17.1) }),
+    add('ground', 'far-post', 'Distant Survey Battalion', { parentId: 'morning', echelon: 'Battalion', position: coordinate(139, 22), strength: { basis: 'Direct', present: 180 } }),
+    add('command', 'harbor-air-command', 'Harbor Air Group', { parentId: 'island-command', classification: 'Air group' }),
+    add('naval', 'sounding-group', 'Sounding Group', { parentId: 'survey-group', echelon: 'Task group', headingOffset: 18, position: attached('survey-group', -1700, 2400) }),
+    add('naval', 'shoal-fleet', 'Shoal Fleet', { parentId: 'coast-command', echelon: 'Fleet', heading: 275, position: coordinate(179.98, 18) }),
+  );
+  const next = parseScenario({ ...scenario, name: 'Fictional Western Pacific formation sandbox',
+    military: { ...scenario.military, records, settings: { layouts: [
+      { id: 'survey-coordinates', name: 'Survey positions', positions: [
+        { label: 'A', forward: 800, starboard: -500 }, { label: 'B', forward: -600, starboard: 750 },
+        { label: 'C', forward: 250, starboard: 2000 },
+      ] },
+    ] } }, description: 'Fictional hierarchy, reported strength, formations and journal examples.' });
+  const event = describeTransaction({ records: [], capacityPolicy: 'Warn' }, next.military, {
+    scenarioId: next.id, campaignDate: next.campaignDate, type: 'Create', summary: 'Create fictional formation sandbox',
+  });
+  return { ...next, journal: event ? [event] : [] };
 }

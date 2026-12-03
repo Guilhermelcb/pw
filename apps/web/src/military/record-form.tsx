@@ -2,14 +2,19 @@ import React, { useMemo, useState } from 'react';
 import { entityKinds, isEntity, recordMetadata, templateKinds, type MilitaryRecord, type RecordKind } from '../../../../packages/domain/military/schema.js';
 import { aviationCapacity, type Location } from '../../../../packages/domain/military/operations.js';
 import { byKind, commonFields, field, installationFields, inventoryFields, overrideFields, readPath, ref, writePath, type Draft, type Field } from './fields.js';
+import { ReferencePicker } from './reference-picker.js';
 
 export function Fields({ fields, draft, change, records }: {
   fields: Field[]; draft: Draft; change: (key: string, value: unknown) => void; records: MilitaryRecord[];
 }) {
   return <div className="mil-form-grid">{fields.map((entry) => {
     const value = readPath(draft, entry.key);
-    const options = entry.refs ? records.filter((record) => entry.refs!.includes(record.kind) && record.id !== draft.id)
-      .map((record) => ({ value: record.id, label: record.name })) : entry.choices?.map((option) => ({ value: option, label: option }));
+    const candidates = entry.refs ? records.filter((record) => entry.refs!.includes(record.kind) && record.id !== draft.id) : undefined;
+    if (candidates && !entry.multiple && (candidates.length > 60 ||
+        new Set(candidates.map((record) => record.name.trim().toLowerCase())).size < candidates.length)) return <ReferencePicker key={entry.key} label={entry.label}
+      choices={candidates} records={records} value={String(value ?? '')} change={(id) => change(entry.key, id || undefined)} />;
+    const options = candidates ? candidates.map((record) => ({ value: record.id, label: record.name }))
+      : entry.choices?.map((option) => ({ value: option, label: option }));
     if (entry.type === 'boolean') return <label key={entry.key}>{entry.label}
       <select aria-label={entry.label} value={value === undefined ? '' : String(value)} onChange={(event) => change(entry.key, event.target.value === '' ? undefined : event.target.value === 'true')}>
         <option value="">Unspecified</option><option value="true">Yes</option><option value="false">No</option>
@@ -58,24 +63,26 @@ interface Props {
   initial?: Draft;
   records: MilitaryRecord[];
   location: Location;
+  resolvedHeading?: number;
   save: (draft: unknown) => void;
   cancel: () => void;
 }
 const Json = ({ label, value, change }: { label: string; value: string; change: (value: string) => void }) =>
   <label>{label}<textarea rows={4} value={value} onChange={(event) => change(event.target.value)} /></label>;
 
-export function RecordForm({ kind, original, initial, records, location, save, cancel }: Props) {
+export function RecordForm({ kind, original, initial, records, location, resolvedHeading, save, cancel }: Props) {
   const [draft, setDraft] = useState<Draft>(() => ({
     ...initial, ...original, kind,
     ...(entityKinds.some((entry) => entry === kind) && !original && !initial?.position ? { position: { mode: 'independent', coordinates: location } } : {}),
   }));
   const [advanced, setAdvanced] = useState(JSON.stringify(original?.additional ?? initial?.additional ?? {}, null, 2));
   const [customValues, setCustomValues] = useState(JSON.stringify(original && 'values' in original ? original.values : {}, null, 2));
+  const [entityValues, setEntityValues] = useState(JSON.stringify(original && isEntity(original) ? original.customValues ?? {} : {}, null, 2));
   const [error, setError] = useState('');
   const change = (key: string, value: unknown) => setDraft((old) => writePath(old, key, value));
   const rows = (key: string, label: string, fields: Field[], initial: Draft) => <Rows label={label} fields={fields}
     rows={(readPath(draft, key) as Draft[] | undefined) ?? []} initial={initial} records={records} change={(value) => change(key, value)} />;
-  const position = draft.position as { mode: string; coordinates?: (number | undefined)[] } | undefined;
+  const position = draft.position as { mode: string; frame?: string; coordinates?: (number | undefined)[] } | undefined;
   const hosts = useMemo(() => {
     if (kind !== 'air') return [];
     const index = new Map(records.map((record) => [record.id, record]));
@@ -88,6 +95,11 @@ export function RecordForm({ kind, original, initial, records, location, save, c
       const metadata = recordMetadata(original ? 'edit' : 'create', original);
       const input = { ...draft, ...metadata, additional: JSON.parse(advanced) } as Draft;
       if (templateKinds.some((entry) => entry === kind)) input.values = JSON.parse(customValues);
+      if (kind === 'ship' || kind === 'ground') {
+        const values = JSON.parse(entityValues);
+        if (!values || typeof values !== 'object' || Array.isArray(values)) throw Error('Custom overrides must be a JSON object.');
+        input.customValues = Object.keys(values).length ? values : undefined;
+      }
       if (original && isEntity(original) && Array.isArray(input.inventories)) {
         const incoming = input.inventories as typeof original.inventories;
         const modified = incoming.find((row) => row.quantity !== (original.inventories.find((prior) => prior.resource === row.resource && prior.unit === row.unit)?.quantity ?? 0));
@@ -108,8 +120,13 @@ export function RecordForm({ kind, original, initial, records, location, save, c
     {position && <fieldset>
       <legend>Physical position</legend>
       {kind !== 'installation' && <label>Position mode
-        <select aria-label="Position mode" value={position.mode} onChange={(event) => change('position', event.target.value === 'independent'
-          ? { mode: 'independent', coordinates: location } : { mode: event.target.value })}>
+        <select aria-label="Position mode" value={position.mode} onChange={(event) => {
+          const mode = event.target.value;
+          setDraft((old) => ({ ...old, ...(mode === 'independent' && position.mode !== 'independent' && (kind === 'ship' || kind === 'naval')
+            ? { heading: resolvedHeading, headingOffset: undefined } : {}),
+          position: mode === 'independent' ? { mode, coordinates: location } : { mode },
+          }));
+        }}>
           <option value="independent">Independent</option>
           {kind !== 'air' && <option value="formation-relative">Formation relative</option>}
           {kind === 'air' && <option value="hosted">Hosted</option>}
@@ -125,19 +142,28 @@ export function RecordForm({ kind, original, initial, records, location, save, c
             }} />
         </label>)}
       </div>}
-      {position.mode === 'formation-relative' && <Fields draft={draft} change={change} records={records} fields={[
-        ref('position.formationId', 'Physical formation', kind === 'ground' ? 'ground' : 'naval'),
-        field('position.offsetMeters.east', 'East offset (m)', 'number'), field('position.offsetMeters.north', 'North offset (m)', 'number'),
-      ]} />}
+      {position.mode === 'formation-relative' && <>
+        {(kind === 'naval' || kind === 'ship') && <label>Offset frame<select aria-label="Offset frame" value={position.frame ?? 'geographic'}
+          onChange={(event) => change('position', { ...position, frame: event.target.value, offsetMeters: undefined })}>
+          <option value="geographic">Geographic</option><option value="formation-local">Formation local</option></select></label>}
+        <Fields draft={draft} change={change} records={records} fields={[
+          ref('position.formationId', 'Physical formation', kind === 'ground' ? 'ground' : 'naval'),
+          ...(position.frame === 'formation-local'
+            ? [field('position.offsetMeters.forward', 'Forward offset (m)', 'number'), field('position.offsetMeters.starboard', 'Starboard offset (m)', 'number')]
+            : [field('position.offsetMeters.east', 'East offset (m)', 'number'), field('position.offsetMeters.north', 'North offset (m)', 'number')]),
+        ]} />
+      </>}
       {position.mode === 'hosted' && <Fields draft={draft} change={change}
         records={hosts}
         fields={[ref('position.hostId', 'Aviation host', 'ship', 'installation')]} />}
     </fieldset>}
     {position && rows('inventories', 'Inventory', inventoryFields, { quantity: 0 })}
+    {kind === 'ship' && <p>Use an inventory row with resource ID <code>ship-fuel</code> and unit <code>t</code> or <code>kg</code> for current fuel.</p>}
     {(kind === 'ground' || kind === 'ground-template') && rows('equipment', 'Equipment', [ref('templateId', 'Equipment type', 'equipment-type'),
       field('quantity', 'Quantity', 'number'), field('note', 'Note')], { quantity: 0 })}
     {kind === 'air' && rows('aircraft', 'Aircraft composition', [ref('templateId', 'Aircraft type', 'aircraft-type'),
-      field('quantity', 'Quantity', 'number'), field('note', 'Note')], { quantity: 0 })}
+      field('quantity', 'Quantity', 'number'), field('authorized', 'Authorized', 'number'), field('present', 'Present', 'number'),
+      field('operational', 'Operational', 'number'), field('damaged', 'Damaged', 'number'), field('note', 'Note')], {})}
     {kind === 'installation' && rows('capabilities', 'Capability', installationFields, { category: 'Airfield' })}
     {kind === 'ship' && <details className="mil-section"><summary>Ship class overrides</summary>
       <Fields fields={overrideFields} draft={draft} change={change} records={records} /></details>}
@@ -148,11 +174,16 @@ export function RecordForm({ kind, original, initial, records, location, save, c
     <details className="mil-section"><summary>Provenance and additional fields</summary>
       <Fields fields={commonFields.slice(1)} draft={draft} change={change} records={records} />
       <Json label="Additional fields (JSON object)" value={advanced} change={setAdvanced} />
+      {(kind === 'ship' || kind === 'ground') && <Json label="Custom template overrides (JSON object)" value={entityValues} change={setEntityValues} />}
       {templateKinds.some((entry) => entry === kind) && <>
         {rows('fields', 'Custom field', [field('key', 'Field ID'), field('label', 'Field label'), field('unit', 'Unit'),
           { key: 'type', label: 'Data type', choices: ['text', 'number', 'boolean'] }, field('minimum', 'Minimum', 'number'),
           field('maximum', 'Maximum', 'number'), field('default', 'Default value'), field('description', 'Description')], { type: 'text' })}
         <Json label="Custom field values (JSON object)" value={customValues} change={setCustomValues} />
+        {original && <p>{records.filter((item) => ('templateId' in item && item.templateId === original.id) ||
+          ('aircraft' in item && item.aircraft.some((entry) => entry.templateId === original.id)) ||
+          ('equipment' in item && item.equipment.some((entry) => entry.templateId === original.id)) ||
+          ('capabilities' in item && item.capabilities.some((entry) => entry.templateId === original.id))).length} records reference this template.</p>}
       </>}
     </details>
     {error && <p className="error" role="alert">{error}</p>}

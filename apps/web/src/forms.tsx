@@ -10,7 +10,7 @@ import {
   type Scenario,
 } from '../../../packages/domain/model.js';
 import { inspectScenarioTopology, readGeoJSON, toGeoJSON } from '../../../packages/domain/gis.js';
-import { militarySandbox } from '../../../packages/domain/military/sandbox.js';
+import { formationSandbox, militarySandbox } from '../../../packages/domain/military/sandbox.js';
 import { editFeatureProperties, featurePropertyEditor } from '../../../packages/domain/feature-properties.js';
 import { sandbox } from '../../../packages/domain/sandbox.js';
 import { change, editFeature, open, list, duplicate, removeScenario } from './store.js';
@@ -201,10 +201,11 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit, warn }
           : scope === 'layer'
           ? s.features.filter((x) => x.layerId === l?.id)
           : s.features.filter((x) => s.layers.some((y) => y.editable && y.id === x.layerId));
+      const portable = scope === 'scenario' || scope === 'scenario-no-journal';
       download(
         (scope === 'layer' ? l?.name : scope === 'feature' ? f?.name : s.name) +
-          (scope === 'scenario' ? '.pw4.json' : '.geojson'),
-        scope === 'scenario' ? s : toGeoJSON(items, scope === 'atlas' ? s.layers : undefined)
+          (portable ? '.pw4.json' : '.geojson'),
+        portable ? (scope === 'scenario-no-journal' ? { ...s, journal: [] } : s) : toGeoJSON(items, scope === 'atlas' ? s.layers : undefined)
       );
     }
     if (screen === 'scenario') {
@@ -522,6 +523,7 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit, warn }
             Export scope
             <select value={scope} onChange={(e) => setScope(e.target.value)}>
               <option value="scenario">Complete scenario · JSON</option>
+              <option value="scenario-no-journal">Scenario without journal · JSON</option>
               <option value="all">All editable layers · GeoJSON</option>
               <option value="atlas">All editable layers · Pacific Atlas GeoJSON</option>
               {l?.editable && <option value="layer">Active layer · GeoJSON</option>}
@@ -564,7 +566,7 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit, warn }
               </button>
             ))}
             <div className="actions">
-              {['New', 'Duplicate', 'Fresh sandbox', 'Military sandbox', 'Delete'].map((a) => (
+              {['New', 'Duplicate', 'Fresh sandbox', 'Military sandbox', 'Formation sandbox', 'Delete'].map((a) => (
                 <button
                   type="button"
                   key={a}
@@ -577,6 +579,8 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit, warn }
                         if (!(await open(sandbox(), true))) return;
                       } else if (a === 'Military sandbox') {
                         if (!(await open(militarySandbox(), true))) return;
+                      } else if (a === 'Formation sandbox') {
+                        if (!(await open(formationSandbox(), true))) return;
                       } else {
                         const name = prompt(
                           'Scenario name',

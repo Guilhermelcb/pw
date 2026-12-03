@@ -24,6 +24,9 @@ import { MilitaryInspector, MilitaryWorkspace } from './military/workspace.js';
 import { defaultMilitaryMapPrefs, groupLabel, militaryGroups, renderMilitary } from './military/map.js';
 import { reposition, resolvePositions, type Location } from '../../../packages/domain/military/operations.js';
 import type { MilitaryRecord, RecordKind } from '../../../packages/domain/military/schema.js';
+import { representationPolicies } from '../../../packages/domain/military/schema.js';
+import { defaultZoomProfile, type Expansion, type ZoomProfile } from '../../../packages/domain/military/representation.js';
+import { descendants, organizationIndex } from '../../../packages/domain/military/organization.js';
 import type { Draft } from './military/fields.js';
 import { Icon } from './icons.js';
 import './style.css';
@@ -85,12 +88,16 @@ function Editor({ s }: { s: Scenario }) {
     [ready, loaded] = useState(0);
   const styleReady = useRef(false), liveMode = useRef<BasemapMode>('offline');
   const [militaryPrefs, setMilitaryPrefs] = useState(defaultMilitaryMapPrefs),
+    [perspective, setPerspective] = useState<ZoomProfile['perspective']>(),
+    [overrides, setOverrides] = useState(new Map<string, Expansion>()),
+    [isolate, setIsolate] = useState<string>(),
     [militaryOpen, setMilitaryOpen] = useState(false),
     [militaryId, setMilitaryId] = useState(''),
     [militaryEdit, setMilitaryEdit] = useState<{ kind: RecordKind; original?: MilitaryRecord; initial?: Draft }>(),
     [placement, setPlacement] = useState(''),
     [warning, setWarning] = useState('');
   const militaryRecord = s.military.records.find((item) => item.id === militaryId);
+  const zoomProfile = s.military.settings?.zoom ?? defaultZoomProfile;
   const locations = useMemo(() => resolvePositions(s.military.records), [s.military.records]);
   const hiddenOrigins = useMemo(() => new Set(s.military.records.flatMap((item) =>
     item.kind === 'installation' && item.originFeatureId && !item.showOrigin ? [item.originFeatureId] : [])), [s.military.records]);
@@ -115,6 +122,9 @@ function Editor({ s }: { s: Scenario }) {
     [group, setGroup] = useState(true),
     [showLand, setLand] = useState(true),
     [opacityPreview, setOpacityPreview] = useState<{ id: string; value: number } | null>(null);
+  const representationOptions = useMemo(() => ({
+    zoom, profile: perspective ? { ...zoomProfile, perspective } : zoomProfile, overrides, isolate,
+  }), [zoom, zoomProfile, perspective, overrides, isolate]);
   const featuresByLayer = useMemo(() => {
     const index = new Map<string, Feature[]>();
     for (const feature of s.features) {
@@ -285,8 +295,8 @@ function Editor({ s }: { s: Scenario }) {
     }
   }, [ready, s.layers, fid, opacityPreview, renderedFeatures]);
   useEffect(() => {
-    if (styleReady.current && map.current) renderMilitary(map.current, s.military.records, militaryId, militaryPrefs);
-  }, [ready, s.military.records, militaryId, militaryPrefs]);
+    if (styleReady.current && map.current) renderMilitary(map.current, s.military.records, militaryId, militaryPrefs, representationOptions);
+  }, [ready, s.military.records, militaryId, militaryPrefs, representationOptions]);
   useEffect(() => {
     if (styleReady.current && map.current)
       renderDraft(map.current, draft, mode === 'area' || mode === 'polygon');
@@ -354,6 +364,17 @@ function Editor({ s }: { s: Scenario }) {
     if (point && map.current) map.current.easeTo({ center: point, zoom: Math.max(6, map.current.getZoom()) });
   };
   const beginPlacement = (id: string) => { locateMilitary(id); setPlacement(id); };
+  const fitMilitary = (id: string) => {
+    const militaryIndex = organizationIndex(s.military.records);
+    const ids = [id, ...descendants(id, militaryIndex.physical).map((item) => item.id)];
+    const points = ids.flatMap((key) => {
+      const coordinates = locations.get(key);
+      return coordinates ? [{ geometry: { type: 'Point' as const, coordinates } }] : [];
+    });
+    if (map.current && points.length) fit(map.current, points);
+    selectMilitary(id);
+  };
+  const expandMap = (mode: Expansion) => setOverrides((old) => new Map(old).set(militaryId, mode));
   const openMilitary = (record?: MilitaryRecord) => {
     setMilitaryEdit(record ? { kind: record.kind, original: record } : undefined);
     setMilitaryOpen(true);
@@ -428,7 +449,15 @@ function Editor({ s }: { s: Scenario }) {
               {militaryGroups.map((group) => <label key={group}><input type="checkbox" checked={militaryPrefs[group]}
                 onChange={(event) => setMilitaryPrefs({ ...militaryPrefs, [group]: event.target.checked })} /> {groupLabel[group]}</label>)}
               <label><input type="checkbox" checked={militaryPrefs.labels} onChange={(event) => setMilitaryPrefs({ ...militaryPrefs, labels: event.target.checked })} /> Unit labels</label>
-              <label><input type="checkbox" checked={militaryPrefs.attached} onChange={(event) => setMilitaryPrefs({ ...militaryPrefs, attached: event.target.checked })} /> Attached and hosted units</label>
+              <label><input type="checkbox" checked={militaryPrefs.attached} onChange={(event) => setMilitaryPrefs({ ...militaryPrefs, attached: event.target.checked })} /> Show individual detail</label>
+              <label><input type="checkbox" checked={militaryPrefs.indicators} onChange={(event) => setMilitaryPrefs({ ...militaryPrefs, indicators: event.target.checked })} /> Aggregation indicators</label>
+              <label>Map perspective<select aria-label="Map perspective" value={perspective ?? zoomProfile.perspective}
+                onChange={(event) => setPerspective(event.target.value as ZoomProfile['perspective'])}>
+                {representationPolicies.map((item) => <option key={item}>{item}</option>)}
+              </select></label>
+              {(overrides.size > 0 || isolate || perspective) && <button type="button" onClick={() => {
+                setOverrides(new Map()); setIsolate(undefined); setPerspective(undefined);
+              }}>Restore automatic representation</button>}
             </details>}
             {l && (
               <section className="layercontrols">
@@ -467,7 +496,7 @@ function Editor({ s }: { s: Scenario }) {
             )}
             <div className="sidefoot">
               <span>Scenario editor</span>
-              <small>v0.2.0</small>
+              <small>v0.3.0</small>
             </div>
           </aside>
         )}
@@ -538,9 +567,25 @@ function Editor({ s }: { s: Scenario }) {
               <h2>Inspector</h2>
               {tool('close', 'Close inspector', () => setRight(false))}
             </div>
-            {militaryRecord ? <MilitaryInspector record={militaryRecord} records={s.military.records}
+            {militaryRecord ? <><MilitaryInspector record={militaryRecord} records={s.military.records}
               location={locations.get(militaryId)} open={() => openMilitary(militaryRecord)}
               locate={() => locateMilitary(militaryId)} reposition={() => beginPlacement(militaryId)} select={selectMilitary} />
+              <section>
+                <button type="button" onClick={() => openMilitary()}>Open in order of battle</button>
+                <details className="mil-section"><summary>Formation display</summary>
+                  <div className="actions">
+                    <button type="button" onClick={() => expandMap('one')}>Expand one level</button>
+                    <button type="button" onClick={() => expandMap('all')}>Show all subordinates</button>
+                    <button type="button" onClick={() => expandMap('collapse')}>Collapse formation</button>
+                    <button type="button" onClick={() => setIsolate(isolate === militaryId ? undefined : militaryId)}>{isolate === militaryId ? 'Stop isolating' : 'Isolate formation'}</button>
+                    <button type="button" onClick={() => {
+                      setOverrides((old) => { const next = new Map(old); next.delete(militaryId); return next; });
+                      setIsolate(undefined);
+                    }}>Use automatic display</button>
+                  </div>
+                </details>
+              </section>
+            </>
             : f ? (
               <section>
                 <span className="eyebrow">{f.geometry.type}</span>
@@ -640,9 +685,9 @@ function Editor({ s }: { s: Scenario }) {
           warn={setWarning}
         />
       )}
-      {militaryOpen && <MilitaryWorkspace military={s.military} initialSelected={militaryId} initialEdit={militaryEdit}
+      {militaryOpen && <MilitaryWorkspace military={s.military} journal={s.journal} initialSelected={militaryId} initialEdit={militaryEdit}
         center={militaryCenter} commit={changeMilitary} close={() => setMilitaryOpen(false)} download={download}
-        locate={locateMilitary} reposition={beginPlacement} />}
+        locate={locateMilitary} reposition={beginPlacement} fitPhysical={fitMilitary} />}
     </main>
   );
 }

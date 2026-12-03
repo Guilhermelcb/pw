@@ -1,0 +1,107 @@
+import { expect, test, type Page } from '@playwright/test';
+
+async function openDemo(page: Page) {
+  await page.addInitScript(() => localStorage.setItem('atlas.reference.v1', '{"mode":"offline"}'));
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Western Pacific sandbox', exact: true }).click();
+  await page.getByRole('button', { name: 'Formation sandbox', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Fictional Western Pacific formation sandbox', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Military', exact: true }).click();
+  return page.getByRole('dialog');
+}
+
+test('Compare hierarchy views, batch assign ships, rotate a nested formation, and reopen compensating events', async ({ page }) => {
+  test.setTimeout(60000);
+  const dialog = await openDemo(page);
+  await dialog.getByLabel('Search records').fill('Petrel');
+  await dialog.getByRole('button', { name: 'Petrel Ship', exact: true }).click();
+  await expect(dialog.getByRole('navigation', { name: 'Organization breadcrumb' }).getByText('Seaward Group')).toBeVisible();
+  await dialog.getByLabel('Organization perspective').selectOption('Physical');
+  await expect(dialog.getByRole('navigation', { name: 'Organization breadcrumb' }).getByText('Sounding Group')).toBeVisible();
+  await dialog.getByLabel('Select for batch Petrel').check();
+  await dialog.getByLabel('Search records').fill('Kelp');
+  await dialog.getByLabel('Select for batch Kelp').check();
+  await dialog.getByRole('combobox', { name: /Batch operation/ }).selectOption('Command');
+  await dialog.getByRole('button', { name: 'Destination · Unassigned', exact: true }).click();
+  await dialog.getByLabel('Search destination').fill('Coast Command');
+  await dialog.getByRole('button', { name: /^Coast Command · Command/ }).click();
+  await dialog.getByRole('button', { name: 'Preview batch', exact: true }).click();
+  await expect(dialog.getByText(/Physical positions preserved/)).toBeVisible();
+  await dialog.getByRole('button', { name: 'Confirm batch', exact: true }).click();
+  await dialog.getByLabel('Search records').fill('Sounding Group');
+  await dialog.getByRole('button', { name: 'Sounding Group Naval formation', exact: true }).click();
+  await dialog.getByText('Physical formation', { exact: true }).click();
+  await dialog.getByLabel('Formation heading (° true)', { exact: true }).fill('102');
+  await dialog.getByLabel('Administrative reason', { exact: true }).fill('Fictional test adjustment');
+  await dialog.getByRole('button', { name: 'Rotate formation', exact: true }).click();
+  await expect(dialog.getByText(/102\.0° true/)).toBeVisible();
+  await dialog.getByRole('button', { name: 'Close military workspace', exact: true }).click();
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expect(page.getByText('Saved locally', { exact: true })).toBeVisible();
+  await page.reload();
+  await page.getByRole('button', { name: 'Military', exact: true }).click();
+  await dialog.getByRole('button', { name: 'Event journal', exact: true }).click();
+  await expect(dialog.getByText('Rotate Sounding Group', { exact: true })).toBeVisible();
+  await expect(dialog.getByText(/Undo · Sounding Group/)).toBeVisible();
+  await dialog.getByText('Rotate Sounding Group', { exact: true }).click();
+  await expect(dialog.getByText('Fictional test adjustment')).toBeVisible();
+  await dialog.getByRole('combobox', { name: /Event type/ }).selectOption('Command reassignment');
+  await expect(dialog.getByText('Command · 2 selected records')).toBeVisible();
+  await expect(dialog.getByText('Rotate Sounding Group', { exact: true })).toHaveCount(0);
+});
+
+test('Map display controls retain selection and a formation can be exported without its journal', async ({ page }) => {
+  const dialog = await openDemo(page);
+  await dialog.getByLabel('Search records').fill('Seaward Group');
+  await dialog.getByRole('button', { name: 'Seaward Group Naval formation', exact: true }).click();
+  await dialog.getByText('Aggregate statistics', { exact: true }).click();
+  await expect(dialog.getByText(/Administrative descendants/)).toBeVisible();
+  await dialog.getByRole('button', { name: 'Locate', exact: true }).click();
+  const right = page.locator('.right');
+  await right.getByText('Formation display', { exact: true }).click();
+  await right.getByRole('button', { name: 'Expand one level', exact: true }).click();
+  await right.getByRole('button', { name: 'Collapse formation', exact: true }).click();
+  await right.getByRole('button', { name: 'Show all subordinates', exact: true }).click();
+  await right.getByRole('button', { name: 'Isolate formation', exact: true }).click();
+  await page.getByText('Military layers', { exact: true }).click();
+  await page.getByLabel('Map perspective', { exact: true }).selectOption('Operational');
+  await page.getByRole('button', { name: 'Restore automatic representation', exact: true }).click();
+  await expect(right.getByRole('heading', { name: 'Seaward Group' })).toBeVisible();
+  await page.getByRole('button', { name: 'Export', exact: true }).click();
+  await dialog.getByLabel('Export scope').selectOption('scenario-no-journal');
+  const pending = page.waitForEvent('download');
+  await dialog.getByRole('button', { name: 'Download', exact: true }).click();
+  const chunks = [];
+  for await (const chunk of await (await pending).createReadStream()) chunks.push(chunk);
+  const portable = JSON.parse(Buffer.concat(chunks).toString());
+  expect(portable.journal).toEqual([]);
+  expect(portable.military.records.some((record: { id: string }) => record.id === 'sounding-group')).toBe(true);
+});
+
+test('A ship can detach and reattach in a different position while retaining its organizational parent', async ({ page }) => {
+  const dialog = await openDemo(page);
+  const search = dialog.getByLabel('Search records');
+  await search.fill('Sounding Group');
+  await dialog.getByRole('button', { name: 'Sounding Group Naval formation', exact: true }).click();
+  await dialog.getByText('Physical formation', { exact: true }).click();
+  await expect(dialog.getByRole('button', { name: /^Petrel ·/ })).toBeVisible();
+  await dialog.getByRole('button', { name: 'Detach', exact: true }).click();
+  await search.fill('Petrel');
+  await dialog.getByRole('button', { name: 'Petrel Ship', exact: true }).click();
+  await expect(dialog.getByText('Independent', { exact: true })).toBeVisible();
+  await expect(dialog.getByRole('navigation', { name: 'Organization breadcrumb' }).getByText('Seaward Group')).toBeVisible();
+  await search.fill('Sounding Group');
+  await dialog.getByRole('button', { name: 'Sounding Group Naval formation', exact: true }).click();
+  await dialog.getByText('Physical formation', { exact: true }).click();
+  await dialog.getByRole('button', { name: 'Ship or naval formation · Unassigned' }).click();
+  await dialog.getByLabel('Search ship or naval formation').fill('Petrel');
+  await dialog.getByRole('button', { name: /^Petrel · Ship/ }).click();
+  await dialog.getByRole('combobox', { name: 'Placement', exact: true }).selectOption('offset');
+  await dialog.getByLabel('Forward offset (m)', { exact: true }).fill('1250');
+  await dialog.getByLabel('Starboard offset (m)', { exact: true }).fill('-600');
+  await dialog.getByRole('button', { name: 'Apply physical placement', exact: true }).click();
+  await dialog.getByRole('button', { name: /^Petrel ·/ }).click();
+  await expect(dialog.getByLabel('Forward offset (m)', { exact: true })).toHaveValue('1250');
+  await expect(dialog.getByLabel('Starboard offset (m)', { exact: true })).toHaveValue('-600');
+  await expect(page.getByText('Saved locally', { exact: true })).toBeVisible();
+});

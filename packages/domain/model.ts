@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import { militarySchema } from './military/schema.js';
 import { validateMilitary } from './military/operations.js';
+import { journalEvent } from './military/journal.js';
+import { normalizeFuel } from './military/statistics.js';
 
 export const position = z
   .tuple([z.number().finite().min(-180).max(180), z.number().finite().min(-90).max(90)])
@@ -120,7 +122,7 @@ export const featureSchema = z.object({
 export type Feature = z.infer<typeof featureSchema>;
 export const scenarioSchema = z
   .object({
-    schemaVersion: z.literal(2),
+    schemaVersion: z.literal(3),
     id: title,
     name: title,
     description: z.string(),
@@ -131,6 +133,7 @@ export const scenarioSchema = z
     layers: z.array(layerSchema),
     features: z.array(featureSchema),
     military: militarySchema,
+    journal: z.array(journalEvent).default([]),
   })
   .superRefine((s, ctx) => {
     const ids = new Map(s.layers.map((l) => [l.id, l]));
@@ -165,7 +168,7 @@ export function newLayer(name: string, kind: Layer['kind'] = 'Custom', color = '
 export function newScenario(name: string): Scenario {
   const t = now();
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     id: uid(),
     name,
     description: '',
@@ -176,6 +179,7 @@ export function newScenario(name: string): Scenario {
     layers: [newLayer('Field notes')],
     features: [],
     military: { records: [], capacityPolicy: 'Warn' },
+    journal: [],
   };
 }
 export function newFeature(
@@ -198,11 +202,14 @@ export function newFeature(
 export const homeCamera = { center: [130, 17] as [number, number], zoom: 3.25 };
 export function parseScenario(raw: unknown): Scenario {
   if (typeof raw === 'object' && raw !== null && 'schemaVersion' in raw) {
-    if (raw.schemaVersion === 1) raw = { ...raw, schemaVersion: 2, military: { records: [], capacityPolicy: 'Warn' } };
-    else if (raw.schemaVersion !== 2) throw Error('Unsupported scenario version. This editor reads versions 1 and 2.');
+    if (raw.schemaVersion === 1) raw = { ...raw, schemaVersion: 3, military: { records: [], capacityPolicy: 'Warn' } };
+    else if (raw.schemaVersion === 2) raw = { ...raw, schemaVersion: 3 };
+    else if (raw.schemaVersion !== 3) throw Error('Unsupported scenario version. This editor reads versions 1 through 3.');
   }
   const scenario = scenarioSchema.parse(raw);
+  scenario.military.records = scenario.military.records.map(normalizeFuel);
   validateMilitary(scenario.military);
+  if (new Set(scenario.journal.map((event) => event.id)).size !== scenario.journal.length) throw Error('Duplicate administrative event ID.');
   scenario.military.records.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
   return scenario;
 }

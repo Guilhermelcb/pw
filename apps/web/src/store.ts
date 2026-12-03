@@ -5,6 +5,7 @@ import { sandbox } from '../../../packages/domain/sandbox.js';
 import { checkTopology } from '../../../packages/domain/gis.js';
 import { validateMilitary } from '../../../packages/domain/military/operations.js';
 import type { Military } from '../../../packages/domain/military/schema.js';
+import { describeTransaction, type EventKind } from '../../../packages/domain/military/journal.js';
 import { LocalRepository, ScenarioConflict } from '../../../packages/persistence/repository.js';
 const repo = new LocalRepository(),
   history = new History<Scenario>();
@@ -94,19 +95,21 @@ export async function boot() {
 export function change(edit: (s: Scenario) => void) {
   const s = state.getState().scenario;
   if (!s) return;
-  const next = structuredClone({ ...s, military: { records: [], capacityPolicy: 'Warn' as const } });
+  const next = structuredClone({ ...s, journal: [], military: { records: [], capacityPolicy: 'Warn' as const } });
   edit(next);
   next.updatedAt = nextStamp(s);
   const valid = parseScenario(next);
-  commit(s, { ...valid, military: s.military });
+  commit(s, { ...valid, military: s.military, journal: s.journal });
 }
 
-export function changeMilitary(military: Military) {
+export function changeMilitary(military: Military, context?: { type?: EventKind; summary?: string; reason?: string }) {
   const s = state.getState().scenario;
   if (!s) return;
   validateMilitary(military);
   const records = military.records === s.military.records ? military.records : [...military.records].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-  commit(s, { ...s, military: { ...military, records }, updatedAt: nextStamp(s) });
+  const event = describeTransaction(s.military, military, { scenarioId: s.id, campaignDate: s.campaignDate, ...context });
+  if (!event) return;
+  commit(s, { ...s, military: { ...military, records }, journal: [...s.journal, event], updatedAt: nextStamp(s) });
 }
 
 function commit(s: Scenario, next: Scenario) {
@@ -140,7 +143,12 @@ export function travel(direction: 'undo' | 'redo') {
   const s = state.getState().scenario;
   if (!s) return;
   const prev = history[direction](s);
-  if (prev !== s) persist({ ...prev, updatedAt: nextStamp(s) });
+  if (prev !== s) {
+    const event = describeTransaction(s.military, prev.military, {
+      scenarioId: s.id, campaignDate: s.campaignDate, type: direction === 'undo' ? 'Undo' : 'Redo',
+    });
+    persist({ ...prev, journal: event ? [...s.journal, event] : s.journal, updatedAt: nextStamp(s) });
+  }
 }
 export async function removeScenario(s: Scenario) {
   if (!(await allowLeaving())) return false;

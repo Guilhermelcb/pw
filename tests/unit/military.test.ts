@@ -7,10 +7,10 @@ import { militarySandbox } from '../../packages/domain/military/sandbox.js';
 import { recordMetadata } from '../../packages/domain/military/schema.js';
 import { sandbox } from '../../packages/domain/sandbox.js';
 
-test('Version 1 migration preserves the geography and version 2 exports retain references', () => {
+test('Version 1 migration preserves geography and version 3 exports retain references', () => {
   const geography = { ...sandbox(), military: undefined };
   const imported = parseScenario({ ...geography, schemaVersion: 1 });
-  expect(imported).toEqual({ ...geography, schemaVersion: 2, military: { records: [], capacityPolicy: 'Warn' } });
+  expect(imported).toEqual({ ...geography, schemaVersion: 3, military: { records: [], capacityPolicy: 'Warn' } });
   const demo = militarySandbox();
   expect(parseScenario(JSON.parse(JSON.stringify(demo)))).toEqual(demo);
   const bad = { ...imported, features: [...imported.features, { ...imported.features[0], id: 'bad', name: 'Invalid ring',
@@ -40,7 +40,7 @@ test('Rejects cycles, unknown commands, incompatible hosts and invalid inventori
   expect(() => installRecord(military, { ...record('tanager-one'), position: { mode: 'hosted', hostId: 'petrel' } })).toThrow(/compatible aviation host/);
   expect(() => installRecord(military, { ...record('kelp'), inventories: [{ resource: 'Fuel', unit: 't', quantity: 2, capacity: 1 }] })).toThrow(/exceeds capacity/);
   const overcrowded = installRecord(military, { ...record('tanager-two'), presentAircraft: 24 });
-  expect(validateMilitary(overcrowded)[0]).toMatch(/exceed the host capacity/);
+  expect(validateMilitary(overcrowded).some((warning) => warning.includes('exceed the host capacity'))).toBe(true);
   expect(() => validateMilitary({ ...overcrowded, capacityPolicy: 'Enforce' })).toThrow(/exceed the host capacity/);
 });
 

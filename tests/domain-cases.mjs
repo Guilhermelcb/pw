@@ -25,7 +25,7 @@ export function cases({ model, gis, history, sample }) {
     },
     'Scenario rejects unsupported versions'() {
       assert.throws(
-        () => model.parseScenario({ ...sample.sandbox(), schemaVersion: 3 }),
+        () => model.parseScenario({ ...sample.sandbox(), schemaVersion: 4 }),
         /version/
       );
     },
