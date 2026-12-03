@@ -1,12 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { Scenario } from '../../../../packages/domain/model.js';
 import type { Location } from '../../../../packages/domain/military/positions.js';
-import { captureTrace, editWaypoints, newOrder, refreshOrder, reverseRoute, validateOrder } from '../../../../packages/domain/movement/orders.js';
+import { acknowledge, acknowledgeableCodes, captureTrace, editWaypoints, newOrder, refreshOrder, reverseRoute, staleAcknowledgements, unacknowledged, validateOrder } from '../../../../packages/domain/movement/orders.js';
 import { interpolate, portableLine, routeMetrics } from '../../../../packages/domain/movement/geometry.js';
 import { infrastructureKinds, type MovementOrder } from '../../../../packages/domain/movement/schema.js';
 import { resolvePositions } from '../../../../packages/domain/military/operations.js';
 import { ReferencePicker } from '../military/reference-picker.js';
-import { deleteOrder, updateMovementModes, updateOrder } from '../store.js';
+import { deleteOrder, updateMobility, updateMovementModes, updateOrder } from '../store.js';
+import type { TerrainEnvironment } from '../terrain/environment.js';
+import { MovementAnalysis, hours } from './execution-panels.js';
+import type { PreviewDisplay } from './map.js';
 import { download } from '../forms.js';
 import type { Planner, RouteDisplay } from './planner.js';
 
@@ -41,6 +44,7 @@ export function OrderWorkspace({ s, plan }: { s: Scenario; plan: Planner }) {
   const [query, setQuery] = useState(''), [filter, setFilter] = useState(''), [sort, setSort] = useState('Recent');
   const [page, setPage] = useState(0), [subject, setSubject] = useState(''), [error, setError] = useState('');
   const [modes, setModes] = useState(JSON.stringify(plan.modes, null, 2));
+  const [mobility, setMobility] = useState(JSON.stringify(s.mobility, null, 2));
   const records = useMemo(() => new Map(s.military.records.map((item) => [item.id, item])), [s.military.records]);
   const items = plan.orders.filter(({ order, state }) => (!filter || filter === state) &&
     (order.name + ' ' + records.get(order.subjectId)?.name + ' ' + (order.alternative ?? '')).toLowerCase().includes(query.trim().toLowerCase()));
@@ -82,14 +86,32 @@ export function OrderWorkspace({ s, plan }: { s: Scenario; plan: Planner }) {
           catch (failure) { setError(explain(failure)); }
         }}>Save transportation modes</button>
       </details>
+      <details><summary>Mobility profiles and movement rules</summary>
+        <p className="hint">Profiles and rules are scenario configuration. Speeds are metres per hour; null terrain modifiers mean impassable. Demonstration values are fictional.</p>
+        <label>Mobility configuration (JSON)<textarea rows={14} value={mobility} onChange={(e) => setMobility(e.target.value)} /></label>
+        <button onClick={() => {
+          try { updateMobility(JSON.parse(mobility)); setError(''); }
+          catch (failure) { setError(explain(failure)); }
+        }}>Save mobility configuration</button>
+      </details>
+      <details><summary>Executions ({s.executions.length})</summary>
+        {[...s.executions].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 50).map((item) => {
+          const order = s.orders.find((entry) => entry.id === item.orderId);
+          return <button type="button" className="entry" key={item.id} disabled={!order || !!plan.draft} onClick={() => { if (order) { plan.select(order); plan.fitOrder(order); } }}>
+            <span>{order?.name ?? item.orderId}</span><small>{item.status} · {distance(item.distanceMeters)} · {hours(item.elapsedSeconds)}</small>
+          </button>;
+        })}
+      </details>
       {error && <p className="error" role="alert">{error}</p>}
     </div>
   </dialog>;
 }
 
-export function OrderInspector({ s, plan, locate, openSubject }: {
+export function OrderInspector({ s, plan, locate, openSubject, terrain, setPreview }: {
   s: Scenario; plan: Planner; locate: (point: Location) => void; openSubject: (id: string) => void;
+  terrain: TerrainEnvironment; setPreview: (preview?: PreviewDisplay) => void;
 }) {
+  const [ackReason, setAckReason] = useState('');
   const order = plan.current!;
   const { draft, subject } = plan;
   const [error, setError] = useState(''), [units, setUnits] = useState<'km' | 'nm'>(subject?.domain === 'naval' ? 'nm' : 'km');
@@ -234,8 +256,18 @@ export function OrderInspector({ s, plan, locate, openSubject }: {
     </details>
     <details open><summary>Route validation</summary>
       {diagnostics.map((item, i) => <p key={i} className={item.severity === 'error' ? 'error' : ''}>{item.message}</p>)}
-      {editing && <label>Departure acknowledgement or review note<textarea value={order.acknowledgement ?? ''} onChange={(e) => modify({ acknowledgement: e.target.value })} /></label>}
+      {editing && unacknowledged(order, diagnostics).length > 0 && <div className="route-point">
+        <label>Acknowledgement reason<textarea value={ackReason} onChange={(e) => setAckReason(e.target.value)} /></label>
+        {unacknowledged(order, diagnostics).map((issue, i) => <button key={i} onClick={() => attempt(() => { plan.update(acknowledge(order, issue, ackReason)); setAckReason(''); })}>
+          Acknowledge: {issue.message}</button>)}
+      </div>}
+      {(order.acknowledgements ?? []).map((ack) => <p key={ack.id} className={staleAcknowledgements(order, diagnostics).includes(ack) ? 'hint' : ''}>
+        Acknowledged {ack.code} · {ack.reason} · {ack.actor} · {ack.at.slice(0, 10)}{staleAcknowledgements(order, diagnostics).includes(ack) ? ' · no longer matches a current warning' : ''}
+      </p>)}
+      {order.acknowledgement && <p className="hint">Legacy review note (does not authorize warnings): {order.acknowledgement}</p>}
+      {diagnostics.some((item) => item.severity === 'warning' && !acknowledgeableCodes.has(item.code)) && <p className="hint">Other warnings are informational.</p>}
     </details>
+    {!editing && recorded && <MovementAnalysis s={s} order={order} terrain={terrain} locate={locate} setPreview={setPreview} />}
     {editing ? <div className="actions">
       <button className="primary" onClick={() => persist('Draft')}>Save draft</button>
       <button onClick={() => persist('Ready')}>Mark ready</button>
@@ -255,7 +287,7 @@ export function OrderInspector({ s, plan, locate, openSubject }: {
         <button onClick={() => attempt(() => {
           const next = newOrder(s, copySubject || order.subjectId);
           plan.start({ ...order, id: next.id, name: order.name.slice(0, 230) + ' copy', subjectId: next.subjectId, plannedFrom: next.plannedFrom,
-            origin: { ...order.origin, type: 'Planned departure' }, snapshot: undefined, acknowledgement: undefined,
+            origin: { ...order.origin, type: 'Planned departure' }, snapshot: undefined, acknowledgement: undefined, acknowledgements: [],
             status: 'Draft', revision: next.revision, createdAt: next.createdAt, updatedAt: next.updatedAt }, undefined, false);
         })}>Create draft copy</button>
       </details>

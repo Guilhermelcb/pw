@@ -47,16 +47,102 @@ export function routeMetrics(order: MovementOrder) {
   cache.set(order, value);
   return value;
 }
-export function atDistance(order: MovementOrder, metres: number) {
+/** Distance tolerance (metres) used to treat two route distances as the same boundary. */
+export const boundaryTolerance = 1e-6;
+const bearingBetween = (a: Location, b: Location) => {
+  const offset = geographicOffset(a, b);
+  return normalizeHeading(Math.atan2(offset.east, offset.north) * 180 / Math.PI);
+};
+/** Initial great-circle bearing leaving `a` toward `b`. */
+export const departureBearing = (a: Location, b: Location) => bearingBetween(a, b);
+/** Final great-circle bearing arriving at `b` from `a` (reverse initial bearing from b). */
+export const arrivalBearing = (a: Location, b: Location) => normalizeHeading(bearingBetween(b, a) + 180);
+
+/** Geographical position at a cumulative route distance. Interpolation is independent of active-leg semantics. */
+export function pointAt(order: MovementOrder, metres: number): Location | undefined {
   const route = routeMetrics(order), distance = Math.max(0, Math.min(route.metres, metres));
-  const leg = route.legs.find((part) => part.length && distance <= part.start + part.length);
-  const segment = leg?.segments.find((part) => part.distance && distance <= part.at + part.distance);
-  if (!leg || !segment) return;
-  const point = interpolate(segment.from, segment.end, (distance - segment.at) / segment.distance);
-  const offset = geographicOffset(distance === segment.at + segment.distance
-    ? interpolate(segment.from, segment.end, 0.999999) : point, segment.end);
-  return { point, bearing: normalizeHeading(Math.atan2(offset.east, offset.north) * 180 / Math.PI),
-    leg: leg.leg, remaining: route.metres - distance };
+  for (const leg of route.legs) for (const segment of leg.segments) {
+    if (segment.distance > 0 && distance <= segment.at + segment.distance + boundaryTolerance)
+      return interpolate(segment.from, segment.end, Math.min(1, (distance - segment.at) / segment.distance));
+  }
+  return order.waypoints.at(-1)?.coordinates;
+}
+
+/** Route vertices between two cumulative distances, for drawing traversed, previewed and remaining portions. */
+export function sliceRoute(order: MovementOrder, from: number, to: number): Location[] {
+  const route = routeMetrics(order), start = Math.max(0, Math.min(from, to)), end = Math.min(route.metres, Math.max(from, to));
+  const points: Location[] = [];
+  const push = (point: Location) => { const last = points.at(-1); if (!last || last[0] !== point[0] || last[1] !== point[1]) points.push(point); };
+  for (const leg of route.legs) for (const segment of leg.segments) {
+    if (!(segment.distance > 0)) continue;
+    const a = segment.at, b = segment.at + segment.distance;
+    if (b < start || a > end) continue;
+    push(start > a ? interpolate(segment.from, segment.end, (start - a) / segment.distance) : segment.from);
+    push(end < b ? interpolate(segment.from, segment.end, (end - a) / segment.distance) : segment.end);
+  }
+  return points;
+}
+
+const segmentCache = new WeakMap<object, RouteSegment[]>();
+type RouteSegment = ReturnType<typeof routeMetrics>['legs'][number]['segments'][number];
+function positiveSegments(route: ReturnType<typeof routeMetrics>) {
+  let value = segmentCache.get(route);
+  if (!value) { value = route.legs.flatMap((leg) => leg.segments.filter((part) => part.distance > 0)); segmentCache.set(route, value); }
+  return value;
+}
+
+/**
+ * Route progress at a cumulative distance. Legs and segments are active on the half-open interval [start, end):
+ * at an exact boundary the preceding leg is completed and the following leg is active. Zero-length legs are never
+ * active and count as completed once reached. At the final distance the route is arrived and no leg is active.
+ */
+export function routeProgress(order: MovementOrder, metres: number) {
+  const route = routeMetrics(order);
+  const distance = Math.max(0, Math.min(route.metres, metres));
+  const arrived = route.metres > 0 && distance >= route.metres - boundaryTolerance;
+  const completed: string[] = [];
+  let active: (typeof route.legs)[number] | undefined, activeIndex = -1, previousLeg: (typeof route.legs)[number] | undefined;
+  for (const [i, leg] of route.legs.entries()) {
+    if (leg.length > 0 && !arrived && distance >= leg.start - boundaryTolerance && distance < leg.start + leg.length - boundaryTolerance) {
+      active = leg; activeIndex = i; break;
+    }
+    if (distance >= leg.start + leg.length - boundaryTolerance) {
+      completed.push(leg.leg.id);
+      if (leg.length > 0) previousLeg = leg;
+    }
+  }
+  const next = route.legs.slice(activeIndex + 1 || completed.length).find((leg) => leg !== active && leg.length > 0);
+  const segments = positiveSegments(route);
+  // Segments are ordered by cumulative distance: binary search for the last one starting before, and the first ending after.
+  let low = 0, high = segments.length;
+  while (low < high) { const mid = (low + high) >> 1; if (segments[mid].at < distance - boundaryTolerance) low = mid + 1; else high = mid; }
+  const incoming = low > 0 ? segments[low - 1] : undefined;
+  low = 0; high = segments.length;
+  while (low < high) { const mid = (low + high) >> 1; if (segments[mid].at + segments[mid].distance > distance + boundaryTolerance) high = mid; else low = mid + 1; }
+  const outgoing = arrived ? undefined : segments[low];
+  const point = pointAt(order, distance) ?? order.origin.coordinates;
+  const boundary = !!previousLeg && Math.abs(previousLeg.start + previousLeg.length - distance) <= boundaryTolerance;
+  return {
+    distance, total: route.metres, remaining: Math.max(0, route.metres - distance), arrived,
+    completedLegIds: completed, activeLeg: active?.leg, activeLegIndex: active ? activeIndex : undefined,
+    nextLeg: active ? next?.leg : (arrived ? undefined : next?.leg),
+    point,
+    arrivalBearing: incoming ? arrivalBearing(incoming.from, incoming.at + incoming.distance > distance + boundaryTolerance ? point : incoming.end) : undefined,
+    departureBearing: outgoing ? departureBearing(distance > outgoing.at ? point : outgoing.from, outgoing.end) : undefined,
+    atLegBoundary: boundary,
+    transition: boundary && active && previousLeg && previousLeg.leg.mode !== active.leg.mode
+      ? { fromLegId: previousLeg.leg.id, toLegId: active.leg.id, fromMode: previousLeg.leg.mode, toMode: active.leg.mode } : undefined,
+  };
+}
+
+/** Compatibility view of {@link routeProgress}: the active leg at a boundary is the following leg; at arrival, the final leg. */
+export function atDistance(order: MovementOrder, metres: number) {
+  const route = routeMetrics(order);
+  if (!route.legs.some((leg) => leg.length > 0)) return;
+  const progress = routeProgress(order, metres);
+  const leg = progress.activeLeg ?? [...route.legs].reverse().find((part) => part.length > 0)!.leg;
+  return { point: progress.point, bearing: progress.departureBearing ?? progress.arrivalBearing ?? 0, leg, remaining: progress.remaining,
+    progress };
 }
 
 export function portableLine(points: Location[]) {

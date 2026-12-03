@@ -32,6 +32,13 @@ export const legSchema = z.object({
   trace: z.object({ start: referenceSchema, end: referenceSchema }).optional(),
   instructions: z.string().optional(), profile: z.string().optional(),
 });
+/** A condition-specific acknowledgement. It authorizes only the diagnostic whose code, target and fingerprint match. */
+export const acknowledgementSchema = z.object({
+  id, code: id,
+  target: z.object({ legId: id.optional(), waypointId: id.optional(), entityId: id.optional(), featureId: id.optional() }).default({}),
+  fingerprint: z.string().min(1), actor: z.string().min(1), reason: z.string().trim().min(1), at: timestamp,
+});
+export type Acknowledgement = z.infer<typeof acknowledgementSchema>;
 export const orderSchema = z.object({
   id, scenarioId: id, subjectId: id, name: id, status: z.enum(['Draft', 'Ready', 'Cancelled']),
   origin: z.object({ type: z.enum(['Current position', 'Planned departure']), coordinates }),
@@ -39,7 +46,10 @@ export const orderSchema = z.object({
   waypoints: z.array(waypointSchema), legs: z.array(legSchema),
   snapshot: z.object({ signature: z.string(), participantIds: z.array(id), modes: z.string() }).optional(),
   requestedDeparture: timestamp.optional(), alternative: z.string().optional(),
-  notes: z.string().optional(), acknowledgement: z.string().trim().optional(),
+  notes: z.string().optional(),
+  /** Legacy (schema v4) generic note. Retained for review; it never authorizes a warning. */
+  acknowledgement: z.string().trim().optional(),
+  acknowledgements: z.array(acknowledgementSchema).default([]),
   createdAt: timestamp, updatedAt: timestamp, revision: id,
 }).superRefine((order, ctx) => {
   for (const records of [order.waypoints, order.legs]) {

@@ -100,7 +100,7 @@ test('Migrates old geography and creates records through forms and a CSV preview
   await dialog.getByRole('button', { name: 'Close military workspace', exact: true }).click();
   await expect(page.getByText('Saved locally', { exact: true })).toBeVisible();
   const output = await exportScenario(page);
-  expect(output.schemaVersion).toBe(4);
+  expect(output.schemaVersion).toBe(5);
   expect(output.features).toEqual(current.features);
   const faction = output.military.records.find((record: {kind: string}) => record.kind === 'faction');
   const command = output.military.records.find((record: {kind: string}) => record.kind === 'command');

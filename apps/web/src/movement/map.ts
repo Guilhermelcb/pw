@@ -1,6 +1,6 @@
 import type { ExpressionSpecification, FilterSpecification, GeoJSONSource, Map as GLMap } from 'maplibre-gl';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
-import { atDistance, continuousLine, routeMetrics } from '../../../../packages/domain/movement/geometry.js';
+import { atDistance, continuousLine, routeMetrics, sliceRoute } from '../../../../packages/domain/movement/geometry.js';
 import type { Location } from '../../../../packages/domain/military/positions.js';
 import type { MovementOrder } from '../../../../packages/domain/movement/schema.js';
 import type { SnapCandidate } from '../../../../packages/domain/movement/infrastructure.js';
@@ -83,4 +83,31 @@ export function drawSnap(map: GLMap, snap?: SnapCandidate, from?: Location) {
     map.addLayer({ id: 'route:cursor', type: 'circle', source: id, filter: ['==', ['geometry-type'], 'Point'],
       paint: { 'circle-radius': 9, 'circle-opacity': 0, 'circle-stroke-color': color.preview, 'circle-stroke-width': 2 } });
   }
+}
+
+export type ProgressDisplay = { order: MovementOrder; distance: number; status: string };
+export type PreviewDisplay = { order: MovementOrder; from: number; to: number; position: Location; blocked?: boolean };
+/** Traversed portions of executed routes, plus an uncommitted preview segment and its end position. */
+export function drawProgress(map: GLMap, items: ProgressDisplay[], preview?: PreviewDisplay) {
+  const id = 'movement-progress';
+  if (!map.getSource(id) && !items.length && !preview) return;
+  const features: Feature[] = [];
+  for (const { order, distance, status } of items) {
+    const line = sliceRoute(order, 0, distance);
+    if (line.length >= 2) features.push(feature(order.id + ':done', { type: 'LineString', coordinates: continuousLine(line) }, { kind: 'traversed', status }));
+  }
+  if (preview) {
+    const line = sliceRoute(preview.order, preview.from, preview.to);
+    if (line.length >= 2) features.push(feature('preview-line', { type: 'LineString', coordinates: continuousLine(line) }, { kind: 'preview', status: 'Preview' }));
+    features.push(feature('preview-point', { type: 'Point', coordinates: preview.position }, { kind: 'preview-point', blocked: !!preview.blocked }));
+  }
+  put(map, id, features);
+  if (map.getLayer('route:traversed')) return;
+  map.addLayer({ id: 'route:traversed', type: 'line', source: id, filter: ['==', ['get', 'kind'], 'traversed'],
+    layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: { 'line-color': ['match', ['get', 'status'], 'Cancelled', '#9198a4', '#ffffff'], 'line-width': 5, 'line-opacity': 0.75 } });
+  map.addLayer({ id: 'route:preview', type: 'line', source: id, filter: ['==', ['get', 'kind'], 'preview'],
+    paint: { 'line-color': color.preview, 'line-width': 5, 'line-dasharray': [1, 1] } });
+  map.addLayer({ id: 'route:preview-point', type: 'circle', source: id, filter: ['==', ['get', 'kind'], 'preview-point'],
+    paint: { 'circle-radius': 8, 'circle-color': ['case', ['get', 'blocked'], '#ff995e', color.preview], 'circle-stroke-color': '#192735', 'circle-stroke-width': 2 } });
 }
