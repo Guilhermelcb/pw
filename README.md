@@ -22,6 +22,8 @@ Open **http://127.0.0.1:4173/Pacific-Atlas.html** for the bundled standalone edi
 6. Choose **Military sandbox** in the scenario menu for a fictional order of battle, or open **Military** in any scenario to author factions, commands, units, installations and templates. Search for a record and use **Locate** to inspect its position on the map.
 7. Choose **Formation sandbox** to explore deep hierarchies and nested physical positions. In **Military**, change the hierarchy perspective, select **Seaward Group**, and open **Physical formation** to inspect its ships, change the heading, or preview a layout. Use **Event journal** to review the resulting administrative actions.
 
+8. Choose **Movement sandbox** to plot or reopen a fictional route. Select **Movement orders** to compare drafts and review the seeded road, railway and Date Line routes. [Movement order guide](docs/MOVEMENT_ORDERS.md)
+
 ## Develop
 
 Use Node.js 24 and pnpm 11.25.0. Local validation used Node 24.22.3. Run these commands in the project root:
@@ -48,4 +50,4 @@ The offline builder can also use an installed TypeScript compiler via the `TYPES
 
 ## Project guide
 
-See the [military editor guide](docs/MILITARY_DOMAIN.md), [map workflow](docs/MAP_SYSTEM.md), [architecture](docs/ARCHITECTURE.md), [data format](docs/DATA_MODEL.md), and [v0.3.0 report](docs/V0_3_0_REPORT.md). Third-party notices are in `licenses/`.
+See the [military editor guide](docs/MILITARY_DOMAIN.md), [map workflow](docs/MAP_SYSTEM.md), [architecture](docs/ARCHITECTURE.md), [data format](docs/DATA_MODEL.md), and [v0.4.0 report](docs/V0_4_0_REPORT.md). Third-party notices are in `licenses/`.
