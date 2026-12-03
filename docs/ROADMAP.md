@@ -1,5 +1,5 @@
 # Roadmap
 
-1. Playtest this local editor with one real QGIS layer and one rectified historical raster. Verify editing, import warnings, persistence across browser restarts and a scenario JSON round trip. Measure performance on the team's typical files.
-2. Agree on category-specific fields, source provenance and terrain data resolution. Add field editors and targeted spatial validation using those datasets.
-3. Add shared scenario storage and authorized read models before introducing player-facing campaign information. Later milestones can add manual orders, approval, regional clocks and formation management.
+1. Finish acceptance against the team's GIS exports, a rectified historical map and representative source datasets. The [v0.1.1 report](V0_1_1_REPORT.md) records the modern reference and synthetic tests already completed.
+2. Define dedicated faction, command, military installation and formation records. Keep organization, operational attachment, location and command authority separate. Derive their map representations from the authoritative records.
+3. Add shared scenario storage and authorized read models before introducing player-facing campaign information. Later milestones can add manual orders, approval and regional clocks.

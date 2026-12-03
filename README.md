@@ -1,6 +1,6 @@
 # Pacific Atlas · pw4
 
-A local geographical scenario editor for the Pacific War campaign. The first visit opens a fictional Western Pacific sandbox centered at 130° E, 17° N. The date is December 8, 1941. Coastlines and lakes come from Natural Earth. The editable scenario features are fictional.
+A local geographical scenario editor for the Pacific War campaign. The first visit opens a fictional Western Pacific sandbox centered at 130° E, 17° N on December 8, 1941. The web editor offers historical campaign and modern reference styles from OpenFreeMap, with bundled Natural Earth geography as a fallback. Hillshade is optional and uses Mapterhorn elevation tiles.
 
 ## Open the local build
 
@@ -10,32 +10,32 @@ Open `dist/Pacific-Atlas.html` in a desktop browser with WebGL 2 and IndexedDB. 
 python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 ```
 
-Open **http://127.0.0.1:4173**. Use the same browser profile and origin to reopen local scenarios. Use **Export → Complete scenario** to move them between browsers or computers. External historical tile layers need access to the registered tile service.
+Open **http://127.0.0.1:4173/Pacific-Atlas.html** for the bundled standalone editor. Use the same browser profile and origin to reopen local scenarios. Use **Export → Complete scenario** to move them between browsers or computers. External historical tile layers need access to the registered tile service.
 
 ## Try the editor
 
 1. Select **Survey stations**, then the **Point** tool and click on the map. The inspector opens for the new point. Use **Edit details** to give it a name.
 2. Choose **Sea lanes** and use **Line**. Click two or more vertices, then choose **Finish** or press Enter. Esc cancels the sketch. Polygon drawing needs three distinct vertices.
 3. Choose **Edit vertices** in the inspector. Drag a handle to move it, click a midpoint to insert a vertex, or right-click a handle to remove it. Undo and redo apply to completed edits.
-4. Use **Import** to preview a QGIS GeoJSON file. Choose a destination layer, inspect any rejected records, then import. Use **Export** for a single feature, a layer, all editable features, or a whole scenario.
+4. Use **Import** to preview a WGS 84 GeoJSON file. Choose a destination layer or create one with a category, inspect the preview, then import. Choose **Pacific Atlas GeoJSON** when exchanging several layers and their categories.
 5. The scenario name in the header opens local files. Create, duplicate, rename, delete, or start a fresh sandbox there. Use **Use current map view on reopen** to save a preferred opening camera.
 
 ## Develop
 
-Install Node.js 22 and pnpm 10.12.1. Run these commands in the project root:
+Use Node.js 24 and pnpm 11.25.0. Local validation used Node 24.22.3. Run these commands in the project root:
 
 ```sh
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 pnpm typecheck
 pnpm lint
 pnpm test
 pnpm exec playwright install chromium
-pnpm test:e2e
+PW_DISABLE_TS_ESM=1 pnpm test:e2e
 pnpm build
 ```
 
-Vite prints the local development URL. The build writes static files to `dist/`. To regenerate the network-independent preview and run domain checks against its embedded code, run:
+Vite prints the local development URL. The build writes static files to `dist/`. Run the standalone build after the production build to keep both outputs. Set `PW_DISABLE_TS_ESM=1` for the pinned Playwright version on Node 24 so Node can load the TypeScript tests directly.
 
 ```sh
 pnpm build:offline
@@ -46,4 +46,4 @@ The offline builder can also use an installed TypeScript compiler via the `TYPES
 
 ## Project guide
 
-Read [the map workflow](docs/MAP_SYSTEM.md) for QGIS imports and historical overlays. [Architecture](docs/ARCHITECTURE.md), [data format](docs/DATA_MODEL.md), [requirements](docs/REQUIREMENTS.md), [decisions](docs/DECISIONS.md), [campaign rules](docs/GAME_RULES.md), [permissions](docs/PERMISSIONS.md) and [roadmap](docs/ROADMAP.md) describe the implementation and later work. Third-party notices are in `licenses/`.
+See the [map workflow](docs/MAP_SYSTEM.md), [architecture](docs/ARCHITECTURE.md), [data format](docs/DATA_MODEL.md), and [v0.1.1 report](docs/V0_1_1_REPORT.md). Third-party notices are in `licenses/`.
