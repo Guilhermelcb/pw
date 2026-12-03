@@ -23,6 +23,8 @@ Open **http://127.0.0.1:4173/Pacific-Atlas.html** for the bundled standalone edi
 7. Choose **Formation sandbox** to explore deep hierarchies and nested physical positions. In **Military**, change the hierarchy perspective, select **Seaward Group**, and open **Physical formation** to inspect its ships, change the heading, or preview a layout. Use **Event journal** to review the resulting administrative actions.
 
 8. Choose **Movement sandbox** to plot or reopen a fictional route. Select **Movement orders** to compare drafts and review the seeded road, railway and Date Line routes. [Movement order guide](docs/MOVEMENT_ORDERS.md)
+9. Choose **Terrain & Movement sandbox** for fictional analytical terrain, historical corrections and demonstration mobility profiles. Open **Analytical terrain** in the sidebar to choose an analytical layer or **Inspect terrain at a map point**. Then open the **Kestrel road march** order, choose **Assess route**, **Start execution**, **Preview advance** and **Confirm advance** to move the division. [Movement execution](docs/MOVEMENT_EXECUTION.md)
+10. On the development server or an HTTP-served build, **Analytical terrain → Register Singapore and Johor pilot dataset** adds real modern land cover and elevation for that region. [Terrain datasets](docs/TERRAIN_DATASETS.md)
 
 ## Develop
 
@@ -50,4 +52,4 @@ The offline builder can also use an installed TypeScript compiler via the `TYPES
 
 ## Project guide
 
-See the [military editor guide](docs/MILITARY_DOMAIN.md), [map workflow](docs/MAP_SYSTEM.md), [architecture](docs/ARCHITECTURE.md), [data format](docs/DATA_MODEL.md), and [v0.4.0 report](docs/V0_4_0_REPORT.md). Third-party notices are in `licenses/`.
+See the [military editor guide](docs/MILITARY_DOMAIN.md), [map workflow](docs/MAP_SYSTEM.md), [architecture](docs/ARCHITECTURE.md), [data format](docs/DATA_MODEL.md), [terrain datasets](docs/TERRAIN_DATASETS.md), [terrain analytics](docs/TERRAIN_ANALYTICS.md), [historical corrections](docs/HISTORICAL_TERRAIN_CORRECTIONS.md), [ground mobility](docs/GROUND_MOBILITY.md), [movement execution](docs/MOVEMENT_EXECUTION.md) and the [v0.5.0 report](docs/V0_5_0_REPORT.md). Third-party notices are in `licenses/`.

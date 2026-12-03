@@ -1,0 +1,15 @@
+Analytical terrain pilot: apps/web/public/terrain/singapore-johor-pilot/ (derived data, resampled to 0.002 degrees).
+
+ESA WorldCover 10 m 2021 v200, tile ESA_WorldCover_10m_2021_v200_N00E102_Map.tif
+License: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+Attribution: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium
+Source: https://esa-worldcover.org/
+Modification: land-cover classes aggregated into per-cell fractions and translated to the Pacific Atlas taxonomy.
+
+Copernicus DEM GLO-90 (2021_1), tile Copernicus_DSM_COG_30_N01_00_E103_00_DEM.tif
+License: Copernicus DEM licence, free use with attribution.
+https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM
+Attribution: Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved
+Modification: elevation resampled to per-cell mean, minimum, maximum, slope and ruggedness.
+
+Review these attribution statements against the current licence texts before any public release.

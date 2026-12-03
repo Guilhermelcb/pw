@@ -1,6 +1,6 @@
-# Version 4 scenario JSON
+# Version 5 scenario JSON
 
-A complete export carries `schemaVersion: 4`, geography, camera and campaign date, military records and settings, and the administrative `journal`. The military collection includes templates and references by stable ID. **Include administrative journal** is enabled by default and can be cleared before export. Import creates a separate local scenario and assigns its journal entries to that scenario. A new branch event identifies the source revision. Inherited entries retain their original scenario IDs. Imports open their own history.
+A complete export carries `schemaVersion: 5`, geography, camera and campaign date, military records and settings, and the administrative `journal`. The military collection includes templates and references by stable ID. **Include administrative journal** is enabled by default and can be cleared before export. Import creates a separate local scenario and assigns its journal entries to that scenario. A new branch event identifies the source revision. Inherited entries retain their original scenario IDs. Imports open their own history.
 
 Version 1 documents are upgraded on read. The migration preserves identifiers, layer order, geography, arbitrary properties, external raster references, camera and campaign date, and initializes an empty military collection. Version 2 upgrades preserve military IDs, links, templates, sources, inventory, and legacy east/north positions in the `geographic` frame. Existing aircraft rows and reported totals retain their original values. Former ship fuel is migrated as described in the [military editor guide](MILITARY_DOMAIN.md). Earlier documents start with an empty journal. Version 3 upgrades retain the journal and settings. Earlier formats initialize the movement collection as empty. Complete file import validates military integrity and checks geometry topology before writing. Missing or changed route dependencies are shown as review diagnostics so a planned geometry can be recovered.
 
@@ -17,3 +17,21 @@ Coordinates use longitude followed by latitude in decimal degrees. The editor va
 Historical raster records support `endDate`, `region`, `scale`, `collection`, `sourceMinZoom` and `sourceMaxZoom`. Earlier records use layer display limits for omitted native tile limits. West greater than east represents a Date Line crossing. XYZ URLs refer to externally served tiles and are not embedded.
 
 See the [movement order guide](MOVEMENT_ORDERS.md) for route origins, trace references and order lifecycle.
+
+## Version 5 additions and migration
+
+Version 5 adds five collections. Each defaults to empty, so older documents need no manual changes.
+
+| Collection | Contents |
+| --- | --- |
+| `terrain.datasets` | [Analytical dataset manifests](TERRAIN_DATASETS.md) the scenario depends on, in precedence order. Raster tiles stay external. A manifest whose tiles are unreachable is kept and reported as unavailable. |
+| `infrastructureConditions` | [Campaign infrastructure conditions](HISTORICAL_TERRAIN_CORRECTIONS.md#campaign-infrastructure-conditions) that supplement source features without rewriting them. |
+| `mobility` | [Mobility profiles and movement rules](GROUND_MOBILITY.md). |
+| `assessments` | Stored route assessments with their dependency fingerprints. They are derived data and are recomputed when stale. |
+| `executions` | [Execution records](MOVEMENT_EXECUTION.md). Each references an order of the same scenario; at most one open execution per order. |
+
+Two layer kinds are added: **Terrain corrections** and **Campaign terrain**. Correction fields are stored in the feature property `terrainCorrection`, so other user properties are kept. Ground units and templates gain `mobilityProfileId`, and ground units gain `movementRole`. Ships gain `speedRestriction`, and naval formations gain `aggregateMaximumKnots` and `aggregateCruisingKnots`. Movement orders gain condition-specific `acknowledgements` (code, target, condition fingerprint, actor, reason, time).
+
+**Migration.** Versions 1–4 are read and upgraded on import and on database open. Version 4 documents gain empty v5 collections and default rules (Warning policy, 500 m sampling). A legacy free-text order `acknowledgement` is retained and displayed, but it never authorizes a warning. Warnings must be acknowledged again against their current condition. Version 6 or later is rejected. IndexedDB version 5 adds `executions`, `assessments` and `conditions` tables keyed by scenario and record id, and stores mobility rules and dataset manifests with the scenario revision. A movement commit writes the moved military row, the execution row and the journal event in one revision-checked transaction.
+
+Branching a scenario (duplicate or import) assigns its executions to the new scenario id. Previous event identities are kept.

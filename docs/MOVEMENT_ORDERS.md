@@ -28,13 +28,15 @@ The index uses fixed geographic cells and includes separate entries for long seg
 
 **Draft** can contain structural errors. **Ready** is a local validated plan. Overlapping Ready plans for the same physical participants require cancellation or revision of one plan before preparing the other. Draft alternatives can coexist. **Cancelled** plans are retained for review and hidden by default on the map.
 
-A stored Ready order is displayed as **Requires review** while its dependencies or apply-time validation are out of date. The captured coordinates remain available. Use the inspector to review changed subjects and sources or to retrace. Validation distinguishes blocking data issues, date and closure warnings, and unavailable terrain evidence. An explicit acknowledgement is required for a planned departure or known source availability warning. A note cannot bypass integrity errors. Requested departure is recorded in UTC and used for source availability review where dates exist.
+A stored Ready order is displayed as **Requires review** while its dependencies or apply-time validation are out of date. The captured coordinates remain available. Use the inspector to review changed subjects and sources or to retrace. Validation distinguishes blocking data issues, date and closure warnings, and unavailable terrain evidence. An acknowledgement is required for a planned departure or source availability warning. It is condition-specific: it records the diagnostic code, its target, a fingerprint of the condition, the reason, the actor and the time. When the condition changes, the acknowledgement is shown as stale and no longer authorizes. Free-text notes from v0.4 are kept but never authorize. Integrity errors cannot be acknowledged. Requested departure is recorded in UTC and used for source availability review where dates exist.
 
 The order domain supports geodesic length, distance by mode, direct displacement, interpolation, bearing, active leg and remaining distance. Local authoring leaves military positions, inventories, campaign time and heading unchanged.
 
 ## Storage and exchange
 
-Scenario version 4 embeds orders, mode definitions and branch provenance in complete exports. IndexedDB writes a changed order record and its journal event in the same checked transaction. The editor keeps temporary route edits in memory. Existing versions 1, 2 and 3 open with an empty order collection.
+Scenario version 5 embeds orders, mode definitions and branch provenance in complete exports. IndexedDB writes a changed order record and its journal event in the same checked transaction. The editor keeps temporary route edits in memory. Existing versions 1, 2 and 3 open with an empty order collection.
+
+Terrain assessment and execution of Ready orders are described in [terrain analytics](TERRAIN_ANALYTICS.md) and [movement execution](MOVEMENT_EXECUTION.md). Route boundaries are exact: at a boundary the preceding leg is complete and the following leg is active. Zero-length legs are never active. Participant conflicts compare the physical group recomputed from current records with the stored snapshot, so a later reorganization cannot hide an overlap.
 
 A duplicate or import creates a new local scenario and records the parent ID, source revision and a branch event. Inherited events retain their original identity and scenario ID. Branches store their own current order records. Older histories without branch metadata remain readable.
 
