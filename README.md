@@ -20,6 +20,7 @@ Open **http://127.0.0.1:4173/Pacific-Atlas.html** for the bundled standalone edi
 4. Use **Import** to preview a WGS 84 GeoJSON file. Choose a destination layer or create one with a category, inspect the preview, then import. Choose **Pacific Atlas GeoJSON** when exchanging several layers and their categories.
 5. The scenario name in the header opens local files. Create, duplicate, rename, delete, or start a fresh sandbox there. Use **Use current map view on reopen** to save a preferred opening camera.
 6. Choose **Military sandbox** in the scenario menu for a fictional order of battle, or open **Military** in any scenario to author factions, commands, units, installations and templates. Search for a record and use **Locate** to inspect its position on the map.
+7. Choose **Formation sandbox** to explore deep hierarchies and nested physical positions. In **Military**, change the hierarchy perspective, select **Seaward Group**, and open **Physical formation** to inspect its ships, change the heading, or preview a layout. Use **Event journal** to review the resulting administrative actions.
 
 ## Develop
 
@@ -47,4 +48,4 @@ The offline builder can also use an installed TypeScript compiler via the `TYPES
 
 ## Project guide
 
-See the [military editor guide](docs/MILITARY_DOMAIN.md), [map workflow](docs/MAP_SYSTEM.md), [architecture](docs/ARCHITECTURE.md), [data format](docs/DATA_MODEL.md), and [v0.2.0 report](docs/V0_2_0_REPORT.md). Third-party notices are in `licenses/`.
+See the [military editor guide](docs/MILITARY_DOMAIN.md), [map workflow](docs/MAP_SYSTEM.md), [architecture](docs/ARCHITECTURE.md), [data format](docs/DATA_MODEL.md), and [v0.3.0 report](docs/V0_3_0_REPORT.md). Third-party notices are in `licenses/`.

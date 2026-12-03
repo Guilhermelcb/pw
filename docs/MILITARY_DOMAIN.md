@@ -1,31 +1,58 @@
 # Military editor
 
-Open **Military** to manage the order of battle, installations, templates, factions and commands. **Military sandbox** in Scenario files creates a separate fictional scenario with a carrier, an airfield, a naval base, a ground hierarchy and mixed physical positions.
+Open **Military** to manage orders of battle, installations, templates, factions and commands. **Formation sandbox** creates a separate fictional scenario with a deep ground hierarchy, nested physical naval groups, carrier and airfield hosts, and temporary attachments. **Military sandbox** remains available.
 
-## Relationships and map positions
+## Organization
 
-Use **Organizational parent** for the administrative hierarchy, **Operational attachment** for a temporary assignment and **Command assignment** for the responsible command. These links are independent of physical position. Factions and alliances are configurable, and diplomatic relationships are entered manually. Installation controller is separate from faction ownership.
+| Perspective | Relationship | Use |
+| --- | --- | --- |
+| Administrative | Organizational parent | Permanent order of battle |
+| Operational | Operational attachment | Temporary assignment for operations |
+| Command | Responsible command | Command responsibility |
+| Physical | Position relative to a formation | Groups sharing a physical center |
+| Hosted | Position inherited from a ship or installation | Embarked or based aircraft |
 
-An independent entity has WGS 84 coordinates. A ship or naval formation can take its location from a naval formation. A ground formation can take its location from another ground formation. Both allow east and north offsets in metres. Air squadrons can use installations with aviation capability or carrier-capable ships. A host may have its own resolved position through another formation. The application checks missing references and cycles, and can warn or reject when assigned aircraft exceed declared capacity.
+Branches and breadcrumbs follow the selected perspective. Open **Military** with a map record selected to reveal its branch, or use **Locate** to center on a selected record. Search, domain and assignment filters expose detached and unassigned entities. Branches, large result lists, and member lists show a bounded set of records at once. Large reference pickers show faction, designation, type, ancestry and source ID when available.
 
-Use **Locate** to find a military record on the map. Use **Reposition on map** on an independent entity to correct coordinates. Change Position mode to **Independent** to detach at the last resolved coordinates. The editor uses static administrative positions and preserves inventories and campaign time during these edits. Military installations, formations and individual units have separate map controls. Hosted and relative units start hidden to reduce overlap and can be shown or selected through the order of battle.
+Set relationships in the record editor, or select several records and use **Preview batch**. Confirming applies the whole change together. Creating a formation from the selection changes the administrative parent and leaves the members at their existing positions. Deleting or dissolving a record previews how dependents will be detached or reassigned. Duplication offers a record-only copy, a structural copy, or a complete copy with subordinate records. Structural copies omit individual ships and squadrons.
 
-Orders of battle use expandable branches and paginated lists. Search looks at names, short names, designations and record type. A ground record's strength basis records whether its figures are direct or aggregate. An aggregate entry remains a separately reported figure when subordinate records are added.
+Compatibility profiles in **Organization settings** use keys such as `Administrative:naval` and `Operational:ground` with arrays of child record kinds. **Warn** permits reviewable exceptions, **Enforce** rejects policy violations, and **Allow** permits unusual combinations. Missing references, wrong reference types, self-links and cycles remain integrity errors. Commands can use custom aviation or mixed-domain organization levels without a position. Authority and access remain application concerns for a later release.
 
-## Templates, capabilities and inventory
+## Physical positions and headings
 
-Ship class, aircraft, ground equipment, ground composition and installation capability templates use stable IDs. Class edits update characteristics read through the template and explicit ship overrides. Current fuel, crew, condition and inventories belong to the ship. Ground and capability templates remain reusable reference definitions. Select **Export template package** to move the library between scenarios. The package includes faction dependencies referenced by templates. Replace references before deleting a template in use.
+WGS 84 coordinates are longitude and latitude in degrees. Independent records store their own coordinates. Relative records resolve against a parent formation using metres. A hosted squadron resolves to its carrier or aviation installation. Moving an independent formation changes its stored center. Attached descendants and hosted squadrons follow through pose resolution. Administrative links remain independent of this operation.
 
-Ship class measurements use tonnes and knots. Aircraft range and radius use kilometres, endurance uses hours, and payload uses kilograms. Explicit mission profiles carry separate values. Custom fields can declare type, unit, bounds and a default. Extra source data goes in Additional fields.
+| Frame | Positive first axis | Positive second axis |
+| --- | --- | --- |
+| Geographic | East | North |
+| Formation local | Forward of the center | Starboard of the center |
 
-Inventories define a resource, quantity, unit, optional capacity and source. The same resource can use distinct units when needed. Capacity bounds and duplicate resource/unit pairs are checked. The latest quantity adjustment is retained with the owning record. Installation capabilities have their own configurable capacities, lengths, berths and status.
+Headings use degrees clockwise from true north, normalized to the interval from 0° inclusive to 360° exclusive. A relative heading adds to the resolved heading of the parent. An absolute heading stays fixed. A relative naval record without an explicit heading inherits its parent's orientation. Formation-local offsets rotate with that orientation. Geographic offsets remain aligned with east and north. Resolution uses geodesic offsets and wraps longitude at the Date Line.
 
-For a point in a geographic Installation layer, choose **Create military installation** from its geographic inspector. The new record keeps coordinates, source properties and a reference to the original feature. The map hides the duplicate GIS marker until **Show original GIS marker** is enabled on the military record.
+Select a naval group and open **Physical formation**. Fit the viewport to the member positions, move the independent center on the main map, or enter a heading. Use the member buttons to inspect or edit offsets. Physical attachment and transfer default to preserving the resolved position and heading. Explicit offset placement moves the member to the entered position. Detach retains the resolved position and heading. Recenter changes the center and recalculates direct offsets to preserve member positions. Layout presets are named sets of labeled local positions defined in **Organization settings**. Preview shows the member assignments before one undoable application.
 
-## Import and recovery
+## Semantic zoom
 
-In **Import military data**, upload a CSV, a JSON record array or a version 1 template package. CSV selects one record type per batch. Map columns to the displayed fields and supply longitude and latitude for positioned entities. Numeric multipliers convert source units to the field's documented units. JSON supports mixed categories, composition rows, inventories and linked positions. References can use stable IDs or unique names, designations and source identifiers.
+The default map perspective uses physical formations. The map can also follow Administrative, Operational, or Command links or show Individual records. Scenario settings can override minimum display zoom by domain, kind or normalized organizational level. A record can override its own threshold. Organizational depth alone has no effect on thresholds.
 
-Review the dry-run count, warnings and errors before confirming. The import is one undoable change. Duplicate IDs within an upload are errors, and an ID or typed source identifier already present can be explicitly skipped. Use a stable ID when names are ambiguous. Updating existing records is available through the editor.
+A positioned unit can be represented by a nearby ancestor below its own threshold. The maximum separation is configurable. Dispersed units retain their own symbols, with a dispersion indicator on the ancestor. Naval units in separate physical groups retain separate symbols in organizational perspectives. A command without a position can use a display anchor derived from the spherical mean of positioned descendants. The anchor is a map value and is never written to the record. Selected units have a separate visual overlay and remain inspectable when aggregated.
 
-Deletion previews detachment and replacement choices. Physical dependents retain their resolved coordinates. Administrative relationships may be detached or reassigned to compatible records. For a storage conflict, export the working scenario or reopen the newer local version.
+Map controls expand one level, show all descendants, collapse within dispersion limits, or isolate a formation. Reset restores automatic behavior. Military display preferences control labels and indicators. Symbol features have stable IDs and carry faction, status and class details. Display changes leave the organization and positions intact.
+
+## Statistics, templates and inventory
+
+Ground strength uses a `Direct` or `Aggregate` basis. Only direct records contribute to the derived personnel and equipment sums. The inspector reports descendant coverage and counts separately reported aggregates. A blank quantity is unknown. Descendant totals are scoped to the active perspective. Air composition supports authorized, present, operational and damaged counts by template. Operational and damaged counts describe distinct subsets of present aircraft. Legacy row quantity retains its meaning as present. Each fully specified field in a complete squadron composition is authoritative. Otherwise the reported field supplies the total where available. Conflicts are flagged with both source values retained. Host capacity uses the authoritative present quantity and warns when coverage is incomplete.
+
+Templates use stable IDs. Explicit ship characteristics override class characteristics. Custom fields resolve from template defaults, then template values, then entity overrides. Mutable crew, damage, condition and inventories remain on the entity. Ship class measurements use tonnes and knots. Aircraft range and radius use kilometres, endurance uses hours, and payload uses kilograms. Mission profiles carry separate values. Template packages include referenced faction dependencies.
+
+Inventory rows have a resource, unit, quantity and optional capacity or exception. Resource definitions supply stable IDs, a canonical unit and a map of unit conversion factors. Aggregates combine compatible quantities using those rules. The reserved `ship-fuel` resource uses tonnes or kilograms and is the current-fuel authority. For earlier records, a compatible, unambiguous inventory row takes precedence over `fuelTonnes`. If there is no fuel inventory, migration creates one from `fuelTonnes`. Multiple or conflicting candidates remain visible for review and retain their source values. Only a designated compatible row represents current fuel.
+
+For a point in a geographical Installation layer, choose **Create military installation**. The record retains coordinates, source properties and a reference to the original point. **Show original GIS marker** restores the overlapping geographical symbol if desired.
+
+## Import and administrative journal
+
+Military imports accept mapped CSV, mixed JSON arrays and version 1 template packages. References resolve by expected type, using stable IDs, names, designations, and source IDs. Contextual JSON references can disambiguate by source namespace, faction or parent. Ambiguities require a more specific reference. Duplicate strategies are explicit. You can reject matches, skip matches and remap the incoming IDs, or update matched templates or matched entities. Updates preserve fields omitted from the input. Review create, update, skip, remap, warning and error counts before confirming the atomic import.
+
+**Event journal** shows scenario-local actions, newest first. Filter by event type, entity ID or transaction and search names, summaries or reasons. Record details show relevant before and after fields. Recorded time identifies when the administrator acted and campaign time identifies the scenario date. Deleting a record preserves its events. Undo and redo append compensating entries. For a storage conflict, export the working scenario or reopen the newer local version.
+
+The domain exposes a movement-readiness query for a future manually plotted route editor. It identifies independent position, required detachment, resolved characteristics, physical followers and hosted followers. Existing position tools are administrative authoring actions. They leave campaign time and resource quantities intact.

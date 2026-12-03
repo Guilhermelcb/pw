@@ -12,28 +12,46 @@ const vm = createContext({ crypto: globalThis.crypto, structuredClone, Dexie });
 vm.window = vm;
 new Script(scripts[4]).runInContext(vm);
 new Script(scripts.at(-1).replace("load('apps/web/src/main');", 'globalThis.loadModule=load;')).runInContext(vm);
-const { militarySandbox } = vm.loadModule('packages/domain/military/sandbox');
+const { militarySandbox, formationSandbox } = vm.loadModule('packages/domain/military/sandbox');
 const { parseScenario, newFeature } = vm.loadModule('packages/domain/model');
 const { resolvePositions, reposition, effectiveShip } = vm.loadModule('packages/domain/military/operations');
 const { prepareMilitaryImport } = vm.loadModule('packages/domain/military/interchange');
 const { LocalRepository } = vm.loadModule('packages/persistence/repository');
+const { organizationIndex, descendants, assignMany } = vm.loadModule('packages/domain/military/organization');
+const { representation } = vm.loadModule('packages/domain/military/representation');
+const { rotateFormation } = vm.loadModule('packages/domain/military/arrangements');
+const { aggregateFormation } = vm.loadModule('packages/domain/military/statistics');
+const { describeTransaction } = vm.loadModule('packages/domain/military/journal');
+const formations = process.argv.includes('--formations');
 const time = (start) => Math.round((performance.now() - start) * 10) / 10;
 
 function fixture(count, geographicPoints = 0) {
-  const demo = militarySandbox();
+  const demo = formations ? formationSandbox() : militarySandbox();
   const prototypes = ['morning', 'survey-group', 'kelp', 'tanager-one', 'signal-field']
     .map((id) => demo.military.records.find((record) => record.id === id));
   const samples = Array.from({ length: count }, (_, index) => {
     const item = prototypes[index % prototypes.length];
     const id = 'fixture-' + String(index).padStart(5, '0');
     const location = { mode: 'independent', coordinates: [122 + (index % 180) * 0.09, 11 + Math.floor(index / 180) * 0.24] };
-    const position = item.kind === 'ship' && index % 2 === 0
+    const priorId = (delta) => 'fixture-' + String(index - delta).padStart(5, '0');
+    const nested = formations && item.kind === 'naval' && index >= 6 && index % 50 !== 1;
+    const position = nested
+      ? { mode: 'formation-relative', frame: 'formation-local', formationId: priorId(5), offsetMeters: { forward: 300, starboard: 100 } }
+      : formations && item.kind === 'air'
+      ? { mode: 'hosted', hostId: priorId(1) }
+      : item.kind === 'ship' && index % 2 === 0
       ? { mode: 'formation-relative', formationId: 'survey-group', offsetMeters: { east: index * 5, north: 300 } }
       : location;
-    return { ...item, id, revision: id, name: 'Survey ' + id, position, parentId: item.kind === 'installation' ? undefined : 'island-command' };
+    const parentId = item.kind === 'installation' ? undefined : formations && item.kind === 'ground' && index >= 5 && index % 100 !== 0
+      ? priorId(5) : nested ? priorId(5) : 'island-command';
+    return { ...item, id, revision: id, name: 'Survey ' + id, position, parentId };
   });
-  const geo = Array.from({ length: geographicPoints }, (_, index) => newFeature(demo.layers[0].id, 'Fixture point ' + index,
-    { type: 'Point', coordinates: [120 + (index % 200) / 20, 15 + Math.floor(index / 200) / 20] }));
+  const geo = Array.from({ length: geographicPoints }, (_, index) => {
+    const x = 120 + (index % 200) / 20, y = 15 + Math.floor(index / 200) / 20;
+    return formations ? newFeature(demo.layers.find((layer) => layer.kind === 'Roads').id, 'Fixture road ' + index,
+      { type: 'LineString', coordinates: [[x, y], [x + 0.03, y + 0.02]] })
+      : newFeature(demo.layers[0].id, 'Fixture point ' + index, { type: 'Point', coordinates: [x, y] });
+  });
   return { demo: { ...demo, name: 'Fictional benchmark ' + count, features: [...demo.features, ...geo] }, samples };
 }
 
@@ -64,14 +82,26 @@ async function browserTiming(browser, data) {
     await page.getByRole('button', { name: 'Military', exact: true }).click();
     const treeStart = performance.now();
     await dialog.getByRole('button', { name: 'Expand Island Command', exact: true }).click();
-    await dialog.getByRole('button', { name: /Survey fixture-00000/ }).waitFor();
+    const row = dialog.getByRole('button', { name: /^Survey fixture-00000\b/ });
+    await row.waitFor();
     const expand = time(treeStart);
     const selectStart = performance.now();
     await dialog.getByLabel('Search records').fill('Survey fixture-00000');
-    await dialog.getByRole('button', { name: /Survey fixture-00000/ }).click();
+    await row.click();
     await dialog.getByRole('heading', { name: 'Survey fixture-00000', exact: true }).waitFor();
     const searchAndInspect = time(selectStart);
-    return { opening, preview, saveAndCanvas, reload, expand, searchAndInspect };
+    let zoomAndCanvas;
+    if (formations) {
+      await dialog.getByRole('button', { name: 'Close military workspace', exact: true }).click();
+      const previous = await page.getByText(/^Zoom \d/).textContent();
+      const zoomStart = performance.now();
+      await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
+      await page.waitForFunction((old) => [...document.querySelectorAll('.status span')].some((item) =>
+        item.textContent?.startsWith('Zoom ') && item.textContent !== old), previous);
+      await page.locator('canvas.maplibregl-canvas').screenshot({ timeout: 15000 });
+      zoomAndCanvas = time(zoomStart);
+    }
+    return { opening, preview, saveAndCanvas, reload, expand, searchAndInspect, zoomAndCanvas };
   } finally { await context.close(); }
 }
 
@@ -115,6 +145,43 @@ try {
       const profile = { fixture: capacity, military: updated.military.records.length, features: updated.features.length, bytes,
         domainMs: { importMs, load, resolve, templateLookup, repositionMs, exportMs },
         fakeIndexedDbMs: { initialSave, singleRecordSave } };
+      if (formations) {
+        const records = loaded.military.records;
+        start = performance.now();
+        const index = organizationIndex(records);
+        const tree = index.children('Administrative');
+        const indexMs = time(start);
+        start = performance.now();
+        const members = descendants('island-command', tree);
+        const descendantsMs = time(start);
+        start = performance.now();
+        aggregateFormation(members, loaded.military.settings);
+        const aggregateMs = time(start);
+        start = performance.now();
+        const strategic = representation(records, { zoom: 4 });
+        const zoomMs = time(start);
+        start = performance.now();
+        representation(records, { zoom: 4, overrides: new Map([['survey-group', 'all']]) });
+        const expand = time(start);
+        start = performance.now();
+        rotateFormation(loaded.military, 'survey-group', 90);
+        const rotation = time(start);
+        const ids = records.filter((record) => record.id.startsWith('fixture-') && record.kind !== 'installation').slice(0, 50).map((record) => record.id);
+        start = performance.now();
+        const assigned = assignMany(updated.military, ids, 'Command', 'coast-command');
+        const reassign = time(start);
+        const event = describeTransaction(updated.military, assigned, { campaignDate: updated.campaignDate, scenarioId: updated.id });
+        start = performance.now();
+        await repo.save({ ...updated, military: assigned, journal: [...updated.journal, event],
+          updatedAt: new Date(Date.parse(updated.updatedAt) + 1).toISOString() }, updated.updatedAt, updated);
+        const journalAndBulkSave = time(start);
+        start = performance.now();
+        parseScenario({ ...JSON.parse(JSON.stringify(updated)), schemaVersion: 2 });
+        const migration = time(start);
+        Object.assign(profile.domainMs, { indexMs, descendantsMs, aggregateMs, zoomMs, expand, rotation, reassign, migration });
+        Object.assign(profile.fakeIndexedDbMs, { journalAndBulkSave });
+        profile.strategicMarkers = strategic.markers.size;
+      }
       if (browser) profile.browserMs = await browserTiming(browser, updated);
       console.log(JSON.stringify(profile));
     } finally { await repo.delete(); }

@@ -1,8 +1,10 @@
-# Version 2 scenario JSON
+# Version 3 scenario JSON
 
-A complete export carries `schemaVersion: 2`, the geography and camera settings, and a `military` object containing the records and aircraft capacity policy. The military collection includes templates and references by stable ID. The same portable document can be imported into a clean browser profile.
+A complete export carries `schemaVersion: 3`, geography, camera and campaign date, military records and settings, and the administrative `journal`. The military collection includes templates and references by stable ID. **Include administrative journal** is enabled by default and can be cleared before export. Import creates a separate local scenario and assigns its journal entries to that scenario. Journals from local scenarios are never combined on import.
 
-Version 1 documents are upgraded on read. The migration preserves identifiers, layer order, geography, arbitrary properties, external raster references, camera and campaign date, and initializes an empty military collection. Version 2 import validates all military relationships. File import also checks geometry topology. Existing IndexedDB records upgrade in place without requiring users to reimport them. Separate military rows use scenario and record IDs as a compound key. The working revision is stored separately from the geography row.
+Version 1 documents are upgraded on read. The migration preserves identifiers, layer order, geography, arbitrary properties, external raster references, camera and campaign date, and initializes an empty military collection. Version 2 upgrades preserve military IDs, links, templates, sources, inventory, and legacy east/north positions in the `geographic` frame. Existing aircraft rows and reported totals retain their original values. Former ship fuel is migrated as described in the [military editor guide](MILITARY_DOMAIN.md). Earlier documents start with an empty journal. Complete file import validates military integrity and checks geometry topology before writing.
+
+IndexedDB upgrades existing databases in place. Military rows use scenario and record IDs as a compound key. Journal rows use scenario and event IDs and carry an ordinal for chronological retrieval. A revision check guards military rows, journal append, and the scenario revision within one transaction. Geography remains in its existing table.
 
 Layers record category, color, visibility, opacity, editable state, display zoom range and source. Historical rasters render behind editable geography. Category priority determines order between groups and lower array indices render above higher ones within a group.
 
