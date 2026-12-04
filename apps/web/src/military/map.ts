@@ -1,13 +1,11 @@
 import type { GeoJSONSource, Map as GLMap } from 'maplibre-gl';
-import { longitude, physicalParent, resolvePoses } from '../../../../packages/domain/military/positions.js';
+import { resolvePoses } from '../../../../packages/domain/military/positions.js';
 import { organizationIndex } from '../../../../packages/domain/military/organization.js';
 import { representation, type Marker, type RepresentationOptions } from '../../../../packages/domain/military/representation.js';
 import { isEntity, type MilitaryRecord } from '../../../../packages/domain/military/schema.js';
-import { spreadMarkers } from './declutter.js';
 
 const sourceId = 'military:points';
 const selectionId = 'military:selected';
-const leadersId = 'military:leaders';
 export const militaryGroups = ['installations', 'formations', 'units'] as const;
 export const groupLabel = { installations: 'Military installations', formations: 'Military formations', units: 'Individual military units' };
 export type MilitaryMapPrefs = Record<typeof militaryGroups[number], boolean> & { labels: boolean; attached: boolean; indicators: boolean };
@@ -45,18 +43,22 @@ interface Frame {
   images: Set<string>;
   selectedImages: Set<string>;
   viewKey: string;
-  anchors: Map<string, [number, number]>;
 }
 const cache = new WeakMap<GLMap, Frame>();
 const empty = (): GeoJSON.FeatureCollection => ({ type: 'FeatureCollection', features: [] });
 
-function sprite(map: GLMap, id: string, mark: string, color: string, selected: boolean, limited: boolean, shortLabel: string, category: string) {
+function sprite(map: GLMap, id: string, mark: string, color: string, selected: boolean, limited: boolean, shortLabel: string, category: string, stacked: boolean) {
   if (map.hasImage(id)) return;
   const canvas = document.createElement('canvas');
   canvas.width = 36 * 2;
   canvas.height = 30 * 2;
   const context = canvas.getContext('2d')!;
   context.scale(2, 2);
+  if (stacked) {
+    context.fillStyle = '#718079';
+    context.fillRect(5, 25, 27, 3);
+    context.fillRect(7, 28, 23, 2);
+  }
   context.fillStyle = '#17262d';
   context.strokeStyle = selected ? '#fff1c7' : color;
   context.lineWidth = selected ? 3 : 1.5;
@@ -110,9 +112,6 @@ export function renderMilitary(map: GLMap, records: MilitaryRecord[], selected: 
     map.addSource(sourceId, { type: 'geojson', data: empty() });
     source = map.getSource<GeoJSONSource>(sourceId)!;
     const draft = map.getLayer('draft-fill') ? 'draft-fill' : undefined;
-    map.addSource(leadersId, { type: 'geojson', data: empty() });
-    map.addLayer({ id: leadersId, type: 'line', source: leadersId, minzoom: 1,
-      paint: { 'line-color': '#b4c4be', 'line-opacity': 0.5, 'line-width': 1, 'line-dasharray': [2, 2] } }, draft);
     for (const category of militaryGroups) {
       map.addLayer({ id: 'military:' + category, type: 'symbol', source: sourceId, minzoom: 1,
         filter: ['==', ['get', 'group'], category],
@@ -126,39 +125,11 @@ export function renderMilitary(map: GLMap, records: MilitaryRecord[], selected: 
       'icon-rotation-alignment': 'map',
     } }, draft);
   }
-  let markers = samePlan ? previous.markers : representation(records, { ...options, detail: prefs.attached }).markers;
-  const anchors = samePlan ? previous.anchors : new Map<string, [number, number]>();
-  if (!samePlan) {
-    const visible = [...markers.values()].filter((marker) => prefs[group(marker.record)]);
-    const screen = visible.map((marker) => {
-      const anchor: [number, number] = [center.lng + longitude(marker.coordinates[0] - center.lng), marker.coordinates[1]];
-      anchors.set(marker.id, anchor);
-      const point = map.project(anchor);
-      return { id: marker.id, x: point.x, y: point.y,
-        parentId: physicalParent(marker.record) ?? ('parentId' in marker.record ? marker.record.parentId : undefined) };
-    });
-    // Cap displacement: at world scale there is not enough screen space for every unit.
-    const maxRings = map.getZoom() < 5 ? 1 : 3;
-    const placed = spreadMarkers(screen, prefs.labels || prefs.indicators ? 124 : 52, prefs.labels || prefs.indicators ? 72 : 52, maxRings);
-    const originalById = new Map(screen.map((point) => [point.id, point]));
-    const kept = visible.filter((marker) => placed.has(marker.id));
-    markers = new Map(kept.map((marker) => {
-      const point = placed.get(marker.id), original = originalById.get(marker.id);
-      if (!point || !original || (point.x === original.x && point.y === original.y))
-        return [marker.id, { ...marker, coordinates: anchors.get(marker.id)! }];
-      const location = map.unproject([point.x, point.y]);
-      return [marker.id, { ...marker, coordinates: [location.lng, location.lat] as [number, number] }];
-    }));
-    for (const marker of visible) if (!placed.has(marker.id) && markers.size) {
-      const point = originalById.get(marker.id)!;
-      let nearest: Marker | undefined, distance = Infinity;
-      for (const candidate of kept) {
-        const anchor = originalById.get(candidate.id)!;
-        const d = Math.hypot(anchor.x - point.x, anchor.y - point.y);
-        if (d < distance) { distance = d; nearest = markers.get(candidate.id); }
-      }
-      if (nearest) nearest.represented += 1 + marker.represented;
-    }
+  const markers = samePlan ? previous.markers : representation(records, { ...options, detail: prefs.attached }).markers;
+  const stackCounts = new Map<string, number>();
+  for (const marker of markers.values()) if (prefs[group(marker.record)]) {
+    const key = JSON.stringify(marker.coordinates);
+    stackCounts.set(key, (stackCounts.get(key) ?? 0) + 1);
   }
   const byId = organizationIndex(records).byId;
   const detailed = options.zoom >= 10;
@@ -170,13 +141,12 @@ export function renderMilitary(map: GLMap, records: MilitaryRecord[], selected: 
     const short = ('echelon' in item ? item.echelon : undefined)?.slice(0, 3).toUpperCase() ??
       (isEntity(item) && item.position.mode !== 'independent' ? '·' : '');
     const mark = symbol(item, detailed);
-    const icon = 'mil-icon:' + JSON.stringify([category, mark, color, active, limited, short]);
+    const stack = stackCounts.get(JSON.stringify(marker.coordinates)) ?? 1;
+    const icon = 'mil-icon:' + JSON.stringify([category, mark, color, active, limited, short, stack > 1]);
     images.add(icon);
-    sprite(map, icon, mark, color, active, limited, short, category);
-    const anchor = anchors.get(item.id);
+    sprite(map, icon, mark, color, active, limited, short, category, stack > 1);
     const properties: Record<string, string | number> = { militaryId: item.id, group: category, icon,
-      heading: detailed && (item.kind === 'naval' || item.kind === 'ship') ? marker.heading : 0, represented: marker.represented };
-    if (anchor) { properties.anchorLongitude = anchor[0]; properties.anchorLatitude = anchor[1]; }
+      stackCount: stack, heading: detailed && (item.kind === 'naval' || item.kind === 'ship') ? marker.heading : 0, represented: marker.represented };
     if (!active && labelCount < 250) {
       const text = [prefs.labels ? (item.shortName || ('designation' in item ? item.designation : undefined) || item.name).slice(0, 24) : '',
         prefs.indicators && marker.represented ? '+' + marker.represented : '', prefs.indicators && marker.dispersed ? 'Dispersed' : '']
@@ -203,37 +173,16 @@ export function renderMilitary(map: GLMap, records: MilitaryRecord[], selected: 
     }
     fingerprint = JSON.stringify(data.features);
     if (fingerprint !== previous?.fingerprint || source !== previous.source) source.setData(data);
-    const leaders = empty();
-    for (const marker of markers.values()) {
-      const anchor = anchors.get(marker.id);
-      const displayed = map.project(marker.coordinates), actual = anchor && map.project(anchor);
-      if (anchor && actual && Math.hypot(displayed.x - actual.x, displayed.y - actual.y) > 1) leaders.features.push({
-        type: 'Feature', geometry: { type: 'LineString', coordinates: [anchor, marker.coordinates] }, properties: {},
-      });
-    }
-    map.getSource<GeoJSONSource>(leadersId)?.setData(leaders);
+
   }
   const selectedRecord = byId.get(selected), pose = selectedRecord && resolvePoses(records).get(selected);
-  let choice = markers.get(selected) ?? (pose && selectedRecord ? { ...pose, id: selected, record: selectedRecord,
+  const choice = markers.get(selected) ?? (pose && selectedRecord ? { ...pose, id: selected, record: selectedRecord,
     represented: 0, dispersed: false, derived: false } : undefined);
-  if (choice && !markers.has(selected)) {
-    const actual = map.project([center.lng + longitude(choice.coordinates[0] - center.lng), choice.coordinates[1]]);
-    const points = [...markers.values()].map((marker) => {
-      const point = map.project(marker.coordinates);
-      return { id: '0:' + marker.id, x: point.x, y: point.y };
-    });
-    const point = spreadMarkers([...points, { id: '1:selected', x: actual.x, y: actual.y }],
-      prefs.labels || prefs.indicators ? 124 : 52, prefs.labels || prefs.indicators ? 72 : 52, map.getZoom() < 5 ? 1 : 3).get('1:selected');
-    if (point) {
-      const location = map.unproject([point.x, point.y]);
-      choice = { ...choice, coordinates: [location.lng, location.lat] };
-    }
-  }
   const highlight = empty(), selectedImages = new Set<string>();
   if (choice) highlight.features.push(feature(choice, true, selectedImages, 0));
   map.getSource<GeoJSONSource>(selectionId)?.setData(highlight);
   for (const image of [...(previous?.images ?? []), ...(previous?.selectedImages ?? [])]) {
     if (!images.has(image) && !selectedImages.has(image) && map.hasImage(image)) map.removeImage(image);
   }
-  cache.set(map, { records, selected, prefs, options, markers, fingerprint, images, selectedImages, source, viewKey, anchors });
+  cache.set(map, { records, selected, prefs, options, markers, fingerprint, images, selectedImages, source, viewKey });
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { convertOobSheets, oobAircraft, oobCount, type OobTab } from '../../packages/domain/military/oob-sheet.js';
-import { resolvePoses } from '../../packages/domain/military/positions.js';
+import { geographicOffset, resolvePoses } from '../../packages/domain/military/positions.js';
 const at = '2026-12-04T00:00:00.000Z';
 const headers = ['Unit', 'Type', 'Location', 'Commander', 'Regiments', 'Strength', 'OG Strength', 'Artillery', 'Artillery Types', 'Vehicles', 'Vehicle Types', 'Animals', 'Armor'];
 function army(rows: (string | number | null)[][], colors: string[]): OobTab {
@@ -30,6 +30,21 @@ describe('source OOB conversion', () => {
     expect(result.unplaced).toBe(0);
     const invalid = () => convertOobSheets({ ...options, tabs: [tab], places: { Harbor: { coordinates: [181, 12], precision: 'city', gazetteerName: 'Harbor' } } });
     expect(invalid).toThrow();
+  });
+  it('places inherited subunits nearby across the Date Line and preserves the parent link', () => {
+    const tab = army([['Meridian'], ['General staff', null, 'Harbor'], ['Kestrel Division', null, 'Harbor'],
+      ['1st Regiment'], ['2nd Regiment']], ['4c1130', '741b47', 'd5a6bd', 'ead1dc', 'ead1dc']);
+    const result = convertOobSheets({ ...options, tabs: [tab], inheritedSpacingMeters: 250,
+      places: { Harbor: { coordinates: [179.999, 12], precision: 'city', gazetteerName: 'Harbor' } } });
+    const poses = resolvePoses(result.records);
+    const parent = result.records.find((record) => record.name === 'Kestrel Division')!;
+    const children = result.records.filter((record) => /Regiment/.test(record.name));
+    for (const child of children) {
+      expect(child.kind === 'ground' && child.position.mode === 'formation-relative' && child.position.formationId).toBe(parent.id);
+      const distance = geographicOffset(poses.get(parent.id)!.coordinates, poses.get(child.id)!.coordinates).distance;
+      expect(distance).toBeGreaterThan(240); expect(distance).toBeLessThan(360);
+    }
+    expect(poses.get(children[0].id)!.coordinates).not.toEqual(poses.get(children[1].id)!.coordinates);
   });
   it('does not assign a parent city to an explicit unresolved deployment', () => {
     const tab = army([['Meridian'], ['General staff', null, 'Harbor'], ['Kestrel Regiment', null, 'At sea', null, null, '100']],

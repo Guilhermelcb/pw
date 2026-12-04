@@ -1,6 +1,7 @@
 import { militaryRecordSchema, type MilitaryRecord } from './schema.js';
 import { validateMilitary } from './operations.js';
 import { addOobAirbases, type OobAirbaseSite } from './oob-airbases.js';
+import { applyOffset } from './positions.js';
 
 /** A read-only snapshot. Row numbers and colors are part of the source evidence. */
 export interface OobTab {
@@ -55,6 +56,7 @@ export function oobAircraft(value: unknown) {
 export function convertOobSheets(input: {
   namespace: string; source: string; capturedAt: string; tabs: OobTab[]; places: Record<string, OobPlace>;
   airbases?: { sites?: Record<string, OobAirbaseSite> };
+  inheritedSpacingMeters?: number;
 }) {
   const drafts: Draft[] = [], issues: OobIssue[] = [];
   const recordsById = new Map<string, Draft>(), shared = new Map<string, Draft>();
@@ -64,6 +66,7 @@ export function convertOobSheets(input: {
   const attachments: { draft: Draft; source: SourceRow; label: string }[] = [];
   const aliases: { draft: Draft; parentId?: string; source: SourceRow }[] = [];
   const seenSources = new Set<string>();
+  const siblingCounts = new Map<string, number>();
   const idFor = (part: string) => input.namespace + ':' + part;
   const metadata = { source: input.source, createdAt: input.capturedAt, updatedAt: input.capturedAt,
     revision: idFor('snapshot'), lastAction: 'import' };
@@ -216,14 +219,23 @@ export function convertOobSheets(input: {
       if (anchor && !anchors.has(draft.id)) anchors.set(draft.id, anchor);
       if (draft.kind === 'ground' || draft.kind === 'air') {
         if (anchor) {
+          let east = 0, north = 0;
+          if (inherited && draft.kind === 'ground' && parent && input.inheritedSpacingMeters) {
+            const ordinal = siblingCounts.get(parent.id) ?? 0;
+            siblingCounts.set(parent.id, ordinal + 1);
+            const angle = ordinal * Math.PI * (3 - Math.sqrt(5));
+            const radius = input.inheritedSpacingMeters * Math.sqrt(ordinal + 1);
+            east = Math.round(Math.sin(angle) * radius);
+            north = Math.round(Math.cos(angle) * radius);
+          }
           draft.position = inherited && draft.kind === 'ground' && parent?.kind === 'ground'
-            ? { mode: 'formation-relative', formationId: parent.id, frame: 'geographic', offsetMeters: { east: 0, north: 0 } }
-            : { mode: 'independent', coordinates: anchor.place.coordinates };
+            ? { mode: 'formation-relative', formationId: parent.id, frame: 'geographic', offsetMeters: { east, north } }
+            : { mode: 'independent', coordinates: applyOffset(anchor.place.coordinates, east, north) };
           draft.additional.locationReview = { precision: anchor.place.precision,
             gazetteerName: anchor.place.gazetteerName, inheritedFrom: inherited ? inherited.sourceRow : undefined,
             alias: anchor.place.alias ?? false, source: anchor.place.source, ownerInstruction: anchor.place.ownerInstruction,
             evidence: anchor.place.evidence, confidence: anchor.place.confidence, interpretation: anchor.place.interpretation,
-            verifiedHistoricalPosition: false };
+            verifiedHistoricalPosition: false, ...(east || north ? { representativeFormationOffsetMeters: { east, north } } : {}) };
           draft.notes = [draft.notes, 'Map position is an approximate ' + anchor.place.precision + ' reference anchor'
             + (inherited ? ' inherited from a parent' : '') + '; historical deployment is unverified.'].filter(Boolean).join('\n');
         } else {
