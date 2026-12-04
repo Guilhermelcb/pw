@@ -22,9 +22,9 @@ import { applyReferenceVisibility, elevationId, fetchBasemap, referenceKey, refe
 import { ReferenceControls } from './reference-controls.js';
 import { boot, change, changeMilitary, editLayer, retrySave, state, travel } from './store.js';
 import { Dialog, download, message, type Screen } from './forms.js';
-import { MilitaryInspector, MilitaryWorkspace } from './military/workspace.js';
+import { MilitaryCounterList, MilitaryInspector, MilitaryWorkspace } from './military/workspace.js';
 import { ResourcePanel } from './military/resource-panel.js';
-import { defaultMilitaryMapPrefs, groupLabel, militaryGroups, renderMilitary } from './military/map.js';
+import { defaultMilitaryMapPrefs, groupLabel, militaryGroups, militaryStackHits, renderMilitary } from './military/map.js';
 import { nextMilitaryHit } from './military/hit-cycle.js';
 import { reposition, resolvePositions, type Location } from '../../../packages/domain/military/operations.js';
 import type { MilitaryRecord, RecordKind } from '../../../packages/domain/military/schema.js';
@@ -47,6 +47,7 @@ import { AirOperationsPanel, useMissionPlans } from './aviation/panel.js';
 import { AviationSummary } from './aviation/inspector.js';
 import { aviationPointLayer, drawAviation } from './aviation/map.js';
 import { enduranceRing, rangeRings } from '../../../packages/domain/aviation/overlays.js';
+import { setSharedLocation, SharedApp, sharedMode } from './shared/lobby.js';
 import './style.css';
 const modes = {
   select: 'Select',
@@ -99,7 +100,7 @@ function labelMetric(g: Geometry) {
         m.unit +
         (m.unit === 'km' ? ' · ' + (m.value / 1.852).toFixed(1) + ' nm' : '');
 }
-function Editor({ s }: { s: Scenario }) {
+function Editor({ s, openShared }: { s: Scenario; openShared?: () => void }) {
   const db = useSyncExternalStore(state.subscribe, state.getState);
   const canvas = useRef<HTMLDivElement>(null),
     map = useRef<GLMap | null>(null),
@@ -111,6 +112,7 @@ function Editor({ s }: { s: Scenario }) {
     [isolate, setIsolate] = useState<string>(),
     [militaryOpen, setMilitaryOpen] = useState(false),
     [militaryId, setMilitaryId] = useState(''),
+    [militaryHits, setMilitaryHits] = useState<string[]>([]),
     [militaryEdit, setMilitaryEdit] = useState<{ kind: RecordKind; original?: MilitaryRecord; initial?: Draft }>(),
     [placement, setPlacement] = useState(''),
     [warning, setWarning] = useState('');
@@ -252,8 +254,11 @@ function Editor({ s }: { s: Scenario }) {
         if (id) { setSelectedCrossing(String(id)); setLeft(true); return; }
       }
       const hits = map.current.queryRenderedFeatures(e.point);
-      const next = nextMilitaryHit(hits.filter((v) => v.layer.id.startsWith('military:') && v.layer.id !== 'military:selected' && v.properties.militaryId)
-        .map((v) => String(v.properties.militaryId)), militaryId);
+      const counters = militaryStackHits(map.current, hits.filter((v) =>
+        v.layer.id.startsWith('military:') && v.layer.id !== 'military:selected' && v.properties.militaryId)
+        .map((v) => String(v.properties.militaryId)));
+      setMilitaryHits(counters);
+      const next = nextMilitaryHit(counters, militaryId);
       if (next) { selectMilitary(next); return; }
       const hit = hits.find((v) => v.layer.id.startsWith('edit:') && v.properties.fid);
       const v = s.features.find((x) => x.id === hit?.properties.fid);
@@ -553,6 +558,7 @@ function Editor({ s }: { s: Scenario }) {
           <Icon name="import" />
           Import
         </button>
+        {openShared && <button onClick={openShared}>Shared campaigns</button>}
         <button className="outlined" onClick={() => setScreen('export')}>
           <Icon name="export" />
           Export
@@ -637,7 +643,7 @@ function Editor({ s }: { s: Scenario }) {
             )}
             <div className="sidefoot">
               <span>Scenario editor</span>
-              <small>v0.7.0</small>
+              <small>v0.8.0</small>
             </div>
           </aside>
         )}
@@ -722,7 +728,10 @@ function Editor({ s }: { s: Scenario }) {
               locate={(point) => map.current?.easeTo({ center: point })}
               openSubject={(id) => { const record = s.military.records.find((item) => item.id === id);
                 if (record) { setMilitaryId(id); openMilitary(); } }} />
-            : militaryRecord ? <><MilitaryInspector record={militaryRecord} records={s.military.records}
+            : militaryRecord ? <>
+              {militaryHits.length > 1 && militaryHits.includes(militaryId) && <MilitaryCounterList
+                records={s.military.records} ids={militaryHits} selected={militaryId} select={selectMilitary} />}
+              <MilitaryInspector record={militaryRecord} records={s.military.records}
               location={locations.get(militaryId)} open={() => openMilitary(militaryRecord)}
               locate={() => locateMilitary(militaryId)} reposition={() => beginPlacement(militaryId)} select={selectMilitary} />
               <AviationSummary key={militaryId} s={s} record={militaryRecord} rings={ringsFor === militaryId} setRings={(on) => { setRingsFor(on ? militaryId : undefined); if (on) setShowAir(true); }}
@@ -856,19 +865,26 @@ function Editor({ s }: { s: Scenario }) {
   );
 }
 function App() {
-  const { scenario, status } = useSyncExternalStore(state.subscribe, state.getState),
-    [err, setErr] = useState('');
+  const { scenario, status } = useSyncExternalStore(state.subscribe, state.getState);
+  const [err, setErr] = useState('');
+  const [shared, setShared] = useState(sharedMode);
+  const sharedAvailable = location.protocol !== 'file:';
+  function changeMode(enabled: boolean) {
+    setSharedLocation(enabled);
+    setShared(enabled);
+  }
   useEffect(() => {
-    boot().catch((e) => setErr(message(e)));
-  }, []);
+    if (!shared && !state.getState().scenario) boot().catch((e) => setErr(message(e)));
+  }, [shared]);
   useEffect(() => {
     if (status === 'clean') return;
     const warn = (event: BeforeUnloadEvent) => event.preventDefault();
     window.addEventListener('beforeunload', warn);
     return () => window.removeEventListener('beforeunload', warn);
   }, [status]);
+  if (shared) return <SharedApp local={() => changeMode(false)} />;
   return scenario ? (
-    <Editor key={scenario.id} s={scenario} />
+    <Editor key={scenario.id} s={scenario} openShared={sharedAvailable ? () => changeMode(true) : undefined} />
   ) : (
     <p role="status">{err || 'Opening Pacific Atlas…'}</p>
   );

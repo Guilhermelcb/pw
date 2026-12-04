@@ -1,6 +1,6 @@
 {
   "name": "pw4",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.25.0",
@@ -12,7 +12,9 @@
     "test:e2e": "playwright test",
     "lint": "eslint apps/web/src packages tests",
     "build:offline": "node tools/build-offline.cjs",
-    "test:offline": "node --test tests/offline.mjs"
+    "test:offline": "node --test tests/offline.mjs",
+    "test:server": "pnpm --dir apps/server typecheck && pnpm --dir apps/server test",
+    "test:shared": "playwright test -c playwright.shared.config.ts"
   },
   "dependencies": {
     "react": "18.3.1",

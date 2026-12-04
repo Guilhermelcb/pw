@@ -1,0 +1,344 @@
+{
+  "references": {
+    "smithsonian-mitsubishi": {
+      "title": "National Air and Space Museum, Mitsubishi aircraft directory",
+      "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000004050/"
+    },
+    "smithsonian-nakajima": {
+      "title": "National Air and Space Museum, Nakajima aircraft directory",
+      "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000004212/"
+    },
+    "smithsonian-tachikawa": {
+      "title": "National Air and Space Museum, Tachikawa aircraft directory",
+      "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000005790/"
+    },
+    "smithsonian-kawasaki": {
+      "title": "National Air and Space Museum, Kawasaki aircraft directory",
+      "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000003295/"
+    },
+    "smithsonian-kokusai": {
+      "title": "National Air and Space Museum, Army Type 1 Transport Theresa",
+      "url": "https://airplanes-directory.si.edu/models/models-000017989/"
+    },
+    "war-department": {
+      "title": "US War Department, TM-E 30-480 (1944), chapter IV, airframe nomenclature note and figure 77",
+      "url": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-4.html"
+    },
+    "raf-museum": {
+      "title": "RAF Museum, Mitsubishi Ki-46 Dinah, object 1989/0307/A",
+      "url": "https://www.rafmuseum.org.uk/research/collections/mitsubishi-ki-46-dinah/"
+    },
+    "awm-ki9": {
+      "title": "Australian War Memorial, Ki-9 primary trainer, C1089214",
+      "url": "https://www.awm.gov.au/collection/C1089214"
+    },
+    "awm-ki48": {
+      "title": "Australian War Memorial, Army Type 99 recognition film F05042 (1943)",
+      "url": "https://collection.awm.gov.au/C189781"
+    },
+    "ndl-ki48": {
+      "title": "National Diet Library, Army Type 99 Models 1 and 2 manual catalogue record",
+      "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I024881866"
+    },
+    "ndl-index": {
+      "title": "National Diet Library, USSBS index of captured Japanese aircraft manuals, pp. 102–103",
+      "url": "https://ndlsearch.ndl.go.jp/file/rnavi/occupation/USB_13_41/USB_18_3.pdf#page=94"
+    },
+    "oni-232": {
+      "title": "US Navy Office of Naval Intelligence, ONI 232 (1943), visual recognition manual",
+      "url": "https://www.ibiblio.org/hyperwar/USN/ref/ONI/ONI-232/index.html"
+    }
+  },
+  "aircraft": {
+    "Ki-15": {
+      "specs": {
+        "manufacturer": "Mitsubishi",
+        "variant": "Model unspecified",
+        "role": "Command reconnaissance"
+      },
+      "references": [
+        "smithsonian-mitsubishi"
+      ],
+      "notes": "The source label leaves the model unresolved. The civil Karigane and naval C5M are separately identified."
+    },
+    "Ki-15-II": {
+      "specs": {
+        "manufacturer": "Mitsubishi",
+        "variant": "Army Type 97 Model 2",
+        "role": "Command reconnaissance"
+      },
+      "references": [
+        "smithsonian-mitsubishi",
+        "ndl-index"
+      ],
+      "notes": "The March 1941 Model 2 manual is indexed. The US handbook Babs row describes a different naval-mark designation."
+    },
+    "Ki-21": {
+      "specs": {
+        "manufacturer": "Mitsubishi",
+        "variant": "Model unspecified",
+        "role": "Heavy bomber"
+      },
+      "references": [
+        "smithsonian-mitsubishi",
+        "oni-232"
+      ],
+      "notes": "The source label leaves the model unresolved."
+    },
+    "Ki-21-Ic": {
+      "specs": {
+        "manufacturer": "Mitsubishi",
+        "variant": "Army Type 97 Model 1C (Hei)",
+        "role": "Heavy bomber"
+      },
+      "references": [
+        "smithsonian-mitsubishi"
+      ],
+      "notes": "The Smithsonian identifies this model within the Sally 1 group."
+    },
+    "Ki-21-IIa": {
+      "specs": {
+        "manufacturer": "Mitsubishi",
+        "variant": "Army Type 97 Model 2A (Ko)",
+        "role": "Heavy bomber"
+      },
+      "references": [
+        "smithsonian-mitsubishi",
+        "war-department"
+      ],
+      "notes": "The Sally Mark 3 performance row describes the Model 2B group."
+    },
+    "Ki-27B": {
+      "specs": {
+        "manufacturer": "Nakajima",
+        "variant": "Army Type 97 Model B",
+        "role": "Fighter"
+      },
+      "references": [
+        "smithsonian-nakajima",
+        "war-department"
+      ],
+      "notes": "Figure 77 reports a family-level Nate row without a matching Japanese subtype."
+    },
+    "Ki-30": {
+      "specs": {
+        "manufacturer": "Mitsubishi",
+        "variant": "Army Type 97",
+        "role": "Light bomber"
+      },
+      "references": [
+        "smithsonian-mitsubishi"
+      ]
+    },
+    "Ki-32": {
+      "specs": {
+        "manufacturer": "Kawasaki",
+        "variant": "Army Type 98",
+        "role": "Light bomber"
+      },
+      "references": [
+        "smithsonian-kawasaki",
+        "ndl-index"
+      ]
+    },
+    "Ki-36": {
+      "specs": {
+        "manufacturer": "Tachikawa",
+        "variant": "Army Type 98",
+        "role": "Army cooperation"
+      },
+      "references": [
+        "smithsonian-tachikawa",
+        "ndl-index"
+      ],
+      "notes": "The contemporary Japanese Army manual title identifies the direct-cooperation role. The Allied name Ida was shared with Ki-55."
+    },
+    "Ki-43-Ia": {
+      "specs": {
+        "manufacturer": "Nakajima",
+        "variant": "Army Type 1 Model 1A",
+        "role": "Fighter"
+      },
+      "references": [
+        "smithsonian-nakajima",
+        "war-department"
+      ],
+      "notes": "The relevant Figure 77 performance row concerns Oscar Mark 2. Its numbers were excluded."
+    },
+    "Ki-46": {
+      "specs": {
+        "manufacturer": "Mitsubishi",
+        "variant": "Model unspecified",
+        "role": "Command reconnaissance"
+      },
+      "references": [
+        "smithsonian-mitsubishi",
+        "raf-museum"
+      ],
+      "notes": "The source label leaves the model unresolved."
+    },
+    "Ki-46-I": {
+      "specs": {
+        "manufacturer": "Mitsubishi",
+        "variant": "Army Type 100 Model 1",
+        "role": "Command reconnaissance"
+      },
+      "references": [
+        "smithsonian-mitsubishi",
+        "raf-museum"
+      ],
+      "notes": "The RAF Museum reports 540 km/h top speed for the prototype trial. The production aircraft performance remains unknown here."
+    },
+    "Ki-46-II": {
+      "specs": {
+        "manufacturer": "Mitsubishi",
+        "variant": "Army Type 100 Model 2",
+        "role": "Command reconnaissance"
+      },
+      "references": [
+        "smithsonian-mitsubishi",
+        "war-department"
+      ],
+      "notes": "Figure 77 Dinah uses the Dinah 2 equivalence in the nomenclature note. The table is a wartime estimate.",
+      "periodEstimate": {
+        "reference": "war-department",
+        "row": "Dinah 2",
+        "normalCruise": {
+          "mph": 251,
+          "altitudeFeet": 10800
+        },
+        "maximumSpeed": {
+          "mph": 343,
+          "altitudeFeet": 13000
+        },
+        "normalFuelUsGallons": 400,
+        "normalRangeStatuteMiles": 1105,
+        "maximumRangeStatuteMiles": 1435
+      }
+    },
+    "Ki-48": {
+      "specs": {
+        "manufacturer": "Kawasaki",
+        "variant": "Model unspecified",
+        "role": "Twin-engine light bomber"
+      },
+      "references": [
+        "smithsonian-kawasaki",
+        "awm-ki48",
+        "ndl-ki48"
+      ],
+      "notes": "The source label leaves the model unresolved."
+    },
+    "Ki-48-I": {
+      "specs": {
+        "manufacturer": "Kawasaki",
+        "variant": "Army Type 99 Model 1",
+        "role": "Twin-engine light bomber"
+      },
+      "references": [
+        "smithsonian-kawasaki",
+        "war-department",
+        "ndl-ki48"
+      ],
+      "notes": "Figure 77 Lily Mark 1 performance is a wartime estimate. The catalogue records separate Japanese Model 1 and 2 manuals.",
+      "periodEstimate": {
+        "reference": "war-department",
+        "row": "Lily Mark 1",
+        "normalCruise": {
+          "mph": 206,
+          "altitudeFeet": 9000
+        },
+        "maximumSpeed": {
+          "mph": 278,
+          "altitudeFeet": 10000
+        },
+        "normalFuelUsGallons": 420,
+        "maximumFuelUsGallons": 492,
+        "normalRangeStatuteMiles": 980,
+        "maximumRangeStatuteMiles": 1490
+      }
+    },
+    "Ki-49-I": {
+      "specs": {
+        "manufacturer": "Nakajima",
+        "variant": "Army Type 100 Model 1",
+        "role": "Heavy bomber"
+      },
+      "references": [
+        "smithsonian-nakajima",
+        "ndl-index",
+        "war-department"
+      ],
+      "notes": "The War Department nomenclature update assigns the Figure 77 Helen row to Helen 2, so its values are excluded."
+    },
+    "Ki-51": {
+      "specs": {
+        "manufacturer": "Mitsubishi",
+        "variant": "Army Type 99",
+        "role": "Army assault / reconnaissance"
+      },
+      "references": [
+        "smithsonian-mitsubishi",
+        "ndl-index"
+      ],
+      "notes": "The March 1941 manuals index both roles. Equipment and load fit for the generic source label remain unresolved."
+    },
+    "Ki-55": {
+      "specs": {
+        "manufacturer": "Tachikawa",
+        "variant": "Trainer derivative of Ki-36",
+        "role": "Advanced trainer"
+      },
+      "references": [
+        "smithsonian-tachikawa"
+      ],
+      "notes": "The Allied name Ida is shared with the Ki-36 army cooperation aircraft."
+    },
+    "Ki-57": {
+      "specs": {
+        "manufacturer": "Mitsubishi",
+        "variant": "Model unspecified",
+        "role": "Transport"
+      },
+      "references": [
+        "smithsonian-mitsubishi",
+        "war-department"
+      ],
+      "notes": "The source label does not distinguish Model 1 from Model 2. The Topsy table describes a model-specific estimate."
+    },
+    "Ki-59": {
+      "specs": {
+        "manufacturer": "Kokusai",
+        "variant": "Army Type 1",
+        "role": "Light transport"
+      },
+      "references": [
+        "smithsonian-kokusai"
+      ]
+    },
+    "Ki-9a": {
+      "specs": {
+        "manufacturer": "Tachikawa",
+        "variant": "Ki-9a source suffix retained",
+        "role": "Primary trainer"
+      },
+      "references": [
+        "smithsonian-tachikawa",
+        "awm-ki9",
+        "ndl-index"
+      ],
+      "notes": "The archival sources confirm the Ki-9 family and trainer role. They do not resolve the source suffix against the Model 1B manual."
+    },
+    "MC-21": {
+      "specs": {
+        "manufacturer": "Mitsubishi",
+        "variant": "MC-21 transport conversion",
+        "role": "Transport"
+      },
+      "references": [
+        "smithsonian-mitsubishi"
+      ],
+      "notes": "The catalogue cross-references the Ki-21 family. Bomber payload and performance were excluded."
+    }
+  }
+}

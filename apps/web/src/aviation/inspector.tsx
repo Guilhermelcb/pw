@@ -9,8 +9,8 @@ const explain = (failure: unknown) => failure instanceof Error ? failure.message
 const value = (amount: number | undefined, unit = '') => amount === undefined ? 'unknown' : amount.toLocaleString('en-US') + unit;
 
 /** Aviation summary in the military inspector: airfield or carrier facilities, hosted units and aircraft availability. */
-export function AviationSummary({ s, record, rings, setRings, openMission }: {
-  s: Scenario; record: MilitaryRecord; rings: boolean; setRings: (on: boolean) => void; openMission: (id: string) => void;
+export function AviationSummary({ s, record, rings, setRings, openMission, readOnly }: {
+  s: Scenario; record: MilitaryRecord; rings: boolean; setRings: (on: boolean) => void; openMission: (id: string) => void; readOnly?: boolean;
 }) {
   const records = s.military.records, names = new Map(records.map((item) => [item.id, item.name]));
   const facility = aviationHost(record, records);
@@ -29,7 +29,7 @@ export function AviationSummary({ s, record, rings, setRings, openMission }: {
         {'runwaySurface' in facility && facility.runwaySurface ? ' (' + facility.runwaySurface + ')' : ''}</p>
       <p className="hint">Launch {value(facility.launchPerHour, '/h')} · recovery {value(facility.recoveryPerHour, '/h')}
         {facility.supported ? ' · supported types: ' + [...facility.supported].map((id) => names.get(id) ?? id).join(', ') : ''}</p>
-      {facility.kind === 'Airfield' && <details><summary>Change airfield condition</summary>
+      {!readOnly && facility.kind === 'Airfield' && <details><summary>Change airfield condition</summary>
         <label>Condition note<input value={note} onChange={(event) => setNote(event.target.value)} /></label>
         <label>Reason<input aria-label="Airfield condition reason" value={reason} onChange={(event) => setReason(event.target.value)} /></label>
         <div className="actions">
@@ -49,7 +49,7 @@ export function AviationSummary({ s, record, rings, setRings, openMission }: {
           <td>{names.get(row.templateId)}</td><td>{value(row.present)}</td><td>{value(row.operational)}</td><td>{value(row.unserviceable)}</td><td>{value(row.unavailable)}</td>
           <td>{row.assigned}</td><td>{row.airborne}</td><td>{row.awaitingRecovery}</td><td><strong>{value(row.available)}</strong></td></tr>)}</tbody></table>
     </div>)}
-    {record.kind === 'air' && unit(record) && <p className="hint">Adjust operational, unserviceable and otherwise unavailable aircraft in the record editor.</p>}
+    {!readOnly && record.kind === 'air' && unit(record) && <p className="hint">Adjust operational, unserviceable and otherwise unavailable aircraft in the record editor.</p>}
     <label className="check"><input type="checkbox" checked={rings} onChange={(event) => setRings(event.target.checked)} /> Show range and radius overlays</label>
     {!!missions.length && <><p><strong>Missions</strong></p>
       {missions.map((item) => <button type="button" className="link" key={item.id} onClick={() => openMission(item.id)}>{item.name} · {item.status}</button>)}</>}

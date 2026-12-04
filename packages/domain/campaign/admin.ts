@@ -2,7 +2,7 @@ import type { Scenario } from '../model.js';
 import { administrativeEvent, type EventKind, type JournalEvent } from '../military/journal.js';
 import { openExecution, reviewState } from '../movement/orders.js';
 import { executionFor } from '../movement/execution.js';
-import { clockPositionMetres, governingRegion, movementRoots, regionAt, regionShapes, subjectTime, transferFor } from './clocks.js';
+import { clockPositionMetres, governingRegion, isClockRoot, regionAt, regionShapes, subjectTime, transferFor } from './clocks.js';
 import { resolvePoses, type Location } from '../military/positions.js';
 import { regionSchema, scheduleSchema, type Campaign, type CampaignRegion, type ScheduledDeparture } from './schema.js';
 
@@ -67,27 +67,29 @@ export function removeRegion(s: Scenario, id: string, reason?: string) {
  *
  * - A stored clock outside a pending transfer moves to the region that now contains its position. A subject standing
  *   within a metre of its current region's boundary (where a transfer left it) keeps that region.
- * - A movement root without a stored clock shares its region's clock. If an edit places it in a region whose clock
+ * - An independent movement root or installation without a stored clock shares its region's clock. If an edit places it in a region whose clock
  *   differs, it receives a stored clock at its former time, so it neither repeats nor skips simulated time.
  */
 export function reassignRegions(before: Pick<Scenario, 'features' | 'campaign' | 'military'>, after: Pick<Scenario, 'features' | 'military'>, campaign: Campaign): Campaign {
   let changed = false;
   const next = { features: after.features, campaign };
-  let subjects = campaign.subjects.map((row) => {
+  const subjects = campaign.subjects.map((row) => {
     if (transferFor(campaign, row.subjectId)) return row;
     const region = regionAt(next, row.position);
     if (region.id === row.regionId || nearBoundary(next, row.regionId, row.position)) return row;
     changed = true;
     return { ...row, regionId: region.id };
   });
-  for (const { record } of movementRoots(after.military.records)) {
-    if (subjects.some((row) => row.subjectId === record.id) || transferFor(campaign, record.id)) continue;
-    if (!before.military.records.some((item) => item.id === record.id)) continue;
-    const old = governingRegion(before, record.id), now = governingRegion({ ...next, military: after.military }, record.id);
-    if (old.id === now.id || old.at === now.at) continue;
-    const pose = resolvePoses(after.military.records).get(record.id);
+  const previousIds = new Set(before.military.records.map((item) => item.id));
+  const clockIds = new Set(subjects.map((row) => row.subjectId));
+  const poses = resolvePoses(after.military.records);
+  for (const record of after.military.records) {
+    if (!isClockRoot(record) || !previousIds.has(record.id) || clockIds.has(record.id) || transferFor(campaign, record.id)) continue;
+    const pose = poses.get(record.id);
     if (!pose) continue;
-    subjects = [...subjects, { subjectId: record.id, regionId: now.id, lastSimulatedAt: subjectTime(before, record.id), position: pose.coordinates }];
+    const old = governingRegion(before, record.id), now = regionAt(next, pose.coordinates);
+    if (old.id === now.id || old.at === now.at) continue;
+    subjects.push({ subjectId: record.id, regionId: now.id, lastSimulatedAt: subjectTime(before, record.id), position: pose.coordinates });
     changed = true;
   }
   return changed ? { ...campaign, subjects } : campaign;

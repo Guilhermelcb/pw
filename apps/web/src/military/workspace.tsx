@@ -52,9 +52,30 @@ function rows(records: MilitaryRecord[], open: Set<string>, flat: boolean, persp
   return result;
 }
 
+export function MilitaryCounterList({ records, ids, selected, select }: {
+  records: MilitaryRecord[]; ids: string[]; selected: string; select: (id: string) => void;
+}) {
+  const index = organizationIndex(records).byId;
+  const counters = ids.flatMap((id) => {
+    const record = index.get(id);
+    return record ? [record] : [];
+  }).sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+  if (counters.length < 2) return null;
+  return <section aria-label="Military counters under pointer">
+    <h3>Map counters ({counters.length})</h3>
+    <ul className="mil-counter-list">
+      {counters.map((record) => <li key={record.id}>
+        <button type="button" className="entry" aria-pressed={selected === record.id} onClick={() => select(record.id)}>
+          <span>{record.name}</span><small>{recordLabels[record.kind]}</small>
+        </button>
+      </li>)}
+    </ul>
+  </section>;
+}
+
 export function MilitaryInspector({ record, records, location, open, locate, reposition, select }: {
   record: MilitaryRecord; records: MilitaryRecord[]; location?: Location;
-  open: () => void; locate: () => void; reposition: () => void; select: (id: string) => void;
+  open?: () => void; locate: () => void; reposition?: () => void; select: (id: string) => void;
 }) {
   const index = useMemo(() => new Map(records.map((item) => [item.id, item])), [records]);
   const name = (id: string | undefined) => (id && index.get(id)?.name) || 'Unassigned';
@@ -65,6 +86,10 @@ export function MilitaryInspector({ record, records, location, open, locate, rep
   const ship = record.kind === 'ship' ? effectiveShip(record, index.get(record.templateId ?? '')) : undefined;
   const fuel = record.kind === 'ship' ? record.inventories.find((entry) => entry.resourceId === shipFuelResource) : undefined;
   const air = record.kind === 'air' ? aircraftStrength(record) : undefined;
+  const deployment = record.additional.assumedLocation as { label?: unknown; inherited?: unknown } | undefined;
+  const evidence = record.additional.locationReview as { precision?: unknown; verifiedHistoricalPosition?: unknown } | undefined;
+  const airbase = record.additional.airbase as { coordinatePrecision?: unknown } | undefined;
+  const precision = airbase?.coordinatePrecision ?? evidence?.precision;
   return <section className="mil-inspector">
     <span className="eyebrow">{recordLabels[record.kind]}</span>
     <h2>{record.name}</h2>
@@ -79,6 +104,10 @@ export function MilitaryInspector({ record, records, location, open, locate, rep
         <dt>Position</dt><dd>{record.position.mode === 'hosted' ? 'Hosted by ' + name(record.position.hostId)
           : record.position.mode === 'formation-relative' ? 'Relative to ' + name(record.position.formationId) : 'Independent'}</dd>
         {!!location && <><dt>Coordinates</dt><dd>{location.map((point) => point.toFixed(4)).join(', ')}</dd></>}
+        {typeof deployment?.label === 'string' && deployment.label && <><dt>Imported deployment</dt>
+          <dd>{deployment.label}{deployment.inherited === true ? ' · inherited from an ancestor' : ' · recorded in the source row'}</dd></>}
+        {typeof precision === 'string' && <><dt>Imported coordinate evidence</dt><dd>{precision}
+          {evidence?.verifiedHistoricalPosition === false ? ' · historical position unverified' : ''}</dd></>}
         {record.inventories.map((item) => <React.Fragment key={item.resource + ':' + item.unit}>
           <dt>{item.resource}</dt><dd>{item.quantity} {item.unit}</dd></React.Fragment>)}
       </>}
@@ -106,9 +135,9 @@ export function MilitaryInspector({ record, records, location, open, locate, rep
     {!!hosted.length && <details><summary>Physically attached ({hosted.length})</summary>
       {hosted.slice(0, pageSize).map((item) => <button type="button" className="entry" key={item.id} onClick={() => select(item.id)}>{item.name}</button>)}</details>}
     <div className="actions">
-      <button type="button" onClick={open}>Edit record</button>
+      {open && <button type="button" onClick={open}>Edit record</button>}
       {location && <button type="button" onClick={locate}>Locate</button>}
-      {isEntity(record) && record.position.mode === 'independent' && <button type="button" onClick={reposition}>Reposition on map</button>}
+      {reposition && isEntity(record) && record.position.mode === 'independent' && <button type="button" onClick={reposition}>Reposition on map</button>}
     </div>
   </section>;
 }

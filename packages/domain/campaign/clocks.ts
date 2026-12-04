@@ -13,6 +13,11 @@ type RegionScenario = Pick<Scenario, 'features' | 'campaign'>;
 type Shape = { region: CampaignRegion; rings: Location[][][]; bbox: [number, number, number, number] };
 const iso = (ms: number) => new Date(ms).toISOString();
 export const movable = new Set(['ground', 'naval', 'ship']);
+
+/** Independent positions that can have a simulation clock, including stationary installation hosts. */
+export function isClockRoot(record: MilitaryRecord | undefined): boolean {
+  return !!record && isEntity(record) && record.position.mode === 'independent' && (movable.has(record.kind) || record.kind === 'installation');
+}
 /** Position tolerance (metres) used to recognise the pose the engine last committed. */
 export const clockPositionMetres = 1;
 
@@ -144,7 +149,7 @@ function crossingAlong(s: RegionScenario, pieces: RouteSegment[], from: number, 
 }
 
 /**
- * Keep simulation clocks consistent with physical membership. Entities that are no longer independent movement roots
+ * Keep simulation clocks consistent with physical membership. Entities that are no longer independent clock roots
  * lose their own clock and follow their root. An entity that becomes independent inherits its former root's clock, so
  * detaching neither repeats nor skips simulated time.
  */
@@ -153,14 +158,13 @@ export function syncSubjectClocks(before: ClockScenario | undefined, after: Cloc
   const campaign = after.campaign;
   if (before && before.military.records === after.military.records) return campaign;
   const records = after.military.records, byId = new Map(records.map((item) => [item.id, item]));
-  const independent = (record?: MilitaryRecord) => !!record && isEntity(record) && movable.has(record.kind) && record.position.mode === 'independent';
-  let subjects = campaign.subjects.filter((row) => independent(byId.get(row.subjectId)));
+  let subjects = campaign.subjects.filter((row) => isClockRoot(byId.get(row.subjectId)));
   if (before) {
     const poses = resolvePoses(records);
     const previous = new Map(before.military.records.map((item) => [item.id, item]));
     for (const record of records) {
       const old = previous.get(record.id);
-      if (!independent(record) || !old || independent(old) || subjects.some((row) => row.subjectId === record.id)) continue;
+      if (!isClockRoot(record) || !old || isClockRoot(old) || subjects.some((row) => row.subjectId === record.id)) continue;
       const root = physicalRoot(before.military.records, record.id);
       const inherited = root ? clockFor(before.campaign, root) : undefined;
       const pose = poses.get(record.id);
@@ -174,9 +178,9 @@ export function syncSubjectClocks(before: ClockScenario | undefined, after: Cloc
     const poses = resolvePoses(records);
     for (const old of before.military.records) {
       const current = byId.get(old.id);
-      if (!independent(old) || !current || independent(current)) continue;
+      if (!isClockRoot(old) || !current || isClockRoot(current)) continue;
       const root = physicalRoot(records, current.id);
-      if (!root || root === current.id || !independent(byId.get(root))) continue;
+      if (!root || root === current.id || !isClockRoot(byId.get(root))) continue;
       const features = after.features ?? before.features ?? [];
       const former = Date.parse(subjectTime({ features: before.features ?? features, military: before.military, campaign: before.campaign }, old.id));
       const scenario = { features, military: after.military, campaign: { ...campaign, subjects } };

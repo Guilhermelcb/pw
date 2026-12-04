@@ -109,10 +109,12 @@ export function OrderWorkspace({ s, plan }: { s: Scenario; plan: Planner }) {
   </dialog>;
 }
 
-export function OrderInspector({ s, plan, locate, openSubject, terrain, setPreview }: {
+export function OrderInspector({ s, plan, locate, openSubject, terrain, setPreview, shared }: {
   s: Scenario; plan: Planner; locate: (point: Location) => void; openSubject: (id: string) => void;
-  terrain: TerrainEnvironment; setPreview: (preview?: PreviewDisplay) => void;
+  terrain?: TerrainEnvironment; setPreview: (preview?: PreviewDisplay) => void;
+  shared?: { save?: (order: MovementOrder, status: 'Draft' | 'Ready', expected: string | null) => Promise<void> };
 }) {
+  const [saving, setSaving] = useState(false);
   const [ackReason, setAckReason] = useState('');
   const order = plan.current!;
   const { draft, subject } = plan;
@@ -132,10 +134,24 @@ export function OrderInspector({ s, plan, locate, openSubject, terrain, setPrevi
     setError('');
     try { action(); } catch (failure) { setError(explain(failure)); }
   };
-  const persist = (status: MovementOrder['status']) => attempt(() => {
-    const saved = updateOrder(order, status, draft?.expected ?? recorded?.order.revision);
-    if (saved) plan.select(saved);
-  });
+  async function persist(status: MovementOrder['status']) {
+    if (saving) return;
+    setError('');
+    setSaving(true);
+    try {
+      const expected = draft ? draft.expected : recorded?.order.revision;
+      if (shared) {
+        if (!shared.save || (status !== 'Draft' && status !== 'Ready')) return;
+        await shared.save(order, status, expected ?? null);
+        plan.select(order);
+      } else {
+        const saved = updateOrder(order, status, expected);
+        if (saved) plan.select(saved);
+      }
+    } catch (failure) {
+      setError(explain(failure));
+    } finally { setSaving(false); }
+  }
   const showPoint = (id: string, point: Location) => { selectPoint(id); locate(point); };
   const editPoint = (axis: number, value: number) => {
     if (!selectedPoint || !Number.isFinite(value) || Math.abs(value) > (axis ? 90 : 180)) return;
@@ -152,7 +168,7 @@ export function OrderInspector({ s, plan, locate, openSubject, terrain, setPrevi
     <div className="actions">
       <button onClick={() => plan.fitOrder(order)}>Fit route</button>
       <button disabled={!subject || editing} onClick={() => openSubject(order.subjectId)}>Inspect movement subject</button>
-      {!editing && <button onClick={() => plan.start(order, order.revision, false)}>Edit route</button>}
+      {!editing && (!shared || shared.save) && <button onClick={() => plan.start(order, order.revision, false)}>Edit route</button>}
     </div>
     <p className="metric">{distance(metrics.metres, units === 'nm')} along route</p>
     <p>{distance(metrics.displacement, units === 'nm')} straight-line displacement</p>
@@ -279,22 +295,22 @@ export function OrderInspector({ s, plan, locate, openSubject, terrain, setPrevi
       {order.acknowledgement && <p className="hint">Legacy review note (does not authorize warnings): {order.acknowledgement}</p>}
       {diagnostics.some((item) => item.severity === 'warning' && !acknowledgeableCodes.has(item.code)) && <p className="hint">Other warnings are informational.</p>}
     </details>
-    {!editing && recorded && <MovementAnalysis s={s} order={order} terrain={terrain} locate={locate} setPreview={setPreview} />}
+    {!editing && recorded && terrain && !shared && <MovementAnalysis s={s} order={order} terrain={terrain} locate={locate} setPreview={setPreview} />}
     {editing ? <div className="actions">
-      <button className="primary" onClick={() => persist('Draft')}>Save draft</button>
-      <button onClick={() => persist('Ready')}>Mark ready</button>
-      <button onClick={plan.cancel}>Discard route edit</button>
+      <button className="primary" disabled={saving} onClick={() => void persist('Draft')}>Save draft</button>
+      <button disabled={saving} onClick={() => void persist('Ready')}>Mark ready</button>
+      <button disabled={saving} onClick={plan.cancel}>Discard route edit</button>
     </div> : <>
       <div className="actions">
-        {order.status !== 'Cancelled' && <button onClick={() => persist('Cancelled')}>Cancel order</button>}
-        <button className="danger" onClick={() => {
+        {!shared && order.status !== 'Cancelled' && <button onClick={() => void persist('Cancelled')}>Cancel order</button>}
+        {!shared && <button className="danger" onClick={() => {
           if (window.confirm('Delete this movement order?')) { deleteOrder(order.id); plan.cancel(); }
-        }}>Delete order</button>
+        }}>Delete order</button>}
         <button onClick={() => download(order.name + '.geojson', { type: 'FeatureCollection', features: metrics.legs.filter(({ vertices }) => vertices.length >= 2).map(({ leg, vertices }) =>
           ({ type: 'Feature', id: leg.id, properties: { name: order.name, mode: leg.mode }, geometry: portableLine(vertices) })) })}>Export route GeoJSON</button>
         <button onClick={() => download(order.name + '.order.json', { format: 'pacific-atlas-order', version: 1, order })}>Export order JSON</button>
       </div>
-      <details><summary>Duplicate route</summary>
+      {(!shared || shared.save) && <details><summary>Duplicate route</summary>
         <ReferencePicker label="Copy subject" choices={candidates(s)} records={s.military.records} value={copySubject} change={setCopySubject} />
         <button onClick={() => attempt(() => {
           const next = newOrder(s, copySubject || order.subjectId);
@@ -302,7 +318,7 @@ export function OrderInspector({ s, plan, locate, openSubject, terrain, setPrevi
             origin: { ...order.origin, type: 'Planned departure' }, snapshot: undefined, acknowledgement: undefined, acknowledgements: [],
             status: 'Draft', revision: next.revision, createdAt: next.createdAt, updatedAt: next.updatedAt }, undefined, false);
         })}>Create draft copy</button>
-      </details>
+      </details>}
       <details><summary>Order history</summary>
         {s.journal.filter((event) => event.changes.some((change) => change.recordId === order.id)).slice(-20).reverse().map((event) =>
           <p key={event.id}>{event.summary} · {event.recordedAt}</p>)}

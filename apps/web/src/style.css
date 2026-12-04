@@ -376,6 +376,19 @@ dialog p {
   text-align: left;
   margin: 0.28rem 0;
 }
+.mil-counter-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 13rem;
+  overflow: auto;
+}
+.mil-counter-list .entry {
+  display: grid;
+  gap: 0.22rem;
+}
+.mil-counter-list .entry[aria-pressed='true'] { border-color: var(--gold); }
+.mil-counter-list small { color: var(--muted); }
 .entry svg {
   color: var(--gold);
 }
@@ -771,3 +784,109 @@ button.date small { color: #8fa0a3; }
 .limiting-note { color: #f0c27a; }
 .resource-summary { margin: 0.3rem 0; }
 .resource-summary p { margin: 0.15rem 0; }
+
+.shared-app h1 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+.shared-lobby {
+  width: min(42rem, calc(100% - 2rem));
+  margin: 2rem auto;
+  display: grid;
+  gap: 1rem;
+  overflow: auto;
+}
+.shared-signin {
+  justify-self: start;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #536269;
+  border-radius: 4px;
+  color: var(--gold);
+}
+.shared-campaigns,
+.shared-form {
+  display: grid;
+  align-items: start;
+  gap: 0.65rem;
+}
+.shared-form label,
+.shared-lobby label,
+.shared-panel > section > label {
+  display: grid;
+  gap: 0.3rem;
+}
+.shared-form button,
+.shared-lobby button {
+  justify-self: start;
+}
+.shared-lobby .savedrow {
+  display: grid;
+  text-align: left;
+  justify-content: start;
+  justify-self: stretch;
+}
+.shared-banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.55rem 1rem;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.shared-banner p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.shared-panel {
+  width: clamp(19rem, 36vw, 30rem);
+}
+.shared-views {
+  padding: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.shared-views button {
+  font-size: 0.87rem;
+  padding: 0.4rem 0.5rem;
+}
+.shared-labels {
+  padding: 0.55rem 0.85rem;
+}
+.shared-list {
+  margin: 0.3rem 0;
+  max-height: 11rem;
+  overflow: auto;
+}
+.shared-list .entry[aria-pressed='true'] {
+  background: #614f3d;
+  color: #f9d29e;
+}
+.shared-canvas {
+  min-height: 14rem;
+}
+.shared-body .shared-map-error {
+  position: absolute;
+  margin: 1rem;
+}
+.shared-panel .shared-preview {
+  padding: 0.7rem;
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 740px) {
+  .shared-body {
+    flex-direction: column;
+  }
+  .shared-panel {
+    width: 100%;
+    flex: 0 0 43%;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .shared-app header {
+    flex-wrap: wrap;
+  }
+}

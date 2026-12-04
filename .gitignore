@@ -13,3 +13,4 @@ __pycache__/
 
 # Locally processed analytical assets with separate distribution terms
 apps/web/public/terrain/local/
+.env

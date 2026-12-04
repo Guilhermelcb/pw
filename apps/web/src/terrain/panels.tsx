@@ -196,11 +196,27 @@ export function CorrectionForm({ feature, layer }: { feature: Feature; layer: La
 const infrastructureKinds = new Set(['Roads', 'Railways', 'Rivers', 'Crossings']);
 export const conditionLayer = (layer?: Layer) => !!layer && infrastructureKinds.has(layer.kind);
 /** Campaign conditions of an infrastructure feature, kept separate from its historical characteristics. */
-export function ConditionPanel({ s, feature }: { s: Scenario; feature: Feature }) {
+export function ConditionPanel({ s, feature, readOnly, persist }: {
+  s: Scenario; feature: Feature; readOnly?: boolean;
+  persist?: (condition: Parameters<typeof saveInfrastructureCondition>[0], expected: string | null) => Promise<void>;
+}) {
   const [condition, setCondition] = useState<typeof infrastructureConditions[number]>('Closed');
   const [from, setFrom] = useState(s.campaignDate.slice(0, 10)), [until, setUntil] = useState(''), [reason, setReason] = useState('');
   const [crossing, setCrossing] = useState(''), [error, setError] = useState('');
   const [fromTime, setFromTime] = useState('00:00'), [untilTime, setUntilTime] = useState('00:00');
+  const [saving, setSaving] = useState(false);
+  async function save(input: Parameters<typeof saveInfrastructureCondition>[0], expected: string | null) {
+    if (saving || readOnly) return false;
+    setError(''); setSaving(true);
+    try {
+      if (persist) await persist(input, expected);
+      else saveInfrastructureCondition(input);
+      return true;
+    } catch (failure) {
+      setError(explain(failure));
+      return false;
+    } finally { setSaving(false); }
+  }
   const state = effectiveInfrastructure(s, feature, s.campaignDate);
   const list = s.infrastructureConditions.filter((item) => item.featureId === feature.id);
   const active = new Set(applicableConditions(s.infrastructureConditions, feature.id, s.campaignDate).map((item) => item.id));
@@ -210,9 +226,10 @@ export function ConditionPanel({ s, feature }: { s: Scenario; feature: Feature }
     {list.map((item) => <div key={item.id} className="route-point">
       <p><strong>{item.condition}</strong> from {item.effectiveFrom.slice(0, 16).replace('T', ' ') + ' UTC'}{item.effectiveUntil ? ' until ' + item.effectiveUntil.slice(0, 16).replace('T', ' ') + ' UTC' : ''}
         {active.has(item.id) ? ' · applies now' : ''}{item.enabled ? '' : ' · disabled'} · {item.reason}</p>
-      <button onClick={() => { try { saveInfrastructureCondition({ ...item, enabled: !item.enabled }); } catch (failure) { setError(explain(failure)); } }}>
-        {item.enabled ? 'Disable condition' : 'Enable condition'}</button>
+      {!readOnly && <button disabled={saving} onClick={() => void save({ ...item, enabled: !item.enabled }, item.revision)}>
+        {item.enabled ? 'Disable condition' : 'Enable condition'}</button>}
     </div>)}
+    {!readOnly && <fieldset disabled={saving}>
     <label>New condition<select aria-label="New condition" value={condition} onChange={(e) => setCondition(e.target.value as typeof condition)}>
       {infrastructureConditions.map((item) => <option key={item}>{item}</option>)}
     </select></label>
@@ -224,15 +241,16 @@ export function ConditionPanel({ s, feature }: { s: Scenario; feature: Feature }
     <label>Condition effective until<input type="date" value={until} onChange={(e) => setUntil(e.target.value)} /></label>
     <label>Condition effective until time (UTC)<input type="time" value={untilTime} onChange={(e) => setUntilTime(e.target.value)} /></label>
     <label>Condition reason<textarea value={reason} onChange={(e) => setReason(e.target.value)} /></label>
-    <button onClick={() => {
-      try {
-        if (!from) throw Error('Choose the date the condition takes effect.');
-        saveInfrastructureCondition({ featureId: feature.id, condition, reason, priority: 0, enabled: true,
-          crossingAvailable: crossing === '' ? undefined : crossing === 'true',
-          effectiveFrom: from + 'T' + (fromTime || '00:00') + ':00.000Z', effectiveUntil: until ? until + 'T' + (untilTime || '00:00') + ':00.000Z' : undefined });
-        setReason(''); setError('');
-      } catch (failure) { setError(explain(failure)); }
+    <button type="button" onClick={async () => {
+      if (!from) { setError('Choose the date the condition takes effect.'); return; }
+      const saved = await save({ featureId: feature.id, condition, reason, priority: 0, enabled: true,
+        crossingAvailable: crossing === '' ? undefined : crossing === 'true',
+        effectiveFrom: from + 'T' + (fromTime || '00:00') + ':00.000Z',
+        effectiveUntil: until ? until + 'T' + (untilTime || '00:00') + ':00.000Z' : undefined,
+      }, null);
+      if (saved) setReason('');
     }}>Record campaign condition</button>
+    </fieldset>}
     {error && <p className="error" role="alert">{error}</p>}
   </details>;
 }

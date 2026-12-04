@@ -64,7 +64,7 @@ interface Props {
   records: MilitaryRecord[];
   location: Location;
   resolvedHeading?: number;
-  save: (draft: unknown) => void;
+  save: (draft: unknown) => void | Promise<void>;
   cancel: () => void;
 }
 const Json = ({ label, value, change }: { label: string; value: string; change: (value: string) => void }) =>
@@ -79,6 +79,7 @@ export function RecordForm({ kind, original, initial, records, location, resolve
   const [customValues, setCustomValues] = useState(JSON.stringify(original && 'values' in original ? original.values : {}, null, 2));
   const [entityValues, setEntityValues] = useState(JSON.stringify(original && isEntity(original) ? original.customValues ?? {} : {}, null, 2));
   const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
   const change = (key: string, value: unknown) => setDraft((old) => writePath(old, key, value));
   const rows = (key: string, label: string, fields: Field[], initial: Draft) => <Rows label={label} fields={fields}
     rows={(readPath(draft, key) as Draft[] | undefined) ?? []} initial={initial} records={records} change={(value) => change(key, value)} />;
@@ -88,9 +89,11 @@ export function RecordForm({ kind, original, initial, records, location, resolve
     const index = new Map(records.map((record) => [record.id, record]));
     return records.filter((record) => aviationCapacity(record, index) !== undefined);
   }, [kind, records]);
-  function submit(event: React.FormEvent) {
+  async function submit(event: React.FormEvent) {
     event.preventDefault();
+    if (saving) return;
     setError('');
+    setSaving(true);
     try {
       const metadata = recordMetadata(original ? 'edit' : 'create', original);
       const input = { ...draft, ...metadata, additional: JSON.parse(advanced) } as Draft;
@@ -111,8 +114,9 @@ export function RecordForm({ kind, original, initial, records, location, resolve
             previous: original.inventories.find((prior) => prior.resource === row.resource && prior.unit === row.unit)?.quantity ?? 0, at: metadata.updatedAt };
         }
       }
-      save(input);
+      await save(input);
     } catch (failure) { setError(failure instanceof Error ? failure.message : String(failure)); }
+    finally { setSaving(false); }
   }
   return <form className="mil-record-form" onSubmit={submit}>
     <label>Name <input required value={String(draft.name ?? '')} onChange={(event) => change('name', event.target.value)} /></label>
@@ -201,6 +205,6 @@ export function RecordForm({ kind, original, initial, records, location, resolve
       </>}
     </details>
     {error && <p className="error" role="alert">{error}</p>}
-    <footer><button type="button" onClick={cancel}>Cancel</button><button className="primary">Save record</button></footer>
+    <footer><button type="button" onClick={cancel}>Cancel</button><button className="primary" disabled={saving}>Save record</button></footer>
   </form>;
 }

@@ -25,3 +25,7 @@ Crossing inference is a derived index over authored transportation and effective
 The analytical vector provider serves detailed modern shoreline and the existing coarse surface fallback. Continuous cuts and historical correction precedence apply across both. The standalone bundle embeds the Singapore–Johor package and its notices.
 
 Movement execution uses one reservation validator at domain, store and repository boundaries. Committed rail state and scoped approval records are additive schema v5 fields. The existing IndexedDB tables, scenario branch IDs and portable exports carry them through the normal workflows.
+
+## Shared campaigns in v0.8.0
+
+`apps/server` is an optional Fastify backend for centrally managed campaigns. It stores the portable scenario as PostgreSQL rows, one per record, runs every change through the same domain functions as the local store, and streams committed row changes to browsers with Server-Sent Events. `packages/shared-campaign` holds the protocol and the row mapping used on both sides. Local mode, IndexedDB and the standalone build do not depend on it. See [shared campaigns](MULTIPLAYER.md) and [deployment](DEPLOYMENT.md).
