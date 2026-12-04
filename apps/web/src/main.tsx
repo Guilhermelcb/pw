@@ -643,7 +643,7 @@ function Editor({ s, openShared }: { s: Scenario; openShared?: () => void }) {
             )}
             <div className="sidefoot">
               <span>Scenario editor</span>
-              <small>v0.7.0</small>
+              <small>v0.8.0</small>
             </div>
           </aside>
         )}
