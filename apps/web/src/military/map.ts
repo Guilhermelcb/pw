@@ -47,30 +47,49 @@ interface Frame {
 const cache = new WeakMap<GLMap, Frame>();
 const empty = (): GeoJSON.FeatureCollection => ({ type: 'FeatureCollection', features: [] });
 
-function sprite(map: GLMap, id: string, mark: string, color: string, selected: boolean, limited: boolean, shortLabel: string, category: string, stacked: boolean) {
-  if (map.hasImage(id)) return;
-  const canvas = document.createElement('canvas');
-  canvas.width = 36 * 2;
-  canvas.height = 30 * 2;
-  const context = canvas.getContext('2d')!;
-  context.scale(2, 2);
-  if (stacked) {
-    context.fillStyle = '#718079';
-    context.fillRect(5, 25, 27, 3);
-    context.fillRect(7, 28, 23, 2);
-  }
-  context.fillStyle = '#17262d';
-  context.strokeStyle = selected ? '#fff1c7' : color;
-  context.lineWidth = selected ? 3 : 1.5;
+function counterOutline(context: CanvasRenderingContext2D, category: string) {
   context.beginPath();
   if (category === 'units') {
     context.moveTo(4, 18); context.lineTo(18, 6); context.lineTo(32, 18); context.lineTo(18, 29); context.closePath();
   } else if (category === 'installations') {
     context.rect(6, 7, 24, 21);
   } else {
-    context.rect(3, 9, 30, 18); context.moveTo(18, 5); context.lineTo(18, 9);
+    context.rect(3, 9, 30, 18);
   }
+}
+
+function sprite(map: GLMap, id: string, mark: string, color: string, selected: boolean, limited: boolean, shortLabel: string, category: string, backingCounters: number) {
+  if (map.hasImage(id)) return;
+  const canvas = document.createElement('canvas');
+  // Pad both sides so the front counter has the same anchor as a single counter.
+  const horizontalPadding = backingCounters * 2;
+  const verticalPadding = backingCounters * 4 + (backingCounters ? 1 : 0);
+  canvas.width = (36 + horizontalPadding * 2) * 2;
+  canvas.height = (30 + verticalPadding * 2) * 2;
+  const context = canvas.getContext('2d')!;
+  context.scale(2, 2);
+  context.translate(horizontalPadding, verticalPadding);
+  for (let layer = backingCounters; layer > 0; layer--) {
+    context.save();
+    context.translate(layer * 2, layer * 4);
+    counterOutline(context, category);
+    context.fillStyle = '#263940';
+    context.strokeStyle = color;
+    context.lineWidth = 1.25;
+    context.fill();
+    context.stroke();
+    context.restore();
+  }
+  context.fillStyle = '#17262d';
+  context.strokeStyle = selected ? '#fff1c7' : color;
+  context.lineWidth = selected ? 3 : 1.5;
+  counterOutline(context, category);
   context.fill(); context.stroke();
+  if (category === 'formations') {
+    context.beginPath();
+    context.moveTo(18, 5); context.lineTo(18, 9);
+    context.stroke();
+  }
   context.fillStyle = color;
   context.textAlign = 'center';
   context.font = 'bold 12px sans-serif';
@@ -142,9 +161,10 @@ export function renderMilitary(map: GLMap, records: MilitaryRecord[], selected: 
       (isEntity(item) && item.position.mode !== 'independent' ? '·' : '');
     const mark = symbol(item, detailed);
     const stack = stackCounts.get(JSON.stringify(marker.coordinates)) ?? 1;
-    const icon = 'mil-icon:' + JSON.stringify([category, mark, color, active, limited, short, stack > 1]);
+    const backingCounters = Math.min(stack - 1, 4);
+    const icon = 'mil-icon:' + JSON.stringify([category, mark, color, active, limited, short, backingCounters]);
     images.add(icon);
-    sprite(map, icon, mark, color, active, limited, short, category, stack > 1);
+    sprite(map, icon, mark, color, active, limited, short, category, backingCounters);
     const properties: Record<string, string | number> = { militaryId: item.id, group: category, icon,
       stackCount: stack, heading: detailed && (item.kind === 'naval' || item.kind === 'ship') ? marker.heading : 0, represented: marker.represented };
     if (!active && labelCount < 250) {
