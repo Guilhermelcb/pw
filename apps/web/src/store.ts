@@ -4,6 +4,7 @@ import { createStore } from 'zustand/vanilla';
 import { History } from '../../../packages/domain/history.js';
 import { featureSchema, layerSchema, newFeature, newLayer, now, parseScenario, type Feature, type Layer, type Scenario } from '../../../packages/domain/model.js';
 import { sandbox } from '../../../packages/domain/sandbox.js';
+import { japanScenario, japanScenarioId } from './builtin-scenarios.js';
 import { checkTopology } from '../../../packages/domain/gis.js';
 import { validateMilitary } from '../../../packages/domain/military/operations.js';
 import type { Military } from '../../../packages/domain/military/schema.js';
@@ -92,6 +93,10 @@ async function activate(s: Scenario, fresh: boolean) {
   savedScenario = fresh ? undefined : s;
   state.setState({ scenario: s, status: 'clean', error: '', undo: false, redo: false });
   localStorage.setItem('atlas.last', s.id);
+  if (location.protocol !== 'file:' && (s.id === japanScenarioId || location.pathname.replace(/\/$/, '') === '/japan1941')) {
+    const path = s.id === japanScenarioId ? '/japan1941' : '/';
+    window.history.replaceState(null, '', path + location.search + location.hash);
+  }
   if (fresh) {
     persist(s);
     await pending;
@@ -105,8 +110,26 @@ export async function open(s: Scenario, fresh = false) {
   await activate(current, fresh);
   return true;
 }
+/** Reopen the saved instance of a built-in scenario, creating it only on first use. */
+export async function openBuiltIn(id: string, create: () => Scenario | Promise<Scenario>) {
+  if (!(await allowLeaving())) return false;
+  const saved = await repo.get(id);
+  if (saved) { await activate(saved, false); return true; }
+  const template = await create();
+  const scenario = parseScenario({ ...template, id,
+    orders: template.orders.map((order) => ({ ...order, scenarioId: id })),
+    executions: template.executions.map((execution) => ({ ...execution, scenarioId: id })),
+    journal: template.journal.map((event) => ({ ...event, scenarioId: id })) });
+  await activate(scenario, true);
+  return state.getState().status === 'clean';
+}
 export const list = () => repo.list();
 export async function boot() {
+  if (location.pathname.replace(/\/$/, '') === '/japan1941') {
+    const saved = await repo.get(japanScenarioId);
+    await activate(saved ?? await japanScenario(), !saved);
+    return;
+  }
   const active = localStorage.getItem('atlas.last');
   if (active) {
     const saved = await repo.get(active);
@@ -114,7 +137,7 @@ export async function boot() {
   }
   const all = await list();
   const s = all[0];
-  await activate(s ?? sandbox(), !s);
+  await activate(s ?? { ...sandbox(), id: 'builtin-western-pacific' }, !s);
 }
 export function change(edit: (s: Scenario) => void) {
   const s = state.getState().scenario;
@@ -273,7 +296,7 @@ export async function removeScenario(s: Scenario) {
   if (!(await allowLeaving())) return false;
   if (savedTimestamp !== null) await repo.remove(s.id, savedTimestamp);
   const all = await list();
-  await activate(all[0] ?? sandbox(), !all.length);
+  await activate(all[0] ?? { ...sandbox(), id: 'builtin-western-pacific' }, !all.length);
   return true;
 }
 export const duplicate = (s: Scenario, name: string) => branchScenario(s, name, 'Duplicated');

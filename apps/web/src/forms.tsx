@@ -16,7 +16,17 @@ import { formationSandbox, militarySandbox } from '../../../packages/domain/mili
 import { campaignSandbox } from '../../../packages/domain/campaign/sandbox.js';
 import { editFeatureProperties, featurePropertyEditor } from '../../../packages/domain/feature-properties.js';
 import { sandbox } from '../../../packages/domain/sandbox.js';
-import { change, editFeature, open, list, duplicate, importScenario, removeScenario } from './store.js';
+import { change, editFeature, open, openBuiltIn, list, duplicate, importScenario, removeScenario } from './store.js';
+import { japanScenario, japanScenarioId } from './builtin-scenarios.js';
+const builtInScenarios: Record<string, { id: string; create: () => Scenario | Promise<Scenario> }> = {
+  'Japan 1941': { id: japanScenarioId, create: japanScenario },
+  'Fresh sandbox': { id: 'builtin-western-pacific', create: sandbox },
+  'Military sandbox': { id: 'builtin-military', create: militarySandbox },
+  'Formation sandbox': { id: 'builtin-formation', create: formationSandbox },
+  'Movement sandbox': { id: 'builtin-movement', create: movementSandbox },
+  'Terrain & Movement sandbox': { id: 'builtin-terrain-movement', create: terrainSandbox },
+  'Campaign clocks sandbox': { id: 'builtin-campaign', create: campaignSandbox },
+};
 export type Screen = 'layers' | 'newLayer' | 'scenario' | 'import' | 'export' | 'feature';
 type Props = {
   screen: Screen;
@@ -572,7 +582,7 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit, warn }
               </button>
             ))}
             <div className="actions">
-              {['New', 'Duplicate', 'Fresh sandbox', 'Military sandbox', 'Formation sandbox', 'Movement sandbox', 'Terrain & Movement sandbox', 'Campaign clocks sandbox', 'Delete'].map((a) => (
+              {['New', 'Duplicate', 'Japan 1941', 'Fresh sandbox', 'Military sandbox', 'Formation sandbox', 'Movement sandbox', 'Terrain & Movement sandbox', 'Campaign clocks sandbox', 'Delete'].map((a) => (
                 <button
                   type="button"
                   key={a}
@@ -581,18 +591,9 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit, warn }
                       if (a === 'Delete') {
                         if (!confirm('Delete this saved scenario?')) return;
                         if (!(await removeScenario(s))) return;
-                      } else if (a === 'Fresh sandbox') {
-                        if (!(await open(sandbox(), true))) return;
-                      } else if (a === 'Military sandbox') {
-                        if (!(await open(militarySandbox(), true))) return;
-                      } else if (a === 'Movement sandbox') {
-                        if (!(await open(movementSandbox(), true))) return;
-                      } else if (a === 'Terrain & Movement sandbox') {
-                        if (!(await open(terrainSandbox(), true))) return;
-                      } else if (a === 'Campaign clocks sandbox') {
-                        if (!(await open(campaignSandbox(), true))) return;
-                      } else if (a === 'Formation sandbox') {
-                        if (!(await open(formationSandbox(), true))) return;
+                      } else if (a in builtInScenarios) {
+                        const builtIn = builtInScenarios[a];
+                        if (!(await openBuiltIn(builtIn.id, builtIn.create))) return;
                       } else {
                         const name = prompt(
                           'Scenario name',
