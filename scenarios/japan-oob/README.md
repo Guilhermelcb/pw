@@ -6,7 +6,7 @@ The older IJA tab marked “DO NOT USE,” reinforcements, and the three templat
 
 ## Open it
 
-In the editor, choose **Import**, select [the complete scenario](japan-1941-12-08.scenario.json), then choose **Import** in the preview. The editor creates a separate local scenario through its existing repository flow. The file uses the existing portable schema version 7 with empty aviation mission state; no new migration or database schema change is needed.
+Open `/japan1941` on the site, or open **Scenario files** in the editor and choose **Japan 1941**. The editor saves one local instance and reopens it on subsequent selections. Alternatively, choose **Import**, select [the complete scenario](japan-1941-12-08.scenario.json), then choose **Import** in the preview to create a separate copy. The file uses the existing portable schema version 7 with empty aviation mission state; no new migration or database schema change is needed.
 
 For an existing scenario, use **Military → Import military data** with [the military records](japan-1941-12-08.military.json). This imports the OOB without replacing geography or changing the existing scenario date. Review the preview and duplicate strategy before confirming. Stable record IDs and source IDs support repeat imports. All units now have scenario positions in both files.
 
