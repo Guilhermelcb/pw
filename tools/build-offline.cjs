@@ -63,7 +63,7 @@ const tag=js=>'<script>'+js.replace(/<\/script/gi,'<\\/script')+'</script>';
 const region='/terrain/singapore-johor-gshhg/';
 const bundledTerrain=Object.fromEntries(['manifest.json','data.geojson'].map(name=>[region+name,fs.readFileSync(dest+region+name,'utf8')]));
 const data='window.atlasLand='+fs.readFileSync(dest+'/geography/land.json','utf8')+';window.atlasLakes='+fs.readFileSync(dest+'/geography/lakes.json','utf8')+
- ';window.atlasTerrainAssets='+JSON.stringify(bundledTerrain)+';';
+ ';window.atlasTerrainAssets='+JSON.stringify(bundledTerrain)+';window.atlasJapanScenario='+fs.readFileSync(dest+'/scenarios/japan-1941-12-08.scenario.json','utf8')+';';
 const noticeFiles=[...fs.readdirSync(base+'/licenses').filter(name=>name.endsWith('.txt')).map(name=>base+'/licenses/'+name),
  ...['LICENSE.TXT','COPYINGv3','COPYING.LESSERv3'].map(name=>dest+region+name)];
 const notices=noticeFiles.map(file=>path.basename(file)+'\n'+fs.readFileSync(file,'utf8')).join('\n\n');

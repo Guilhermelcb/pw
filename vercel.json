@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/japan1941", "destination": "/index.html" }]
+}
