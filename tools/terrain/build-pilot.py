@@ -186,6 +186,7 @@ def main():
     target = os.path.join(args.out, DATASET)
     os.makedirs(target, exist_ok=True)
     size = 0
+    hashes = {}
     for row in range(rows // TILE):
         for column in range(columns // TILE):
             ys, xs = slice(row * TILE, (row + 1) * TILE), slice(column * TILE, (column + 1) * TILE)
@@ -196,6 +197,7 @@ def main():
             os.makedirs(os.path.join(target, str(column)), exist_ok=True)
             payload = encode(header, values)
             size += len(payload)
+            hashes[f'{column}/{row}'] = hashlib.sha256(payload).hexdigest()
             with open(os.path.join(target, str(column), str(row) + '.paat'), 'wb') as handle:
                 handle.write(payload)
     manifest = {
@@ -203,7 +205,7 @@ def main():
         'provides': ['surface', 'landFraction', 'landCover', 'elevationMeters', 'elevationMinMeters', 'elevationMaxMeters',
                      'slopeDegrees', 'slopeMaxDegrees', 'ruggedness'],
         'evidence': 'Modern baseline', 'bounds': list(BOUNDS), 'resolutionMeters': 220, 'cellDegrees': CELL, 'tileCells': TILE,
-        'url': '/terrain/' + DATASET + '/{column}/{row}.paat', 'classes': CLASSES,
+        'url': '/terrain/' + DATASET + '/{column}/{row}.paat', 'classes': CLASSES, 'tileSha256': hashes,
         'sources': [
             {'name': 'ESA WorldCover 10 m 2021 v200', 'version': 'v200', 'license': 'CC BY 4.0',
              'attribution': '© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium',

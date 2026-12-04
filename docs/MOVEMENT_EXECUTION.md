@@ -100,3 +100,9 @@ Advances, pauses, approvals and reconciliations are ordinary store commands. Und
 ## Out of scope
 
 Pathfinding, combat, regional campaign clocks, scheduled or synchronized time advancement, automatic resource consumption, weather, air missions and tactical naval manoeuvre remain future work. v0.6.0 is expected to drive this engine from regional campaign clocks.
+
+## Condition review in v0.6.0
+
+An execution keeps a condition evaluation clock anchored to when it starts. A preview limits its simulated elapsed duration at an upcoming geographical condition boundary. After committing to that boundary, reassess and accept current dependencies before resuming. The campaign date and committed progress remain available as separate records.
+
+Provisional speed applies to unknown intervals and is capped by known naval speed restrictions. A documented physical obstacle remains a blocking condition. Review approvals carry the current dependency fingerprint, actor, reason and timestamp. A change in effective dependencies requires a new approval for the updated assumptions. Existing legacy assumption records remain readable in history.

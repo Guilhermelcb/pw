@@ -35,3 +35,7 @@ Two layer kinds are added: **Terrain corrections** and **Campaign terrain**. Cor
 **Migration.** Versions 1–4 are read and upgraded on import and on database open. Version 4 documents gain empty v5 collections and default rules (Warning policy, 500 m sampling). A legacy free-text order `acknowledgement` is retained and displayed, but it never authorizes a warning. Warnings must be acknowledged again against their current condition. Version 6 or later is rejected. IndexedDB version 5 adds `executions`, `assessments` and `conditions` tables keyed by scenario and record id, and stores mobility rules and dataset manifests with the scenario revision. A movement commit writes the moved military row, the execution row and the journal event in one revision-checked transaction.
 
 Branching a scenario (duplicate or import) assigns its executions to the new scenario id. Previous event identities are kept.
+
+## v0.6.0 analytical additions
+
+Scenario schema remains version 5. Optional dataset flags, checksums, effective assessment timestamps, data availability and execution condition-clock fields are additive. Legacy scenarios and PAAT manifests keep their identifiers. Existing assessments created before continuous vector checks require reassessment through the changed analytical rule fingerprint. Execution progress and journal history remain portable.

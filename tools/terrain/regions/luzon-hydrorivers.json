@@ -1,0 +1,34 @@
+{
+  "id": "luzon-hydrorivers",
+  "name": "Luzon HydroRIVERS",
+  "kind": "vector",
+  "vectorRole": "hydrography",
+  "bounds": [
+    119.6,
+    13.5,
+    122.5,
+    15.5
+  ],
+  "evidence": "Modern baseline",
+  "resolutionMeters": 460,
+  "provides": [],
+  "limitations": [
+    "Local-use clip. No surveyed widths or historical navigability.",
+    "HydroSHEDS v1 licence applies. Refer to product documentation and attribution before distribution."
+  ],
+  "sources": [
+    {
+      "file": "HydroRIVERS_v10_au_shp.zip",
+      "role": "river",
+      "url": "https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_au_shp.zip",
+      "sha256": "538c87868636c63cb3933b121ab4da07577c67ba73ed3b06f39e7770da9542f4",
+      "credit": {
+        "name": "HydroRIVERS",
+        "license": "HydroSHEDS v1 licence",
+        "attribution": "HydroSHEDS version 1 \u00a9 World Wildlife Fund, Inc. (2006\u20132022), used under licence. WWF makes no warranty for derivatives.",
+        "version": "1.0"
+      }
+    }
+  ],
+  "assetBase": "/terrain/local"
+}

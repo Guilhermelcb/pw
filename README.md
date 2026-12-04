@@ -26,6 +26,8 @@ Open **http://127.0.0.1:4173/Pacific-Atlas.html** for the bundled standalone edi
 9. Choose **Terrain & Movement sandbox** for fictional analytical terrain, historical corrections and demonstration mobility profiles. Open **Analytical terrain** in the sidebar to choose an analytical layer or **Inspect terrain at a map point**. Then open the **Kestrel road march** order, choose **Assess route**, **Start execution**, **Preview advance** and **Confirm advance** to move the division. [Movement execution](docs/MOVEMENT_EXECUTION.md)
 10. On the development server or an HTTP-served build, **Analytical terrain → Register Singapore and Johor pilot dataset** adds real modern land cover and elevation for that region. [Terrain datasets](docs/TERRAIN_DATASETS.md)
 
+11. **Analytical terrain → Register Luzon pilot datasets** adds modern regional vectors, land cover, elevation and observed surface water. Use **Dataset coverage** to locate registered footprints. [Regional data pipeline](docs/TERRAIN_DATASETS.md)
+
 ## Develop
 
 Use Node.js 24 and pnpm 11.25.0. Local validation used Node 24.22.3. Run these commands in the project root:
@@ -52,4 +54,4 @@ The offline builder can also use an installed TypeScript compiler via the `TYPES
 
 ## Project guide
 
-See the [military editor guide](docs/MILITARY_DOMAIN.md), [map workflow](docs/MAP_SYSTEM.md), [architecture](docs/ARCHITECTURE.md), [data format](docs/DATA_MODEL.md), [terrain datasets](docs/TERRAIN_DATASETS.md), [terrain analytics](docs/TERRAIN_ANALYTICS.md), [historical corrections](docs/HISTORICAL_TERRAIN_CORRECTIONS.md), [ground mobility](docs/GROUND_MOBILITY.md), [movement execution](docs/MOVEMENT_EXECUTION.md) and the [v0.5.0 report](docs/V0_5_0_REPORT.md). Third-party notices are in `licenses/`.
+See the [military editor guide](docs/MILITARY_DOMAIN.md), [map workflow](docs/MAP_SYSTEM.md), [architecture](docs/ARCHITECTURE.md), [data format](docs/DATA_MODEL.md), [terrain datasets](docs/TERRAIN_DATASETS.md), [terrain analytics](docs/TERRAIN_ANALYTICS.md), [historical corrections](docs/HISTORICAL_TERRAIN_CORRECTIONS.md), [ground mobility](docs/GROUND_MOBILITY.md), [movement execution](docs/MOVEMENT_EXECUTION.md) and the [v0.6.0 report](docs/V0_6_0_REPORT.md). Third-party notices are in `licenses/`.

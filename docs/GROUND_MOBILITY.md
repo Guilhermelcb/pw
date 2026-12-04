@@ -69,3 +69,7 @@ At each leg boundary with a mode change, the delay is the largest required by an
 For each moving ship or aggregate naval formation, the speed is the requested speed (or its cruising speed when none is requested), limited by its maximum speed and any explicit `speedRestriction`. The formation moves at the slowest result and names the limiting ship. A missing maximum, or no requested or cruising speed, is unknown. Ship values come from the class and the ship's overrides. Aggregate naval formations can carry `aggregateMaximumKnots` and `aggregateCruisingKnots`.
 
 Naval routes are checked for land. Fine analytical land, or a documented correction, on an untraced naval leg is blocking when the rule is `Fine evidence only`. Coarse or mixed evidence produces a warning to verify the passage against detailed charts. No tactical manoeuvre, current, weather or fuel model exists in this release.
+
+## Editing profiles
+
+In **Movement orders**, open **Mobility profiles and movement rules** and choose a profile in the structured editor. It exposes ground and rail speeds, rail eligibility and delays, crossing policy, slope modifiers, terrain modifiers, duty fraction, and road classification and condition factors. The preview uses the entered terrain class and slope. The advanced JSON editor remains available for the complete configuration.
