@@ -1,4 +1,3 @@
-import { createHash, randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import type { AddressInfo } from 'node:net';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -6,11 +5,10 @@ import { newFeature, newScenario, parseScenario, type Scenario } from '../../../
 import { recordMetadata, type MilitaryRecord } from '../../../packages/domain/military/schema.js';
 import { applySharedChange } from '../../../packages/shared-campaign/records.js';
 import type { SharedChange, SharedSnapshot, SharedUpdates } from '../../../packages/shared-campaign/protocol.js';
-import { buildServer } from '../src/app.js';
+import { frontendOrigin, serverFor, signIn } from './helpers.js';
 import { migrate, type Database } from '../src/db.js';
 import { testDatabase } from './database.js';
 
-export const frontendOrigin = 'http://127.0.0.1:5173';
 const admin = { id: '20000000000000001', name: 'Fictional administrator' };
 const second = { id: '20000000000000002', name: 'Fictional second administrator' };
 const member = { id: '20000000000000003', name: 'Fictional member' };
@@ -18,22 +16,8 @@ const outsider = { id: '20000000000000004', name: 'Fictional outsider' };
 const japan = new URL('../../../scenarios/japan-oob/japan-1941-12-08.scenario.json', import.meta.url);
 
 let db: Database;
-let app: ReturnType<typeof buildServer>;
+let app: ReturnType<typeof serverFor>;
 const cookies = new Map<string, string>();
-
-/** Store a session directly, as the Discord callback would, and return its cookie. */
-export async function signIn(database: Database, user: { id: string; name: string }) {
-  const token = randomBytes(32).toString('base64url');
-  await database.query('INSERT INTO pa_users (id, name) VALUES ($1, $2) ON CONFLICT (id) DO NOTHING', [user.id, user.name]);
-  await database.query("INSERT INTO pa_sessions (digest, user_id, expires_at) VALUES ($1, $2, now() + interval '1 hour')",
-    [createHash('sha256').update(token).digest('base64url'), user.id]);
-  return 'pa_session=' + token;
-}
-
-export function serverFor(database: Database, pollIntervalMs = 50) {
-  return buildServer({ db: database, environment: async (s) => ({ at: s.campaignDate, sources: [] }), pollIntervalMs,
-    auth: { clientId: '1', clientSecret: 'test-only', frontendOrigin, redirectUri: 'http://127.0.0.1:8787/api/v1/auth/discord/callback', secureCookies: false } });
-}
 
 async function call<T = unknown>(user: { id: string }, method: 'GET' | 'POST' | 'PUT', url: string, payload?: unknown) {
   const response = await app.inject({ method, url: '/api/v1' + url, payload: payload as object,

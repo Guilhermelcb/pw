@@ -4,12 +4,14 @@
   "version": "0.8.0",
   "type": "module",
   "scripts": {
-    "dev": "tsx src/index.ts",
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node22 --format=esm --external:pg --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\" --outfile=dist/index.js",
     "start": "node dist/index.js",
-    "build": "esbuild src/index.ts --bundle --platform=node --target=node22 --format=esm --packages=external --outfile=dist/index.js",
-    "migrate": "tsx src/index.ts --migrate",
+    "dev": "pnpm build && node --env-file-if-exists=.env dist/index.js",
+    "migrate": "node dist/index.js --migrate",
+    "demo": "esbuild tools/demo-server.ts --bundle --platform=node --target=node22 --format=esm --external:pg --external:@electric-sql/pglite --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\" --outfile=dist/demo-server.js && node dist/demo-server.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "vitest run tests"
+    "test": "vitest run tests",
+    "benchmark": "vitest run tools/benchmark-clients.test.ts"
   },
   "dependencies": {
     "@fastify/cors": "11.2.0",
