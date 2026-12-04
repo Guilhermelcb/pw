@@ -23,7 +23,7 @@ test('convert the captured Japan OOB into portable scenario and military imports
   const converted = convertOobSheets({ namespace: 'japan-oob-1941', source, capturedAt,
     tabs: [{ ...hierarchy[0], name: hierarchy[0].sheet, hierarchy: hierarchy[0].rows, branch: 'army', values: army.values },
       { ...hierarchy[1], name: hierarchy[1].sheet, hierarchy: hierarchy[1].rows, branch: 'air', values: air.values }],
-    places: locations.places as Record<string, OobPlace>, airbases: { sites: airbaseData.sites } });
+    places: locations.places as Record<string, OobPlace>, airbases: { sites: airbaseData.sites }, inheritedSpacingMeters: 250 });
   const campaignDate = '1941-12-08T00:00:00.000Z';
   const scenario = parseScenario({ ...newScenario('Japan OOB — December 8, 1941 (source draft)'),
     id: 'japan-oob-1941-12-08', createdAt: capturedAt, updatedAt: capturedAt, campaignDate,
@@ -102,7 +102,9 @@ test('convert the captured Japan OOB into portable scenario and military imports
   const shanghaiDivision = atLocation('China').find((record) => record.name === '33rd Division');
   expect(shanghaiDivision?.position).toEqual({ mode: 'independent', coordinates: locations.places.Shanghai.coordinates });
   expect(atLocation('China').filter((record) => record.id !== shanghaiDivision?.id).every((record) =>
-    record.position.mode === 'formation-relative' && record.position.formationId === shanghaiDivision?.id)).toBe(true);
+    record.position.mode === 'formation-relative' && record.position.formationId === shanghaiDivision?.id
+      && Math.hypot(record.position.offsetMeters?.east ?? 0, record.position.offsetMeters?.north ?? 0) > 0
+      && Math.hypot(record.position.offsetMeters?.east ?? 0, record.position.offsetMeters?.north ?? 0) < 1000)).toBe(true);
   for (const [label, target] of [['Kongetsu', 'Fukuoka'], ['Taiwan', 'Taipei'], ['Teng-shan-tzu', 'Hai-lang']]) {
     const hosts = new Set(checked.military.records.filter((record) => record.kind === 'installation'
       && record.name === airbaseData.sites[target].name)

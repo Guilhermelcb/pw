@@ -25,6 +25,7 @@ import { Dialog, download, message, type Screen } from './forms.js';
 import { MilitaryInspector, MilitaryWorkspace } from './military/workspace.js';
 import { ResourcePanel } from './military/resource-panel.js';
 import { defaultMilitaryMapPrefs, groupLabel, militaryGroups, renderMilitary } from './military/map.js';
+import { nextMilitaryHit } from './military/hit-cycle.js';
 import { reposition, resolvePositions, type Location } from '../../../packages/domain/military/operations.js';
 import type { MilitaryRecord, RecordKind } from '../../../packages/domain/military/schema.js';
 import { isEntity, representationPolicies } from '../../../packages/domain/military/schema.js';
@@ -250,11 +251,11 @@ function Editor({ s }: { s: Scenario }) {
         const id = map.current.queryRenderedFeatures(e.point, { layers: [crossingMapLayer] })[0]?.properties.crossingId;
         if (id) { setSelectedCrossing(String(id)); setLeft(true); return; }
       }
-      const hit = map.current
-        .queryRenderedFeatures(e.point)
-        .find((v) => (v.layer.id.startsWith('military:') && v.properties.militaryId) ||
-          (v.layer.id.startsWith('edit:') && v.properties.fid));
-      if (hit?.properties.militaryId) { selectMilitary(String(hit.properties.militaryId)); return; }
+      const hits = map.current.queryRenderedFeatures(e.point);
+      const next = nextMilitaryHit(hits.filter((v) => v.layer.id.startsWith('military:') && v.layer.id !== 'military:selected' && v.properties.militaryId)
+        .map((v) => String(v.properties.militaryId)), militaryId);
+      if (next) { selectMilitary(next); return; }
+      const hit = hits.find((v) => v.layer.id.startsWith('edit:') && v.properties.fid);
       const v = s.features.find((x) => x.id === hit?.properties.fid);
       if (v) selectFeature(v);
       else { featureId(''); setMilitaryId(''); }

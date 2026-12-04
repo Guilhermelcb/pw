@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('Expanded fictional subformations have separate clickable symbols at the Date Line without changing physical positions', async ({ page }) => {
+test('Coincident fictional units stay at their coordinates and can be clicked through', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('atlas.reference.v1', '{"mode":"offline"}'));
   await page.goto('/');
   const result = await page.evaluate(async (base) => {
@@ -13,44 +13,20 @@ test('Expanded fictional subformations have separate clickable symbols at the Da
     const map = createMap(container, { center: [179.99, 12], zoom: 9 });
     await new Promise<void>((resolve) => map.once('load', () => resolve()));
     const metadata = { createdAt: '2026-12-04T00:00:00.000Z', updatedAt: '2026-12-04T00:00:00.000Z', revision: 'fictional' };
-    const records = [militaryRecordSchema.parse({ ...metadata, id: 'parent', name: 'Kestrel Division', kind: 'ground', echelon: 'Division',
-      position: { mode: 'independent', coordinates: [179.99, 12] } }),
-    ...Array.from({ length: 12 }, (_, i) => militaryRecordSchema.parse({ ...metadata, id: 'child-' + i, name: 'Fictional Regiment ' + i,
-      kind: 'ground', echelon: 'Regiment', parentId: 'parent',
-      position: { mode: 'formation-relative', formationId: 'parent', offsetMeters: { east: 0, north: 0 } } }))];
+    const records = Array.from({ length: 12 }, (_, i) => militaryRecordSchema.parse({ ...metadata,
+      id: 'unit-' + i, name: 'Fictional unit ' + i, kind: 'ground', echelon: 'Regiment',
+      position: { mode: 'independent', coordinates: [179.99, 12] } }));
     const original = JSON.stringify(records);
-    const snapshots = [];
-    for (const view of [{ center: [179.99, 12], zoom: 9, bearing: 0, pitch: 0 },
-      { center: [-179.99, 12], zoom: 6, bearing: 35, pitch: 40 }]) {
-      map.jumpTo(view);
-      renderMilitary(map, records, 'child-0', { ...defaultMilitaryMapPrefs, labels: true, attached: true }, { zoom: view.zoom });
-      await new Promise<void>((resolve) => map.once('idle', () => resolve()));
-      const data = map.getSource('military:points').serialize().data;
-      const positions = data.features.map((feature: { geometry: { coordinates: [number, number] }; properties: { militaryId: string } }) => {
-        const point = map.project(feature.geometry.coordinates);
-        return { id: feature.properties.militaryId, x: point.x, y: point.y };
-      });
-      let separated = true;
-      for (let i = 0; i < positions.length; i++) for (let j = 0; j < i; j++) {
-        if (Math.abs(positions[i].x - positions[j].x) < 123.9 && Math.abs(positions[i].y - positions[j].y) < 71.9) separated = false;
-      }
-      const child = positions.find((point: { id: string }) => point.id === 'child-0');
-      const hitIds = map.queryRenderedFeatures([child.x, child.y], { layers: ['military:formations', 'military:selected'] })
-        .map((feature: { properties: { militaryId: string } }) => feature.properties.militaryId);
-      const selected = map.getSource('military:selected').serialize().data.features[0];
-      const point = map.project(selected.geometry.coordinates);
-      snapshots.push({ count: positions.length, separated, hitIds,
-        selectedMatches: Math.hypot(point.x - child.x, point.y - child.y) < 0.1,
-        leaders: map.getSource('military:leaders').serialize().data.features.length });
-    }
-    const unchanged = JSON.stringify(records) === original;
-    map.remove(); container.remove();
-    return { snapshots, unchanged };
+    renderMilitary(map, records, '', { ...defaultMilitaryMapPrefs, attached: true }, { zoom: 9 });
+    await new Promise<void>((resolve) => map.once('idle', () => resolve()));
+    const data = map.getSource('military:points').serialize().data;
+    const point = map.project([179.99, 12]);
+    const hits = map.queryRenderedFeatures(point, { layers: ['military:formations'] });
+    const output = { count: data.features.length, anchored: data.features.every((f: {geometry: {coordinates: number[]}}) => f.geometry.coordinates[0] === 179.99 && f.geometry.coordinates[1] === 12),
+      stacked: data.features.every((f: {properties: {stackCount: number}}) => f.properties.stackCount === 12),
+      hitIds: [...new Set(hits.map((f: {properties: {militaryId: string}}) => f.properties.militaryId))], unchanged: JSON.stringify(records) === original };
+    map.remove(); container.remove(); return output;
   }, '/@fs' + new URL('../../', import.meta.url).pathname);
-  expect(result.unchanged).toBe(true);
-  for (const snapshot of result.snapshots) {
-    expect(snapshot.count).toBe(13); expect(snapshot.separated).toBe(true);
-    expect(snapshot.hitIds).toContain('child-0'); expect(snapshot.selectedMatches).toBe(true);
-    expect(snapshot.leaders).toBe(12);
-  }
+  expect(result.count).toBe(12); expect(result.anchored).toBe(true); expect(result.stacked).toBe(true);
+  expect(result.hitIds).toHaveLength(12); expect(result.unchanged).toBe(true);
 });
