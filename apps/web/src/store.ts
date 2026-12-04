@@ -29,6 +29,8 @@ import { commitCampaignAdvance, commitTransferOverride, holdTransfer, previewCam
   type AdvanceRequest, type CampaignPreview } from '../../../packages/domain/campaign/advance.js';
 import type { CampaignRegion } from '../../../packages/domain/campaign/schema.js';
 import { resolvePoses } from '../../../packages/domain/military/positions.js';
+import { cancelMission, recallMission, resolveOutcome, reviseRecovery, saveMission, scheduleMission, setAirfieldCondition, validateMission,
+  type MissionInput } from '../../../packages/domain/aviation/admin.js';
 export const repo = new LocalRepository(),
   history = new History<Scenario>();
 export const state = createStore<{
@@ -123,7 +125,7 @@ export function change(edit: (s: Scenario) => void) {
   next.updatedAt = nextStamp(s);
   const valid = parseScenario(next);
   commit(s, { ...valid, military: s.military, journal: s.journal, orders: s.orders, executions: s.executions, assessments: s.assessments,
-    infrastructureConditions: s.infrastructureConditions, mobility: s.mobility, terrain: s.terrain, campaign: s.campaign });
+    infrastructureConditions: s.infrastructureConditions, mobility: s.mobility, terrain: s.terrain, campaign: s.campaign, aviation: s.aviation });
 }
 
 export function changeMilitary(military: Military, context?: { type?: EventKind; summary?: string; reason?: string }) {
@@ -141,7 +143,7 @@ function commit(s: Scenario, next: Scenario) {
     assertExecutionConsistency(next.military, next.executions);
   // Simulation clocks follow physical membership; stored clocks follow edited region boundaries.
   let campaign = syncSubjectClocks(s, next);
-  if (s.features !== next.features) campaign = reassignRegions(next, campaign);
+  if (s.features !== next.features) campaign = reassignRegions(s, next, campaign);
   if (campaign !== next.campaign) next = { ...next, campaign };
   history.record(s);
   const events = [...correctionEvents(s, next), ...crossingEvents(s, next)];
@@ -262,6 +264,8 @@ export function travel(direction: 'undo' | 'redo') {
     if (s.campaign !== prev.campaign) events.push(administrativeEvent({ scenarioId: s.id, campaignDate: prev.campaignDate }, type, type + ' · campaign clocks and schedules',
       [{ recordId: s.id, name: 'Campaign', fields: { regions: { before: s.campaign.regions.map((item) => [item.name, item.at]), after: prev.campaign.regions.map((item) => [item.name, item.at]) },
         schedules: { before: s.campaign.schedules.length, after: prev.campaign.schedules.length }, transfers: { before: s.campaign.transfers.length, after: prev.campaign.transfers.length } } }]));
+    if (s.aviation !== prev.aviation) events.push(administrativeEvent({ scenarioId: s.id, campaignDate: prev.campaignDate }, type, type + ' · air missions',
+      [{ recordId: s.id, name: 'Air missions', fields: { missions: { before: s.aviation.missions.map((item) => [item.name, item.status]), after: prev.aviation.missions.map((item) => [item.name, item.status]) } } }]));
     persist({ ...prev, journal: events.length ? [...s.journal, ...events] : s.journal, updatedAt: nextStamp(s) });
   }
 }
@@ -416,3 +420,23 @@ export const editRegion = (id: string, patch: Partial<Pick<CampaignRegion, 'name
 export const deleteRegion = (id: string, reason?: string) => campaignCommand((s) => removeRegion(s, id, reason));
 export const scheduleOrder = (orderId: string, departureAt: string, reason?: string) => campaignCommand((s) => scheduleDeparture(s, orderId, departureAt, reason));
 export const changeDeparture = (id: string, change: Parameters<typeof modifyDeparture>[2], reason?: string) => campaignCommand((s) => modifyDeparture(s, id, change, reason));
+
+// v0.7.0 air operations: every command is a domain function over the scenario, committed with its journal event.
+export const planAirMission = (input: MissionInput & { id?: string }, reason?: string) => {
+  const s = current(), result = saveMission(s, input, reason);
+  commit(s, { ...result.scenario, updatedAt: nextStamp(s) });
+  return result.mission;
+};
+export const validateAirMission = (id: string) => {
+  const s = current(), result = validateMission(s, id);
+  commit(s, { ...result.scenario, updatedAt: nextStamp(s) });
+  return result.review;
+};
+export const scheduleAirMission = (id: string, reason?: string) => campaignCommand((s) => scheduleMission(s, id, reason));
+export const cancelAirMission = (id: string, reason?: string) => campaignCommand((s) => cancelMission(s, id, reason));
+export const recallAirMission = (id: string, reason: string) => campaignCommand((s) => recallMission(s, id, reason));
+export const reviseAirRecovery = (id: string, patch: Parameters<typeof reviseRecovery>[2], reason: string) => campaignCommand((s) => reviseRecovery(s, id, patch, reason));
+export const resolveAirOutcome = (id: string, action: Parameters<typeof resolveOutcome>[2], reason: string, hostId?: string) =>
+  campaignCommand((s) => resolveOutcome(s, id, action, reason, hostId));
+export const changeAirfieldCondition = (id: string, condition: Parameters<typeof setAirfieldCondition>[2], note: string | undefined, reason: string) =>
+  campaignCommand((s) => setAirfieldCondition(s, id, condition, note, reason));

@@ -47,7 +47,8 @@ function assertAcyclic(index: Map<string, MilitaryRecord>, edge: (r: MilitaryRec
 }
 
 const composedKinds: Record<string, RecordKind> = { ground: 'equipment-type', 'ground-template': 'equipment-type', air: 'aircraft-type' };
-const parents: RecordKind[] = ['ground', 'naval', 'command'];
+/** Organizational parents. Air units may contain air units (air group, wing, squadron, flight). */
+const parents: RecordKind[] = ['ground', 'naval', 'command', 'air'];
 export function validateMilitary(state: Military): string[] {
   const index = new Map(state.records.map((r) => [r.id, r]));
   if (index.size !== state.records.length) throw Error('Duplicate military record ID.');
@@ -76,7 +77,7 @@ export function validateMilitary(state: Military): string[] {
         for (const [name, parent] of [['Administrative', administrative], ['Operational', operational]] as const) {
           if (!parent) continue;
           const usual = state.settings?.compatibility?.[name + ':' + parent.kind] ??
-            (parent.kind === 'naval' ? ['naval', 'ship'] : parent.kind === 'ground' ? ['ground'] : undefined);
+            (parent.kind === 'naval' ? ['naval', 'ship'] : parent.kind === 'ground' ? ['ground'] : parent.kind === 'air' ? ['air'] : undefined);
           if (!usual || usual.includes(item.kind)) continue;
           const warning = item.name + ': ' + name.toLowerCase() + ' assignment under ' + parent.name + ' is outside the organization policy.';
           if (state.settings?.organization === 'Enforce') throw Error(warning);
@@ -136,7 +137,7 @@ export function validateMilitary(state: Military): string[] {
       const basis = inventoryBasis(row, resources);
       if (row.resourceId && !basis) throw Error(item.name + ': incompatible resource unit or unknown resource ID.');
       const key = row.resourceId ?? JSON.stringify([row.resource.toLowerCase(), row.unit.toLowerCase()]);
-      if (keys.has(key) || (row.capacity !== undefined && row.quantity > row.capacity && !row.capacityException)) throw Error(`${item.name}: duplicate inventory row or quantity exceeds capacity.`);
+      if (keys.has(key) || (row.capacity !== undefined && row.quantity !== undefined && row.quantity > row.capacity && !row.capacityException)) throw Error(`${item.name}: duplicate inventory row or quantity exceeds capacity.`);
       keys.add(key);
     }
     if (item.kind === 'ship') {
@@ -155,7 +156,7 @@ export function validateMilitary(state: Military): string[] {
       const totals = aircraftStrength(item);
       present = totals.present.value;
       for (const row of item.aircraft) {
-        if (row.present !== undefined && (row.operational ?? 0) + (row.damaged ?? 0) > row.present)
+        if (row.present !== undefined && (row.operational ?? 0) + (row.damaged ?? 0) + (row.unavailable ?? 0) > row.present)
           throw Error(item.name + ': aircraft composition states exceed the present count.');
         if (row.present !== undefined && row.quantity !== undefined && row.present !== row.quantity)
           warnings.push(item.name + ': a previously imported quantity differs from the detailed aircraft present count.');

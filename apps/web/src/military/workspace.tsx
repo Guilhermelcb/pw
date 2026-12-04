@@ -12,6 +12,7 @@ import { resolvePoses } from '../../../../packages/domain/military/positions.js'
 import { aircraftStrength, fuelQuantity, shipFuelResource } from '../../../../packages/domain/military/statistics.js';
 import type { JournalEvent } from '../../../../packages/domain/military/journal.js';
 import { FormationPanel, type MilitaryCommit } from './formation-panel.js';
+import { ResourcePanel } from './resource-panel.js';
 import { AggregatePanel, JournalPanel, MultiPanel, OrganizationSettings } from './organization-panels.js';
 
 const pageSize = 60;
@@ -250,6 +251,7 @@ export function MilitaryWorkspace({ military, journal, initialSelected, initialE
             <MilitaryInspector record={record} records={military.records} location={positions.get(record.id)} select={select}
               open={() => setEdit({ kind: record.kind, original: record })} locate={() => { locate(record.id); close(); }}
               reposition={() => { reposition(record.id); close(); }} />
+            {isEntity(record) && <ResourcePanel key={'resources:' + record.id} military={military} id={record.id} commit={commit} />}
             {nested.length > 0 && <div>
               <p>{children.get(record.id)?.length ?? 0} immediate · {nested.length} total descendants</p>
               <button type="button" onClick={() => setBatch(new Set((children.get(record.id) ?? []).filter(isManaged).map((item) => item.id)))}>Select immediate subordinates</button>

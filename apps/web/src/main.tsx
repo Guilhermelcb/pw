@@ -23,10 +23,11 @@ import { ReferenceControls } from './reference-controls.js';
 import { boot, change, changeMilitary, editLayer, retrySave, state, travel } from './store.js';
 import { Dialog, download, message, type Screen } from './forms.js';
 import { MilitaryInspector, MilitaryWorkspace } from './military/workspace.js';
+import { ResourcePanel } from './military/resource-panel.js';
 import { defaultMilitaryMapPrefs, groupLabel, militaryGroups, renderMilitary } from './military/map.js';
 import { reposition, resolvePositions, type Location } from '../../../packages/domain/military/operations.js';
 import type { MilitaryRecord, RecordKind } from '../../../packages/domain/military/schema.js';
-import { representationPolicies } from '../../../packages/domain/military/schema.js';
+import { isEntity, representationPolicies } from '../../../packages/domain/military/schema.js';
 import { defaultZoomProfile, type Expansion, type ZoomProfile } from '../../../packages/domain/military/representation.js';
 import { descendants, organizationIndex } from '../../../packages/domain/military/organization.js';
 import type { Draft } from './military/fields.js';
@@ -41,6 +42,10 @@ import { overrideIndex, overrideLayers } from '../../../packages/domain/terrain/
 import { Icon } from './icons.js';
 import { CampaignPanel, clock } from './campaign/panel.js';
 import { drawCampaign } from './campaign/map.js';
+import { AirOperationsPanel, useMissionPlans } from './aviation/panel.js';
+import { AviationSummary } from './aviation/inspector.js';
+import { aviationPointLayer, drawAviation } from './aviation/map.js';
+import { enduranceRing, rangeRings } from '../../../packages/domain/aviation/overlays.js';
 import './style.css';
 const modes = {
   select: 'Select',
@@ -129,6 +134,11 @@ function Editor({ s }: { s: Scenario }) {
     [left, setLeft] = useState(window.innerWidth > 660),
     [right, setRight] = useState(false),
     [campaignOpen, setCampaignOpen] = useState(false),
+    [airOpen, setAirOpen] = useState(false),
+    [airMission, setAirMission] = useState<string>(),
+    [airDraft, setAirDraft] = useState<Location[]>(),
+    [ringsFor, setRingsFor] = useState<string>(),
+    [showAir, setShowAir] = useState(true),
     [coords, setCoords] = useState<Position>([130, 17]),
     [zoom, setZoom] = useState(s.camera.zoom),
     [err, error] = useState(''),
@@ -219,6 +229,11 @@ function Editor({ s }: { s: Scenario }) {
   const handleClick = (e: MapMouseEvent) => {
     if (!map.current) return;
     const p: Position = [wrap(e.lngLat.lng), e.lngLat.lat];
+    if (airPlot.current) { airPlot.current([p[0], p[1]]); return; }
+    if (mode === 'select' && map.current.getLayer(aviationPointLayer)) {
+      const id = map.current.queryRenderedFeatures(e.point, { layers: [aviationPointLayer] })[0]?.properties.missionId;
+      if (id) { setAirMission(String(id)); setAirOpen(true); setRight(true); return; }
+    }
     if (probing && mode === 'select') {
       setProbe(p); setRight(true);
       return;
@@ -246,6 +261,7 @@ function Editor({ s }: { s: Scenario }) {
     } else if (mode === 'point') finish([p]);
     else setDraft((prev) => [...prev, p]);
   };
+  const airPlot = useRef<((point: Location) => void) | undefined>(undefined);
   const handler = useRef(handleClick);
   handler.current = handleClick;
   useEffect(() => {
@@ -390,6 +406,17 @@ function Editor({ s }: { s: Scenario }) {
   useEffect(() => {
     if (styleReady.current && map.current) drawCampaign(map.current, s, campaignOpen ? f?.id : undefined);
   }, [ready, view, s.campaign, s.features, campaignOpen, f?.id]);
+  const missionPlans = useMissionPlans(s);
+  const airRings = useMemo(() => {
+    const rings = ringsFor ? rangeRings(s, ringsFor) : [];
+    const mission = s.aviation.missions.find((item) => item.id === airMission);
+    const endurance = mission && airOpen ? enduranceRing(s, mission) : undefined;
+    return endurance ? [...rings, endurance] : rings;
+  }, [ringsFor, airMission, airOpen, s.military.records, s.aviation]);
+  useEffect(() => {
+    if (styleReady.current && map.current) drawAviation(map.current, s, { show: showAir, selectedMission: airOpen ? airMission : undefined, plans: missionPlans,
+      rings: airRings, draft: airOpen ? airDraft : undefined, zoom });
+  }, [ready, view, s.aviation, missionPlans, airRings, airDraft, airOpen, airMission, showAir, zoom >= 5]);
   useVertexHandles(map.current, f, !!(ready && vertex && l?.editable && l.visible && vertexCount <= vertexHandleLimit), setWarning, error);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -514,6 +541,12 @@ function Editor({ s }: { s: Scenario }) {
           {s.campaign.transfers.length > 0 && <span className="badge" title="Formations held at a regional boundary">{s.campaign.transfers.length} pending</span>}
         </button>
         <button onClick={() => openMilitary()}>Military</button>
+        <button className={airOpen ? 'active' : ''} title="Air missions, aircraft availability and airfields" onClick={() => { setAirOpen(!airOpen || !right); setRight(true); }}>
+          Air operations
+          {s.aviation.missions.some((item) => item.status === 'Interrupted' || (item.outcome && item.outcome.kind !== 'Recovered' && !item.outcome.resolution)) &&
+            <span className="badge" title="Air missions awaiting adjudication">{s.aviation.missions.filter((item) => item.status === 'Interrupted' ||
+              (item.outcome && item.outcome.kind !== 'Recovered' && !item.outcome.resolution)).length}</span>}
+        </button>
         <button onClick={() => { choose('select'); plan.setWorkspace(true); }}>Movement orders</button>
         <button onClick={() => setScreen('import')}>
           <Icon name="import" />
@@ -551,6 +584,7 @@ function Editor({ s }: { s: Scenario }) {
               <summary>Military layers</summary>
               {militaryGroups.map((group) => <label key={group}><input type="checkbox" checked={militaryPrefs[group]}
                 onChange={(event) => setMilitaryPrefs({ ...militaryPrefs, [group]: event.target.checked })} /> {groupLabel[group]}</label>)}
+              <label><input type="checkbox" checked={showAir} onChange={(event) => setShowAir(event.target.checked)} /> Air missions</label>
               <label><input type="checkbox" checked={militaryPrefs.labels} onChange={(event) => setMilitaryPrefs({ ...militaryPrefs, labels: event.target.checked })} /> Unit labels</label>
               <label><input type="checkbox" checked={militaryPrefs.attached} onChange={(event) => setMilitaryPrefs({ ...militaryPrefs, attached: event.target.checked })} /> Show individual detail</label>
               <label><input type="checkbox" checked={militaryPrefs.indicators} onChange={(event) => setMilitaryPrefs({ ...militaryPrefs, indicators: event.target.checked })} /> Aggregation indicators</label>
@@ -602,7 +636,7 @@ function Editor({ s }: { s: Scenario }) {
             )}
             <div className="sidefoot">
               <span>Scenario editor</span>
-              <small>v0.6.1</small>
+              <small>v0.7.0</small>
             </div>
           </aside>
         )}
@@ -677,6 +711,10 @@ function Editor({ s }: { s: Scenario }) {
               locate={(point) => map.current?.easeTo({ center: point, zoom: Math.max(9, map.current.getZoom()) })}
               fit={(b) => map.current?.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 60 })}
               close={() => setCampaignOpen(false)} />}
+            {airOpen && <AirOperationsPanel s={s} selected={airMission} select={setAirMission}
+              setPlotting={(handler) => { airPlot.current = handler; }} setDraftPoints={setAirDraft}
+              locate={(point) => map.current?.easeTo({ center: point, zoom: Math.max(7, map.current.getZoom()) })}
+              close={() => { setAirOpen(false); airPlot.current = undefined; }} />}
             {probe && <TerrainInspector s={s} terrain={terrain} point={[probe[0], probe[1]]} locate={(point) => map.current?.easeTo({ center: point })}
               close={() => { setProbe(undefined); setProbing(false); }} />}
             {plan.current ? <OrderInspector key={plan.current.id} s={s} plan={plan} terrain={terrain} setPreview={setPreview}
@@ -686,6 +724,9 @@ function Editor({ s }: { s: Scenario }) {
             : militaryRecord ? <><MilitaryInspector record={militaryRecord} records={s.military.records}
               location={locations.get(militaryId)} open={() => openMilitary(militaryRecord)}
               locate={() => locateMilitary(militaryId)} reposition={() => beginPlacement(militaryId)} select={selectMilitary} />
+              <AviationSummary key={militaryId} s={s} record={militaryRecord} rings={ringsFor === militaryId} setRings={(on) => { setRingsFor(on ? militaryId : undefined); if (on) setShowAir(true); }}
+                openMission={(id) => { setAirMission(id); setAirOpen(true); }} />
+              {isEntity(militaryRecord) && <section><ResourcePanel key={militaryId} military={s.military} id={militaryId} commit={changeMilitary} /></section>}
               <section>
                 <button type="button" onClick={() => openMilitary()}>Open in order of battle</button>
                 {(militaryRecord.kind === 'ground' || militaryRecord.kind === 'naval' || militaryRecord.kind === 'ship') &&

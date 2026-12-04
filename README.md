@@ -27,7 +27,7 @@ Open **http://127.0.0.1:4173/Pacific-Atlas.html** for the bundled standalone edi
 10. On the development server or an HTTP-served build, **Analytical terrain → Register Singapore and Johor pilot dataset** adds real modern land cover and elevation for that region. [Terrain datasets](docs/TERRAIN_DATASETS.md)
 
 11. **Analytical terrain → Register Luzon pilot datasets** adds modern regional vectors, land cover, elevation and observed surface water. Use **Dataset coverage** to locate registered footprints. [Regional data pipeline](docs/TERRAIN_DATASETS.md)
-12. Choose **Campaign clocks sandbox** and open the date and time button in the header. Three fictional regions and three scheduled departures are ready. Choose regions and a duration, **Preview advancement**, inspect each formation with **Show on map**, then **Confirm advancement**. [Regional campaign clocks](docs/CAMPAIGN_CLOCKS.md)
+12. Choose **Campaign clocks sandbox** and open the date and time button in the header. Three fictional regions and four scheduled departures are ready, with fictional fuel and supply inventories. Choose regions and a duration, **Preview advancement**, inspect each formation with **Show on map**, then **Confirm advancement**. The preview lists fuel and supply consumption; Tern Task Force stops when Skua reaches its fuel reserve. [Regional campaign clocks](docs/CAMPAIGN_CLOCKS.md) · [Resources](docs/RESOURCES.md)
 
 ## Develop
 
@@ -55,4 +55,7 @@ The offline builder can also use an installed TypeScript compiler via the `TYPES
 
 ## Project guide
 
-See the [military editor guide](docs/MILITARY_DOMAIN.md), [map workflow](docs/MAP_SYSTEM.md), [architecture](docs/ARCHITECTURE.md), [data format](docs/DATA_MODEL.md), [terrain datasets](docs/TERRAIN_DATASETS.md), [terrain analytics](docs/TERRAIN_ANALYTICS.md), [historical corrections](docs/HISTORICAL_TERRAIN_CORRECTIONS.md), [ground mobility](docs/GROUND_MOBILITY.md), [movement execution](docs/MOVEMENT_EXECUTION.md), [infrastructure crossings](docs/INFRASTRUCTURE_CROSSINGS.md) [regional campaign clocks](docs/CAMPAIGN_CLOCKS.md) and the [v0.6.2 report](docs/V0_6_2_REPORT.md). Third-party notices are in `licenses/`.
+See the [military editor guide](docs/MILITARY_DOMAIN.md), [map workflow](docs/MAP_SYSTEM.md), [architecture](docs/ARCHITECTURE.md), [data format](docs/DATA_MODEL.md), [terrain datasets](docs/TERRAIN_DATASETS.md), [terrain analytics](docs/TERRAIN_ANALYTICS.md), [historical corrections](docs/HISTORICAL_TERRAIN_CORRECTIONS.md), [ground mobility](docs/GROUND_MOBILITY.md), [movement execution](docs/MOVEMENT_EXECUTION.md), [infrastructure crossings](docs/INFRASTRUCTURE_CROSSINGS.md) [regional campaign clocks](docs/CAMPAIGN_CLOCKS.md), [resources and consumption](docs/RESOURCES.md), the [v0.6.2 report](docs/V0_6_2_REPORT.md) and the [v0.6.3 report](docs/V0_6_3_REPORT.md). Third-party notices are in `licenses/`.
+
+
+The [air operations guide](docs/AIR_OPERATIONS.md) covers mission planning, availability, range overlays and the campaign fuel workflow. See the [v0.7.0 integration report](docs/V0_7_0_REPORT.md) for validation and limitations.

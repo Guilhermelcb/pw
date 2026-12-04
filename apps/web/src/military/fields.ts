@@ -1,4 +1,4 @@
-import { statuses, type RecordKind } from '../../../../packages/domain/military/schema.js';
+import { resourceActivities, statuses, type RecordKind } from '../../../../packages/domain/military/schema.js';
 
 export const recordLabels: Record<RecordKind, string> = {
   faction: 'Faction', alliance: 'Alliance', diplomacy: 'Diplomatic relationship', command: 'Command',
@@ -35,11 +35,14 @@ const shipSpecs = (prefix: string) => [
   field(prefix + '.carrierCapable', 'Carrier capable', 'boolean'), num(prefix + '.aircraftCapacity', 'Aircraft capacity'),
   num(prefix + '.cargoTonnes', 'Cargo capacity (t)'), field(prefix + '.armor', 'Armor description'),
   field(prefix + '.sensors', 'Sensors'), field(prefix + '.armamentNotes', 'Armament notes', 'notes'),
+  num(prefix + '.launchPerHour', 'Aircraft launch rate (per hour)'), num(prefix + '.recoveryPerHour', 'Aircraft recovery rate (per hour)'),
 ];
 const capabilityFields = [
   field('category', 'Capability category'), field('aviation', 'Can host aircraft', 'boolean'), num('aircraftCapacity', 'Aircraft capacity'),
   num('runwayMeters', 'Runway length (m)'), num('berths', 'Berths'), num('capacity', 'Capacity'), field('unit', 'Capacity unit'),
   { key: 'status', label: 'Capability status', choices: statuses },
+  field('runwaySurface', 'Runway surface'), { key: 'airfieldCondition', label: 'Airfield condition', choices: ['Operational', 'Damaged', 'Closed'] },
+  field('conditionNote', 'Airfield condition note'), num('launchPerHour', 'Launch rate (aircraft per hour)'), num('recoveryPerHour', 'Recovery rate (aircraft per hour)'),
 ];
 export const byKind: Record<RecordKind, Field[]> = {
   faction: [field('symbol', 'Abbreviation'), field('color', 'Faction color', 'color'), field('nationality', 'Nationality or identity'),
@@ -59,7 +62,7 @@ export const byKind: Record<RecordKind, Field[]> = {
     ...orientation, num('crewPresent', 'Crew present'), num('damage', 'Damage (%)'),
     field('condition', 'Condition'), field('cargo', 'Cargo notes', 'notes'),
     num('speedRestriction.maximumKnots', 'Explicit speed restriction (kn)'), field('speedRestriction.reason', 'Speed restriction reason')],
-  air: [...entity, num('authorizedAircraft', 'Aircraft authorized'), num('presentAircraft', 'Aircraft present'),
+  air: [...entity, field('echelon', 'Aviation level (air group, wing, squadron, flight)'), num('authorizedAircraft', 'Aircraft authorized'), num('presentAircraft', 'Aircraft present'),
     num('operationalAircraft', 'Aircraft operational'), num('damagedAircraft', 'Aircraft damaged'), num('pilots', 'Pilots'),
     field('compositionComplete', 'Composition complete', 'boolean'), ...personnel, field('payloads', 'Available payload notes', 'notes')],
   installation: [...entity, ref('controllerId', 'Current controller', 'faction'), num('damage', 'Damage (%)'),
@@ -71,14 +74,23 @@ export const byKind: Record<RecordKind, Field[]> = {
     num('specs.ferryKm', 'Ferry range (km)'), num('specs.combatRadiusKm', 'Combat radius (km)'),
     num('specs.enduranceHours', 'Endurance (h)'), num('specs.payloadKg', 'Payload (kg)'),
     field('specs.armamentNotes', 'Armament notes', 'notes'), field('specs.carrierCapable', 'Carrier capable', 'boolean'),
-    field('specs.availableOn', 'Availability date', 'date')],
+    field('specs.availableOn', 'Availability date', 'date'), num('specs.minimumRunwayMeters', 'Minimum runway (m)'),
+    num('specs.fuelCapacityLitres', 'Fuel capacity per aircraft (L)'), num('specs.reconnaissanceRangeKm', 'Reconnaissance sensor range (km)'),
+    field('specs.reconnaissanceNotes', 'Reconnaissance notes', 'notes')],
   'equipment-type': [faction, field('category', 'Equipment category'), field('unit', 'Inventory unit'), num('massKg', 'Mass (kg)')],
   'ground-template': [faction, field('echelon', 'Echelon'), ...strength, field('mobilityProfileId', 'Default mobility profile ID')],
   'capability-template': [faction, ...capabilityFields.map((entry) => ({ ...entry, key: 'capability.' + entry.key }))],
 };
 export const overrideFields = shipSpecs('overrides');
-export const inventoryFields = [field('resource', 'Resource'), num('quantity', 'Quantity'), field('unit', 'Unit'),
-  field('resourceId', 'Resource ID'), num('capacity', 'Capacity'), field('capacityException', 'Allow capacity exception', 'boolean'), field('source', 'Inventory source')];
+export const inventoryFields = [field('resource', 'Resource'), num('quantity', 'Quantity (empty = unknown)'), field('unit', 'Unit'),
+  field('resourceId', 'Resource ID'), num('capacity', 'Capacity'), num('reserve', 'Reserve'), field('capacityException', 'Allow capacity exception', 'boolean'), field('source', 'Inventory source')];
+const resourceChoices = ['ship-fuel', 'ground-fuel', 'aviation-fuel', 'general-supplies'];
+export const capacityFields: Field[] = [{ key: 'resourceId', label: 'Resource ID', choices: resourceChoices }, field('unit', 'Unit (empty = base unit)'),
+  num('capacity', 'Capacity'), num('reserve', 'Reserve')];
+export const ruleFields: Field[] = [{ key: 'resourceId', label: 'Resource ID', choices: resourceChoices },
+  { key: 'activity', label: 'Activity', choices: resourceActivities }, num('perHour', 'Per hour (base unit)'), num('perKm', 'Per km while moving (base unit)'),
+  { key: 'modes', label: 'Movement modes (none = all except railway)', choices: ['road', 'off-road', 'railway', 'open-water', 'sea-lane', 'navigable-river'], multiple: true },
+  { key: 'status', label: 'Value status', choices: ['Demonstration', 'Provisional', 'Approved'] }, field('note', 'Note')];
 export const installationFields = [ref('templateId', 'Capability template', 'capability-template'), ...capabilityFields];
 export const commonFields = [field('shortName', 'Short label'), field('source', 'Source'), field('sourceId', 'Source identifier'), field('notes', 'Notes', 'notes')];
 

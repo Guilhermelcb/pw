@@ -27,28 +27,59 @@ export type MilitaryPosition = z.infer<typeof militaryPosition>;
 const base = z.object({
   id: recordId, name: recordId, shortName: optionalText, notes: optionalText, source: optionalText,
   sourceId: optionalText, createdAt: iso, updatedAt: iso, revision: recordId,
-  lastAction: z.enum(['create', 'edit', 'import', 'duplicate', 'reposition', 'detach', 'inventory']).optional(),
+  lastAction: z.enum(['create', 'edit', 'import', 'duplicate', 'reposition', 'detach', 'inventory', 'consumption']).optional(),
   additional: details,
 });
-const inventory = z.object({ resource: recordId, resourceId: recordId.optional(), quantity: numeric,
-  unit: recordId, capacity: numeric.optional(), capacityException: z.boolean().optional(), source: optionalText });
+/**
+ * An authoritative resource quantity held by one entity. v7: `quantity` may be omitted to record a resource whose
+ * amount is unknown, which is distinct from a known zero. `reserve` is the quantity movement may not consume.
+ */
+const inventory = z.object({ resource: recordId, resourceId: recordId.optional(), quantity: numeric.optional(),
+  unit: recordId, capacity: numeric.optional(), capacityException: z.boolean().optional(), reserve: numeric.optional(), source: optionalText });
+/** Activities that consume resources. Loading, unloading and waiting fall back to the stationary rate when not configured. */
+export const resourceActivities = ['Moving', 'Loading', 'Unloading', 'Waiting', 'Stationary'] as const;
+/**
+ * A configurable consumption rule in the resource's base unit. Rules are game data supplied by the scenario owner: no
+ * rate is assumed. A Moving rule without `modes` applies to every movement mode except railway transportation.
+ */
+export const consumptionRule = z.object({
+  resourceId: recordId, activity: z.enum(resourceActivities),
+  perHour: numeric.optional(), perKm: numeric.optional(), modes: z.array(recordId).optional(),
+  terrainModifiers: z.record(z.number().finite().min(0).max(10)).optional(),
+  status: z.enum(['Demonstration', 'Provisional', 'Approved']).optional(), note: optionalText,
+});
+export type ConsumptionRule = z.infer<typeof consumptionRule>;
+/** v7: resource capacities, reserves and consumption rules. Templates provide defaults; entities override by resource. */
+export const resourceProfile = z.object({
+  capacities: z.array(z.object({ resourceId: recordId, unit: recordId.optional(), capacity: numeric.optional(), reserve: numeric.optional() })).default([]),
+  rules: z.array(consumptionRule).default([]),
+});
+export type ResourceProfile = z.infer<typeof resourceProfile>;
 const managing = base.extend({
   factionId: recordId.optional(), parentId: recordId.optional(), operationalId: recordId.optional(), commandId: recordId.optional(),
 });
 export const statuses = ['Available', 'Limited', 'Inactive', 'Unavailable'] as const;
+/** Administrative airfield condition: damaged fields remain usable with a warning; closed fields cannot launch or recover. */
+export const airfieldConditions = ['Operational', 'Damaged', 'Closed'] as const;
 const entity = managing.extend({
   designation: optionalText, classification: optionalText, status: z.enum(statuses).default('Available'),
   readiness: rating.optional(), position: militaryPosition,
   customValues: details.optional(),
   inventories: z.array(inventory).default([]),
+  resourceProfile: resourceProfile.optional(),
   minZoom: z.number().min(0).max(22).optional(),
   independentMinZoom: z.number().min(0).max(22).optional(),
   mapVisibility: z.enum(['Automatic', 'Always visible', 'Hidden']).optional(),
-  lastInventoryAdjustment: z.object({ resource: recordId, unit: recordId, previous: numeric, current: numeric, at: iso }).optional(),
+  lastInventoryAdjustment: z.object({ resource: recordId, unit: recordId, previous: numeric.optional(), current: numeric.optional(), at: iso }).optional(),
 });
 const composition = z.object({ templateId: recordId, quantity: count, note: optionalText });
+/**
+ * Aircraft of one type in an aviation unit. `operational`, `damaged` (unserviceable) and `unavailable` (other reasons)
+ * are distinct subsets of `present`. Assigned, airborne and awaiting-recovery aircraft are derived from air missions.
+ */
 const airComposition = composition.omit({ quantity: true }).extend({
   quantity: count.optional(), authorized: count.optional(), present: count.optional(), operational: count.optional(), damaged: count.optional(),
+  unavailable: count.optional(),
 });
 const groundStrength = z.object({ basis: z.enum(['Aggregate', 'Direct']).default('Direct'), authorized: count.optional(), present: count.optional(), casualties: count.optional(),
   reportedPresent: count.optional(), coverage: z.enum(['Complete', 'Partial', 'Unknown']).optional(), authority: z.enum(['Reported', 'Modeled']).optional() });
@@ -56,6 +87,9 @@ const capability = z.object({
   category: recordId, templateId: recordId.optional(), aviation: z.boolean().optional(), aircraftCapacity: count.optional(),
   runwayMeters: numeric.optional(), berths: count.optional(), capacity: numeric.optional(), unit: optionalText,
   status: z.enum(statuses).optional(), details,
+  /** v7 airfield fields. Unknown values stay absent; nothing is inferred. */
+  runwaySurface: optionalText, airfieldCondition: z.enum(airfieldConditions).optional(), conditionNote: optionalText,
+  launchPerHour: numeric.optional(), recoveryPerHour: numeric.optional(), supportedAircraftTypeIds: z.array(recordId).optional(),
 });
 export const shipCharacteristics = z.object({
   category: optionalText, standardTonnes: numeric.optional(), fullLoadTonnes: numeric.optional(), maximumKnots: numeric.optional(),
@@ -63,16 +97,29 @@ export const shipCharacteristics = z.object({
   carrierCapable: z.boolean().optional(), aircraftCapacity: count.optional(), cargoTonnes: numeric.optional(),
   armor: optionalText, sensors: optionalText, armamentNotes: optionalText,
   fuelProfile: z.array(z.object({ knots: numeric, tonnesPerHour: numeric })).optional(),
+  /** v7 carrier aviation: optional launch and recovery rates in aircraft per hour. */
+  launchPerHour: numeric.optional(), recoveryPerHour: numeric.optional(),
 });
+export const aircraftProfile = z.object({ label: recordId, radiusKm: numeric.optional(), enduranceHours: numeric.optional(), payloadKg: numeric.optional(),
+  missionTypes: z.array(z.string()).optional(), cruisingKnots: numeric.optional(), ferryKm: numeric.optional(), reserveMinutes: numeric.optional(),
+  litresPerHour: numeric.optional(), provisional: z.boolean().optional(), note: optionalText });
 const aircraftCharacteristics = z.object({
   variant: optionalText, manufacturer: optionalText, role: optionalText, crew: count.optional(), maximumKnots: numeric.optional(),
   cruisingKnots: numeric.optional(), ferryKm: numeric.optional(), combatRadiusKm: numeric.optional(), enduranceHours: numeric.optional(),
   payloadKg: numeric.optional(), armamentNotes: optionalText, carrierCapable: z.boolean().optional(), availableOn: date.optional(),
-  profiles: z.array(z.object({ label: recordId, radiusKm: numeric.optional(), enduranceHours: numeric.optional(), payloadKg: numeric.optional() })).optional(),
+  /** v7: mission-specific performance. Profile values replace type values for missions that use the profile. */
+  profiles: z.array(aircraftProfile).optional(),
+  minimumRunwayMeters: numeric.optional(), fuelCapacityLitres: numeric.optional(),
+  /** Fuel use per aircraft at a speed; values between points are interpolated, never extrapolated. */
+  fuelProfile: z.array(z.object({ knots: numeric, litresPerHour: numeric })).optional(),
+  reconnaissanceRangeKm: numeric.optional(), reconnaissanceNotes: optionalText,
+  /** Keys of characteristics recorded as provisional assumptions rather than known values. */
+  provisional: z.array(z.string()).optional(),
 });
 const customField = z.object({ key: recordId, label: recordId, type: z.enum(['text', 'number', 'boolean']), unit: optionalText,
   minimum: z.number().finite().optional(), maximum: z.number().finite().optional(), default: z.union([z.string(), z.number().finite(), z.boolean()]).optional(), description: optionalText });
-const template = base.extend({ nationality: optionalText, factionId: recordId.optional(), fields: z.array(customField).default([]), values: details });
+const template = base.extend({ nationality: optionalText, factionId: recordId.optional(), fields: z.array(customField).default([]), values: details,
+  resourceProfile: resourceProfile.optional() });
 const orientation = { heading: heading.optional(), headingOffset: heading.optional() };
 export const militaryRecordSchema = z.discriminatedUnion('kind', [
   base.extend({ kind: z.literal('faction'), color: z.string().regex(/^#[0-9a-f]{6}$/i).default('#8dc6cc'), symbol: optionalText,
@@ -91,7 +138,7 @@ export const militaryRecordSchema = z.discriminatedUnion('kind', [
     ...orientation, fuelReview: z.object({ formerFuelTonnes: numeric, candidates: z.array(inventory) }).optional(),
     crewPresent: count.optional(), condition: optionalText, damage: rating.optional(), cargo: optionalText, overrides: shipCharacteristics.default({}),
     speedRestriction: z.object({ maximumKnots: numeric, reason: z.string().trim().min(1) }).optional() }),
-  entity.extend({ kind: z.literal('air'), aircraft: z.array(airComposition).default([]), compositionComplete: z.boolean().optional(),
+  entity.extend({ kind: z.literal('air'), echelon: optionalText, aircraft: z.array(airComposition).default([]), compositionComplete: z.boolean().optional(),
     authorizedAircraft: count.optional(), presentAircraft: count.optional(),
     operationalAircraft: count.optional(), damagedAircraft: count.optional(), pilots: count.optional(), veterancy: optionalText,
     morale: rating.optional(), fatigue: rating.optional(), payloads: optionalText }),

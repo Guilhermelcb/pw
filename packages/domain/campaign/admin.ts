@@ -2,7 +2,8 @@ import type { Scenario } from '../model.js';
 import { administrativeEvent, type EventKind, type JournalEvent } from '../military/journal.js';
 import { openExecution, reviewState } from '../movement/orders.js';
 import { executionFor } from '../movement/execution.js';
-import { regionAt, subjectTime, transferFor } from './clocks.js';
+import { clockPositionMetres, governingRegion, movementRoots, regionAt, regionShapes, subjectTime, transferFor } from './clocks.js';
+import { resolvePoses, type Location } from '../military/positions.js';
 import { regionSchema, scheduleSchema, type Campaign, type CampaignRegion, type ScheduledDeparture } from './schema.js';
 
 const uid = () => crypto.randomUUID();
@@ -10,7 +11,7 @@ const now = () => new Date().toISOString();
 const event = (s: Scenario, type: EventKind, summary: string, changes: JournalEvent['changes'], reason?: string) =>
   administrativeEvent({ scenarioId: s.id, campaignDate: s.campaignDate }, type, summary, changes, reason);
 const withCampaign = (s: Scenario, campaign: Campaign, journal: JournalEvent) =>
-  ({ ...s, campaign: reassignRegions(s, { ...campaign, revision: uid() }), journal: [...s.journal, journal] });
+  ({ ...s, campaign: reassignRegions(s, s, { ...campaign, revision: uid() }), journal: [...s.journal, journal] });
 
 function boundaryOf(s: Scenario, featureId: string | undefined) {
   if (!featureId) return undefined;
@@ -62,19 +63,51 @@ export function removeRegion(s: Scenario, id: string, reason?: string) {
 }
 
 /**
- * Stored clocks keep the region in which the engine left a subject. After regions or their boundaries change, each
- * clock outside a pending transfer is reassigned to the region that now contains its position. Times are kept.
+ * Reassess subject regions after regions or their boundaries change (v0.6.3).
+ *
+ * - A stored clock outside a pending transfer moves to the region that now contains its position. A subject standing
+ *   within a metre of its current region's boundary (where a transfer left it) keeps that region.
+ * - A movement root without a stored clock shares its region's clock. If an edit places it in a region whose clock
+ *   differs, it receives a stored clock at its former time, so it neither repeats nor skips simulated time.
  */
-export function reassignRegions(s: Pick<Scenario, 'features'>, campaign: Campaign): Campaign {
+export function reassignRegions(before: Pick<Scenario, 'features' | 'campaign' | 'military'>, after: Pick<Scenario, 'features' | 'military'>, campaign: Campaign): Campaign {
   let changed = false;
-  const subjects = campaign.subjects.map((row) => {
+  const next = { features: after.features, campaign };
+  let subjects = campaign.subjects.map((row) => {
     if (transferFor(campaign, row.subjectId)) return row;
-    const region = regionAt({ features: s.features, campaign }, row.position);
-    if (region.id === row.regionId) return row;
+    const region = regionAt(next, row.position);
+    if (region.id === row.regionId || nearBoundary(next, row.regionId, row.position)) return row;
     changed = true;
     return { ...row, regionId: region.id };
   });
+  for (const { record } of movementRoots(after.military.records)) {
+    if (subjects.some((row) => row.subjectId === record.id) || transferFor(campaign, record.id)) continue;
+    if (!before.military.records.some((item) => item.id === record.id)) continue;
+    const old = governingRegion(before, record.id), now = governingRegion({ ...next, military: after.military }, record.id);
+    if (old.id === now.id || old.at === now.at) continue;
+    const pose = resolvePoses(after.military.records).get(record.id);
+    if (!pose) continue;
+    subjects = [...subjects, { subjectId: record.id, regionId: now.id, lastSimulatedAt: subjectTime(before, record.id), position: pose.coordinates }];
+    changed = true;
+  }
   return changed ? { ...campaign, subjects } : campaign;
+}
+
+/** Whether a point lies within `metres` of the boundary of a region (the default region has none). */
+function nearBoundary(s: Pick<Scenario, 'features' | 'campaign'>, regionId: string, point: Location, metres = clockPositionMetres) {
+  const shape = regionShapes(s).shapes.find((item) => item.region.id === regionId);
+  if (!shape) return false;
+  const k = Math.cos(point[1] * Math.PI / 180) * 111_320, m = 110_540;
+  for (const polygon of shape.rings) for (const ring of polygon) for (let i = 1; i < ring.length; i++) {
+    for (const shift of [0, 360, -360]) {
+      const ax = (ring[i - 1][0] - point[0] - shift) * k, ay = (ring[i - 1][1] - point[1]) * m;
+      const bx = (ring[i][0] - point[0] - shift) * k, by = (ring[i][1] - point[1]) * m;
+      const dx = bx - ax, dy = by - ay, len = dx * dx + dy * dy;
+      const t = len ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len)) : 0;
+      if (Math.hypot(ax + t * dx, ay + t * dy) <= metres) return true;
+    }
+  }
+  return false;
 }
 
 /**

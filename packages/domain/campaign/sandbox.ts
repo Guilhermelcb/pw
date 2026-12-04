@@ -2,6 +2,8 @@ import { newFeature, newLayer, parseScenario, type Scenario } from '../model.js'
 import type { Location } from '../military/positions.js';
 import { terrainSandbox } from '../movement/terrain-sandbox.js';
 import { createRegion, scheduleDeparture } from './admin.js';
+import { withAviationDemo } from '../aviation/sandbox.js';
+import { withResourceExamples } from '../resources/sandbox.js';
 
 const box = (w: number, s: number, e: number, n: number): Location[] => [[w, s], [e, s], [e, n], [w, n], [w, s]];
 export const sandboxRegions = {
@@ -23,16 +25,17 @@ export function withSandboxRegions(s: Scenario, keys: (keyof typeof sandboxRegio
 
 /**
  * Fictional Campaign clocks sandbox: the Terrain & Movement sandbox divided into three operational regions plus the
- * default campaign-wide region, with scheduled departures for the Kestrel road march, Copper rail move and Gannet patrol.
- * Region names, boundaries and schedules are invented for demonstration.
+ * default campaign-wide region, with fictional scheduled departures, resource inventories and air missions.
  */
 export function campaignSandbox() {
-  const base = terrainSandbox();
+  const base = withResourceExamples(terrainSandbox());
   let s: Scenario = withSandboxRegions({ ...base, name: 'Fictional Campaign clocks sandbox',
     description: 'Fictional regions with independent campaign clocks and scheduled departures over the Terrain & Movement sandbox.' });
   const order = (prefix: string) => s.orders.find((item) => item.name.startsWith(prefix))!.id;
   s = scheduleDeparture(s, order('Kestrel road march'), '1941-12-08T02:00:00.000Z', 'Fictional demonstration departure.');
   s = scheduleDeparture(s, order('Copper road and rail'), '1941-12-08T01:00:00.000Z', 'Fictional demonstration departure.');
   s = scheduleDeparture(s, order('Gannet patrol'), '1941-12-08T03:00:00.000Z', 'Fictional demonstration departure.');
+  s = scheduleDeparture(s, order('Tern Task Force passage'), '1941-12-08T01:00:00.000Z', 'Fictional demonstration departure limited by Skua fuel.');
+  s = withAviationDemo(s);
   return parseScenario(JSON.parse(JSON.stringify(s)));
 }

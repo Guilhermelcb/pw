@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { ResourceSummaryView } from '../military/resource-panel.js';
 import type { Scenario } from '../../../../packages/domain/model.js';
 import type { Location } from '../../../../packages/domain/military/positions.js';
 import { assumptionTargets, executionEnvironment, executionFor, executionReview, latestAssessment, orderReadiness, previewAdvance, type ExecutionPreview } from '../../../../packages/domain/movement/execution.js';
@@ -217,6 +218,7 @@ function ExecutionControls({ s, order, executionId, env, naval, setPreview }: {
       {preview.assumptions.map((item, i) => <p key={i}>Uses assumption · {item.kind} · {item.reason}</p>)}
       {preview.notes.map((note) => <p key={note}>{note}</p>)}
       {preview.warnings.map((item, i) => <p key={i} className="hint">{item.message}</p>)}
+      <ResourceSummaryView summary={preview.resources} />
       <p>Moves {preview.participants.length} participants{preview.passengers.length ? ' and ' + preview.passengers.length + ' transported' : ''}.</p>
       {preview.limitations.map((item) => <p key={item} className="hint">{item}</p>)}
       <div className="actions">

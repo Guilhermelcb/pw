@@ -729,3 +729,45 @@ button.date small { color: #8fa0a3; }
 .campaign-preview .subject-result { padding: 0.4rem 0; border-top: 1px solid rgba(255,255,255,0.06); }
 .campaign-panel .warning { color: #ffb65b; margin: 0.2rem 0; }
 .campaign-history p { margin: 0.25rem 0; font-size: 0.8rem; }
+/* v0.7.0 air operations */
+.aviation-panel .mission-queue { display: grid; gap: 0.25rem; margin-top: 0.4rem; }
+.aviation-panel .mission-row { display: grid; grid-template-columns: auto 1fr; gap: 0.1rem 0.45rem; align-items: baseline; text-align: left; width: 100%;
+  padding: 0.4rem 0.5rem; background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 6px; }
+.aviation-panel .mission-row.active { border-color: #dfb279; background: rgba(223,178,121,0.12); }
+.aviation-panel .mission-row strong { font-weight: 600; }
+.aviation-panel .mission-row small { grid-column: 1 / -1; color: #9fb2b8; }
+.mission-status { display: inline-block; border-radius: 9px; padding: 0 0.45rem; font-size: 0.72rem; font-weight: 600; background: #3a4a52; color: #dfe8ea; }
+.mission-status.validated, .mission-status.scheduled { background: #5d4c2c; color: #f6d9a8; }
+.mission-status.active { background: #1f4d63; color: #bfe9ff; }
+.mission-status.interrupted { background: #6b2c27; color: #ffd0ca; }
+.mission-status.completed { background: #2d4f40; color: #c8ecd9; }
+.mission-status.cancelled { background: #2c3338; color: #9aa6b2; }
+.phase-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin: 0.3rem 0; }
+.phase-table td, .phase-table th { padding: 0.15rem 0.25rem; border-bottom: 1px solid rgba(255,255,255,0.06); text-align: left; }
+.phase-table th { color: #9fb2b8; font-weight: 500; }
+.feasibility.feasible { color: #8fd6a8; }
+.feasibility.unverified { color: #ffb65b; }
+.feasibility.infeasible { color: #ff8a7a; }
+.condition.closed { color: #ff8a7a; }
+.condition.damaged { color: #ffb65b; }
+.condition.operational { color: #8fd6a8; }
+.aviation-panel .waypoints { margin: 0.2rem 0 0.4rem 1.2rem; padding: 0; font-size: 0.8rem; }
+.aviation-panel .waypoints button { margin-left: 0.5rem; }
+.aviation-panel h4 { margin: 0.6rem 0 0.2rem; font-size: 0.85rem; }
+.aviation-panel .allocation-row .hint button { margin-left: 0.5rem; }
+.aviation-summary .availability { overflow-x: auto; }
+.aviation-summary button.link { display: block; background: none; border: 0; color: #8fc0d0; padding: 0.1rem 0; cursor: pointer; text-align: left; }
+.aviation-panel label:not(.check) { display: grid; gap: 0.15rem; margin: 0.3rem 0; }
+.aviation-panel label.check { display: flex; align-items: center; gap: 0.35rem; }
+.aviation-panel :is(input:not([type='checkbox']), select) { width: 100%; box-sizing: border-box; }
+.aviation-panel .mil-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.5rem; }
+.aviation-panel .allocation-row { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 0.3rem; }
+.aviation-panel .actions { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.35rem 0; }
+
+/* v0.6.3 resources */
+.resource-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin: 0.4rem 0; }
+.resource-table th, .resource-table td { text-align: left; padding: 0.2rem 0.3rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.resource-table tr.limiting td { color: #f0c27a; }
+.limiting-note { color: #f0c27a; }
+.resource-summary { margin: 0.3rem 0; }
+.resource-summary p { margin: 0.15rem 0; }

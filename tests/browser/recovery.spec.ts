@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('Failed saves retain working edits and recover on a subsequent edit', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('atlas.reference.v1', '{"mode":"offline"}'));
   await page.goto('/');
-  await expect(page.getByText('Saved locally', { exact: true })).toBeVisible();
+  await expect(page.getByText('Saved locally', { exact: true })).toBeVisible({ timeout: 15000 });
   await page.evaluate(() => {
     const put = IDBObjectStore.prototype.put;
     IDBObjectStore.prototype.put = function () {

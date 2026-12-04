@@ -256,7 +256,7 @@ test('A committed advancement persists atomically and survives reload, export, i
     const reloaded = (await repo.get(s.id))!;
     expect(reloaded.campaign).toEqual(next.campaign);
     expect(reloaded.executions.map((item) => item.distanceMeters)).toEqual(next.executions.map((item) => item.distanceMeters));
-    expect(reloaded.campaign.schedules.filter((item) => item.status === 'Started')).toHaveLength(3);
+    expect(reloaded.campaign.schedules.filter((item) => item.status === 'Started')).toHaveLength(4);
     const imported = parseScenario(JSON.parse(JSON.stringify(reloaded)));
     expect(imported.campaign).toEqual(reloaded.campaign);
     const branch = branchScenario(reloaded, 'Branch', 'Duplicated');

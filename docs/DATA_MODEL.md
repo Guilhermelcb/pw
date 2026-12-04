@@ -57,3 +57,20 @@ Version 6 adds a required `campaign` object. Version 5 and earlier documents are
 **Migration.** A migrated scenario receives the **Campaign-wide** region at its existing `campaignDate` and no other regions, schedules or transfers. Executions that were advanced manually before v0.6.2 may have reached a later time than the campaign date. For each independent subject, the latest execution whose clock is beyond the region clock adds a subject clock row at the execution clock. A regional advance therefore continues from that time and does not repeat the movement. Executions, assessments, user feature properties and journal history are unchanged. Editors before v0.6.2 reject version 6 documents instead of silently discarding clocks. IndexedDB stores the `campaign` object with the scenario revision, so clock, position, execution and journal changes commit in one revision-checked transaction.
 
 Railway execution state gains optional `phase` and `remainingSeconds` fields so a cancelled or interrupted loading or unloading keeps its remaining transition time.
+
+## Version 7 resources and aviation
+
+Version 7 adds resource tracking. It is a strict extension of version 6:
+
+| Change | Contents |
+| --- | --- |
+| Inventory `quantity` | Now optional. A missing quantity is unknown and is never treated as zero. |
+| Inventory `reserve` | Optional quantity kept back from movement. |
+| `resourceProfile` | Optional on entities and templates: `capacities` (`resourceId`, optional `unit`, `capacity`, `reserve`) and `rules` (`resourceId`, `activity`, optional `perHour`, `perKm`, `modes`, `terrainModifiers`, `status`, `note`). |
+| `lastAction` | Gains `consumption`. `lastInventoryAdjustment.previous` and `current` may be missing when unknown. |
+| Journal | New event kinds **Resource consumption**, **Resource exhaustion** and **Resource replenishment**. |
+
+**Migration.** Version 6 documents gain an empty aviation collection. Version 7 resource-only scenarios also default to an empty collection. Existing inventory rows, rule fields and user properties retain their stored values. Version 1 to 5 documents migrate through version 6 as before. Editors before v0.6.3 reject version 7 documents. See [Resources and consumption](RESOURCES.md).
+
+
+The v0.7.0 aviation collection stores distinct air missions, aircraft allocations, status and flight phases, regional synchronization holds, onboard aviation fuel and recovery outcomes. Retained carrier movement intervals provide time-specific position fixes. Aircraft templates, airfield capabilities and organizational relationships remain in the existing military records. The repository stores the aviation collection with the scenario revision and commits it together with updated military records and journal events. No IndexedDB version change is required. See [Air operations](AIR_OPERATIONS.md).
