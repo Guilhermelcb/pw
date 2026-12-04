@@ -9,6 +9,7 @@ import { addRegion, changeDeparture, confirmCampaign, confirmOverride, deleteReg
 import type { TerrainEnvironment } from '../terrain/environment.js';
 import type { PreviewDisplay } from '../movement/map.js';
 import { hours } from '../movement/execution-panels.js';
+import { ResourceSummaryView } from '../military/resource-panel.js';
 
 const explain = (failure: unknown) => failure instanceof Error ? failure.message : String(failure);
 /** Campaign times are shown in UTC, minute resolution. */
@@ -121,7 +122,8 @@ export function CampaignPanel({ s, terrain, selected, setPreview, locate, fit, c
           {transfer.status === 'Pending' ? 'Pending transfer' : transfer.status === 'Override' ? 'Override transfer' : 'Transfers'} into {names.get(transfer.toRegionId)} at {clock(transfer.at)}</p>)}
         {item.conditions.map((change, i) => <p key={i} className="hint">{clock(change.at)} · {change.message}</p>)}
         {item.blocked && <p className="error">Stops: {item.blocked}</p>}
-        {item.diagnostics.map((text) => <p key={text} className="hint">{text}</p>)}
+        {item.diagnostics.filter((text) => text !== item.blocked).map((text) => <p key={text} className="hint">{text}</p>)}
+        <ResourceSummaryView summary={item.resources} />
         <p className="hint">Final position {coords(item.toPosition)}{item.toHeading !== undefined && item.fromHeading !== item.toHeading ? ' · heading ' + Math.round(item.toHeading) + '°' : ''} · simulated to {clock(item.endAt)}</p>
         {!!item.segments.length && <button type="button" onClick={() => inspect(item)}>Show on map</button>}
       </div>)}
@@ -130,7 +132,11 @@ export function CampaignPanel({ s, terrain, selected, setPreview, locate, fit, c
         {preview.schedules.map((item) => <p key={item.scheduleId}>{names.get(item.orderId)} · {item.message}</p>)}</details>}
       {!!preview.conditionChanges.length && <details open><summary>Condition changes ({preview.conditionChanges.length})</summary>
         {preview.conditionChanges.map((item, i) => <p key={i}>{clock(item.at)} · {item.message}</p>)}</details>}
-      <p className="hint">Resources are not consumed. Units without movement orders stay where they are.</p>
+      <ResourceSummaryView title="Stationary consumption of units without movement" summary={preview.resources && {
+        ...preview.resources, limit: undefined, unknown: [], untracked: [],
+        entries: preview.resources.entries.filter((entry) => !preview.subjects.some((item) => item.resources.entries.some((other) => other.entityId === entry.entityId && other.resourceId === entry.resourceId))),
+        shortages: preview.resources.shortages.filter((entry) => !preview.subjects.some((item) => item.resources.shortages.includes(entry))) }} />
+      <p className="hint">Configured fuel and supply consumption is charged; ammunition is not. Units without movement orders stay where they are.</p>
       <label>Advancement note (optional)<input value={reason} onChange={(event) => setReason(event.target.value)} /></label>
       <div className="actions">
         <button type="button" className="primary" disabled={busy} onClick={() => attempt(async () => {

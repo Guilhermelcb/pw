@@ -2,7 +2,7 @@ import 'fake-indexeddb/auto';
 import { beforeAll, expect, test } from 'vitest';
 import { fixtureProvider } from '../../packages/terrain-data/fixture.js';
 import { terrainSandbox } from '../../packages/domain/movement/terrain-sandbox.js';
-import { withSandboxRegions } from '../../packages/domain/campaign/sandbox.js';
+import { campaignSandbox, withSandboxRegions } from '../../packages/domain/campaign/sandbox.js';
 import { commitCampaignAdvance, holdTransfer, previewCampaignAdvance, type AdvanceRequest } from '../../packages/domain/campaign/advance.js';
 import { reassignRegions, scheduleDeparture } from '../../packages/domain/campaign/admin.js';
 import { refreshOrder } from '../../packages/domain/movement/orders.js';
@@ -349,4 +349,18 @@ test('Attaching a formation that was simulated further advances its new root ins
   // Attaching a formation that is behind its new root does not move the root's clock backwards.
   const behind = patch(s, 'fern-regiment', () => ({ position: { mode: 'formation-relative', formationId: 'kestrel-division' } }));
   expect(clockFor(syncSubjectClocks(s, behind), 'kestrel-division')!.lastSimulatedAt).toBe(at(2));
+});
+
+test('The campaign sandbox demonstrates fuel-limited naval movement, motorized fuel and infantry supplies', async () => {
+  const s = campaignSandbox();
+  const result = await advance(s, { regionIds: all(s), durationSeconds: 6 * 3600 });
+  const tern = result.preview.subjects.find((item) => item.subjectId === 'tern-force')!;
+  expect(tern.departures).toHaveLength(1);
+  expect(tern.resources.limit).toMatchObject({ entityId: 'skua' });
+  expect(quantity(result.s, 'skua', 'ship-fuel')).toBeCloseTo(4, 6);
+  const kestrel = result.preview.subjects.find((item) => item.subjectId === 'kestrel-division')!;
+  expect(kestrel.resources.entries.map((item) => item.entityId).sort()).toEqual(['ash-regiment', 'brass-motor']);
+  expect(quantity(result.s, 'lark-company', 'general-supplies')).toBeCloseTo(2.4, 6);
+  expect(result.preview.resources.entries.some((item) => item.entityId === 'fern-regiment' && item.byActivity.Stationary > 0)).toBe(true);
+  expect(result.s.military.records.find((item) => item.id === 'brass-motor')).toMatchObject({ resourceProfile: { rules: [expect.objectContaining({ status: 'Demonstration' })] } });
 });

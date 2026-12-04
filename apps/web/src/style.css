@@ -729,3 +729,11 @@ button.date small { color: #8fa0a3; }
 .campaign-preview .subject-result { padding: 0.4rem 0; border-top: 1px solid rgba(255,255,255,0.06); }
 .campaign-panel .warning { color: #ffb65b; margin: 0.2rem 0; }
 .campaign-history p { margin: 0.25rem 0; font-size: 0.8rem; }
+
+/* v0.6.3 resources */
+.resource-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin: 0.4rem 0; }
+.resource-table th, .resource-table td { text-align: left; padding: 0.2rem 0.3rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.resource-table tr.limiting td { color: #f0c27a; }
+.limiting-note { color: #f0c27a; }
+.resource-summary { margin: 0.3rem 0; }
+.resource-summary p { margin: 0.15rem 0; }

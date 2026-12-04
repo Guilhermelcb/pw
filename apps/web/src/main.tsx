@@ -23,10 +23,11 @@ import { ReferenceControls } from './reference-controls.js';
 import { boot, change, changeMilitary, editLayer, retrySave, state, travel } from './store.js';
 import { Dialog, download, message, type Screen } from './forms.js';
 import { MilitaryInspector, MilitaryWorkspace } from './military/workspace.js';
+import { ResourcePanel } from './military/resource-panel.js';
 import { defaultMilitaryMapPrefs, groupLabel, militaryGroups, renderMilitary } from './military/map.js';
 import { reposition, resolvePositions, type Location } from '../../../packages/domain/military/operations.js';
 import type { MilitaryRecord, RecordKind } from '../../../packages/domain/military/schema.js';
-import { representationPolicies } from '../../../packages/domain/military/schema.js';
+import { isEntity, representationPolicies } from '../../../packages/domain/military/schema.js';
 import { defaultZoomProfile, type Expansion, type ZoomProfile } from '../../../packages/domain/military/representation.js';
 import { descendants, organizationIndex } from '../../../packages/domain/military/organization.js';
 import type { Draft } from './military/fields.js';
@@ -686,6 +687,7 @@ function Editor({ s }: { s: Scenario }) {
             : militaryRecord ? <><MilitaryInspector record={militaryRecord} records={s.military.records}
               location={locations.get(militaryId)} open={() => openMilitary(militaryRecord)}
               locate={() => locateMilitary(militaryId)} reposition={() => beginPlacement(militaryId)} select={selectMilitary} />
+              {isEntity(militaryRecord) && <section><ResourcePanel key={militaryId} military={s.military} id={militaryId} commit={changeMilitary} /></section>}
               <section>
                 <button type="button" onClick={() => openMilitary()}>Open in order of battle</button>
                 {(militaryRecord.kind === 'ground' || militaryRecord.kind === 'naval' || militaryRecord.kind === 'ship') &&

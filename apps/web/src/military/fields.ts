@@ -1,4 +1,4 @@
-import { statuses, type RecordKind } from '../../../../packages/domain/military/schema.js';
+import { resourceActivities, statuses, type RecordKind } from '../../../../packages/domain/military/schema.js';
 
 export const recordLabels: Record<RecordKind, string> = {
   faction: 'Faction', alliance: 'Alliance', diplomacy: 'Diplomatic relationship', command: 'Command',
@@ -77,8 +77,15 @@ export const byKind: Record<RecordKind, Field[]> = {
   'capability-template': [faction, ...capabilityFields.map((entry) => ({ ...entry, key: 'capability.' + entry.key }))],
 };
 export const overrideFields = shipSpecs('overrides');
-export const inventoryFields = [field('resource', 'Resource'), num('quantity', 'Quantity'), field('unit', 'Unit'),
-  field('resourceId', 'Resource ID'), num('capacity', 'Capacity'), field('capacityException', 'Allow capacity exception', 'boolean'), field('source', 'Inventory source')];
+export const inventoryFields = [field('resource', 'Resource'), num('quantity', 'Quantity (empty = unknown)'), field('unit', 'Unit'),
+  field('resourceId', 'Resource ID'), num('capacity', 'Capacity'), num('reserve', 'Reserve'), field('capacityException', 'Allow capacity exception', 'boolean'), field('source', 'Inventory source')];
+const resourceChoices = ['ship-fuel', 'ground-fuel', 'aviation-fuel', 'general-supplies'];
+export const capacityFields: Field[] = [{ key: 'resourceId', label: 'Resource ID', choices: resourceChoices }, field('unit', 'Unit (empty = base unit)'),
+  num('capacity', 'Capacity'), num('reserve', 'Reserve')];
+export const ruleFields: Field[] = [{ key: 'resourceId', label: 'Resource ID', choices: resourceChoices },
+  { key: 'activity', label: 'Activity', choices: resourceActivities }, num('perHour', 'Per hour (base unit)'), num('perKm', 'Per km while moving (base unit)'),
+  { key: 'modes', label: 'Movement modes (none = all except railway)', choices: ['road', 'off-road', 'railway', 'open-water', 'sea-lane', 'navigable-river'], multiple: true },
+  { key: 'status', label: 'Value status', choices: ['Demonstration', 'Provisional', 'Approved'] }, field('note', 'Note')];
 export const installationFields = [ref('templateId', 'Capability template', 'capability-template'), ...capabilityFields];
 export const commonFields = [field('shortName', 'Short label'), field('source', 'Source'), field('sourceId', 'Source identifier'), field('notes', 'Notes', 'notes')];
 

@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { entityKinds, isEntity, recordMetadata, templateKinds, type MilitaryRecord, type RecordKind } from '../../../../packages/domain/military/schema.js';
 import { aviationCapacity, type Location } from '../../../../packages/domain/military/operations.js';
-import { byKind, commonFields, field, installationFields, inventoryFields, overrideFields, readPath, ref, writePath, type Draft, type Field } from './fields.js';
+import { byKind, capacityFields, commonFields, field, installationFields, inventoryFields, ruleFields, overrideFields, readPath, ref, writePath, type Draft, type Field } from './fields.js';
 import { ReferencePicker } from './reference-picker.js';
 
 export function Fields({ fields, draft, change, records }: {
@@ -158,6 +158,12 @@ export function RecordForm({ kind, original, initial, records, location, resolve
         fields={[ref('position.hostId', 'Aviation host', 'ship', 'installation')]} />}
     </fieldset>}
     {position && rows('inventories', 'Inventory', inventoryFields, { quantity: 0 })}
+    {(position || templateKinds.some((entry) => entry === kind)) && <>
+      {rows('resourceProfile.capacities', 'Resource capacity', capacityFields, { resourceId: 'ground-fuel' })}
+      {rows('resourceProfile.rules', 'Consumption rule', ruleFields, { resourceId: 'ground-fuel', activity: 'Moving', status: 'Provisional' })}
+      <p>Consumption rules are scenario game data in the resource's base unit (ship fuel t, ground and aviation fuel L, supplies t). Nothing is consumed without a rule;
+        ship fuel while moving comes from the ship class fuel profile. Terrain modifiers can be added through JSON import.</p>
+    </>}
     {kind === 'ship' && <p>Use an inventory row with resource ID <code>ship-fuel</code> and unit <code>t</code> or <code>kg</code> for current fuel.</p>}
     {(kind === 'ground' || kind === 'ground-template') && rows('equipment', 'Equipment', [ref('templateId', 'Equipment type', 'equipment-type'),
       field('quantity', 'Quantity', 'number'), field('note', 'Note')], { quantity: 0 })}
