@@ -39,7 +39,7 @@ The final owner-supplied placements resolve the remaining 13 units: **33rd Divis
 
 All **618 ground units and 90 air units** have positions. The [unresolved-location report](UNRESOLVED_LOCATIONS.md) is empty of unit entries, and no unresolved base review records remain.
 
-Military symbols are drawn at their actual scenario positions. Units sharing a coordinate appear as a stack, and repeated clicks cycle through overlapping units. These small formation offsets are representative and do not claim historically verified positions.
+Military symbols are drawn at their scenario positions. Coincident counter badges show how many displayed records share the point. Click a counter to open the inspector list, select a record directly, or click the map point repeatedly to cycle. Show individual detail in the Military layers panel to see units collapsed at the current zoom. See the [acceptance review](ACCEPTANCE.md) for the position correction workflow and placement evidence.
 
 ## Modern place names and airbase hosts
 
@@ -55,7 +55,7 @@ Aliases sharing a supported base identity are merged, such as Heito/Pingtung and
 
 Known direct ground-unit personnel sums to **1,336,177**, matching GHQ's reported figure. Eighteen direct rows have unknown personnel, so this agreement does not establish complete coverage. Parent strength reports use Aggregate basis and are kept separate from direct child contributions. `OG Strength` is preserved as a source baseline; it is not assumed to mean authorized establishment.
 
-Aircraft-type compositions sum to **1,509**, whereas GHQ reports **1,322**, a difference of **187**. The file preserves both. Eight air rows have no aircraft-type composition. Source counts are represented as present aircraft, with operational, damaged and authorized quantities left unknown. Aircraft performance is not inferred. Commands retain their reported aircraft subtotals as source evidence rather than becoming additional aircraft-bearing units.
+Aircraft-type compositions sum to **1,509**, whereas GHQ reports **1,322**, a difference of **187**. The file preserves both. Eight air rows have no aircraft-type composition. Source counts are represented as present aircraft, with operational, damaged and authorized quantities left unknown. Aircraft template research covers model identification and roles, with provisional period estimates where the variant is identifiable. Commands retain their reported aircraft subtotals as source evidence rather than becoming additional aircraft-bearing units.
 
 The [machine-readable review](review.json) identifies 30 disagreements between equipment category totals and confidently parsed textual breakdowns. For example, IJA REAL row 5 reports 234 vehicles while its listed types sum to 235; row 13 reports 12 artillery pieces while the breakdown sums to 10. The reported category total is used in native equipment composition, and the complete textual breakdown is preserved on the source row. Typed breakdowns are not added again, which would double-count equipment.
 
@@ -75,6 +75,6 @@ Update `source/locations.json`, `source/airbases.json` and the research evidence
 pnpm exec vitest run tools/convert-japan-oob.test.ts
 ```
 
-The converter writes the complete scenario, military-record array, review report, place-name crosswalk, airbase inventory and full unresolved-unit lists in Markdown and JSON. It validates all records, reference integrity, source-row coverage and the complete version 7 scenario. It does not read or write IndexedDB, modify the Google Sheet, or change the editor's default scenario.
+The converter reads the historical aircraft catalogue and ground mobility profiles alongside the captured source snapshots. It writes the complete scenario, military-record array, review report, place-name crosswalk, airbase inventory and full unresolved-unit lists in Markdown and JSON. It validates all records, reference integrity, source-row coverage and the complete version 7 scenario. It does not read or write IndexedDB, modify the Google Sheet, or change the editor's default scenario.
 
-Domain conversion logic is in `packages/domain/military/oob-sheet.ts`. Unit and browser tests use fictional OOBs. The browser test verifies conversion followed by the existing import, repository save, reload and export workflow. Verify historical deployment interpretations and reconcile the aircraft discrepancy before treating this draft as an authoritative campaign OOB.
+Domain conversion logic is in `packages/domain/military/oob-sheet.ts`. The regular tests use fictional OOBs. The Japan browser acceptance test opens the actual import and uses a duplicate for edits, campaign advancement, undo and redo, reopening, export and reimport. Verify historical deployment interpretations and reconcile the aircraft discrepancy before treating this draft as an authoritative campaign OOB.

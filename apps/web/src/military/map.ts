@@ -3,6 +3,7 @@ import { resolvePoses } from '../../../../packages/domain/military/positions.js'
 import { organizationIndex } from '../../../../packages/domain/military/organization.js';
 import { representation, type Marker, type RepresentationOptions } from '../../../../packages/domain/military/representation.js';
 import { isEntity, type MilitaryRecord } from '../../../../packages/domain/military/schema.js';
+import { counterPositionKey } from './hit-cycle.js';
 
 const sourceId = 'military:points';
 const selectionId = 'military:selected';
@@ -38,6 +39,7 @@ interface Frame {
   prefs: MilitaryMapPrefs;
   options: RepresentationOptions;
   markers: Map<string, Marker>;
+  stacks: Map<string, string[]>;
   fingerprint: string;
   source: GeoJSONSource;
   images: Set<string>;
@@ -47,14 +49,14 @@ interface Frame {
 const cache = new WeakMap<GLMap, Frame>();
 const empty = (): GeoJSON.FeatureCollection => ({ type: 'FeatureCollection', features: [] });
 
-function sprite(map: GLMap, id: string, mark: string, color: string, selected: boolean, limited: boolean, shortLabel: string, category: string, stacked: boolean) {
+function sprite(map: GLMap, id: string, mark: string, color: string, selected: boolean, limited: boolean, shortLabel: string, category: string, stack: number) {
   if (map.hasImage(id)) return;
   const canvas = document.createElement('canvas');
   canvas.width = 36 * 2;
   canvas.height = 30 * 2;
   const context = canvas.getContext('2d')!;
   context.scale(2, 2);
-  if (stacked) {
+  if (stack > 1) {
     context.fillStyle = '#718079';
     context.fillRect(5, 25, 27, 3);
     context.fillRect(7, 28, 23, 2);
@@ -80,6 +82,17 @@ function sprite(map: GLMap, id: string, mark: string, color: string, selected: b
     context.fillText(shortLabel, 18, 7, 24);
   }
   if (limited) { context.fillStyle = '#ffc176'; context.fillRect(29, 6, 4, 4); }
+  if (stack > 1) {
+    const label = String(stack);
+    context.font = 'bold 9px sans-serif';
+    const width = context.measureText(label).width + 7;
+    context.fillStyle = '#f5edda';
+    context.beginPath();
+    context.roundRect(35 - width, 0, width, 11, 3);
+    context.fill();
+    context.fillStyle = '#17262d';
+    context.fillText(label, 35 - width / 2, 8.5);
+  }
   map.addImage(id, context.getImageData(0, 0, canvas.width, canvas.height), { pixelRatio: 2 });
 }
 
@@ -126,10 +139,12 @@ export function renderMilitary(map: GLMap, records: MilitaryRecord[], selected: 
     } }, draft);
   }
   const markers = samePlan ? previous.markers : representation(records, { ...options, detail: prefs.attached }).markers;
-  const stackCounts = new Map<string, number>();
-  for (const marker of markers.values()) if (prefs[group(marker.record)]) {
-    const key = JSON.stringify(marker.coordinates);
-    stackCounts.set(key, (stackCounts.get(key) ?? 0) + 1);
+  const stacks = samePlan ? previous.stacks : new Map<string, string[]>();
+  if (!samePlan) for (const marker of markers.values()) if (prefs[group(marker.record)]) {
+    const key = counterPositionKey(marker.coordinates);
+    const stack = stacks.get(key);
+    if (stack) stack.push(marker.id);
+    else stacks.set(key, [marker.id]);
   }
   const byId = organizationIndex(records).byId;
   const detailed = options.zoom >= 10;
@@ -141,10 +156,10 @@ export function renderMilitary(map: GLMap, records: MilitaryRecord[], selected: 
     const short = ('echelon' in item ? item.echelon : undefined)?.slice(0, 3).toUpperCase() ??
       (isEntity(item) && item.position.mode !== 'independent' ? '·' : '');
     const mark = symbol(item, detailed);
-    const stack = stackCounts.get(JSON.stringify(marker.coordinates)) ?? 1;
-    const icon = 'mil-icon:' + JSON.stringify([category, mark, color, active, limited, short, stack > 1]);
+    const stack = stacks.get(counterPositionKey(marker.coordinates))?.length ?? 1;
+    const icon = 'mil-icon:' + JSON.stringify([category, mark, color, active, limited, short, stack]);
     images.add(icon);
-    sprite(map, icon, mark, color, active, limited, short, category, stack > 1);
+    sprite(map, icon, mark, color, active, limited, short, category, stack);
     const properties: Record<string, string | number> = { militaryId: item.id, group: category, icon,
       stackCount: stack, heading: detailed && (item.kind === 'naval' || item.kind === 'ship') ? marker.heading : 0, represented: marker.represented };
     if (!active && labelCount < 250) {
@@ -184,5 +199,15 @@ export function renderMilitary(map: GLMap, records: MilitaryRecord[], selected: 
   for (const image of [...(previous?.images ?? []), ...(previous?.selectedImages ?? [])]) {
     if (!images.has(image) && !selectedImages.has(image) && map.hasImage(image)) map.removeImage(image);
   }
-  cache.set(map, { records, selected, prefs, options, markers, fingerprint, images, selectedImages, source, viewKey });
+  cache.set(map, { records, selected, prefs, options, markers, stacks, fingerprint, images, selectedImages, source, viewKey });
+}
+
+
+/** Include every displayed member of each hit stack, even when its front counter obscures the rest. */
+export function militaryStackHits(map: GLMap, hits: string[]) {
+  const frame = cache.get(map);
+  return [...new Set(hits.flatMap((id) => {
+    const marker = frame?.markers.get(id);
+    return (marker && frame?.stacks.get(counterPositionKey(marker.coordinates))) ?? [id];
+  }))];
 }

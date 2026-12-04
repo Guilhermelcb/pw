@@ -82274,6 +82274,7 @@
       {
         "id": "japan-oob-1941:aircraft:ki-15",
         "name": "Ki-15",
+        "notes": "The source label leaves the model unresolved. The civil Karigane and naval C5M are separately identified.",
         "source": "https://docs.google.com/spreadsheets/d/1XtWfBb2EPRfx5nuYVWT9hGCUleK3ur4CdHkN3_X_MIE/edit",
         "sourceId": "aircraft:ki-15",
         "createdAt": "2026-12-04T04:36:04.395Z",
@@ -82281,17 +82282,30 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Mitsubishi aircraft directory",
+                "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000004050/"
+              }
+            ]
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "Model unspecified",
+          "manufacturer": "Mitsubishi",
+          "role": "Command reconnaissance"
+        }
       },
       {
         "id": "japan-oob-1941:aircraft:ki-15-ii",
         "name": "Ki-15-II",
+        "notes": "The March 1941 Model 2 manual is indexed. The US handbook Babs row describes a different naval-mark designation.",
         "source": "https://docs.google.com/spreadsheets/d/1XtWfBb2EPRfx5nuYVWT9hGCUleK3ur4CdHkN3_X_MIE/edit",
         "sourceId": "aircraft:ki-15-ii",
         "createdAt": "2026-12-04T04:36:04.395Z",
@@ -82299,17 +82313,34 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Mitsubishi aircraft directory",
+                "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000004050/"
+              },
+              {
+                "title": "National Diet Library, USSBS index of captured Japanese aircraft manuals, pp. 102–103",
+                "url": "https://ndlsearch.ndl.go.jp/file/rnavi/occupation/USB_13_41/USB_18_3.pdf#page=94"
+              }
+            ]
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "Army Type 97 Model 2",
+          "manufacturer": "Mitsubishi",
+          "role": "Command reconnaissance"
+        }
       },
       {
         "id": "japan-oob-1941:aircraft:ki-21",
         "name": "Ki-21",
+        "notes": "The source label leaves the model unresolved.",
         "source": "https://docs.google.com/spreadsheets/d/1XtWfBb2EPRfx5nuYVWT9hGCUleK3ur4CdHkN3_X_MIE/edit",
         "sourceId": "aircraft:ki-21",
         "createdAt": "2026-12-04T04:36:04.395Z",
@@ -82317,17 +82348,34 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Mitsubishi aircraft directory",
+                "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000004050/"
+              },
+              {
+                "title": "US Navy Office of Naval Intelligence, ONI 232 (1943), visual recognition manual",
+                "url": "https://www.ibiblio.org/hyperwar/USN/ref/ONI/ONI-232/index.html"
+              }
+            ]
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "Model unspecified",
+          "manufacturer": "Mitsubishi",
+          "role": "Heavy bomber"
+        }
       },
       {
         "id": "japan-oob-1941:aircraft:ki-21-ic",
         "name": "Ki-21-Ic",
+        "notes": "The Smithsonian identifies this model within the Sally 1 group.",
         "source": "https://docs.google.com/spreadsheets/d/1XtWfBb2EPRfx5nuYVWT9hGCUleK3ur4CdHkN3_X_MIE/edit",
         "sourceId": "aircraft:ki-21-ic",
         "createdAt": "2026-12-04T04:36:04.395Z",
@@ -82335,17 +82383,30 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Mitsubishi aircraft directory",
+                "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000004050/"
+              }
+            ]
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "Army Type 97 Model 1C (Hei)",
+          "manufacturer": "Mitsubishi",
+          "role": "Heavy bomber"
+        }
       },
       {
         "id": "japan-oob-1941:aircraft:ki-21-iia",
         "name": "Ki-21-IIa",
+        "notes": "The Sally Mark 3 performance row describes the Model 2B group.",
         "source": "https://docs.google.com/spreadsheets/d/1XtWfBb2EPRfx5nuYVWT9hGCUleK3ur4CdHkN3_X_MIE/edit",
         "sourceId": "aircraft:ki-21-iia",
         "createdAt": "2026-12-04T04:36:04.395Z",
@@ -82353,17 +82414,34 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Mitsubishi aircraft directory",
+                "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000004050/"
+              },
+              {
+                "title": "US War Department, TM-E 30-480 (1944), chapter IV, airframe nomenclature note and figure 77",
+                "url": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-4.html"
+              }
+            ]
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "Army Type 97 Model 2A (Ko)",
+          "manufacturer": "Mitsubishi",
+          "role": "Heavy bomber"
+        }
       },
       {
         "id": "japan-oob-1941:aircraft:ki-27b",
         "name": "Ki-27B",
+        "notes": "Figure 77 reports a family-level Nate row without a matching Japanese subtype.",
         "source": "https://docs.google.com/spreadsheets/d/1XtWfBb2EPRfx5nuYVWT9hGCUleK3ur4CdHkN3_X_MIE/edit",
         "sourceId": "aircraft:ki-27b",
         "createdAt": "2026-12-04T04:36:04.395Z",
@@ -82371,13 +82449,29 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Nakajima aircraft directory",
+                "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000004212/"
+              },
+              {
+                "title": "US War Department, TM-E 30-480 (1944), chapter IV, airframe nomenclature note and figure 77",
+                "url": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-4.html"
+              }
+            ]
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "Army Type 97 Model B",
+          "manufacturer": "Nakajima",
+          "role": "Fighter"
+        }
       },
       {
         "id": "japan-oob-1941:aircraft:ki-30",
@@ -82389,13 +82483,25 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Mitsubishi aircraft directory",
+                "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000004050/"
+              }
+            ]
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "Army Type 97",
+          "manufacturer": "Mitsubishi",
+          "role": "Light bomber"
+        }
       },
       {
         "id": "japan-oob-1941:aircraft:ki-32",
@@ -82407,17 +82513,34 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Kawasaki aircraft directory",
+                "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000003295/"
+              },
+              {
+                "title": "National Diet Library, USSBS index of captured Japanese aircraft manuals, pp. 102–103",
+                "url": "https://ndlsearch.ndl.go.jp/file/rnavi/occupation/USB_13_41/USB_18_3.pdf#page=94"
+              }
+            ]
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "Army Type 98",
+          "manufacturer": "Kawasaki",
+          "role": "Light bomber"
+        }
       },
       {
         "id": "japan-oob-1941:aircraft:ki-36",
         "name": "Ki-36",
+        "notes": "The contemporary Japanese Army manual title identifies the direct-cooperation role. The Allied name Ida was shared with Ki-55.",
         "source": "https://docs.google.com/spreadsheets/d/1XtWfBb2EPRfx5nuYVWT9hGCUleK3ur4CdHkN3_X_MIE/edit",
         "sourceId": "aircraft:ki-36",
         "createdAt": "2026-12-04T04:36:04.395Z",
@@ -82425,17 +82548,34 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Tachikawa aircraft directory",
+                "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000005790/"
+              },
+              {
+                "title": "National Diet Library, USSBS index of captured Japanese aircraft manuals, pp. 102–103",
+                "url": "https://ndlsearch.ndl.go.jp/file/rnavi/occupation/USB_13_41/USB_18_3.pdf#page=94"
+              }
+            ]
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "Army Type 98",
+          "manufacturer": "Tachikawa",
+          "role": "Army cooperation"
+        }
       },
       {
         "id": "japan-oob-1941:aircraft:ki-43-ia",
         "name": "Ki-43-Ia",
+        "notes": "The relevant Figure 77 performance row concerns Oscar Mark 2. Its numbers were excluded.",
         "source": "https://docs.google.com/spreadsheets/d/1XtWfBb2EPRfx5nuYVWT9hGCUleK3ur4CdHkN3_X_MIE/edit",
         "sourceId": "aircraft:ki-43-ia",
         "createdAt": "2026-12-04T04:36:04.395Z",
@@ -82443,17 +82583,34 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Nakajima aircraft directory",
+                "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000004212/"
+              },
+              {
+                "title": "US War Department, TM-E 30-480 (1944), chapter IV, airframe nomenclature note and figure 77",
+                "url": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-4.html"
+              }
+            ]
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "Army Type 1 Model 1A",
+          "manufacturer": "Nakajima",
+          "role": "Fighter"
+        }
       },
       {
         "id": "japan-oob-1941:aircraft:ki-46",
         "name": "Ki-46",
+        "notes": "The source label leaves the model unresolved.",
         "source": "https://docs.google.com/spreadsheets/d/1XtWfBb2EPRfx5nuYVWT9hGCUleK3ur4CdHkN3_X_MIE/edit",
         "sourceId": "aircraft:ki-46",
         "createdAt": "2026-12-04T04:36:04.395Z",
@@ -82461,17 +82618,34 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Mitsubishi aircraft directory",
+                "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000004050/"
+              },
+              {
+                "title": "RAF Museum, Mitsubishi Ki-46 Dinah, object 1989/0307/A",
+                "url": "https://www.rafmuseum.org.uk/research/collections/mitsubishi-ki-46-dinah/"
+              }
+            ]
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "Model unspecified",
+          "manufacturer": "Mitsubishi",
+          "role": "Command reconnaissance"
+        }
       },
       {
         "id": "japan-oob-1941:aircraft:ki-46-i",
         "name": "Ki-46-I",
+        "notes": "The RAF Museum reports 540 km/h top speed for the prototype trial. The production aircraft performance remains unknown here.",
         "source": "https://docs.google.com/spreadsheets/d/1XtWfBb2EPRfx5nuYVWT9hGCUleK3ur4CdHkN3_X_MIE/edit",
         "sourceId": "aircraft:ki-46-i",
         "createdAt": "2026-12-04T04:36:04.395Z",
@@ -82479,17 +82653,34 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Mitsubishi aircraft directory",
+                "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000004050/"
+              },
+              {
+                "title": "RAF Museum, Mitsubishi Ki-46 Dinah, object 1989/0307/A",
+                "url": "https://www.rafmuseum.org.uk/research/collections/mitsubishi-ki-46-dinah/"
+              }
+            ]
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "Army Type 100 Model 1",
+          "manufacturer": "Mitsubishi",
+          "role": "Command reconnaissance"
+        }
       },
       {
         "id": "japan-oob-1941:aircraft:ki-46-ii",
         "name": "Ki-46-II",
+        "notes": "Figure 77 Dinah uses the Dinah 2 equivalence in the nomenclature note. The table is a wartime estimate.",
         "source": "https://docs.google.com/spreadsheets/d/1XtWfBb2EPRfx5nuYVWT9hGCUleK3ur4CdHkN3_X_MIE/edit",
         "sourceId": "aircraft:ki-46-ii",
         "createdAt": "2026-12-04T04:36:04.395Z",
@@ -82497,17 +82688,55 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Mitsubishi aircraft directory",
+                "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000004050/"
+              },
+              {
+                "title": "US War Department, TM-E 30-480 (1944), chapter IV, airframe nomenclature note and figure 77",
+                "url": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-4.html"
+              }
+            ],
+            "periodEstimate": {
+              "reference": "war-department",
+              "row": "Dinah 2",
+              "normalCruise": {
+                "mph": 251,
+                "altitudeFeet": 10800
+              },
+              "maximumSpeed": {
+                "mph": 343,
+                "altitudeFeet": 13000
+              },
+              "normalFuelUsGallons": 400,
+              "normalRangeStatuteMiles": 1105,
+              "maximumRangeStatuteMiles": 1435
+            }
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "Army Type 100 Model 2",
+          "manufacturer": "Mitsubishi",
+          "role": "Command reconnaissance",
+          "maximumKnots": 298.1,
+          "cruisingKnots": 218.1,
+          "provisional": [
+            "cruisingKnots",
+            "maximumKnots"
+          ]
+        }
       },
       {
         "id": "japan-oob-1941:aircraft:ki-48",
         "name": "Ki-48",
+        "notes": "The source label leaves the model unresolved.",
         "source": "https://docs.google.com/spreadsheets/d/1XtWfBb2EPRfx5nuYVWT9hGCUleK3ur4CdHkN3_X_MIE/edit",
         "sourceId": "aircraft:ki-48",
         "createdAt": "2026-12-04T04:36:04.395Z",
@@ -82515,17 +82744,38 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Kawasaki aircraft directory",
+                "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000003295/"
+              },
+              {
+                "title": "Australian War Memorial, Army Type 99 recognition film F05042 (1943)",
+                "url": "https://collection.awm.gov.au/C189781"
+              },
+              {
+                "title": "National Diet Library, Army Type 99 Models 1 and 2 manual catalogue record",
+                "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I024881866"
+              }
+            ]
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "Model unspecified",
+          "manufacturer": "Kawasaki",
+          "role": "Twin-engine light bomber"
+        }
       },
       {
         "id": "japan-oob-1941:aircraft:ki-48-i",
         "name": "Ki-48-I",
+        "notes": "Figure 77 Lily Mark 1 performance is a wartime estimate. The catalogue records separate Japanese Model 1 and 2 manuals.",
         "source": "https://docs.google.com/spreadsheets/d/1XtWfBb2EPRfx5nuYVWT9hGCUleK3ur4CdHkN3_X_MIE/edit",
         "sourceId": "aircraft:ki-48-i",
         "createdAt": "2026-12-04T04:36:04.395Z",
@@ -82533,17 +82783,60 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Kawasaki aircraft directory",
+                "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000003295/"
+              },
+              {
+                "title": "US War Department, TM-E 30-480 (1944), chapter IV, airframe nomenclature note and figure 77",
+                "url": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-4.html"
+              },
+              {
+                "title": "National Diet Library, Army Type 99 Models 1 and 2 manual catalogue record",
+                "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I024881866"
+              }
+            ],
+            "periodEstimate": {
+              "reference": "war-department",
+              "row": "Lily Mark 1",
+              "normalCruise": {
+                "mph": 206,
+                "altitudeFeet": 9000
+              },
+              "maximumSpeed": {
+                "mph": 278,
+                "altitudeFeet": 10000
+              },
+              "normalFuelUsGallons": 420,
+              "maximumFuelUsGallons": 492,
+              "normalRangeStatuteMiles": 980,
+              "maximumRangeStatuteMiles": 1490
+            }
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "Army Type 99 Model 1",
+          "manufacturer": "Kawasaki",
+          "role": "Twin-engine light bomber",
+          "maximumKnots": 241.6,
+          "cruisingKnots": 179,
+          "provisional": [
+            "cruisingKnots",
+            "maximumKnots"
+          ]
+        }
       },
       {
         "id": "japan-oob-1941:aircraft:ki-49-i",
         "name": "Ki-49-I",
+        "notes": "The War Department nomenclature update assigns the Figure 77 Helen row to Helen 2, so its values are excluded.",
         "source": "https://docs.google.com/spreadsheets/d/1XtWfBb2EPRfx5nuYVWT9hGCUleK3ur4CdHkN3_X_MIE/edit",
         "sourceId": "aircraft:ki-49-i",
         "createdAt": "2026-12-04T04:36:04.395Z",
@@ -82551,17 +82844,38 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Nakajima aircraft directory",
+                "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000004212/"
+              },
+              {
+                "title": "National Diet Library, USSBS index of captured Japanese aircraft manuals, pp. 102–103",
+                "url": "https://ndlsearch.ndl.go.jp/file/rnavi/occupation/USB_13_41/USB_18_3.pdf#page=94"
+              },
+              {
+                "title": "US War Department, TM-E 30-480 (1944), chapter IV, airframe nomenclature note and figure 77",
+                "url": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-4.html"
+              }
+            ]
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "Army Type 100 Model 1",
+          "manufacturer": "Nakajima",
+          "role": "Heavy bomber"
+        }
       },
       {
         "id": "japan-oob-1941:aircraft:ki-51",
         "name": "Ki-51",
+        "notes": "The March 1941 manuals index both roles. Equipment and load fit for the generic source label remain unresolved.",
         "source": "https://docs.google.com/spreadsheets/d/1XtWfBb2EPRfx5nuYVWT9hGCUleK3ur4CdHkN3_X_MIE/edit",
         "sourceId": "aircraft:ki-51",
         "createdAt": "2026-12-04T04:36:04.395Z",
@@ -82569,17 +82883,34 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Mitsubishi aircraft directory",
+                "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000004050/"
+              },
+              {
+                "title": "National Diet Library, USSBS index of captured Japanese aircraft manuals, pp. 102–103",
+                "url": "https://ndlsearch.ndl.go.jp/file/rnavi/occupation/USB_13_41/USB_18_3.pdf#page=94"
+              }
+            ]
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "Army Type 99",
+          "manufacturer": "Mitsubishi",
+          "role": "Army assault / reconnaissance"
+        }
       },
       {
         "id": "japan-oob-1941:aircraft:ki-55",
         "name": "Ki-55",
+        "notes": "The Allied name Ida is shared with the Ki-36 army cooperation aircraft.",
         "source": "https://docs.google.com/spreadsheets/d/1XtWfBb2EPRfx5nuYVWT9hGCUleK3ur4CdHkN3_X_MIE/edit",
         "sourceId": "aircraft:ki-55",
         "createdAt": "2026-12-04T04:36:04.395Z",
@@ -82587,17 +82918,30 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Tachikawa aircraft directory",
+                "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000005790/"
+              }
+            ]
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "Trainer derivative of Ki-36",
+          "manufacturer": "Tachikawa",
+          "role": "Advanced trainer"
+        }
       },
       {
         "id": "japan-oob-1941:aircraft:ki-57",
         "name": "Ki-57",
+        "notes": "The source label does not distinguish Model 1 from Model 2. The Topsy table describes a model-specific estimate.",
         "source": "https://docs.google.com/spreadsheets/d/1XtWfBb2EPRfx5nuYVWT9hGCUleK3ur4CdHkN3_X_MIE/edit",
         "sourceId": "aircraft:ki-57",
         "createdAt": "2026-12-04T04:36:04.395Z",
@@ -82605,13 +82949,29 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Mitsubishi aircraft directory",
+                "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000004050/"
+              },
+              {
+                "title": "US War Department, TM-E 30-480 (1944), chapter IV, airframe nomenclature note and figure 77",
+                "url": "https://www.ibiblio.org/hyperwar/Japan/IJA/HB/HB-4.html"
+              }
+            ]
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "Model unspecified",
+          "manufacturer": "Mitsubishi",
+          "role": "Transport"
+        }
       },
       {
         "id": "japan-oob-1941:aircraft:ki-59",
@@ -82623,17 +82983,30 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Army Type 1 Transport Theresa",
+                "url": "https://airplanes-directory.si.edu/models/models-000017989/"
+              }
+            ]
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "Army Type 1",
+          "manufacturer": "Kokusai",
+          "role": "Light transport"
+        }
       },
       {
         "id": "japan-oob-1941:aircraft:ki-9a",
         "name": "Ki-9a",
+        "notes": "The archival sources confirm the Ki-9 family and trainer role. They do not resolve the source suffix against the Model 1B manual.",
         "source": "https://docs.google.com/spreadsheets/d/1XtWfBb2EPRfx5nuYVWT9hGCUleK3ur4CdHkN3_X_MIE/edit",
         "sourceId": "aircraft:ki-9a",
         "createdAt": "2026-12-04T04:36:04.395Z",
@@ -82641,17 +83014,38 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Tachikawa aircraft directory",
+                "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000005790/"
+              },
+              {
+                "title": "Australian War Memorial, Ki-9 primary trainer, C1089214",
+                "url": "https://www.awm.gov.au/collection/C1089214"
+              },
+              {
+                "title": "National Diet Library, USSBS index of captured Japanese aircraft manuals, pp. 102–103",
+                "url": "https://ndlsearch.ndl.go.jp/file/rnavi/occupation/USB_13_41/USB_18_3.pdf#page=94"
+              }
+            ]
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "Ki-9a source suffix retained",
+          "manufacturer": "Tachikawa",
+          "role": "Primary trainer"
+        }
       },
       {
         "id": "japan-oob-1941:aircraft:mc-21",
         "name": "MC-21",
+        "notes": "The catalogue cross-references the Ki-21 family. Bomber payload and performance were excluded.",
         "source": "https://docs.google.com/spreadsheets/d/1XtWfBb2EPRfx5nuYVWT9hGCUleK3ur4CdHkN3_X_MIE/edit",
         "sourceId": "aircraft:mc-21",
         "createdAt": "2026-12-04T04:36:04.395Z",
@@ -82659,13 +83053,25 @@
         "revision": "japan-oob-1941:snapshot",
         "lastAction": "import",
         "additional": {
-          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+          "explanation": "Source spelling preserved; capitalization variants merged. No performance specifications inferred.",
+          "aircraftEvidence": {
+            "references": [
+              {
+                "title": "National Air and Space Museum, Mitsubishi aircraft directory",
+                "url": "https://airplanes-directory.si.edu/manufacturers/mnfctr-000004050/"
+              }
+            ]
+          }
         },
         "factionId": "japan-oob-1941:922527601:row:2",
         "fields": [],
         "values": {},
         "kind": "aircraft-type",
-        "specs": {}
+        "specs": {
+          "variant": "MC-21 transport conversion",
+          "manufacturer": "Mitsubishi",
+          "role": "Transport"
+        }
       },
       {
         "id": "japan-oob-1941:equipment:animals",
@@ -82752,7 +83158,162 @@
   },
   "infrastructureConditions": [],
   "mobility": {
-    "profiles": [],
+    "profiles": [
+      {
+        "id": "japan-ground-infantry",
+        "name": "Japan 1941 · Infantry",
+        "status": "Provisional",
+        "domain": "ground",
+        "roadClassModifiers": {},
+        "roadConditionModifiers": {},
+        "roadSlopeSensitive": false,
+        "terrainModifiers": {},
+        "impassableFractionLimit": 0.5,
+        "slopeModifiers": [],
+        "riverCrossing": "Unknown",
+        "railway": {
+          "eligible": false
+        },
+        "notes": "Foot movement with support transport modeled separately where recorded. Road evidence is for an all-arms force at 4 km/h and 24–40 km/day, not an infantry-specific 1941 measurement. Personnel rations. Include fuel and forage only for the transport present in the record.",
+        "revision": "japan-oob-mobility-reference-1",
+        "updatedAt": "2026-12-04T04:36:04.395Z"
+      },
+      {
+        "id": "japan-ground-motorized",
+        "name": "Japan 1941 · Motorized formations",
+        "status": "Provisional",
+        "domain": "ground",
+        "roadMetersPerHour": 12000,
+        "roadClassModifiers": {},
+        "roadConditionModifiers": {},
+        "roadSlopeSensitive": false,
+        "terrainModifiers": {},
+        "impassableFractionLimit": 0.5,
+        "slopeModifiers": [],
+        "riverCrossing": "Unknown",
+        "railway": {
+          "eligible": false
+        },
+        "notes": "Road transport by vehicles. Confirm that vehicle category and quantity are sufficient for the formation. The handbook gives a motor-car company 12–20 km/h by day. The provisional road default uses the low end of that range. Vehicle fuel measured by fleet, duty and terrain. Use personnel data for future ration calculations.",
+        "revision": "japan-oob-mobility-reference-1",
+        "updatedAt": "2026-12-04T04:36:04.395Z"
+      },
+      {
+        "id": "japan-ground-mechanized",
+        "name": "Japan 1941 · Mechanized formations",
+        "status": "Provisional",
+        "domain": "ground",
+        "roadClassModifiers": {},
+        "roadConditionModifiers": {},
+        "roadSlopeSensitive": false,
+        "terrainModifiers": {},
+        "impassableFractionLimit": 0.5,
+        "slopeModifiers": [],
+        "riverCrossing": "Unknown",
+        "railway": {
+          "eligible": false
+        },
+        "notes": "Mixed tracked and wheeled fleets and carried infantry. The handbook estimates different speeds for truck and tank companies. A mixed formation needs its own composition and constraints. Require tracked and wheeled equipment evidence before rate or capacity assignment.",
+        "revision": "japan-oob-mobility-reference-1",
+        "updatedAt": "2026-12-04T04:36:04.395Z"
+      },
+      {
+        "id": "japan-ground-armored",
+        "name": "Japan 1941 · Armored formations",
+        "status": "Provisional",
+        "domain": "ground",
+        "roadMetersPerHour": 12000,
+        "roadClassModifiers": {},
+        "roadConditionModifiers": {},
+        "roadSlopeSensitive": false,
+        "terrainModifiers": {},
+        "impassableFractionLimit": 0.5,
+        "slopeModifiers": [],
+        "riverCrossing": "Unknown",
+        "railway": {
+          "eligible": false
+        },
+        "notes": "Tank and tankette formations with accompanying service elements. Daytime highway march figures are 12 km/h for medium tanks and 16 km/h for light tanks and tankettes. The provisional road default uses the medium-tank figure. Use actual vehicle models and workloads for fuel. The Armor count alone cannot determine inventory or consumption.",
+        "revision": "japan-oob-mobility-reference-1",
+        "updatedAt": "2026-12-04T04:36:04.395Z"
+      },
+      {
+        "id": "japan-ground-artillery",
+        "name": "Japan 1941 · Artillery",
+        "status": "Provisional",
+        "domain": "ground",
+        "roadClassModifiers": {},
+        "roadConditionModifiers": {},
+        "roadSlopeSensitive": false,
+        "terrainModifiers": {},
+        "impassableFractionLimit": 0.5,
+        "slopeModifiers": [],
+        "riverCrossing": "Unknown",
+        "railway": {
+          "eligible": false
+        },
+        "notes": "Treat foot or pack units, horse-drawn pieces and motor towing separately. The handbook uses 10 km/h for a fast horse-drawn march and 10–20 km/h for motorized field artillery by day. Confirm tow method before setting speed. Track fuel or forage when applicable. No ammunition rate follows from weapon counts.",
+        "revision": "japan-oob-mobility-reference-1",
+        "updatedAt": "2026-12-04T04:36:04.395Z"
+      },
+      {
+        "id": "japan-ground-cavalry",
+        "name": "Japan 1941 · Cavalry and animal transport",
+        "status": "Provisional",
+        "domain": "ground",
+        "roadClassModifiers": {},
+        "roadConditionModifiers": {},
+        "roadSlopeSensitive": false,
+        "terrainModifiers": {},
+        "impassableFractionLimit": 0.5,
+        "slopeModifiers": [],
+        "riverCrossing": "Unknown",
+        "railway": {
+          "eligible": false
+        },
+        "notes": "Mounted formations and horse or pack transport. Mounted cavalry examples are 6–10 km/h by day on average level roads. Pack and draught loads require separate evidence. Forage, water and personnel rations. Animal totals do not identify species, loads or actual use.",
+        "revision": "japan-oob-mobility-reference-1",
+        "updatedAt": "2026-12-04T04:36:04.395Z"
+      },
+      {
+        "id": "japan-ground-headquarters",
+        "name": "Japan 1941 · Headquarters",
+        "status": "Provisional",
+        "domain": "ground",
+        "roadClassModifiers": {},
+        "roadConditionModifiers": {},
+        "roadSlopeSensitive": false,
+        "terrainModifiers": {},
+        "impassableFractionLimit": 0.5,
+        "slopeModifiers": [],
+        "riverCrossing": "Unknown",
+        "railway": {
+          "eligible": false
+        },
+        "notes": "A physical headquarters follows its own transport evidence. Pure organizational commands have no physical mobility. No transferable headquarters march rate was established. Only assign directly held inventories and direct headquarters staff use.",
+        "revision": "japan-oob-mobility-reference-1",
+        "updatedAt": "2026-12-04T04:36:04.395Z"
+      },
+      {
+        "id": "japan-ground-garrison",
+        "name": "Japan 1941 · Fortress and garrison",
+        "status": "Provisional",
+        "domain": "ground",
+        "roadClassModifiers": {},
+        "roadConditionModifiers": {},
+        "roadSlopeSensitive": false,
+        "terrainModifiers": {},
+        "impassableFractionLimit": 0.5,
+        "slopeModifiers": [],
+        "riverCrossing": "Unknown",
+        "railway": {
+          "eligible": false
+        },
+        "notes": "Stationary default. Define a separate detachment for documented mobile personnel. No mobile route speed was established for a fortress or a garrison as a whole. Keep stationary stocks separate from mobile detachments and preserve unknown rates.",
+        "revision": "japan-oob-mobility-reference-1",
+        "updatedAt": "2026-12-04T04:36:04.395Z"
+      }
+    ],
     "rules": {
       "policy": "Warning",
       "samplingMeters": 500,
