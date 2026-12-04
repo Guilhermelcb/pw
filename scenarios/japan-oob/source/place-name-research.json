@@ -1,0 +1,680 @@
+{
+  "researchedAt": "2026-12-04",
+  "scope": "Previously unresolved source names plus home-island air-unit spellings. Original source strings retained.",
+  "entries": [
+    {
+      "sourceName": "1 btn with Sakaguchi",
+      "status": "Assignment annotation",
+      "modernEquivalent": null,
+      "confidence": "High",
+      "evidence": [],
+      "notes": "Not a place name. Preserved as an assignment annotation and placement inherits its parent, under the owner's rule."
+    },
+    {
+      "sourceName": "Anhwei-Kiangsu",
+      "status": "Mapped",
+      "modernEquivalent": "Anhui–Jiangsu area",
+      "confidence": "High",
+      "coordinates": [
+        118.778029,
+        32.051965
+      ],
+      "precision": "regional reference point",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "notes": "Modern equivalents of Anhwei and Kiangsu are Anhui and Jiangsu. Nanjing is a representative reference near their border; exact brigade deployment remains unverified."
+    },
+    {
+      "sourceName": "Chauchou",
+      "status": "Mapped",
+      "modernEquivalent": "Chaozhou, Pingtung",
+      "confidence": "High",
+      "coordinates": [
+        120.54067,
+        22.54987
+      ],
+      "precision": "town reference point",
+      "evidence": [
+        "https://www.geonames.org/1679047/",
+        "https://rikukaigun.org/SS-24/Senshi%20Shoho%2024%20Edition.pdf"
+      ],
+      "notes": "Taiwan Chaozhou / Japanese Choshu, excluding Chaozhou in Guangdong."
+    },
+    {
+      "sourceName": "Chengstain railway",
+      "status": "Provisional",
+      "modernEquivalent": "Zhengding / Shijiazhuang–Taiyuan railway corridor",
+      "confidence": "Probable",
+      "coordinates": [
+        114.478032,
+        38.05196
+      ],
+      "precision": "railway corridor reference point",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+        "https://searcharchives.bl.uk/catalog/041-002405007"
+      ],
+      "notes": "Modernized endpoints; representative corridor anchor, not a known garrison. Chengstain is interpreted as the Zheng-Tai line."
+    },
+    {
+      "sourceName": "Chiatung",
+      "status": "Mapped",
+      "modernEquivalent": "Jiadong, Pingtung",
+      "confidence": "High",
+      "coordinates": [
+        120.54944,
+        22.41778
+      ],
+      "precision": "town reference point",
+      "evidence": [
+        "https://www.geonames.org/1678635/",
+        "https://rikukaigun.org/SS-24/Senshi%20Shoho%2024%20Edition.pdf"
+      ],
+      "notes": "Taiwan army airfield name; the translated official history explicitly identifies modern Jiadong."
+    },
+    {
+      "sourceName": "China",
+      "status": "Owner placement",
+      "modernEquivalent": "Shanghai",
+      "confidence": "Owner supplied",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "notes": "Place the 33rd Division and its inheriting subunits in Shanghai. Scenario placement supplied by the project owner; does not establish that the two source place names are historical synonyms.",
+      "priorResearchNotes": "Country already has its modern name; the sheet does not specify a deployment for the 33rd Division. Six source units remain unresolved."
+    },
+    {
+      "sourceName": "Hai-lang",
+      "status": "Mapped",
+      "modernEquivalent": "Hailang airfield area, Mudanjiang",
+      "confidence": "High",
+      "coordinates": [
+        129.588066,
+        44.576963
+      ],
+      "precision": "regional reference point",
+      "evidence": [
+        "https://db.history.go.kr/item/powr/level.do?levelId=powr_001_0540_0300",
+        "https://pacificwrecks.com/airfield/manchuria/index.html"
+      ],
+      "notes": "The archived 1950 interrogation identifies Japanese HAI-LANG (海浪) airfield near Mudanjiang. City-level anchor retained while the wartime footprint is uncertain; excluded Hai Lang in Vietnam."
+    },
+    {
+      "sourceName": "Hakuraki",
+      "status": "Provisional",
+      "modernEquivalent": "Bailuoji airfield area, Hubei",
+      "confidence": "Probable",
+      "coordinates": [
+        113.214361,
+        29.57525
+      ],
+      "precision": "approximate historical airfield area",
+      "evidence": [
+        "https://hf122.seesaa.net/article/hakuraki-airfield.html",
+        "https://www.jacar.archives.go.jp/das/image/C16120300700"
+      ],
+      "notes": "Hakuraki is the Japanese reading of 白螺磯 (Bailuoji). Published coordinates are explicitly provisional; historical site sketch and later AMS map disagree."
+    },
+    {
+      "sourceName": "Holomoching",
+      "status": "Owner placement",
+      "modernEquivalent": "Sunwu County, Heilongjiang (county-seat reference)",
+      "confidence": "Owner supplied",
+      "evidence": [
+        "https://ibiblio.org/hyperwar/Japan/Monos/pdfs/JM-155/JM-155.pdf",
+        "https://www.armyupress.army.mil/Portals/7/combat-studies-institute/csi-books/Glantz-lp7.pdf",
+        "https://www.geonames.org/2034629/"
+      ],
+      "notes": "Place Holomoching in Sunwu County, Heilongjiang. Owner-supplied locality; coordinate is the Sunwu county-seat reference, not an exact garrison site.",
+      "priorResearchNotes": "Historical maps attest Holomoching/Holomochingo in the Aihun/Amur sector, but a defensible modern place-name match was not established."
+    },
+    {
+      "sourceName": "Hopeh",
+      "status": "Mapped",
+      "modernEquivalent": "Hebei Province",
+      "confidence": "High",
+      "coordinates": [
+        115.66667,
+        39.0
+      ],
+      "precision": "province reference point",
+      "evidence": [
+        "https://www.geonames.org/1808773/"
+      ],
+      "notes": "Hopeh is the older spelling of Hebei. Province gazetteer coordinate represents a broad deployment, not a precise division HQ."
+    },
+    {
+      "sourceName": "Hopeh-Shantung",
+      "status": "Mapped",
+      "modernEquivalent": "Hebei–Shandong border area",
+      "confidence": "High",
+      "coordinates": [
+        116.300022,
+        37.450413
+      ],
+      "precision": "regional reference point",
+      "evidence": [
+        "https://www.geonames.org/1808773/",
+        "https://www.geonames.org/1796328/",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "notes": "Modern province equivalents; Dezhou is a representative reference for the border area, not a confirmed brigade HQ."
+    },
+    {
+      "sourceName": "Hui-ryong",
+      "status": "Provisional",
+      "modernEquivalent": "Hoeryong, North Hamgyong",
+      "confidence": "Probable",
+      "coordinates": [
+        129.74601,
+        42.44113
+      ],
+      "precision": "town reference point",
+      "evidence": [
+        "https://www.geonames.org/2044091/",
+        "https://asisbiz.com/IJAAF-Units.html"
+      ],
+      "notes": "Romanization variant; the 9th Sentai base chronology independently names Hoeryong for 1936–1942."
+    },
+    {
+      "sourceName": "Kakogama",
+      "status": "Provisional",
+      "modernEquivalent": "Kakogawa",
+      "confidence": "Probable",
+      "coordinates": [
+        134.86954,
+        34.75064
+      ],
+      "precision": "town reference point",
+      "evidence": [
+        "https://www.geonames.org/11611933/",
+        "https://www.kamikazeimages.net/monuments/kakogawa-airfield/index.htm"
+      ],
+      "notes": "Likely transcription error for Kakogawa; the local airfield monument records the 13th Air Regiment there in December 1937."
+    },
+    {
+      "sourceName": "Karafuto",
+      "status": "Mapped",
+      "modernEquivalent": "Southern Sakhalin (Toyohara / Yuzhno-Sakhalinsk reference)",
+      "confidence": "High",
+      "coordinates": [
+        142.73559,
+        46.9543
+      ],
+      "precision": "province reference point",
+      "evidence": [
+        "https://www.geonames.org/2119441/",
+        "https://spo.nmfs.noaa.gov/Fishery%20Leaflets/leaflet314.pdf"
+      ],
+      "notes": "Karafuto denotes southern Sakhalin; administrative-center anchor is representative, not a verified brigade deployment."
+    },
+    {
+      "sourceName": "Kiukiang-Nanchang railroad",
+      "status": "Mapped",
+      "modernEquivalent": "Jiujiang–Nanchang railway corridor",
+      "confidence": "High",
+      "coordinates": [
+        115.980042,
+        29.72998
+      ],
+      "precision": "railway corridor reference point",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "notes": "Modernized historical endpoint spellings. Representative corridor anchor, not a confirmed brigade HQ."
+    },
+    {
+      "sourceName": "Kokokei",
+      "status": "Mapped",
+      "modernEquivalent": "Angangxi, Qiqihar",
+      "confidence": "High",
+      "coordinates": [
+        123.80003,
+        47.160053
+      ],
+      "precision": "town reference point",
+      "evidence": [
+        "https://upload.wikimedia.org/wikipedia/commons/8/8e/NDL12920341_Pros._Doc._No._562-_Intelligence_Reports_on_Manchuria%2C_issued_by_General_Staff_Headquarters_of_the_KWANTUNG_Army_part01.pdf",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "notes": "The contemporary Kwantung Army report gives Kokokei as 昴々溪, corresponding to Angangxi (昂昂溪)."
+    },
+    {
+      "sourceName": "Kongetsu",
+      "status": "Owner placement",
+      "modernEquivalent": "Fukuoka",
+      "confidence": "Owner supplied",
+      "evidence": [
+        "https://asisbiz.com/IJAAF-Units.html",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "notes": "Place Kongetsu in Fukuoka. Scenario placement supplied by the project owner; does not establish that the two source place names are historical synonyms.",
+      "priorResearchNotes": "No matching home-island place found. Gan-no-su and Ozuki occur in 4th Sentai histories, but neither can safely be equated to Kongetsu. Retained for source correction."
+    },
+    {
+      "sourceName": "Konpong Trach",
+      "status": "Mapped",
+      "modernEquivalent": "Kampong Trach",
+      "confidence": "High",
+      "coordinates": [
+        104.46753,
+        10.55847
+      ],
+      "precision": "town reference point",
+      "evidence": [
+        "https://www.geonames.org/1831118/",
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf"
+      ],
+      "notes": "Historical spelling of Kampong Trach; the official-history September 1941 map names its airfield."
+    },
+    {
+      "sourceName": "Krakor",
+      "status": "Mapped",
+      "modernEquivalent": "Krakor, Pursat",
+      "confidence": "High",
+      "coordinates": [
+        104.20992,
+        12.5325
+      ],
+      "precision": "town reference point",
+      "evidence": [
+        "https://www.geonames.org/1830557/",
+        "https://service.unece.org/trade/locode/kh.htm",
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf"
+      ],
+      "notes": "Krakor remains the modern town name. The 1941 airfield is documented; its wartime footprint is not asserted from a modern airport alone."
+    },
+    {
+      "sourceName": "Kukang",
+      "status": "Provisional",
+      "modernEquivalent": "Cua Can, Phu Quoc",
+      "confidence": "Probable",
+      "coordinates": [
+        103.95,
+        10.3
+      ],
+      "precision": "regional reference point",
+      "evidence": [
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf",
+        "https://asisbiz.com/IJAAF-Units.html",
+        "https://dulich.phuquoc.gov.vn/vi/baibiencuacan"
+      ],
+      "notes": "Kukan/Ku-kang is interpreted as Cua Can on Phu Quoc; the official 1941 airfield sketch labels Cua Can. Approximate area anchor, not a verified runway position."
+    },
+    {
+      "sourceName": "Kun-chung-lin",
+      "status": "Provisional",
+      "modernEquivalent": "Gongzhuling",
+      "confidence": "Probable",
+      "coordinates": [
+        124.81979,
+        43.50075
+      ],
+      "precision": "town reference point",
+      "evidence": [
+        "https://www.geonames.org/2037222/",
+        "https://pacificwrecks.com/airfield/manchuria/kungchuling/index.html"
+      ],
+      "notes": "Likely distorted spelling of Kung-chu-ling / Gongzhuling; a documented prewar army airfield exists there."
+    },
+    {
+      "sourceName": "Kurile islands",
+      "status": "Owner placement",
+      "modernEquivalent": "Shumshu Island",
+      "confidence": "Owner supplied",
+      "evidence": [
+        "https://www.geonames.org/2131689/kuril-islands.html",
+        "https://geonames.nga.mil/geonames/GNSSearch/GNSDocs/policies/Russia_Country_Policy_webversion_Latest.pdf",
+        "https://geodoi.ac.cn/weben/geodoi.aspx?Id=923"
+      ],
+      "notes": "Place the Kuril Islands unit on the northeasternmost island. Shumshu selected as the northeasternmost Kuril island. Representative island anchor within the published island extent; exact garrison site unverified.",
+      "priorResearchNotes": "Modern name established, but no particular island for the regiment is given. Exact deployment remains unresolved."
+    },
+    {
+      "sourceName": "Lan-kang",
+      "status": "Mapped",
+      "modernEquivalent": "Langang, Ningan, Heilongjiang",
+      "confidence": "High",
+      "coordinates": [
+        129.4074,
+        44.2628
+      ],
+      "precision": "town reference point",
+      "evidence": [
+        "https://www.geonames.org/2036247/",
+        "https://mapcarta.com/16418172"
+      ],
+      "notes": "GeoNames explicitly lists Lan-kang among this northeastern town's alternate names."
+    },
+    {
+      "sourceName": "Nencheng",
+      "status": "Mapped",
+      "modernEquivalent": "Nenjiang",
+      "confidence": "High",
+      "coordinates": [
+        125.21967,
+        49.17405
+      ],
+      "precision": "town reference point",
+      "evidence": [
+        "https://www.geonames.org/2035601/"
+      ],
+      "notes": "Old Nen-cheng spelling occurs among the GeoNames alternate names."
+    },
+    {
+      "sourceName": "Ominato",
+      "status": "Mapped",
+      "modernEquivalent": "Ominato, Mutsu",
+      "confidence": "High",
+      "coordinates": [
+        141.15528,
+        41.27306
+      ],
+      "precision": "town reference point",
+      "evidence": [
+        "https://www.geonames.org/2128680/",
+        "https://www.mlit.go.jp/kankocho/cruise/detail/078/index.html"
+      ],
+      "notes": "The Japanese transport ministry identifies Ominato as a district/port in Mutsu City."
+    },
+    {
+      "sourceName": "On Loan",
+      "status": "Assignment annotation",
+      "modernEquivalent": null,
+      "confidence": "High",
+      "evidence": [],
+      "notes": "Not a place name. Preserved as an assignment annotation and placement inherits its parent, under the owner's rule."
+    },
+    {
+      "sourceName": "Paoching",
+      "status": "Mapped",
+      "modernEquivalent": "Baoqing, Heilongjiang",
+      "confidence": "High",
+      "coordinates": [
+        132.1897,
+        46.32452
+      ],
+      "precision": "town reference point",
+      "evidence": [
+        "https://www.geonames.org/2038446/"
+      ],
+      "notes": "Pao-ching is ambiguous nationwide; the Kwantung Army context selects Baoqing in Heilongjiang."
+    },
+    {
+      "sourceName": "Paoteh",
+      "status": "Mapped",
+      "modernEquivalent": "Baode (Dongguan town), Shanxi",
+      "confidence": "High",
+      "coordinates": [
+        111.12674,
+        39.01732
+      ],
+      "precision": "town reference point",
+      "evidence": [
+        "https://www.geonames.org/1812537/"
+      ],
+      "notes": "Paoteh is the older county name; GeoNames locates its seat as Dongguan, not the Guangdong metropolis."
+    },
+    {
+      "sourceName": "Pee Luo Ji",
+      "status": "Provisional",
+      "modernEquivalent": "Bailuoji airfield area, Hubei",
+      "confidence": "Probable",
+      "coordinates": [
+        113.214361,
+        29.57525
+      ],
+      "precision": "approximate historical airfield area",
+      "evidence": [
+        "https://hf122.seesaa.net/article/hakuraki-airfield.html",
+        "https://www.jacar.archives.go.jp/das/image/C16120300700"
+      ],
+      "notes": "Phonetic interpretation as Bai-luo-ji / Bailuoji, matching the Hakuraki base used by the same brigade. Provisional identification and coordinates."
+    },
+    {
+      "sourceName": "Peiping-Hankow railroad",
+      "status": "Mapped",
+      "modernEquivalent": "Beijing–Wuhan railway corridor",
+      "confidence": "High",
+      "coordinates": [
+        116.394201,
+        39.90172
+      ],
+      "precision": "railway corridor reference point",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "notes": "Modernized historical endpoint spellings. Representative corridor anchor, not a confirmed brigade HQ."
+    },
+    {
+      "sourceName": "Peiping-Tientsin",
+      "status": "Mapped",
+      "modernEquivalent": "Beijing–Tianjin corridor",
+      "confidence": "High",
+      "coordinates": [
+        116.394201,
+        39.90172
+      ],
+      "precision": "railway corridor reference point",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "notes": "Modernized historical endpoint spellings. Representative corridor anchor, not a confirmed brigade HQ."
+    },
+    {
+      "sourceName": "Pelilu",
+      "status": "Mapped",
+      "modernEquivalent": "Peleliu",
+      "confidence": "High",
+      "coordinates": [
+        134.25,
+        7.01
+      ],
+      "precision": "island reference point",
+      "evidence": [
+        "https://npgallery.nps.gov/AssetDetail/NRIS/85001754"
+      ],
+      "notes": "Spelling variant of Peleliu, Palau. Island-level placement follows the source, without claiming an exact detachment camp."
+    },
+    {
+      "sourceName": "Shantung",
+      "status": "Mapped",
+      "modernEquivalent": "Shandong Province",
+      "confidence": "High",
+      "coordinates": [
+        118.25,
+        36.33333
+      ],
+      "precision": "province reference point",
+      "evidence": [
+        "https://www.geonames.org/1796328/"
+      ],
+      "notes": "Shantung is the older spelling of Shandong. The source gives a province rather than a precise garrison."
+    },
+    {
+      "sourceName": "Shotoku",
+      "status": "Mapped",
+      "modernEquivalent": "Chengde",
+      "confidence": "High",
+      "coordinates": [
+        117.93,
+        40.96038
+      ],
+      "precision": "town reference point",
+      "evidence": [
+        "https://www.kcc.kira-kira.jp/kawaraban/english202104.pdf",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "notes": "Shotoku is the Japanese reading of Chengde. The separate owner-supplied Yeho → Chengde mapping remains unchanged."
+    },
+    {
+      "sourceName": "Suiyang",
+      "status": "Mapped",
+      "modernEquivalent": "Suiyang, Dongning, Heilongjiang",
+      "confidence": "High",
+      "coordinates": [
+        130.88142,
+        44.42187
+      ],
+      "precision": "town reference point",
+      "evidence": [
+        "https://www.geonames.org/2034648/",
+        "https://www.cah.com.cn/content/2023/01-01/7280457564750352384.html"
+      ],
+      "notes": "Selected the Dongning town, excluding the Guizhou and Henan namesakes."
+    },
+    {
+      "sourceName": "Taiwan",
+      "status": "Owner placement",
+      "modernEquivalent": "Taipei",
+      "confidence": "Owner supplied",
+      "evidence": [
+        "https://www.geonames.org/1668284/taiwan.html",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "notes": "Place units whose location is Taiwan in Taipei. Scenario placement supplied by the project owner; does not establish that the two source place names are historical synonyms.",
+      "priorResearchNotes": "Island name is already modern. A base is inferred for the transport units, but no particular airfield is established; no mountain/island-center runway position is invented."
+    },
+    {
+      "sourceName": "Taiyan",
+      "status": "Provisional",
+      "modernEquivalent": "Taiyuan",
+      "confidence": "Probable",
+      "coordinates": [
+        112.543112,
+        37.876958
+      ],
+      "precision": "town reference point",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "notes": "Probable shortened/mistyped Taiyuan, consistent with adjacent 29th Brigade entries. Kept explicitly provisional, not silently asserted."
+    },
+    {
+      "sourceName": "Teng-shan-tzu",
+      "status": "Owner placement",
+      "modernEquivalent": "Hailang airfield area, Mudanjiang",
+      "confidence": "Owner supplied",
+      "evidence": [
+        "https://pacificwrecks.com/airfield/manchuria/index.html",
+        "https://asisbiz.com/IJAAF-Units.html",
+        "https://soranokakera.lekumo.biz/tesr/jsdf/?p=2",
+        "https://db.history.go.kr/item/powr/level.do?levelId=powr_001_0540_0300"
+      ],
+      "notes": "Place Teng-shan-tzu at Hai-lang, sharing its airbase. Scenario placement supplied by the project owner; does not establish that the two source place names are historical synonyms.",
+      "priorResearchNotes": "87th Sentai histories use Tuanshanzi, but sources disagree about the locality and the gazetteer contains many namesakes. No coordinate selected."
+    },
+    {
+      "sourceName": "Tientsin-Pukov",
+      "status": "Mapped",
+      "modernEquivalent": "Tianjin–Pukou (Nanjing) railway corridor",
+      "confidence": "High",
+      "coordinates": [
+        117.196607,
+        39.082772
+      ],
+      "precision": "railway corridor reference point",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "notes": "Modernized historical endpoint spellings. Representative corridor anchor, not a confirmed brigade HQ."
+    },
+    {
+      "sourceName": "Tsingtao-Weihsien",
+      "status": "Mapped",
+      "modernEquivalent": "Qingdao–Weifang railway corridor",
+      "confidence": "High",
+      "coordinates": [
+        120.328063,
+        36.091925
+      ],
+      "precision": "railway corridor reference point",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "notes": "Modernized historical endpoint spellings. Representative corridor anchor, not a confirmed brigade HQ."
+    },
+    {
+      "sourceName": "Tungning",
+      "status": "Mapped",
+      "modernEquivalent": "Dongning, Heilongjiang",
+      "confidence": "High",
+      "coordinates": [
+        131.11841,
+        44.08436
+      ],
+      "precision": "town reference point",
+      "evidence": [
+        "https://www.geonames.org/2037611/"
+      ],
+      "notes": "Historical Tung-ning alternate spelling; selected the northeastern border town."
+    },
+    {
+      "sourceName": "Wenchung",
+      "status": "Provisional",
+      "modernEquivalent": "Wenchun, Mudanjiang",
+      "confidence": "Probable",
+      "coordinates": [
+        129.48696,
+        44.43013
+      ],
+      "precision": "town reference point",
+      "evidence": [
+        "https://www.geonames.org/2034169/",
+        "https://pacificwrecks.com/airfield/manchuria/index.html"
+      ],
+      "notes": "Interpreted as Wenchun, where a wartime airfield is independently listed; exact airfield site remains unverified."
+    },
+    {
+      "sourceName": "Zando",
+      "status": "Provisional",
+      "modernEquivalent": "Duong Dong, Phu Quoc",
+      "confidence": "Probable",
+      "coordinates": [
+        103.95929,
+        10.21716
+      ],
+      "precision": "town reference point",
+      "evidence": [
+        "https://www.geonames.org/1569973/",
+        "https://asisbiz.com/IJAAF-Units.html",
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf"
+      ],
+      "notes": "The 64th Sentai chronology names Duong Dong on Phu Quoc in December 1941. Treated as a phonetic transcription; does not use the postwar Phu Quoc International Airport site."
+    },
+    {
+      "sourceName": "Zondo",
+      "status": "Provisional",
+      "modernEquivalent": "Duong Dong, Phu Quoc",
+      "confidence": "Probable",
+      "coordinates": [
+        103.95929,
+        10.21716
+      ],
+      "precision": "town reference point",
+      "evidence": [
+        "https://www.geonames.org/1569973/",
+        "https://asisbiz.com/IJAAF-Units.html",
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf"
+      ],
+      "notes": "The 64th Sentai chronology names Duong Dong on Phu Quoc in December 1941. Treated as a phonetic transcription; does not use the postwar Phu Quoc International Airport site."
+    },
+    {
+      "sourceName": "Yohkaichi",
+      "status": "Mapped",
+      "modernEquivalent": "Yokaichi, Higashiomi",
+      "confidence": "High",
+      "coordinates": [
+        136.19768,
+        35.11626
+      ],
+      "precision": "town reference point",
+      "evidence": [
+        "https://www.geonames.org/1848382/",
+        "https://www.higashiomi-rac.jp/wordpress/wp-content/uploads/2014/09/00%E6%AD%A3%E3%80%80%E6%B3%95%E4%BA%BA%E4%BA%8B%E4%BE%8B%E9%9B%86.pdf"
+      ],
+      "notes": "Yokaichi in Shiga is now part of Higashiomi; excluded unrelated Japanese places sharing the name."
+    }
+  ]
+}

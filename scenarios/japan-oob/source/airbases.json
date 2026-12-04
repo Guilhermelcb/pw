@@ -1,0 +1,869 @@
+{
+  "createdAt": "2026-12-04",
+  "policy": "An airbase is inferred wherever the source places aviation units; documented field existence and exact-site coordinate evidence are tracked separately. No capacities or runway lengths inferred.",
+  "sites": {
+    "Canton": {
+      "key": "guangzhou",
+      "name": "Guangzhou airbase",
+      "historicalExistence": "Inferred",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        113.261785,
+        23.124723
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Changchun": {
+      "key": "changchun",
+      "name": "Changchun airbase",
+      "historicalExistence": "Inferred",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        125.338042,
+        43.866954
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Chauchou": {
+      "key": "chaozhou, pingtung",
+      "name": "Chaozhou, Pingtung airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "town reference point",
+      "notes": "An army or shared base is listed in the translated official history. Coordinate is a reference anchor; wartime footprint unverified.",
+      "evidence": [
+        "https://rikukaigun.org/SS-24/Senshi%20Shoho%2024%20Edition.pdf",
+        "https://www.geonames.org/1679047/",
+        "https://rikukaigun.org/SS-24/Senshi%20Shoho%2024%20Edition.pdf"
+      ],
+      "coordinates": [
+        120.54067,
+        22.54987
+      ],
+      "source": "https://www.geonames.org/1679047/"
+    },
+    "Chia-mu-ssu": {
+      "key": "jiamusi",
+      "name": "Jiamusi airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://pacificwrecks.com/airfield/manchuria/index.html",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        130.348072,
+        46.831967
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Chiatung": {
+      "key": "jiadong, pingtung",
+      "name": "Jiadong, Pingtung airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "town reference point",
+      "notes": "An army or shared base is listed in the translated official history. Coordinate is a reference anchor; wartime footprint unverified.",
+      "evidence": [
+        "https://rikukaigun.org/SS-24/Senshi%20Shoho%2024%20Edition.pdf",
+        "https://www.geonames.org/1678635/",
+        "https://rikukaigun.org/SS-24/Senshi%20Shoho%2024%20Edition.pdf"
+      ],
+      "coordinates": [
+        120.54944,
+        22.41778
+      ],
+      "source": "https://www.geonames.org/1678635/"
+    },
+    "Chichihar": {
+      "key": "qiqihar",
+      "name": "Qiqihar airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://pacificwrecks.com/airfield/manchuria/index.html",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        123.988046,
+        47.346923
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Chofu": {
+      "key": "chōfu",
+      "name": "Chofu airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "Verified historical site",
+      "notes": "Published airfield coordinate; construction began in 1939 and the field opened by 1941. Dimensions and capacity remain unknown for this scenario.",
+      "evidence": [
+        "https://pacificwrecks.com/airfield/japan/chofu/index.html",
+        "https://www.geonames.org/1864518/"
+      ],
+      "coordinates": [
+        139.528056,
+        35.671667
+      ],
+      "source": "https://www.geonames.org/1864518/"
+    },
+    "Fukuoka": {
+      "key": "fukuoka",
+      "name": "Fukuoka airbase",
+      "historicalExistence": "Inferred",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        130.408068,
+        33.596961
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Gifu": {
+      "key": "gifu",
+      "name": "Gifu (Kagamigahara) airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "Verified historical site",
+      "notes": "Published airfield coordinate and prewar army construction documented; unit assignments still follow the source sheet.",
+      "evidence": [
+        "https://pacificwrecks.com/airfield/japan/gifu/index.html",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        136.869722,
+        35.394167
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Hai-lang": {
+      "key": "hailang airfield area, mudanjiang",
+      "name": "Hailang airfield area, Mudanjiang airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "regional reference point",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://pacificwrecks.com/airfield/manchuria/index.html",
+        "https://db.history.go.kr/item/powr/level.do?levelId=powr_001_0540_0300",
+        "https://pacificwrecks.com/airfield/manchuria/index.html"
+      ],
+      "coordinates": [
+        129.588066,
+        44.576963
+      ],
+      "source": "https://db.history.go.kr/item/powr/level.do?levelId=powr_001_0540_0300"
+    },
+    "Hailar": {
+      "key": "hailar",
+      "name": "Hailar airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://pacificwrecks.com/airfield/manchuria/index.html",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        119.700022,
+        49.19998
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Hakuraki": {
+      "key": "bailuoji-hakuraki",
+      "name": "Bailuoji (Hakuraki) airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "approximate historical airfield area",
+      "notes": "JACAR record C16120300700 documents the field; the Pee Luo Ji alias and proposed coordinates remain provisional.",
+      "evidence": [
+        "https://hf122.seesaa.net/article/hakuraki-airfield.html",
+        "https://www.jacar.archives.go.jp/das/image/C16120300700"
+      ],
+      "coordinates": [
+        113.214361,
+        29.57525
+      ],
+      "source": "https://hf122.seesaa.net/article/hakuraki-airfield.html"
+    },
+    "Hamamatsu": {
+      "key": "hamamatsu",
+      "name": "Hamamatsu airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://pacificwrecks.com/airfield/japan/hamamatsu/index.html",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        137.732719,
+        34.718073
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Hankow": {
+      "key": "wuhan",
+      "name": "Wuhan airbase",
+      "historicalExistence": "Inferred",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        114.268071,
+        30.581977
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Heito": {
+      "key": "pingtung",
+      "name": "Pingtung airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "city",
+      "notes": "An army or shared base is listed in the translated official history. Coordinate is a reference anchor; wartime footprint unverified.",
+      "evidence": [
+        "https://rikukaigun.org/SS-24/Senshi%20Shoho%2024%20Edition.pdf",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        120.481679,
+        22.681702
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Hengchun": {
+      "key": "hengchun",
+      "name": "Hengchun airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "city",
+      "notes": "An army or shared base is listed in the translated official history. Coordinate is a reference anchor; wartime footprint unverified.",
+      "evidence": [
+        "https://rikukaigun.org/SS-24/Senshi%20Shoho%2024%20Edition.pdf",
+        "https://www.geonames.org/1676242/"
+      ],
+      "coordinates": [
+        120.74389,
+        22.00417
+      ],
+      "source": "https://www.geonames.org/1676242/"
+    },
+    "Hui-ryong": {
+      "key": "hoeryong, north hamgyong",
+      "name": "Hoeryong, North Hamgyong airbase",
+      "historicalExistence": "Inferred",
+      "coordinatePrecision": "town reference point",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://www.geonames.org/2044091/",
+        "https://asisbiz.com/IJAAF-Units.html"
+      ],
+      "coordinates": [
+        129.74601,
+        42.44113
+      ],
+      "source": "https://www.geonames.org/2044091/"
+    },
+    "Kakogama": {
+      "key": "kakogawa",
+      "name": "Kakogawa airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "town reference point",
+      "notes": "The Kakogawa airfield monument records its prewar construction and the 13th Air Regiment. Kakogama is a probable source typo; city reference coordinate used.",
+      "evidence": [
+        "https://www.geonames.org/11611933/",
+        "https://www.kamikazeimages.net/monuments/kakogawa-airfield/index.htm"
+      ],
+      "coordinates": [
+        134.86954,
+        34.75064
+      ],
+      "source": "https://www.geonames.org/11611933/"
+    },
+    "Kakogawa": {
+      "key": "kakogawa",
+      "name": "Kakogawa airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "town reference point",
+      "notes": "The Kakogawa airfield monument records its prewar construction and the 13th Air Regiment. Kakogama is a probable source typo; city reference coordinate used.",
+      "evidence": [
+        "https://www.geonames.org/11611933/",
+        "https://www.kamikazeimages.net/monuments/kakogawa-airfield/index.htm"
+      ],
+      "coordinates": [
+        134.86954,
+        34.75064
+      ],
+      "source": "https://www.geonames.org/11611933/"
+    },
+    "Kampong Trach": {
+      "key": "kampong trach",
+      "name": "Kampong Trach airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "town reference point",
+      "notes": "A field in this area is named on the translated official-history September 1941 map. The exact site coordinate remains approximate.",
+      "evidence": [
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf",
+        "https://www.geonames.org/1831118/",
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf"
+      ],
+      "coordinates": [
+        104.46753,
+        10.55847
+      ],
+      "source": "https://www.geonames.org/1831118/"
+    },
+    "Kashiwa": {
+      "key": "kashiwa",
+      "name": "Kashiwa airbase",
+      "historicalExistence": "Inferred",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://www.geonames.org/1859924/"
+      ],
+      "coordinates": [
+        139.97732,
+        35.86224
+      ],
+      "source": "https://www.geonames.org/1859924/"
+    },
+    "Kongetsu": {
+      "key": "fukuoka",
+      "name": "Fukuoka airbase",
+      "historicalExistence": "Inferred",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified. Owner instruction: Place Kongetsu in Fukuoka.",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        130.408068,
+        33.596961
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Konpong Chanang": {
+      "key": "kompong chhnang",
+      "name": "Kompong Chhnang airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "city",
+      "notes": "A field in this area is named on the translated official-history September 1941 map. The exact site coordinate remains approximate.",
+      "evidence": [
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        104.666624,
+        12.250478
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Konpong Trach": {
+      "key": "kampong trach",
+      "name": "Kampong Trach airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "town reference point",
+      "notes": "A field in this area is named on the translated official-history September 1941 map. The exact site coordinate remains approximate.",
+      "evidence": [
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf",
+        "https://www.geonames.org/1831118/",
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf"
+      ],
+      "coordinates": [
+        104.46753,
+        10.55847
+      ],
+      "source": "https://www.geonames.org/1831118/"
+    },
+    "Krakor": {
+      "key": "krakor, pursat",
+      "name": "Krakor, Pursat airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "Modern airfield reference; wartime footprint unverified",
+      "notes": "A field in this area is named on the translated official-history September 1941 map. The exact site coordinate remains approximate.",
+      "evidence": [
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf",
+        "https://www.geonames.org/1830557/",
+        "https://service.unece.org/trade/locode/kh.htm",
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf",
+        "https://www.geonames.org/8298906/krakor.html"
+      ],
+      "coordinates": [
+        104.15,
+        12.5333
+      ],
+      "source": "https://www.geonames.org/1830557/"
+    },
+    "Kukang": {
+      "key": "cua can, phu quoc",
+      "name": "Cua Can, Phu Quoc airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "regional reference point",
+      "notes": "A field in this area is named on the translated official-history September 1941 map. The exact site coordinate remains approximate.",
+      "evidence": [
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf",
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf",
+        "https://asisbiz.com/IJAAF-Units.html",
+        "https://dulich.phuquoc.gov.vn/vi/baibiencuacan"
+      ],
+      "coordinates": [
+        103.95,
+        10.3
+      ],
+      "source": "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf"
+    },
+    "Kun-chung-lin": {
+      "key": "gongzhuling",
+      "name": "Gongzhuling (Kungchuling) airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "Verified historical site",
+      "notes": "Prewar Japanese airfield, operational by mid-1938, with published site coordinates. Kun-chung-lin is a probable transcription of Kungchuling.",
+      "evidence": [
+        "https://www.geonames.org/2037222/",
+        "https://pacificwrecks.com/airfield/manchuria/kungchuling/index.html"
+      ],
+      "coordinates": [
+        124.786111,
+        43.524167
+      ],
+      "source": "https://www.geonames.org/2037222/"
+    },
+    "Lan-kang": {
+      "key": "langang, ningan, heilongjiang",
+      "name": "Langang, Ningan, Heilongjiang airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "town reference point",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://pacificwrecks.com/airfield/manchuria/index.html",
+        "https://www.geonames.org/2036247/",
+        "https://mapcarta.com/16418172"
+      ],
+      "coordinates": [
+        129.4074,
+        44.2628
+      ],
+      "source": "https://www.geonames.org/2036247/"
+    },
+    "Mukden": {
+      "key": "shenyeng",
+      "name": "Shenyeng airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://pacificwrecks.com/airfield/manchuria/index.html",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        123.448028,
+        41.806925
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Nanchang": {
+      "key": "nanchang",
+      "name": "Nanchang airbase",
+      "historicalExistence": "Inferred",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        115.87805,
+        28.681938
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Nanking": {
+      "key": "nanjing",
+      "name": "Nanjing airbase",
+      "historicalExistence": "Inferred",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        118.778029,
+        32.051965
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Obihiro": {
+      "key": "obihiro",
+      "name": "Obihiro airbase",
+      "historicalExistence": "Inferred",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        143.17001,
+        42.930414
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Osaka": {
+      "key": "ōsaka",
+      "name": "Ōsaka airbase",
+      "historicalExistence": "Inferred",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        135.503754,
+        34.691095
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Pee Luo Ji": {
+      "key": "bailuoji-hakuraki",
+      "name": "Bailuoji (Hakuraki) airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "approximate historical airfield area",
+      "notes": "JACAR record C16120300700 documents the field; the Pee Luo Ji alias and proposed coordinates remain provisional.",
+      "evidence": [
+        "https://hf122.seesaa.net/article/hakuraki-airfield.html",
+        "https://www.jacar.archives.go.jp/das/image/C16120300700"
+      ],
+      "coordinates": [
+        113.214361,
+        29.57525
+      ],
+      "source": "https://hf122.seesaa.net/article/hakuraki-airfield.html"
+    },
+    "Peiping": {
+      "key": "beijing",
+      "name": "Beijing airbase",
+      "historicalExistence": "Inferred",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        116.394201,
+        39.90172
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Phom Penh": {
+      "key": "phnom penh",
+      "name": "Phnom Penh airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "city",
+      "notes": "A field in this area is named on the translated official-history September 1941 map. The exact site coordinate remains approximate.",
+      "evidence": [
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        104.914689,
+        11.551976
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Pingtung": {
+      "key": "pingtung",
+      "name": "Pingtung airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "city",
+      "notes": "An army or shared base is listed in the translated official history. Coordinate is a reference anchor; wartime footprint unverified.",
+      "evidence": [
+        "https://rikukaigun.org/SS-24/Senshi%20Shoho%2024%20Edition.pdf",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        120.481679,
+        22.681702
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Saigon": {
+      "key": "ho chi minh city",
+      "name": "Ho Chi Minh City airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "city",
+      "notes": "A field in this area is named on the translated official-history September 1941 map. The exact site coordinate remains approximate.",
+      "evidence": [
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        106.702985,
+        10.762125
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "San'a": {
+      "key": "sanya",
+      "name": "Sanya airbase",
+      "historicalExistence": "Inferred",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        109.504032,
+        18.259104
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Seoul": {
+      "key": "seoul",
+      "name": "Seoul airbase",
+      "historicalExistence": "Inferred",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        126.997785,
+        37.568295
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Siem Reap": {
+      "key": "siem reap",
+      "name": "Siem Reap airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "city",
+      "notes": "A field in this area is named on the translated official-history September 1941 map. The exact site coordinate remains approximate.",
+      "evidence": [
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        103.850033,
+        13.366638
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Sui-hua": {
+      "key": "suihua",
+      "name": "Suihua airbase",
+      "historicalExistence": "Inferred",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        126.979991,
+        46.630421
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Taichung": {
+      "key": "taichung",
+      "name": "Taichung airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "city",
+      "notes": "An army or shared base is listed in the translated official history. Coordinate is a reference anchor; wartime footprint unverified.",
+      "evidence": [
+        "https://rikukaigun.org/SS-24/Senshi%20Shoho%2024%20Edition.pdf",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        120.681667,
+        24.152078
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Taipei": {
+      "key": "taipei",
+      "name": "Taipei airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "city",
+      "notes": "An army or shared base is listed in the translated official history. Coordinate is a reference anchor; wartime footprint unverified.",
+      "evidence": [
+        "https://rikukaigun.org/SS-24/Senshi%20Shoho%2024%20Edition.pdf",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        121.568333,
+        25.035833
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Taiwan": {
+      "key": "taipei",
+      "name": "Taipei airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "city",
+      "notes": "An army or shared base is listed in the translated official history. Coordinate is a reference anchor; wartime footprint unverified. Owner instruction: Place units whose location is Taiwan in Taipei.",
+      "evidence": [
+        "https://rikukaigun.org/SS-24/Senshi%20Shoho%2024%20Edition.pdf",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        121.568333,
+        25.035833
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Taiyan": {
+      "key": "taiyuan",
+      "name": "Taiyuan airbase",
+      "historicalExistence": "Inferred",
+      "coordinatePrecision": "town reference point",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        112.543112,
+        37.876958
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Taiyuan": {
+      "key": "taiyuan",
+      "name": "Taiyuan airbase",
+      "historicalExistence": "Inferred",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        112.543112,
+        37.876958
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Teng-shan-tzu": {
+      "key": "hailang airfield area, mudanjiang",
+      "name": "Hailang airfield area, Mudanjiang airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "regional reference point",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified. Owner instruction: Place Teng-shan-tzu at Hai-lang, sharing its airbase.",
+      "evidence": [
+        "https://pacificwrecks.com/airfield/manchuria/index.html",
+        "https://db.history.go.kr/item/powr/level.do?levelId=powr_001_0540_0300"
+      ],
+      "coordinates": [
+        129.588066,
+        44.576963
+      ],
+      "source": "https://db.history.go.kr/item/powr/level.do?levelId=powr_001_0540_0300"
+    },
+    "Tokyo": {
+      "key": "tokyo",
+      "name": "Tokyo airbase",
+      "historicalExistence": "Inferred",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        139.749462,
+        35.686963
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Tun-hua": {
+      "key": "dunhua",
+      "name": "Dunhua airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "city",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://pacificwrecks.com/airfield/manchuria/index.html",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "coordinates": [
+        128.220018,
+        43.350492
+      ],
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    "Wenchung": {
+      "key": "wenchun, mudanjiang",
+      "name": "Wenchun, Mudanjiang airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "town reference point",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://pacificwrecks.com/airfield/manchuria/index.html",
+        "https://www.geonames.org/2034169/",
+        "https://pacificwrecks.com/airfield/manchuria/index.html"
+      ],
+      "coordinates": [
+        129.48696,
+        44.43013
+      ],
+      "source": "https://www.geonames.org/2034169/"
+    },
+    "Yohkaichi": {
+      "key": "yokaichi, higashiomi",
+      "name": "Yokaichi, Higashiomi airbase",
+      "historicalExistence": "Inferred",
+      "coordinatePrecision": "town reference point",
+      "notes": "Base presence inferred from the source air-unit location and owner instruction; exact historical field identity and footprint unverified.",
+      "evidence": [
+        "https://www.geonames.org/1848382/",
+        "https://www.higashiomi-rac.jp/wordpress/wp-content/uploads/2014/09/00%E6%AD%A3%E3%80%80%E6%B3%95%E4%BA%BA%E4%BA%8B%E4%BE%8B%E9%9B%86.pdf"
+      ],
+      "coordinates": [
+        136.19768,
+        35.11626
+      ],
+      "source": "https://www.geonames.org/1848382/"
+    },
+    "Zando": {
+      "key": "duong dong, phu quoc",
+      "name": "Duong Dong, Phu Quoc airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "town reference point",
+      "notes": "A field in this area is named on the translated official-history September 1941 map. The exact site coordinate remains approximate.",
+      "evidence": [
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf",
+        "https://www.geonames.org/1569973/",
+        "https://asisbiz.com/IJAAF-Units.html",
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf"
+      ],
+      "coordinates": [
+        103.95929,
+        10.21716
+      ],
+      "source": "https://www.geonames.org/1569973/"
+    },
+    "Zondo": {
+      "key": "duong dong, phu quoc",
+      "name": "Duong Dong, Phu Quoc airbase",
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "town reference point",
+      "notes": "A field in this area is named on the translated official-history September 1941 map. The exact site coordinate remains approximate.",
+      "evidence": [
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf",
+        "https://www.geonames.org/1569973/",
+        "https://asisbiz.com/IJAAF-Units.html",
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf"
+      ],
+      "coordinates": [
+        103.95929,
+        10.21716
+      ],
+      "source": "https://www.geonames.org/1569973/"
+    }
+  }
+}

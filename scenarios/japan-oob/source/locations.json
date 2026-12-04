@@ -1,0 +1,1652 @@
+{
+  "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+  "download": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson",
+  "retrievedAt": "2026-12-04",
+  "description": "Modern city reference anchors, not verified historical unit or airfield positions. Historical-name aliases are interpretation and require review.",
+  "places": {
+    "Anking": {
+      "coordinates": [
+        117.050002,
+        30.499959
+      ],
+      "gazetteerName": "Anqing",
+      "country": "China",
+      "naturalEarthId": 1159146899,
+      "precision": "city",
+      "alias": true
+    },
+    "Asahikawa": {
+      "coordinates": [
+        142.379981,
+        43.755015
+      ],
+      "gazetteerName": "Asahikawa",
+      "country": "Japan",
+      "naturalEarthId": 1159147163,
+      "precision": "city",
+      "alias": false
+    },
+    "Beian": {
+      "coordinates": [
+        126.528604,
+        48.246263
+      ],
+      "gazetteerName": "Bei'an",
+      "country": "China",
+      "naturalEarthId": 1159149953,
+      "precision": "city",
+      "alias": true
+    },
+    "Canton": {
+      "coordinates": [
+        113.261785,
+        23.124723
+      ],
+      "gazetteerName": "Guangzhou",
+      "country": "China",
+      "naturalEarthId": 1159151331,
+      "precision": "city",
+      "alias": true
+    },
+    "Changchun": {
+      "coordinates": [
+        125.338042,
+        43.866954
+      ],
+      "gazetteerName": "Changchun",
+      "country": "China",
+      "naturalEarthId": 1159151393,
+      "precision": "city",
+      "alias": false
+    },
+    "Chia-mu-ssu": {
+      "coordinates": [
+        130.348072,
+        46.831967
+      ],
+      "gazetteerName": "Jiamusi",
+      "country": "China",
+      "naturalEarthId": 1159149949,
+      "precision": "city",
+      "alias": true
+    },
+    "Chichihar": {
+      "coordinates": [
+        123.988046,
+        47.346923
+      ],
+      "gazetteerName": "Qiqihar",
+      "country": "China",
+      "naturalEarthId": 1159150895,
+      "precision": "city",
+      "alias": true
+    },
+    "Fukuoka": {
+      "coordinates": [
+        130.408068,
+        33.596961
+      ],
+      "gazetteerName": "Fukuoka",
+      "country": "Japan",
+      "naturalEarthId": 1159149927,
+      "precision": "city",
+      "alias": false
+    },
+    "Gifu": {
+      "coordinates": [
+        136.762753,
+        35.423095
+      ],
+      "gazetteerName": "Gifu",
+      "country": "Japan",
+      "naturalEarthId": 1159141255,
+      "precision": "city",
+      "alias": false
+    },
+    "Hailar": {
+      "coordinates": [
+        119.700022,
+        49.19998
+      ],
+      "gazetteerName": "Hailar",
+      "country": "China",
+      "naturalEarthId": 1159149947,
+      "precision": "city",
+      "alias": false
+    },
+    "Haiphong": {
+      "coordinates": [
+        106.678147,
+        20.831952
+      ],
+      "gazetteerName": "Haiphong",
+      "country": "Vietnam",
+      "naturalEarthId": 1159149349,
+      "precision": "city",
+      "alias": false
+    },
+    "Hamamatsu": {
+      "coordinates": [
+        137.732719,
+        34.718073
+      ],
+      "gazetteerName": "Hamamatsu",
+      "country": "Japan",
+      "naturalEarthId": 1159141271,
+      "precision": "city",
+      "alias": false
+    },
+    "Hangchow": {
+      "coordinates": [
+        120.168073,
+        30.25192
+      ],
+      "gazetteerName": "Hangzhou",
+      "country": "China",
+      "naturalEarthId": 1159151387,
+      "precision": "city",
+      "alias": true
+    },
+    "Hankow": {
+      "coordinates": [
+        114.268071,
+        30.581977
+      ],
+      "gazetteerName": "Wuhan",
+      "country": "China",
+      "naturalEarthId": 1159151367,
+      "precision": "city",
+      "alias": true
+    },
+    "Hanoi": {
+      "coordinates": [
+        105.848068,
+        21.035273
+      ],
+      "gazetteerName": "Hanoi",
+      "country": "Vietnam",
+      "naturalEarthId": 1159151251,
+      "precision": "city",
+      "alias": false
+    },
+    "Harbin": {
+      "coordinates": [
+        126.648039,
+        45.75193
+      ],
+      "gazetteerName": "Harbin",
+      "country": "China",
+      "naturalEarthId": 1159151397,
+      "precision": "city",
+      "alias": false
+    },
+    "Heito": {
+      "coordinates": [
+        120.481679,
+        22.681702
+      ],
+      "gazetteerName": "Pingtung",
+      "country": "Taiwan",
+      "naturalEarthId": 1159146179,
+      "precision": "city",
+      "alias": true
+    },
+    "Hirosaki": {
+      "coordinates": [
+        140.47002,
+        40.56999
+      ],
+      "gazetteerName": "Hirosaki",
+      "country": "Japan",
+      "naturalEarthId": 1159147173,
+      "precision": "city",
+      "alias": false
+    },
+    "Hiroshima": {
+      "coordinates": [
+        132.440967,
+        34.389781
+      ],
+      "gazetteerName": "Hiroshima",
+      "country": "Japan",
+      "naturalEarthId": 1159151389,
+      "precision": "city",
+      "alias": false
+    },
+    "Hoten": {
+      "coordinates": [
+        123.448028,
+        41.806925
+      ],
+      "gazetteerName": "Shenyeng",
+      "country": "China",
+      "naturalEarthId": 1159151377,
+      "precision": "city",
+      "alias": true
+    },
+    "Hulin": {
+      "coordinates": [
+        132.992233,
+        45.769027
+      ],
+      "gazetteerName": "Hulin",
+      "country": "China",
+      "naturalEarthId": 1159141241,
+      "precision": "city",
+      "alias": false
+    },
+    "I'chang": {
+      "coordinates": [
+        111.278073,
+        30.701918
+      ],
+      "gazetteerName": "Yichang",
+      "country": "China",
+      "naturalEarthId": 1159146995,
+      "precision": "city",
+      "alias": true
+    },
+    "Kaifeng": {
+      "coordinates": [
+        114.354819,
+        34.793814
+      ],
+      "gazetteerName": "Kaifeng",
+      "country": "China",
+      "naturalEarthId": 1159147051,
+      "precision": "city",
+      "alias": false
+    },
+    "Kalgan": {
+      "coordinates": [
+        114.852027,
+        40.805255
+      ],
+      "gazetteerName": "Zhangjiakou",
+      "country": "China",
+      "naturalEarthId": 1159147043,
+      "precision": "city",
+      "alias": true
+    },
+    "Kanazawa": {
+      "coordinates": [
+        136.640021,
+        36.560002
+      ],
+      "gazetteerName": "Kanazawa",
+      "country": "Japan",
+      "naturalEarthId": 1159147157,
+      "precision": "city",
+      "alias": false
+    },
+    "Kiukiang": {
+      "coordinates": [
+        115.980042,
+        29.72998
+      ],
+      "gazetteerName": "Jiujiang",
+      "country": "China",
+      "naturalEarthId": 1159147097,
+      "precision": "city",
+      "alias": true
+    },
+    "Konpong Chanang": {
+      "coordinates": [
+        104.666624,
+        12.250478
+      ],
+      "gazetteerName": "Kompong Chhnang",
+      "country": "Cambodia",
+      "naturalEarthId": 1159144661,
+      "precision": "city",
+      "alias": true
+    },
+    "Kumamoto": {
+      "coordinates": [
+        130.700642,
+        32.800929
+      ],
+      "gazetteerName": "Kumamoto",
+      "country": "Japan",
+      "naturalEarthId": 1159141101,
+      "precision": "city",
+      "alias": false
+    },
+    "Kyoto": {
+      "coordinates": [
+        135.748052,
+        35.031938
+      ],
+      "gazetteerName": "Kyoto",
+      "country": "Japan",
+      "naturalEarthId": 1159149967,
+      "precision": "city",
+      "alias": false
+    },
+    "Liaoyang": {
+      "coordinates": [
+        123.17807,
+        41.281944
+      ],
+      "gazetteerName": "Liaoyang",
+      "country": "China",
+      "naturalEarthId": 1159147065,
+      "precision": "city",
+      "alias": false
+    },
+    "Magong": {
+      "coordinates": [
+        119.583333,
+        23.566667
+      ],
+      "gazetteerName": "Magong",
+      "country": "Taiwan",
+      "naturalEarthId": 1159150459,
+      "precision": "city",
+      "alias": false
+    },
+    "Mukden": {
+      "coordinates": [
+        123.448028,
+        41.806925
+      ],
+      "gazetteerName": "Shenyeng",
+      "country": "China",
+      "naturalEarthId": 1159151377,
+      "precision": "city",
+      "alias": true
+    },
+    "Nagasaki": {
+      "coordinates": [
+        129.885033,
+        32.764988
+      ],
+      "gazetteerName": "Nagasaki",
+      "country": "Japan",
+      "naturalEarthId": 1159150893,
+      "precision": "city",
+      "alias": false
+    },
+    "Nagoya": {
+      "coordinates": [
+        136.913046,
+        35.156943
+      ],
+      "gazetteerName": "Nagoya",
+      "country": "Japan",
+      "naturalEarthId": 1159149959,
+      "precision": "city",
+      "alias": false
+    },
+    "Nanchang": {
+      "coordinates": [
+        115.87805,
+        28.681938
+      ],
+      "gazetteerName": "Nanchang",
+      "country": "China",
+      "naturalEarthId": 1159151383,
+      "precision": "city",
+      "alias": false
+    },
+    "Nanking": {
+      "coordinates": [
+        118.778029,
+        32.051965
+      ],
+      "gazetteerName": "Nanjing",
+      "country": "China",
+      "naturalEarthId": 1159151385,
+      "precision": "city",
+      "alias": true
+    },
+    "Obihiro": {
+      "coordinates": [
+        143.17001,
+        42.930414
+      ],
+      "gazetteerName": "Obihiro",
+      "country": "Japan",
+      "naturalEarthId": 1159141277,
+      "precision": "city",
+      "alias": false
+    },
+    "Osaka": {
+      "coordinates": [
+        135.503754,
+        34.691095
+      ],
+      "gazetteerName": "Ōsaka",
+      "country": "Japan",
+      "naturalEarthId": 1159151537,
+      "precision": "city",
+      "alias": true
+    },
+    "Peiping": {
+      "coordinates": [
+        116.394201,
+        39.90172
+      ],
+      "gazetteerName": "Beijing",
+      "country": "China",
+      "naturalEarthId": 1159151595,
+      "precision": "city",
+      "alias": true
+    },
+    "Phom Penh": {
+      "coordinates": [
+        104.914689,
+        11.551976
+      ],
+      "gazetteerName": "Phnom Penh",
+      "country": "Cambodia",
+      "naturalEarthId": 1159151127,
+      "precision": "city",
+      "alias": true
+    },
+    "Pingtung": {
+      "coordinates": [
+        120.481679,
+        22.681702
+      ],
+      "gazetteerName": "Pingtung",
+      "country": "Taiwan",
+      "naturalEarthId": 1159146179,
+      "precision": "city",
+      "alias": false
+    },
+    "Pusan": {
+      "coordinates": [
+        129.008102,
+        35.096999
+      ],
+      "gazetteerName": "Busan",
+      "country": "South Korea",
+      "naturalEarthId": 1159149599,
+      "precision": "city",
+      "alias": true
+    },
+    "Rashin": {
+      "coordinates": [
+        130.402727,
+        42.337686
+      ],
+      "gazetteerName": "Rason",
+      "country": "North Korea",
+      "naturalEarthId": 1159139183,
+      "precision": "city",
+      "alias": true
+    },
+    "Saigon": {
+      "coordinates": [
+        106.702985,
+        10.762125
+      ],
+      "gazetteerName": "Ho Chi Minh City",
+      "country": "Vietnam",
+      "naturalEarthId": 1159151253,
+      "precision": "city",
+      "alias": true
+    },
+    "San'a": {
+      "coordinates": [
+        109.504032,
+        18.259104
+      ],
+      "gazetteerName": "Sanya",
+      "country": "China",
+      "naturalEarthId": 1159146975,
+      "precision": "city",
+      "alias": true
+    },
+    "Sendai": {
+      "coordinates": [
+        140.869667,
+        38.268441
+      ],
+      "gazetteerName": "Sendai",
+      "country": "Japan",
+      "naturalEarthId": 1159149971,
+      "precision": "city",
+      "alias": false
+    },
+    "Seoul": {
+      "coordinates": [
+        126.997785,
+        37.568295
+      ],
+      "gazetteerName": "Seoul",
+      "country": "South Korea",
+      "naturalEarthId": 1159151523,
+      "precision": "city",
+      "alias": false
+    },
+    "Shanghai": {
+      "coordinates": [
+        121.434559,
+        31.218398
+      ],
+      "gazetteerName": "Shanghai",
+      "country": "China",
+      "naturalEarthId": 1159151605,
+      "precision": "city",
+      "alias": false
+    },
+    "Siem Reap": {
+      "coordinates": [
+        103.850033,
+        13.366638
+      ],
+      "gazetteerName": "Siem Reap",
+      "country": "Cambodia",
+      "naturalEarthId": 1159150325,
+      "precision": "city",
+      "alias": false
+    },
+    "Sinyang": {
+      "coordinates": [
+        114.068032,
+        32.132322
+      ],
+      "gazetteerName": "Xinyang",
+      "country": "China",
+      "naturalEarthId": 1159147059,
+      "precision": "city",
+      "alias": true
+    },
+    "Sui-hua": {
+      "coordinates": [
+        126.979991,
+        46.630421
+      ],
+      "gazetteerName": "Suihua",
+      "country": "China",
+      "naturalEarthId": 1159141161,
+      "precision": "city",
+      "alias": true
+    },
+    "Swatow": {
+      "coordinates": [
+        116.66808,
+        23.371952
+      ],
+      "gazetteerName": "Shantou",
+      "country": "China",
+      "naturalEarthId": 1159150825,
+      "precision": "city",
+      "alias": true
+    },
+    "Taichung": {
+      "coordinates": [
+        120.681667,
+        24.152078
+      ],
+      "gazetteerName": "Taichung",
+      "country": "Taiwan",
+      "naturalEarthId": 1159150461,
+      "precision": "city",
+      "alias": false
+    },
+    "Taipei": {
+      "coordinates": [
+        121.568333,
+        25.035833
+      ],
+      "gazetteerName": "Taipei",
+      "country": "Taiwan",
+      "naturalEarthId": 1159151567,
+      "precision": "city",
+      "alias": false
+    },
+    "Taiyuan": {
+      "coordinates": [
+        112.543112,
+        37.876958
+      ],
+      "gazetteerName": "Taiyuan",
+      "country": "China",
+      "naturalEarthId": 1159151365,
+      "precision": "city",
+      "alias": false
+    },
+    "Takao": {
+      "coordinates": [
+        120.266602,
+        22.633307
+      ],
+      "gazetteerName": "Kaohsiung",
+      "country": "Taiwan",
+      "naturalEarthId": 1159151213,
+      "precision": "city",
+      "alias": true
+    },
+    "Tatung": {
+      "coordinates": [
+        113.298053,
+        40.081966
+      ],
+      "gazetteerName": "Datong",
+      "country": "China",
+      "naturalEarthId": 1159146991,
+      "precision": "city",
+      "alias": true
+    },
+    "Tokyo": {
+      "coordinates": [
+        139.749462,
+        35.686963
+      ],
+      "gazetteerName": "Tokyo",
+      "country": "Japan",
+      "naturalEarthId": 1159151609,
+      "precision": "city",
+      "alias": false
+    },
+    "Tsinan": {
+      "coordinates": [
+        116.993073,
+        36.676928
+      ],
+      "gazetteerName": "Jinan",
+      "country": "China",
+      "naturalEarthId": 1159151379,
+      "precision": "city",
+      "alias": true
+    },
+    "Tsingtao": {
+      "coordinates": [
+        120.328063,
+        36.091925
+      ],
+      "gazetteerName": "Qingdao",
+      "country": "China",
+      "naturalEarthId": 1159149917,
+      "precision": "city",
+      "alias": true
+    },
+    "Tsitsihar": {
+      "coordinates": [
+        123.988046,
+        47.346923
+      ],
+      "gazetteerName": "Qiqihar",
+      "country": "China",
+      "naturalEarthId": 1159150895,
+      "precision": "city",
+      "alias": true
+    },
+    "Tun-hua": {
+      "coordinates": [
+        128.220018,
+        43.350492
+      ],
+      "gazetteerName": "Dunhua",
+      "country": "China",
+      "naturalEarthId": 1159141043,
+      "precision": "city",
+      "alias": true
+    },
+    "Utsunomiya": {
+      "coordinates": [
+        139.870005,
+        36.549977
+      ],
+      "gazetteerName": "Utsunomiya",
+      "country": "Japan",
+      "naturalEarthId": 1159130371,
+      "precision": "city",
+      "alias": false
+    },
+    "Wuhu": {
+      "coordinates": [
+        118.368028,
+        31.352369
+      ],
+      "gazetteerName": "Wuhu",
+      "country": "China",
+      "naturalEarthId": 1159146893,
+      "precision": "city",
+      "alias": false
+    },
+    "Yoyang": {
+      "coordinates": [
+        113.098065,
+        29.381999
+      ],
+      "gazetteerName": "Yueyang",
+      "country": "China",
+      "naturalEarthId": 1159149893,
+      "precision": "city",
+      "alias": true
+    },
+    "Zentsuji": {
+      "coordinates": [
+        133.77791,
+        34.22699
+      ],
+      "gazetteerName": "Zentsujichó",
+      "country": "JP",
+      "geonamesId": "1847983",
+      "precision": "city",
+      "alias": true,
+      "source": "https://www.geonames.org/1847983/"
+    },
+    "Kurume": {
+      "coordinates": [
+        130.51667,
+        33.31667
+      ],
+      "gazetteerName": "Kurume",
+      "country": "JP",
+      "geonamesId": "1858088",
+      "precision": "city",
+      "alias": false,
+      "source": "https://www.geonames.org/1858088/"
+    },
+    "Kashiwa": {
+      "coordinates": [
+        139.97732,
+        35.86224
+      ],
+      "gazetteerName": "Kashiwa",
+      "country": "JP",
+      "geonamesId": "1859924",
+      "precision": "city",
+      "alias": false,
+      "source": "https://www.geonames.org/1859924/"
+    },
+    "Himeji": {
+      "coordinates": [
+        134.7,
+        34.81667
+      ],
+      "gazetteerName": "Himeji",
+      "country": "JP",
+      "geonamesId": "1862627",
+      "precision": "city",
+      "alias": false,
+      "source": "https://www.geonames.org/1862627/"
+    },
+    "Chofu": {
+      "coordinates": [
+        139.54837,
+        35.65924
+      ],
+      "gazetteerName": "Chōfu",
+      "country": "JP",
+      "geonamesId": "1864518",
+      "precision": "city",
+      "alias": false,
+      "source": "https://www.geonames.org/1864518/"
+    },
+    "Kampong Trach": {
+      "coordinates": [
+        104.46753,
+        10.55847
+      ],
+      "gazetteerName": "Kampong Trach",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/1831118/",
+      "evidence": [
+        "https://www.geonames.org/1831118/",
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf"
+      ],
+      "confidence": "High",
+      "interpretation": "Historical spelling of Kampong Trach; the official-history September 1941 map names its airfield."
+    },
+    "Hengchun": {
+      "coordinates": [
+        120.74389,
+        22.00417
+      ],
+      "gazetteerName": "Hengchun",
+      "country": "TW",
+      "geonamesId": "1676242",
+      "precision": "city",
+      "alias": false,
+      "source": "https://www.geonames.org/1676242/"
+    },
+    "At Sea": {
+      "coordinates": [
+        101.080293,
+        9.858132
+      ],
+      "gazetteerName": "Thai part of the Gulf of Thailand",
+      "precision": "marine-region reference point",
+      "alias": true,
+      "source": "https://marineregions.org/gazetteer.php?id=25445&p=details",
+      "ownerInstruction": "Interpret At Sea as Thailand sea (Gulf of Thailand), 2026-12-04. Regional anchor only, not an exact unit deployment."
+    },
+    "Tungan": {
+      "coordinates": [
+        131.880002,
+        45.550384
+      ],
+      "gazetteerName": "Mishan",
+      "country": "China",
+      "naturalEarthId": 1159141201,
+      "precision": "city",
+      "alias": true,
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "ownerInstruction": "Tungan means Mishan, supplied 2026-12-04."
+    },
+    "Yeho": {
+      "coordinates": [
+        117.93,
+        40.96038
+      ],
+      "gazetteerName": "Chengde",
+      "country": "China",
+      "naturalEarthId": 1159140847,
+      "precision": "city",
+      "alias": true,
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "ownerInstruction": "Yeho means Chengde, supplied 2026-12-04."
+    },
+    "Keinei": {
+      "coordinates": [
+        126.80969,
+        42.38734
+      ],
+      "gazetteerName": "Jingyu",
+      "country": "China",
+      "geonamesId": "2036463",
+      "precision": "city",
+      "alias": true,
+      "source": "https://www.geonames.org/2036463/",
+      "ownerInstruction": "Keinei means Jingyu, supplied 2026-12-04."
+    },
+    "Near Hong Kong": {
+      "coordinates": [
+        114.183064,
+        22.6
+      ],
+      "gazetteerName": "North of Hong Kong",
+      "precision": "regional reference point",
+      "alias": true,
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "referenceCoordinates": [
+        114.183064,
+        22.306927
+      ],
+      "ownerInstruction": "Place Near Hong Kong north of Hong Kong, supplied 2026-12-04. Regional anchor selected north of the Natural Earth Hong Kong reference point; exact historical deployment unverified."
+    },
+    "Thai Border": {
+      "coordinates": [
+        102.54235,
+        13.669709
+      ],
+      "gazetteerName": "Cambodia–Thailand border near Poipet",
+      "precision": "border-region reference point",
+      "alias": true,
+      "naturalEarthId": 1746706333,
+      "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_boundary_lines_land.geojson",
+      "ownerInstruction": "Place Thai Border on the Cambodia–Thailand border, supplied 2026-12-04. Selected a boundary dataset vertex nearest the GeoNames Poipet point, not an exact historical deployment."
+    },
+    "Nencheng": {
+      "coordinates": [
+        125.21967,
+        49.17405
+      ],
+      "gazetteerName": "Nenjiang",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/2035601/",
+      "evidence": [
+        "https://www.geonames.org/2035601/"
+      ],
+      "confidence": "High",
+      "interpretation": "Old Nen-cheng spelling occurs among the GeoNames alternate names."
+    },
+    "Paoteh": {
+      "coordinates": [
+        111.12674,
+        39.01732
+      ],
+      "gazetteerName": "Baode (Dongguan town), Shanxi",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/1812537/",
+      "evidence": [
+        "https://www.geonames.org/1812537/"
+      ],
+      "confidence": "High",
+      "interpretation": "Paoteh is the older county name; GeoNames locates its seat as Dongguan, not the Guangdong metropolis."
+    },
+    "Tungning": {
+      "coordinates": [
+        131.11841,
+        44.08436
+      ],
+      "gazetteerName": "Dongning, Heilongjiang",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/2037611/",
+      "evidence": [
+        "https://www.geonames.org/2037611/"
+      ],
+      "confidence": "High",
+      "interpretation": "Historical Tung-ning alternate spelling; selected the northeastern border town."
+    },
+    "Suiyang": {
+      "coordinates": [
+        130.88142,
+        44.42187
+      ],
+      "gazetteerName": "Suiyang, Dongning, Heilongjiang",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/2034648/",
+      "evidence": [
+        "https://www.geonames.org/2034648/",
+        "https://www.cah.com.cn/content/2023/01-01/7280457564750352384.html"
+      ],
+      "confidence": "High",
+      "interpretation": "Selected the Dongning town, excluding the Guizhou and Henan namesakes."
+    },
+    "Paoching": {
+      "coordinates": [
+        132.1897,
+        46.32452
+      ],
+      "gazetteerName": "Baoqing, Heilongjiang",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/2038446/",
+      "evidence": [
+        "https://www.geonames.org/2038446/"
+      ],
+      "confidence": "High",
+      "interpretation": "Pao-ching is ambiguous nationwide; the Kwantung Army context selects Baoqing in Heilongjiang."
+    },
+    "Kokokei": {
+      "coordinates": [
+        123.80003,
+        47.160053
+      ],
+      "gazetteerName": "Angangxi, Qiqihar",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/8/8e/NDL12920341_Pros._Doc._No._562-_Intelligence_Reports_on_Manchuria%2C_issued_by_General_Staff_Headquarters_of_the_KWANTUNG_Army_part01.pdf",
+      "evidence": [
+        "https://upload.wikimedia.org/wikipedia/commons/8/8e/NDL12920341_Pros._Doc._No._562-_Intelligence_Reports_on_Manchuria%2C_issued_by_General_Staff_Headquarters_of_the_KWANTUNG_Army_part01.pdf",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "confidence": "High",
+      "interpretation": "The contemporary Kwantung Army report gives Kokokei as 昴々溪, corresponding to Angangxi (昂昂溪)."
+    },
+    "Shotoku": {
+      "coordinates": [
+        117.93,
+        40.96038
+      ],
+      "gazetteerName": "Chengde",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.kcc.kira-kira.jp/kawaraban/english202104.pdf",
+      "evidence": [
+        "https://www.kcc.kira-kira.jp/kawaraban/english202104.pdf",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "confidence": "High",
+      "interpretation": "Shotoku is the Japanese reading of Chengde. The separate owner-supplied Yeho → Chengde mapping remains unchanged."
+    },
+    "Chiatung": {
+      "coordinates": [
+        120.54944,
+        22.41778
+      ],
+      "gazetteerName": "Jiadong, Pingtung",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/1678635/",
+      "evidence": [
+        "https://www.geonames.org/1678635/",
+        "https://rikukaigun.org/SS-24/Senshi%20Shoho%2024%20Edition.pdf"
+      ],
+      "confidence": "High",
+      "interpretation": "Taiwan army airfield name; the translated official history explicitly identifies modern Jiadong."
+    },
+    "Chauchou": {
+      "coordinates": [
+        120.54067,
+        22.54987
+      ],
+      "gazetteerName": "Chaozhou, Pingtung",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/1679047/",
+      "evidence": [
+        "https://www.geonames.org/1679047/",
+        "https://rikukaigun.org/SS-24/Senshi%20Shoho%2024%20Edition.pdf"
+      ],
+      "confidence": "High",
+      "interpretation": "Taiwan Chaozhou / Japanese Choshu, excluding Chaozhou in Guangdong."
+    },
+    "Krakor": {
+      "coordinates": [
+        104.20992,
+        12.5325
+      ],
+      "gazetteerName": "Krakor, Pursat",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/1830557/",
+      "evidence": [
+        "https://www.geonames.org/1830557/",
+        "https://service.unece.org/trade/locode/kh.htm",
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf"
+      ],
+      "confidence": "High",
+      "interpretation": "Krakor remains the modern town name. The 1941 airfield is documented; its wartime footprint is not asserted from a modern airport alone."
+    },
+    "Konpong Trach": {
+      "coordinates": [
+        104.46753,
+        10.55847
+      ],
+      "gazetteerName": "Kampong Trach",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/1831118/",
+      "evidence": [
+        "https://www.geonames.org/1831118/",
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf"
+      ],
+      "confidence": "High",
+      "interpretation": "Historical spelling of Kampong Trach; the official-history September 1941 map names its airfield."
+    },
+    "Kakogama": {
+      "coordinates": [
+        134.86954,
+        34.75064
+      ],
+      "gazetteerName": "Kakogawa",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/11611933/",
+      "evidence": [
+        "https://www.geonames.org/11611933/",
+        "https://www.kamikazeimages.net/monuments/kakogawa-airfield/index.htm"
+      ],
+      "confidence": "Probable",
+      "interpretation": "Likely transcription error for Kakogawa; the local airfield monument records the 13th Air Regiment there in December 1937."
+    },
+    "Kakogawa": {
+      "coordinates": [
+        134.86954,
+        34.75064
+      ],
+      "gazetteerName": "Kakogawa",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/11611933/",
+      "evidence": [
+        "https://www.geonames.org/11611933/",
+        "https://www.kamikazeimages.net/monuments/kakogawa-airfield/index.htm"
+      ],
+      "confidence": "High",
+      "interpretation": "Likely transcription error for Kakogawa; the local airfield monument records the 13th Air Regiment there in December 1937."
+    },
+    "Yohkaichi": {
+      "coordinates": [
+        136.19768,
+        35.11626
+      ],
+      "gazetteerName": "Yokaichi, Higashiomi",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/1848382/",
+      "evidence": [
+        "https://www.geonames.org/1848382/",
+        "https://www.higashiomi-rac.jp/wordpress/wp-content/uploads/2014/09/00%E6%AD%A3%E3%80%80%E6%B3%95%E4%BA%BA%E4%BA%8B%E4%BE%8B%E9%9B%86.pdf"
+      ],
+      "confidence": "High",
+      "interpretation": "Yokaichi in Shiga is now part of Higashiomi; excluded unrelated Japanese places sharing the name."
+    },
+    "Ominato": {
+      "coordinates": [
+        141.15528,
+        41.27306
+      ],
+      "gazetteerName": "Ominato, Mutsu",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/2128680/",
+      "evidence": [
+        "https://www.geonames.org/2128680/",
+        "https://www.mlit.go.jp/kankocho/cruise/detail/078/index.html"
+      ],
+      "confidence": "High",
+      "interpretation": "The Japanese transport ministry identifies Ominato as a district/port in Mutsu City."
+    },
+    "Hui-ryong": {
+      "coordinates": [
+        129.74601,
+        42.44113
+      ],
+      "gazetteerName": "Hoeryong, North Hamgyong",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/2044091/",
+      "evidence": [
+        "https://www.geonames.org/2044091/",
+        "https://asisbiz.com/IJAAF-Units.html"
+      ],
+      "confidence": "Probable",
+      "interpretation": "Romanization variant; the 9th Sentai base chronology independently names Hoeryong for 1936–1942."
+    },
+    "Lan-kang": {
+      "coordinates": [
+        129.4074,
+        44.2628
+      ],
+      "gazetteerName": "Langang, Ningan, Heilongjiang",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/2036247/",
+      "evidence": [
+        "https://www.geonames.org/2036247/",
+        "https://mapcarta.com/16418172"
+      ],
+      "confidence": "High",
+      "interpretation": "GeoNames explicitly lists Lan-kang among this northeastern town's alternate names."
+    },
+    "Wenchung": {
+      "coordinates": [
+        129.48696,
+        44.43013
+      ],
+      "gazetteerName": "Wenchun, Mudanjiang",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/2034169/",
+      "evidence": [
+        "https://www.geonames.org/2034169/",
+        "https://pacificwrecks.com/airfield/manchuria/index.html"
+      ],
+      "confidence": "Probable",
+      "interpretation": "Interpreted as Wenchun, where a wartime airfield is independently listed; exact airfield site remains unverified."
+    },
+    "Kun-chung-lin": {
+      "coordinates": [
+        124.81979,
+        43.50075
+      ],
+      "gazetteerName": "Gongzhuling",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/2037222/",
+      "evidence": [
+        "https://www.geonames.org/2037222/",
+        "https://pacificwrecks.com/airfield/manchuria/kungchuling/index.html"
+      ],
+      "confidence": "Probable",
+      "interpretation": "Likely distorted spelling of Kung-chu-ling / Gongzhuling; a documented prewar army airfield exists there."
+    },
+    "Hai-lang": {
+      "coordinates": [
+        129.588066,
+        44.576963
+      ],
+      "gazetteerName": "Hailang airfield area, Mudanjiang",
+      "precision": "regional reference point",
+      "alias": true,
+      "source": "https://db.history.go.kr/item/powr/level.do?levelId=powr_001_0540_0300",
+      "evidence": [
+        "https://db.history.go.kr/item/powr/level.do?levelId=powr_001_0540_0300",
+        "https://pacificwrecks.com/airfield/manchuria/index.html"
+      ],
+      "confidence": "High",
+      "interpretation": "The archived 1950 interrogation identifies Japanese HAI-LANG (海浪) airfield near Mudanjiang. City-level anchor retained while the wartime footprint is uncertain; excluded Hai Lang in Vietnam."
+    },
+    "Hakuraki": {
+      "coordinates": [
+        113.214361,
+        29.57525
+      ],
+      "gazetteerName": "Bailuoji airfield area, Hubei",
+      "precision": "approximate historical airfield area",
+      "alias": true,
+      "source": "https://hf122.seesaa.net/article/hakuraki-airfield.html",
+      "evidence": [
+        "https://hf122.seesaa.net/article/hakuraki-airfield.html",
+        "https://www.jacar.archives.go.jp/das/image/C16120300700"
+      ],
+      "confidence": "Probable",
+      "interpretation": "Hakuraki is the Japanese reading of 白螺磯 (Bailuoji). Published coordinates are explicitly provisional; historical site sketch and later AMS map disagree."
+    },
+    "Pee Luo Ji": {
+      "coordinates": [
+        113.214361,
+        29.57525
+      ],
+      "gazetteerName": "Bailuoji airfield area, Hubei",
+      "precision": "approximate historical airfield area",
+      "alias": true,
+      "source": "https://hf122.seesaa.net/article/hakuraki-airfield.html",
+      "evidence": [
+        "https://hf122.seesaa.net/article/hakuraki-airfield.html",
+        "https://www.jacar.archives.go.jp/das/image/C16120300700"
+      ],
+      "confidence": "Probable",
+      "interpretation": "Phonetic interpretation as Bai-luo-ji / Bailuoji, matching the Hakuraki base used by the same brigade. Provisional identification and coordinates."
+    },
+    "Zando": {
+      "coordinates": [
+        103.95929,
+        10.21716
+      ],
+      "gazetteerName": "Duong Dong, Phu Quoc",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/1569973/",
+      "evidence": [
+        "https://www.geonames.org/1569973/",
+        "https://asisbiz.com/IJAAF-Units.html",
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf"
+      ],
+      "confidence": "Probable",
+      "interpretation": "The 64th Sentai chronology names Duong Dong on Phu Quoc in December 1941. Treated as a phonetic transcription; does not use the postwar Phu Quoc International Airport site."
+    },
+    "Zondo": {
+      "coordinates": [
+        103.95929,
+        10.21716
+      ],
+      "gazetteerName": "Duong Dong, Phu Quoc",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/1569973/",
+      "evidence": [
+        "https://www.geonames.org/1569973/",
+        "https://asisbiz.com/IJAAF-Units.html",
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf"
+      ],
+      "confidence": "Probable",
+      "interpretation": "The 64th Sentai chronology names Duong Dong on Phu Quoc in December 1941. Treated as a phonetic transcription; does not use the postwar Phu Quoc International Airport site."
+    },
+    "Kukang": {
+      "coordinates": [
+        103.95,
+        10.3
+      ],
+      "gazetteerName": "Cua Can, Phu Quoc",
+      "precision": "regional reference point",
+      "alias": true,
+      "source": "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf",
+      "evidence": [
+        "https://www.cortsfoundation.org/images/PDF/SenshiSosho2021TCF.pdf",
+        "https://asisbiz.com/IJAAF-Units.html",
+        "https://dulich.phuquoc.gov.vn/vi/baibiencuacan"
+      ],
+      "confidence": "Probable",
+      "interpretation": "Kukan/Ku-kang is interpreted as Cua Can on Phu Quoc; the official 1941 airfield sketch labels Cua Can. Approximate area anchor, not a verified runway position."
+    },
+    "Taiyan": {
+      "coordinates": [
+        112.543112,
+        37.876958
+      ],
+      "gazetteerName": "Taiyuan",
+      "precision": "town reference point",
+      "alias": true,
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "confidence": "Probable",
+      "interpretation": "Probable shortened/mistyped Taiyuan, consistent with adjacent 29th Brigade entries. Kept explicitly provisional, not silently asserted."
+    },
+    "Karafuto": {
+      "coordinates": [
+        142.73559,
+        46.9543
+      ],
+      "gazetteerName": "Southern Sakhalin (Toyohara / Yuzhno-Sakhalinsk reference)",
+      "precision": "province reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/2119441/",
+      "evidence": [
+        "https://www.geonames.org/2119441/",
+        "https://spo.nmfs.noaa.gov/Fishery%20Leaflets/leaflet314.pdf"
+      ],
+      "confidence": "High",
+      "interpretation": "Karafuto denotes southern Sakhalin; administrative-center anchor is representative, not a verified brigade deployment."
+    },
+    "Hopeh": {
+      "coordinates": [
+        115.66667,
+        39.0
+      ],
+      "gazetteerName": "Hebei Province",
+      "precision": "province reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/1808773/",
+      "evidence": [
+        "https://www.geonames.org/1808773/"
+      ],
+      "confidence": "High",
+      "interpretation": "Hopeh is the older spelling of Hebei. Province gazetteer coordinate represents a broad deployment, not a precise division HQ."
+    },
+    "Shantung": {
+      "coordinates": [
+        118.25,
+        36.33333
+      ],
+      "gazetteerName": "Shandong Province",
+      "precision": "province reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/1796328/",
+      "evidence": [
+        "https://www.geonames.org/1796328/"
+      ],
+      "confidence": "High",
+      "interpretation": "Shantung is the older spelling of Shandong. The source gives a province rather than a precise garrison."
+    },
+    "Hopeh-Shantung": {
+      "coordinates": [
+        116.300022,
+        37.450413
+      ],
+      "gazetteerName": "Hebei–Shandong border area",
+      "precision": "regional reference point",
+      "alias": true,
+      "source": "https://www.geonames.org/1808773/",
+      "evidence": [
+        "https://www.geonames.org/1808773/",
+        "https://www.geonames.org/1796328/",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "confidence": "High",
+      "interpretation": "Modern province equivalents; Dezhou is a representative reference for the border area, not a confirmed brigade HQ."
+    },
+    "Anhwei-Kiangsu": {
+      "coordinates": [
+        118.778029,
+        32.051965
+      ],
+      "gazetteerName": "Anhui–Jiangsu area",
+      "precision": "regional reference point",
+      "alias": true,
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "confidence": "High",
+      "interpretation": "Modern equivalents of Anhwei and Kiangsu are Anhui and Jiangsu. Nanjing is a representative reference near their border; exact brigade deployment remains unverified."
+    },
+    "Pelilu": {
+      "coordinates": [
+        134.25,
+        7.01
+      ],
+      "gazetteerName": "Peleliu",
+      "precision": "island reference point",
+      "alias": true,
+      "source": "https://npgallery.nps.gov/AssetDetail/NRIS/85001754",
+      "evidence": [
+        "https://npgallery.nps.gov/AssetDetail/NRIS/85001754"
+      ],
+      "confidence": "High",
+      "interpretation": "Spelling variant of Peleliu, Palau. Island-level placement follows the source, without claiming an exact detachment camp."
+    },
+    "Peiping-Hankow railroad": {
+      "coordinates": [
+        116.394201,
+        39.90172
+      ],
+      "gazetteerName": "Beijing–Wuhan railway corridor",
+      "precision": "railway corridor reference point",
+      "alias": true,
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "confidence": "High",
+      "interpretation": "Modernized historical endpoint spellings. Representative corridor anchor, not a confirmed brigade HQ.",
+      "corridorEndpoints": [
+        [
+          116.394201,
+          39.90172
+        ],
+        [
+          114.268071,
+          30.581977
+        ]
+      ]
+    },
+    "Peiping-Tientsin": {
+      "coordinates": [
+        116.394201,
+        39.90172
+      ],
+      "gazetteerName": "Beijing–Tianjin corridor",
+      "precision": "railway corridor reference point",
+      "alias": true,
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "confidence": "High",
+      "interpretation": "Modernized historical endpoint spellings. Representative corridor anchor, not a confirmed brigade HQ.",
+      "corridorEndpoints": [
+        [
+          116.394201,
+          39.90172
+        ],
+        [
+          117.196607,
+          39.082772
+        ]
+      ]
+    },
+    "Tientsin-Pukov": {
+      "coordinates": [
+        117.196607,
+        39.082772
+      ],
+      "gazetteerName": "Tianjin–Pukou (Nanjing) railway corridor",
+      "precision": "railway corridor reference point",
+      "alias": true,
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "confidence": "High",
+      "interpretation": "Modernized historical endpoint spellings. Representative corridor anchor, not a confirmed brigade HQ.",
+      "corridorEndpoints": [
+        [
+          117.196607,
+          39.082772
+        ],
+        [
+          118.778029,
+          32.051965
+        ]
+      ]
+    },
+    "Tsingtao-Weihsien": {
+      "coordinates": [
+        120.328063,
+        36.091925
+      ],
+      "gazetteerName": "Qingdao–Weifang railway corridor",
+      "precision": "railway corridor reference point",
+      "alias": true,
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "confidence": "High",
+      "interpretation": "Modernized historical endpoint spellings. Representative corridor anchor, not a confirmed brigade HQ.",
+      "corridorEndpoints": [
+        [
+          120.328063,
+          36.091925
+        ],
+        [
+          119.155626,
+          36.702285
+        ]
+      ]
+    },
+    "Kiukiang-Nanchang railroad": {
+      "coordinates": [
+        115.980042,
+        29.72998
+      ],
+      "gazetteerName": "Jiujiang–Nanchang railway corridor",
+      "precision": "railway corridor reference point",
+      "alias": true,
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ],
+      "confidence": "High",
+      "interpretation": "Modernized historical endpoint spellings. Representative corridor anchor, not a confirmed brigade HQ.",
+      "corridorEndpoints": [
+        [
+          115.980042,
+          29.72998
+        ],
+        [
+          115.87805,
+          28.681938
+        ]
+      ]
+    },
+    "Chengstain railway": {
+      "coordinates": [
+        114.478032,
+        38.05196
+      ],
+      "gazetteerName": "Zhengding / Shijiazhuang–Taiyuan railway corridor",
+      "precision": "railway corridor reference point",
+      "alias": true,
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+        "https://searcharchives.bl.uk/catalog/041-002405007"
+      ],
+      "confidence": "Probable",
+      "interpretation": "Modernized endpoints; representative corridor anchor, not a known garrison. Chengstain is interpreted as the Zheng-Tai line.",
+      "corridorEndpoints": [
+        [
+          114.478032,
+          38.05196
+        ],
+        [
+          112.543112,
+          37.876958
+        ]
+      ]
+    },
+    "China": {
+      "coordinates": [
+        121.434559,
+        31.218398
+      ],
+      "gazetteerName": "Shanghai",
+      "country": "China",
+      "naturalEarthId": 1159151605,
+      "precision": "city",
+      "alias": true,
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "ownerInstruction": "Place the 33rd Division and its inheriting subunits in Shanghai.",
+      "confidence": "Owner supplied",
+      "interpretation": "Scenario placement supplied by the project owner; does not establish that the two source place names are historical synonyms."
+    },
+    "Kongetsu": {
+      "coordinates": [
+        130.408068,
+        33.596961
+      ],
+      "gazetteerName": "Fukuoka",
+      "country": "Japan",
+      "naturalEarthId": 1159149927,
+      "precision": "city",
+      "alias": true,
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "ownerInstruction": "Place Kongetsu in Fukuoka.",
+      "confidence": "Owner supplied",
+      "interpretation": "Scenario placement supplied by the project owner; does not establish that the two source place names are historical synonyms."
+    },
+    "Taiwan": {
+      "coordinates": [
+        121.568333,
+        25.035833
+      ],
+      "gazetteerName": "Taipei",
+      "country": "Taiwan",
+      "naturalEarthId": 1159151567,
+      "precision": "city",
+      "alias": true,
+      "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "ownerInstruction": "Place units whose location is Taiwan in Taipei.",
+      "confidence": "Owner supplied",
+      "interpretation": "Scenario placement supplied by the project owner; does not establish that the two source place names are historical synonyms."
+    },
+    "Teng-shan-tzu": {
+      "coordinates": [
+        129.588066,
+        44.576963
+      ],
+      "gazetteerName": "Hailang airfield area, Mudanjiang",
+      "precision": "regional reference point",
+      "alias": true,
+      "source": "https://db.history.go.kr/item/powr/level.do?levelId=powr_001_0540_0300",
+      "evidence": [
+        "https://db.history.go.kr/item/powr/level.do?levelId=powr_001_0540_0300",
+        "https://pacificwrecks.com/airfield/manchuria/index.html"
+      ],
+      "confidence": "Owner supplied",
+      "interpretation": "Scenario placement supplied by the project owner; does not establish that the two source place names are historical synonyms.",
+      "ownerInstruction": "Place Teng-shan-tzu at Hai-lang, sharing its airbase."
+    },
+    "Holomoching": {
+      "coordinates": [
+        127.32911,
+        49.42282
+      ],
+      "gazetteerName": "Sunwu County, Heilongjiang (county-seat reference)",
+      "country": "China",
+      "precision": "county-seat reference",
+      "alias": true,
+      "source": "https://www.geonames.org/2034629/",
+      "evidence": [
+        "https://www.geonames.org/2034629/"
+      ],
+      "ownerInstruction": "Place Holomoching in Sunwu County, Heilongjiang.",
+      "confidence": "Owner supplied",
+      "interpretation": "Owner-supplied locality; coordinate is the Sunwu county-seat reference, not an exact garrison site."
+    },
+    "Kurile islands": {
+      "coordinates": [
+        156.35,
+        50.75
+      ],
+      "gazetteerName": "Shumshu Island",
+      "precision": "island reference point",
+      "alias": true,
+      "source": "https://geodoi.ac.cn/weben/geodoi.aspx?Id=923",
+      "evidence": [
+        "https://geodoi.ac.cn/weben/geodoi.aspx?Id=923"
+      ],
+      "ownerInstruction": "Place the Kuril Islands unit on the northeasternmost island.",
+      "confidence": "Owner supplied",
+      "interpretation": "Shumshu selected as the northeasternmost Kuril island. Representative island anchor within the published island extent; exact garrison site unverified."
+    }
+  },
+  "secondarySource": {
+    "name": "GeoNames",
+    "url": "https://www.geonames.org/",
+    "download": "https://download.geonames.org/export/dump/cities1000.zip",
+    "license": "CC BY 4.0",
+    "method": "Unique name or alternate-name match within JP/CN/TW/KR/KP/KH/VN/PW; approximate city anchor, not a historical airfield.",
+    "excludedHomonyms": {
+      "China": "GeoNames also contains a Japanese town named China; the source means the country, so no city coordinate is assigned."
+    }
+  }
+}

@@ -1,0 +1,730 @@
+{
+  "retrievedAt": "2026-12-04",
+  "source": "https://www.geonames.org/",
+  "license": "CC BY 4.0",
+  "records": {
+    "1796328": {
+      "id": "1796328",
+      "name": "Shandong",
+      "alternateNames": [
+        "Province de Shandong",
+        "Sandong",
+        "Santun",
+        "Shan'dun",
+        "Shan'dun muzh",
+        "Shandong",
+        "Shandong Province",
+        "Shandong sheng",
+        "Shandun",
+        "Shandung",
+        "Shantung",
+        "Shantung Province",
+        "Shāndōng",
+        "Shāndōng shěng",
+        "Son GJong",
+        "Sơn Đông",
+        "lu",
+        "sanadam",
+        "sanadonga",
+        "shan dong",
+        "shan dong sheng",
+        "shandwng",
+        "shandwnګ",
+        "shanidoniግ",
+        "sʼndwng",
+        "Şantun",
+        "Šandong",
+        "Шандунг",
+        "Шаньдун",
+        "Шаньдун муж",
+        "שאנדונג",
+        "شاندونګ",
+        "شاندونگ",
+        "শানদং",
+        "ਸ਼ਾਨਡੋਂਗ",
+        "ཧན་ཏང་ཞང་ཆན།",
+        "ཧྲན་ཏུང་ཞིང་ཆེན།",
+        "ሻንዶንግ",
+        "山东",
+        "山东省",
+        "山東",
+        "鲁"
+      ],
+      "coordinates": [
+        118.25,
+        36.33333
+      ],
+      "country": "CN",
+      "featureClass": "A",
+      "featureCode": "ADM1",
+      "source": "https://www.geonames.org/1796328/"
+    },
+    "1808773": {
+      "id": "1808773",
+      "name": "Hebei Sheng",
+      "alternateNames": [
+        "Chihli",
+        "Hebei",
+        "Hebei Sheng",
+        "Hebey",
+        "Ho-pei",
+        "Ho-pei Sheng",
+        "Hopeh",
+        "Hopeh Province",
+        "Khəbehj",
+        "Khəbəj",
+        "Province de Hebei",
+        "Xebey",
+        "hby",
+        "he bei",
+        "he bei sheng",
+        "hebe",
+        "hebe'i",
+        "hebeyi",
+        "Хәбэй",
+        "Хәбәй",
+        "هبي",
+        "هبی",
+        "হেবেই",
+        "ਹੇਬੇ",
+        "ሄቤይ",
+        "河北",
+        "河北省"
+      ],
+      "coordinates": [
+        115.66667,
+        39.0
+      ],
+      "country": "CN",
+      "featureClass": "A",
+      "featureCode": "ADM1",
+      "source": "https://www.geonames.org/1808773/"
+    },
+    "1812537": {
+      "id": "1812537",
+      "name": "Dongguan",
+      "alternateNames": [
+        "Baode",
+        "Baode Xian",
+        "Dongguan",
+        "Dongguan Zhen",
+        "Pao-te",
+        "Pao-te-hsien",
+        "Pao-teh",
+        "Paotehchow",
+        "bao de xian",
+        "dong guan",
+        "dong guan zhen",
+        "东关",
+        "东关镇",
+        "保德县"
+      ],
+      "coordinates": [
+        111.12674,
+        39.01732
+      ],
+      "country": "CN",
+      "featureClass": "P",
+      "featureCode": "PPLA3",
+      "source": "https://www.geonames.org/1812537/"
+    },
+    "2034169": {
+      "id": "2034169",
+      "name": "Wenchun",
+      "alternateNames": [
+        "Wen-ch'un-ts'un",
+        "Wen-ch’un-ts’un",
+        "Wenchun",
+        "Wenchun Zhen",
+        "wen chun",
+        "wen chun zhen",
+        "温春",
+        "温春镇"
+      ],
+      "coordinates": [
+        129.48696,
+        44.43013
+      ],
+      "country": "CN",
+      "featureClass": "P",
+      "featureCode": "PPLA4",
+      "source": "https://www.geonames.org/2034169/"
+    },
+    "2034648": {
+      "id": "2034648",
+      "name": "Suiyang",
+      "alternateNames": [
+        "Hsiao-sui-fen",
+        "Hsiao-sui-fen-ho",
+        "Sui-fen",
+        "Sui-fen-hsien",
+        "Sui-feng",
+        "Suiyang",
+        "Suiyang Zhen",
+        "Suyyan",
+        "sui yang",
+        "sui yang zhen",
+        "绥阳",
+        "绥阳镇"
+      ],
+      "coordinates": [
+        130.88142,
+        44.42187
+      ],
+      "country": "CN",
+      "featureClass": "P",
+      "featureCode": "PPLA4",
+      "source": "https://www.geonames.org/2034648/"
+    },
+    "2035601": {
+      "id": "2035601",
+      "name": "Nenjiang",
+      "alternateNames": [
+        "Mergen",
+        "Mo-erh-ken",
+        "NJJ",
+        "Nen-ch'eng",
+        "Nen-ch'eng-hsien",
+        "Nen-chiang",
+        "Nen-chiang-chen",
+        "Nen-ch’eng",
+        "Nen-ch’eng-hsien",
+        "Nenjiang",
+        "Nenjiang Xian",
+        "Nenkiang",
+        "Nun Cheng",
+        "Nun-ch'iang",
+        "Nun-ch'ien",
+        "Nun-ch’iang",
+        "Nun-ch’ien",
+        "Nunkiang",
+        "Nunkianghsien",
+        "Nènjiāng",
+        "Nünkianghsien",
+        "nen jiang",
+        "nen jiang xian",
+        "嫩江",
+        "嫩江县"
+      ],
+      "coordinates": [
+        125.21967,
+        49.17405
+      ],
+      "country": "CN",
+      "featureClass": "P",
+      "featureCode": "PPLA3",
+      "source": "https://www.geonames.org/2035601/"
+    },
+    "2036247": {
+      "id": "2036247",
+      "name": "Langang",
+      "alternateNames": [
+        "Lan-kang",
+        "Lan-kang-ts'un",
+        "Lan-kang-ts’un",
+        "Langang",
+        "Langang Zhen",
+        "lan gang",
+        "lan gang zhen",
+        "兰岗",
+        "兰岗镇"
+      ],
+      "coordinates": [
+        129.4074,
+        44.2628
+      ],
+      "country": "CN",
+      "featureClass": "P",
+      "featureCode": "PPLA4",
+      "source": "https://www.geonames.org/2036247/"
+    },
+    "2037081": {
+      "id": "2037081",
+      "name": "Hailang",
+      "alternateNames": [
+        "Hailang",
+        "Hailang Zhen",
+        "hai lang",
+        "hai lang zhen",
+        "海浪",
+        "海浪镇"
+      ],
+      "coordinates": [
+        129.23352,
+        44.32559
+      ],
+      "country": "CN",
+      "featureClass": "P",
+      "featureCode": "PPLA4",
+      "source": "https://www.geonames.org/2037081/"
+    },
+    "2037222": {
+      "id": "2037222",
+      "name": "Gongzhuling",
+      "alternateNames": [
+        "Gunchzhulin",
+        "Huai-te",
+        "Huai-to-hsien",
+        "Huaide",
+        "Kung-chu-ling",
+        "Kung-chu-ling-chen",
+        "Гунчжулин"
+      ],
+      "coordinates": [
+        124.81979,
+        43.50075
+      ],
+      "country": "CN",
+      "featureClass": "P",
+      "featureCode": "PPL",
+      "source": "https://www.geonames.org/2037222/"
+    },
+    "2038446": {
+      "id": "2038446",
+      "name": "Baoqing",
+      "alternateNames": [
+        "Baocin",
+        "Baoqing",
+        "Baotsin",
+        "Pao-ch'ing",
+        "Pao-ch'ing-chen",
+        "Pao-ch'ing-hsien",
+        "Pao-ch’ing",
+        "Pao-ch’ing-chen",
+        "Pao-ch’ing-hsien",
+        "Paotsing",
+        "bao qing",
+        "Баоцин",
+        "宝清"
+      ],
+      "coordinates": [
+        132.1897,
+        46.32452
+      ],
+      "country": "CN",
+      "featureClass": "P",
+      "featureCode": "PPLA3",
+      "source": "https://www.geonames.org/2038446/"
+    },
+    "1860704": {
+      "id": "1860704",
+      "name": "Kakogawachō-honmachi",
+      "alternateNames": [
+        "Kakogava",
+        "Kakogawa",
+        "Kakogawacho-honmachi",
+        "Kakogawachō-honmachi",
+        "gakogawa si",
+        "jia gu chuan ding ben ding",
+        "jia gu chuan shi",
+        "Какогава",
+        "加古川市",
+        "加古川町本町",
+        "가코가와 시"
+      ],
+      "coordinates": [
+        134.82905,
+        34.76943
+      ],
+      "country": "JP",
+      "featureClass": "P",
+      "featureCode": "PPL",
+      "source": "https://www.geonames.org/1860704/"
+    },
+    "1863681": {
+      "id": "1863681",
+      "name": "Gannosu",
+      "alternateNames": [
+        "Gannasu",
+        "Gannosu",
+        "Karinosu",
+        "yanno chao",
+        "雁の巣"
+      ],
+      "coordinates": [
+        130.40492,
+        33.68331
+      ],
+      "country": "JP",
+      "featureClass": "P",
+      "featureCode": "PPL",
+      "source": "https://www.geonames.org/1863681/"
+    },
+    "11611933": {
+      "id": "11611933",
+      "name": "Kakogawa",
+      "alternateNames": [
+        "jia gu chuan",
+        "加古川"
+      ],
+      "coordinates": [
+        134.86954,
+        34.75064
+      ],
+      "country": "JP",
+      "featureClass": "P",
+      "featureCode": "PPLA2",
+      "source": "https://www.geonames.org/11611933/"
+    },
+    "1830557": {
+      "id": "1830557",
+      "name": "Krâkôr",
+      "alternateNames": [
+        "KZD",
+        "Krakor",
+        "Krâkôr",
+        "Phumi Krakor",
+        "Phumĭ Krâkôr",
+        "ករគរ",
+        "ក្រគរ"
+      ],
+      "coordinates": [
+        104.20992,
+        12.5325
+      ],
+      "country": "KH",
+      "featureClass": "P",
+      "featureCode": "PPL",
+      "source": "https://www.geonames.org/1830557/"
+    },
+    "1831118": {
+      "id": "1831118",
+      "name": "Kampong Trach",
+      "alternateNames": [
+        "Kampong Trach",
+        "Kampong Trak",
+        "Kompong Trach",
+        "Kâmpóng Trach",
+        "Phumi Kampong Trach",
+        "Phumi Kompong Trach",
+        "Phumĭ Kompong Trach",
+        "Phumĭ Kâmpông Trach"
+      ],
+      "coordinates": [
+        104.46753,
+        10.55847
+      ],
+      "country": "KH",
+      "featureClass": "P",
+      "featureCode": "PPLA2",
+      "source": "https://www.geonames.org/1831118/"
+    },
+    "8298906": {
+      "id": "8298906",
+      "name": "Krakor",
+      "alternateNames": [
+        "KZD",
+        "VDSY"
+      ],
+      "coordinates": [
+        104.15,
+        12.5333
+      ],
+      "country": "KH",
+      "featureClass": "S",
+      "featureCode": "AIRP",
+      "source": "https://www.geonames.org/8298906/"
+    },
+    "1678635": {
+      "id": "1678635",
+      "name": "Jiadong",
+      "alternateNames": [
+        "Ch'ieh-tung-chiao",
+        "Chia-tung",
+        "Chia-tung-chuang",
+        "Ch’ieh-tung-chiao",
+        "Jiadong",
+        "Tung-chia",
+        "jia dong",
+        "佳冬"
+      ],
+      "coordinates": [
+        120.54944,
+        22.41778
+      ],
+      "country": "TW",
+      "featureClass": "P",
+      "featureCode": "PPL",
+      "source": "https://www.geonames.org/1678635/"
+    },
+    "1679047": {
+      "id": "1679047",
+      "name": "Chaozhou",
+      "alternateNames": [
+        "Ch'ao-chou",
+        "Ch'ao-chou-chang",
+        "Chaochou",
+        "Chaojhou",
+        "Chaozhou",
+        "Ch’ao-chou",
+        "Ch’ao-chou-chang",
+        "chao zhou",
+        "潮洲"
+      ],
+      "coordinates": [
+        120.54067,
+        22.54987
+      ],
+      "country": "TW",
+      "featureClass": "P",
+      "featureCode": "PPL",
+      "source": "https://www.geonames.org/1679047/"
+    },
+    "1848382": {
+      "id": "1848382",
+      "name": "Youkaichi",
+      "alternateNames": [
+        "Higashiomi",
+        "Higashiōmi",
+        "Joukaichi",
+        "Yokaichi-shi",
+        "Yokaichicho",
+        "Yokkaichi",
+        "Yōkaichi-shi",
+        "Yōkaichichō",
+        "ba ri shi shi",
+        "Ёукаичи",
+        "八日市市"
+      ],
+      "coordinates": [
+        136.19768,
+        35.11626
+      ],
+      "country": "JP",
+      "featureClass": "P",
+      "featureCode": "PPL",
+      "source": "https://www.geonames.org/1848382/"
+    },
+    "2128680": {
+      "id": "2128680",
+      "name": "Ōminatochō",
+      "alternateNames": [
+        "Ominato",
+        "Ominatocho",
+        "Ōminato",
+        "Ōminatochō"
+      ],
+      "coordinates": [
+        141.15528,
+        41.27306
+      ],
+      "country": "JP",
+      "featureClass": "P",
+      "featureCode": "PPL",
+      "source": "https://www.geonames.org/2128680/"
+    },
+    "2037611": {
+      "id": "2037611",
+      "name": "Dongning",
+      "alternateNames": [
+        "Dongning",
+        "Dongning Xian",
+        "Dongning Zhen",
+        "Hsiao-ch'eng-tzu",
+        "Hsiao-ch’eng-tzu",
+        "Tung-ning",
+        "Tung-ning-chen",
+        "Tung-ning-hsien",
+        "dong ning",
+        "dong ning xian",
+        "dong ning zhen",
+        "东宁",
+        "东宁县",
+        "东宁镇"
+      ],
+      "coordinates": [
+        131.11841,
+        44.08436
+      ],
+      "country": "CN",
+      "featureClass": "P",
+      "featureCode": "PPLA3",
+      "source": "https://www.geonames.org/2037611/"
+    },
+    "2044091": {
+      "id": "2044091",
+      "name": "Hoeryŏng",
+      "alternateNames": [
+        "Hoenyong",
+        "Hoenyŏng",
+        "Hoeryeong",
+        "Hoeryong",
+        "Hoeryong-up",
+        "Hoeryŏng",
+        "Hoeryŏng-ŭp",
+        "Kaeryong",
+        "Kaeryŏng",
+        "Kainei",
+        "Kainei-yu",
+        "Kainei-yŭ",
+        "Kwainei",
+        "hoelyeong",
+        "회령"
+      ],
+      "coordinates": [
+        129.74601,
+        42.44113
+      ],
+      "country": "KP",
+      "featureClass": "P",
+      "featureCode": "PPLA2",
+      "source": "https://www.geonames.org/2044091/"
+    },
+    "2119441": {
+      "id": "2119441",
+      "name": "Yuzhno-Sakhalinsk",
+      "alternateNames": [
+        "Ioujno-Sakhalinsk",
+        "Iujno-Sahalinsk",
+        "Iujno-Sakhalinsk",
+        "Joezjno-Sachalinsk",
+        "Jujno-Sahalinsk",
+        "Juschno-Sachalinsk",
+        "Juzhna-Sakhalinsk",
+        "Juzhno-Sakhalins'k",
+        "Juzhno-Sakhalinsk",
+        "Juzhnosakhalinsk",
+        "Juzjno-Sachalinsk",
+        "Juzjno-Sakhalinsk",
+        "Juzno Sachalinskas",
+        "Juzno-Sachalinsk",
+        "Juzno-Sahalinsk",
+        "Juzno-Sahhalinsk",
+        "Juznosachalinsk",
+        "Juznosahalinska",
+        "Juzsno-Szahalinszk",
+        "Juĵno-Saĥalinsk",
+        "Jużnosachalińsk",
+        "Južno Sachalinskas",
+        "Južno-Sachalinsk",
+        "Južno-Sahalinsk",
+        "Južno-Sahhalinsk",
+        "Južnosahaļinska",
+        "Juҷno-Sakhalinsk",
+        "Oңtүstik-Sakhalinsk",
+        "Suvisahalinsk",
+        "Toekhara",
+        "Toyohara",
+        "Toyokhara",
+        "Toëkhara",
+        "Tүndүk-Sakhalinsk",
+        "UUS",
+        "Urajimirofuka",
+        "Yujno-Sahalinsk",
+        "Yujno-Saxalinsk",
+        "Yuzhno-Sajalinsk",
+        "Yuzhno-Sakhalinsk",
+        "debubi-sakalinisiki",
+        "feng yuan",
+        "i'ujano-sakhalinaska",
+        "li yuan",
+        "nan sa ha lin si ke",
+        "yujeunosahallinseukeu",
+        "yujhno-sakhalinska",
+        "yujinosaharinsuku",
+        "yuzano-sakhalinasaka",
+        "yuzno-sakhalinska",
+        "ywjnw skhalynsk",
+        "ywjnw-sakhalynsk",
+        "ywzhnw-sakhalynsk",
+        "ywzhnw-skhalnsk",
+        "ywzhnwskhalynsk",
+        "ywznw-shlynsq",
+        "Јужно-Сахалинск",
+        "Оңтүстік-Сахалинск",
+        "Түндүк-Сахалинск",
+        "Южна-Сахалінск",
+        "Южно-Сахалинск",
+        "Южно-Сахалінськ",
+        "Южносахалинск",
+        "Юҷно-Сахалинск",
+        "יוזנו-סחלינסק",
+        "يوجنو-ساخالينسك",
+        "یوجنو سخالینسک",
+        "یوژنو-ساخالینسک",
+        "یوژنو-سخالنسک",
+        "یوژنوسخالینسک",
+        "युज़्नो-सखालिंस्क",
+        "युझ्नो-साखालिन्स्क",
+        "ইউজনো-সাখালিনস্ক",
+        "ਯੁਜ਼ਨੋ-ਸਖਾਲਿਨਸਕ",
+        "ደቡብ-ሳካሊንስክ",
+        "ユジノサハリンスク",
+        "丰原",
+        "南萨哈林斯克",
+        "豊原",
+        "豐原",
+        "유즈노사할린스크"
+      ],
+      "coordinates": [
+        142.73559,
+        46.9543
+      ],
+      "country": "RU",
+      "featureClass": "P",
+      "featureCode": "PPLA",
+      "source": "https://www.geonames.org/2119441/"
+    },
+    "1569973": {
+      "id": "1569973",
+      "name": "Dương Đông",
+      "alternateNames": [
+        "Duong Dong",
+        "Duong-Dong",
+        "Dương Dông",
+        "Xom Duong Dong",
+        "Дуонг-Донг"
+      ],
+      "coordinates": [
+        103.95929,
+        10.21716
+      ],
+      "country": "VN",
+      "featureClass": "P",
+      "featureCode": "PPL",
+      "source": "https://www.geonames.org/1569973/"
+    },
+    "12253704": {
+      "id": "12253704",
+      "name": "Phú Quốc",
+      "alternateNames": [
+        "Fu Kuok",
+        "Phu Quoc",
+        "Phú Quốc",
+        "Фу Куок"
+      ],
+      "coordinates": [
+        104.01047,
+        10.28715
+      ],
+      "country": "VN",
+      "featureClass": "P",
+      "featureCode": "PPLA2",
+      "source": "https://www.geonames.org/12253704/"
+    },
+    "2034629": {
+      "id": "2034629",
+      "name": "Sunwu",
+      "alternateNames": [
+        "Sun'u",
+        "Sun-wu-chen",
+        "Sun-wu-hsien",
+        "Sunwu",
+        "Sunwu Zhen",
+        "sun wu",
+        "sun wu zhen",
+        "Суньу",
+        "孙吴",
+        "孙吴镇"
+      ],
+      "coordinates": [
+        127.32911,
+        49.42282
+      ],
+      "country": "CN",
+      "featureClass": "P",
+      "featureCode": "PPLA3",
+      "source": "https://www.geonames.org/2034629/"
+    }
+  }
+}
