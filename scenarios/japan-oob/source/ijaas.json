@@ -1,0 +1,1352 @@
+{
+  "created_time": "2026-12-04T04:34:31.746Z",
+  "modified_time": "2026-12-04T04:36:04.395Z",
+  "range": "IJAAS!A1:AG1009",
+  "majorDimension": "ROWS",
+  "values": [
+    [
+      "Unit",
+      "Type",
+      "Base",
+      "Commander",
+      "Fighters",
+      "Bombers",
+      "Attack",
+      "Recon/Other",
+      "Aircraft Type",
+      "Note"
+    ],
+    [
+      "Empire of Japan"
+    ],
+    [
+      "Imperial Japanese Army - Imperial GHQ",
+      "",
+      "",
+      "",
+      "497",
+      "458",
+      "244",
+      "123",
+      "",
+      "1322"
+    ],
+    [
+      "General Defense Command",
+      "",
+      "",
+      "",
+      "53",
+      "2",
+      "9",
+      "1"
+    ],
+    [
+      "Northern District Army",
+      "",
+      "Obihiro",
+      "Hamamoto Kisaburo"
+    ],
+    [
+      "Central District Army",
+      "",
+      "Osaka",
+      "Fujii Yoji",
+      "9",
+      "0",
+      "9",
+      "0"
+    ],
+    [
+      "13th Sentai",
+      "F/A",
+      "Kakogama",
+      "",
+      "9",
+      "",
+      "9",
+      "x9",
+      "[x9] Ki-27B, [x9] Ki-15-II"
+    ],
+    [
+      "1st Air Division",
+      "T",
+      "Gifu"
+    ],
+    [
+      "101st Training Brigade",
+      "T",
+      "Gifu"
+    ],
+    [
+      "102nd Training Brigade",
+      "T",
+      "Gifu"
+    ],
+    [
+      "103rd Training Brigade",
+      "T",
+      "Gifu"
+    ],
+    [
+      "Western District Army",
+      "",
+      "Fukuoka",
+      "Fujie Keisuke",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "I Training/4th Sentai",
+      "T",
+      "Kongetsu"
+    ],
+    [
+      "Eastern District Army",
+      "",
+      "Tokyo",
+      "Tanaka Shizuichi",
+      "44",
+      "2",
+      "0",
+      "1"
+    ],
+    [
+      "17th Air Brigade",
+      "",
+      "Chofu",
+      "",
+      "44",
+      "2",
+      "0",
+      "1"
+    ],
+    [
+      "HQ",
+      "",
+      "Chofu",
+      "",
+      "",
+      "2",
+      "",
+      "1",
+      "[x2] Ki-30, [x1] Ki-9a"
+    ],
+    [
+      "5th Sentai",
+      "F",
+      "Kashiwa",
+      "",
+      "25",
+      "",
+      "",
+      "",
+      "[x25] Ki-27b"
+    ],
+    [
+      "144th Sentai",
+      "F",
+      "Chofu",
+      "",
+      "19",
+      "",
+      "",
+      "",
+      "[x19] Ki-27b"
+    ],
+    [
+      "105th Heavy Training Sentai",
+      "T",
+      "Hamamatsu"
+    ],
+    [
+      "2nd Training Unit",
+      "T",
+      "Kakogawa"
+    ],
+    [
+      "7th Training Unit",
+      "T",
+      "Hamamatsu"
+    ],
+    [
+      "8th Training Unit",
+      "T",
+      "Yohkaichi"
+    ],
+    [
+      "Korea Army",
+      "",
+      "Seoul",
+      "Nakamura Kotaro"
+    ],
+    [
+      "Formosa Army",
+      "",
+      "Taipei",
+      "Ando Rikichi",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "4th Training Sentai",
+      "T",
+      "Pingtung"
+    ],
+    [
+      "Kwantung Army",
+      "",
+      "Changchun",
+      "Umezu Yoshijiro",
+      "216",
+      "190",
+      "67",
+      "56"
+    ],
+    [
+      "Kwantung Air Corps",
+      "",
+      "Mukden",
+      "",
+      "216",
+      "190",
+      "67",
+      "56"
+    ],
+    [
+      "7th Heavy Sentai",
+      "HB",
+      "Kun-chung-lin",
+      "",
+      "",
+      "27",
+      "",
+      "",
+      "[x27] Ki-21-Ic"
+    ],
+    [
+      "70th Sentai",
+      "F",
+      "Lan-kang",
+      "",
+      "36",
+      "",
+      "",
+      "",
+      "[x36] Ki-27b"
+    ],
+    [
+      "6th CAS Hentai",
+      "Coop",
+      "Lan-kang",
+      "",
+      "",
+      "",
+      "4",
+      "",
+      "[x4] Ki-36"
+    ],
+    [
+      "7th CAS Hentai",
+      "Coop",
+      "Lan-kang",
+      "",
+      "",
+      "",
+      "4",
+      "",
+      "[x4] Ki-36"
+    ],
+    [
+      "3rd Transport Chutai",
+      "",
+      "Mukden",
+      "",
+      "",
+      "",
+      "",
+      "9",
+      "[x9] Ki-57"
+    ],
+    [
+      "4th Transport Chutai",
+      "",
+      "Mukden",
+      "",
+      "",
+      "",
+      "",
+      "9",
+      "[x9] Ki-57"
+    ],
+    [
+      "5th Transport Chutai",
+      "",
+      "Mukden",
+      "",
+      "",
+      "",
+      "",
+      "9",
+      "[x9] Ki-57"
+    ],
+    [
+      "6th Transport Chutai",
+      "",
+      "Mukden",
+      "",
+      "",
+      "",
+      "",
+      "9",
+      "[x9] Ki-57"
+    ],
+    [
+      "Air Photo Unit",
+      "",
+      "Mukden"
+    ],
+    [
+      "13th Air Brigade",
+      "",
+      "Hai-lang",
+      "",
+      "72",
+      "2",
+      "0",
+      "1"
+    ],
+    [
+      "HQ",
+      "",
+      "Hai-lang",
+      "",
+      "",
+      "2",
+      "",
+      "1",
+      "[x2] Ki-30, [x1] Ki-9a"
+    ],
+    [
+      "85th Sentai",
+      "F",
+      "Hai-lang",
+      "",
+      "36",
+      "",
+      "",
+      "",
+      "[x36] Ki-27b"
+    ],
+    [
+      "87th Sentai",
+      "F",
+      "Teng-shan-tzu",
+      "",
+      "36",
+      "",
+      "",
+      "",
+      "[x36] Ki-27b"
+    ],
+    [
+      "9th Air Brigade",
+      "",
+      "Chichihar",
+      "",
+      "36",
+      "67",
+      "0",
+      "1"
+    ],
+    [
+      "HQ",
+      "",
+      "Chichihar",
+      "",
+      "",
+      "2",
+      "",
+      "1",
+      "[x2] Ki-30, [x1] Ki-9a"
+    ],
+    [
+      "24th Sentai",
+      "F",
+      "Pingtung",
+      "",
+      "36",
+      "",
+      "",
+      "",
+      "[x36] Ki-27b",
+      "Direct 14th Army Control"
+    ],
+    [
+      "45th Light Sentai",
+      "LB",
+      "Canton",
+      "",
+      "",
+      "29",
+      "",
+      "",
+      "[x29] Ki-32",
+      "Direct 23rd Army Control"
+    ],
+    [
+      "61st Heavy Sentai",
+      "HB",
+      "Hailar",
+      "",
+      "",
+      "36",
+      "",
+      "",
+      "[x27] Ki-21-Ic, [x9] Ki-49-I"
+    ],
+    [
+      "2nd Air Division",
+      "",
+      "Gifu",
+      "",
+      "72",
+      "94",
+      "59",
+      "18"
+    ],
+    [
+      "2nd Air Brigade",
+      "",
+      "Chia-mu-ssu",
+      "",
+      "36",
+      "38",
+      "27",
+      "1"
+    ],
+    [
+      "HQ",
+      "",
+      "Chia-mu-ssu",
+      "",
+      "",
+      "2",
+      "",
+      "1",
+      "[x2] Ki-30, [x1] Ki-9a"
+    ],
+    [
+      "6th Light Sentai",
+      "CAS",
+      "Chia-mu-ssu",
+      "",
+      "",
+      "",
+      "27",
+      "",
+      "[x27] Ki-51"
+    ],
+    [
+      "9th Sentai",
+      "F",
+      "Hui-ryong",
+      "",
+      "36",
+      "",
+      "",
+      "",
+      "[x36] Ki-27b"
+    ],
+    [
+      "65th Light Sentai",
+      "LB",
+      "Tun-hua",
+      "",
+      "",
+      "36",
+      "",
+      "",
+      "[x36] Ki-30"
+    ],
+    [
+      "8th Air Brigade",
+      "",
+      "Chia-mu-ssu",
+      "",
+      "36",
+      "56",
+      "0",
+      "1"
+    ],
+    [
+      "HQ",
+      "",
+      "Chia-mu-ssu",
+      "",
+      "",
+      "2",
+      "",
+      "1",
+      "[x2] Ki-30, [x1] Ki-9a"
+    ],
+    [
+      "32nd Light Sentai",
+      "LB",
+      "Tun-hua",
+      "",
+      "",
+      "27",
+      "",
+      "",
+      "[x27] Ki-32"
+    ],
+    [
+      "33rd Sentai",
+      "F",
+      "Chia-mu-ssu",
+      "",
+      "36",
+      "",
+      "",
+      "",
+      "[x36] Ki-27b"
+    ],
+    [
+      "58th Heavy Sentai",
+      "HB",
+      "Sui-hua",
+      "",
+      "",
+      "27",
+      "",
+      "",
+      "[x27] Ki-21-Ic"
+    ],
+    [
+      "28th Flight Unit",
+      "",
+      "Wenchung",
+      "",
+      "0",
+      "0",
+      "20",
+      "4"
+    ],
+    [
+      "63rd I. Chutai",
+      "Coop",
+      "Wenchung",
+      "",
+      "",
+      "",
+      "10",
+      "2",
+      "[x10] Ki-15-II, [x2] Ki-46-I"
+    ],
+    [
+      "81st I. Chutai",
+      "Coop",
+      "Wenchung",
+      "",
+      "",
+      "",
+      "10",
+      "2",
+      "[x10] Ki-15-II, [x2] Ki-46-I"
+    ],
+    [
+      "29th Flight Unit",
+      "",
+      "Mukden",
+      "",
+      "0",
+      "0",
+      "12",
+      "12"
+    ],
+    [
+      "66th Hikotai",
+      "Coop",
+      "Mukden",
+      "",
+      "",
+      "",
+      "12",
+      "",
+      "[x12] Ki-36"
+    ],
+    [
+      "87th I. Chutai",
+      "T",
+      "Mukden",
+      "",
+      "",
+      "",
+      "",
+      "12",
+      "[x12] Ki-55"
+    ],
+    [
+      "Kwantung Army Flight School",
+      "T",
+      "Gifu",
+      "",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "HQ",
+      "T",
+      "Gifu"
+    ],
+    [
+      "206th Training Sentai",
+      "T",
+      "Gifu"
+    ],
+    [
+      "208th Training Sentai",
+      "T",
+      "Gifu"
+    ],
+    [
+      "54th Training Chutai",
+      "T",
+      "Gifu"
+    ],
+    [
+      "China Expeditionary Army",
+      "",
+      "",
+      "",
+      "46",
+      "43",
+      "103",
+      "2"
+    ],
+    [
+      "1st Air Brigade",
+      "",
+      "Hankow",
+      "",
+      "46",
+      "2",
+      "66",
+      "1"
+    ],
+    [
+      "HQ",
+      "",
+      "Hankow",
+      "",
+      "",
+      "2",
+      "",
+      "1",
+      "[x2] Ki-30, [x1] Ki-9a"
+    ],
+    [
+      "44th Sentai",
+      "CAS",
+      "Canton",
+      "",
+      "",
+      "",
+      "32",
+      "",
+      "[x24] Ki-51, [x8] Ki-15-II"
+    ],
+    [
+      "54th Sentai",
+      "F",
+      "Nanking",
+      "",
+      "36",
+      "",
+      "",
+      "",
+      "[x36] Ki-27b"
+    ],
+    [
+      "8th Hikotai",
+      "CAS",
+      "Nanchang",
+      "",
+      "",
+      "",
+      "12",
+      "",
+      "[x12] Ki-51"
+    ],
+    [
+      "10th I. Chutai",
+      "F",
+      "Hankow",
+      "",
+      "10",
+      "",
+      "",
+      "",
+      "[x10] Ki-27b"
+    ],
+    [
+      "18th I. Chutai",
+      "Coop",
+      "Hankow",
+      "",
+      "",
+      "",
+      "12",
+      "",
+      "[x12] Ki-15-II"
+    ],
+    [
+      "83rd I. Chutai",
+      "Coop",
+      "Taiyan",
+      "",
+      "",
+      "",
+      "10",
+      "",
+      "[x10] Ki-15-II"
+    ],
+    [
+      "29th Air Brigade",
+      "",
+      "Pee Luo Ji",
+      "",
+      "0",
+      "41",
+      "37",
+      "1"
+    ],
+    [
+      "HQ",
+      "",
+      "Pee Luo Ji",
+      "",
+      "",
+      "2",
+      "",
+      "1",
+      "[x2] Ki-30, [x1] Ki-9a"
+    ],
+    [
+      "6th Sentai",
+      "Coop",
+      "Taiyuan",
+      "",
+      "",
+      "",
+      "27",
+      "",
+      "[x27] Ki-36"
+    ],
+    [
+      "7th Sentai",
+      "LB",
+      "Taiyuan",
+      "",
+      "",
+      "27",
+      "",
+      "",
+      "[x27] Ki-30"
+    ],
+    [
+      "66th Chutai",
+      "LB",
+      "Hankow",
+      "",
+      "",
+      "12",
+      "",
+      "",
+      "[x12] Ki-30"
+    ],
+    [
+      "87th Chutai",
+      "Coop",
+      "Hakuraki",
+      "",
+      "",
+      "",
+      "10",
+      "",
+      "[x10] Ki-15-II"
+    ],
+    [
+      "North China Area Army",
+      "",
+      "Peiping",
+      "Okamura Yasutsuga"
+    ],
+    [
+      "Southern Expeditionary Army",
+      "",
+      "Saigon",
+      "Terauchi Hisaichi",
+      "182",
+      "223",
+      "65",
+      "64"
+    ],
+    [
+      "7th Transport Sentai",
+      "",
+      "Taiwan",
+      "",
+      "0",
+      "0",
+      "0",
+      "48"
+    ],
+    [
+      "1st Transport Chutai",
+      "",
+      "Taiwan",
+      "",
+      "",
+      "",
+      "",
+      "6",
+      "[x6] Ki-59"
+    ],
+    [
+      "2nd Transport Chutai",
+      "",
+      "Taiwan",
+      "",
+      "",
+      "",
+      "",
+      "6",
+      "[x6] Ki-59"
+    ],
+    [
+      "13th Transport Chutai",
+      "",
+      "Taiwan",
+      "",
+      "",
+      "",
+      "",
+      "21",
+      "[x9] Ki-59, [x12] Ki-57"
+    ],
+    [
+      "15th Transport Chutai",
+      "",
+      "Saigon",
+      "",
+      "",
+      "",
+      "",
+      "21",
+      "[x6] Ki-59, [x3] Ki-57, [x12] MC-21"
+    ],
+    [
+      "83rd Sentai",
+      "",
+      "San'a",
+      "",
+      "0",
+      "12",
+      "19",
+      "0"
+    ],
+    [
+      "71st Chutai",
+      "CAS",
+      "San'a",
+      "",
+      "",
+      "",
+      "10",
+      "",
+      "[x10] Ki-51"
+    ],
+    [
+      "73rd Chutai",
+      "CAS",
+      "San'a",
+      "",
+      "",
+      "",
+      "9",
+      "",
+      "[x9] Ki-51"
+    ],
+    [
+      "89th Chutai",
+      "",
+      "Saigon",
+      "",
+      "",
+      "12",
+      "",
+      "",
+      "[x12] Ki-32"
+    ],
+    [
+      "3rd Air Division",
+      "",
+      "Phom Penh",
+      "",
+      "0",
+      "0",
+      "12",
+      "9"
+    ],
+    [
+      "20th Anti-Air Regiment",
+      "",
+      "Phom Penh"
+    ],
+    [
+      "32nd Anti-Air Battalion",
+      "",
+      "Phom Penh"
+    ],
+    [
+      "36th Anti-Air Battalion",
+      "",
+      "Phom Penh"
+    ],
+    [
+      "81st Sentai",
+      "Coop",
+      "Phom Penh",
+      "",
+      "",
+      "",
+      "9",
+      "7",
+      "[x9] Ki-15-II, [x7] Ki-46-II"
+    ],
+    [
+      "15th Sentai (50th Chutai)",
+      "Coop",
+      "Kampong Trach",
+      "",
+      "",
+      "",
+      "3",
+      "2",
+      "[x3] Ki-15-II, [x2] Ki-46-II"
+    ],
+    [
+      "3rd Air Brigade",
+      "",
+      "Konpong Trach",
+      "",
+      "24",
+      "57",
+      "23",
+      "1"
+    ],
+    [
+      "HQ",
+      "",
+      "Konpong Trach",
+      "",
+      "",
+      "2",
+      "",
+      "1",
+      "[x2] Ki-30, [x1] Ki-9a"
+    ],
+    [
+      "27th Light Sentai",
+      "CAS",
+      "Konpong Chanang",
+      "",
+      "",
+      "",
+      "23",
+      "",
+      "[x23] Ki-51"
+    ],
+    [
+      "59th Sentai",
+      "F",
+      "Konpong Trach",
+      "",
+      "24",
+      "",
+      "",
+      "",
+      "[x24] Ki-27b"
+    ],
+    [
+      "75th Light Sentai",
+      "LB",
+      "Konpong Trach",
+      "",
+      "",
+      "25",
+      "",
+      "",
+      "[x25] Ki-48-I"
+    ],
+    [
+      "90th Light Sentai",
+      "LB",
+      "Konpong Trach",
+      "",
+      "",
+      "30",
+      "",
+      "",
+      "[x30] Ki-48-I"
+    ],
+    [
+      "7th Air Brigade",
+      "",
+      "Phom Penh",
+      "",
+      "41",
+      "104",
+      "3",
+      "4"
+    ],
+    [
+      "HQ",
+      "",
+      "Phom Penh",
+      "",
+      "",
+      "2",
+      "",
+      "1",
+      "[x2] Ki-30, [x1] Ki-9a"
+    ],
+    [
+      "12th Heavy Sentai",
+      "HB",
+      "Phom Penh",
+      "",
+      "",
+      "21",
+      "",
+      "",
+      "[x21] Ki-21-IIa"
+    ],
+    [
+      "60th Heavy Sentai",
+      "HB",
+      "Phom Penh",
+      "",
+      "",
+      "39",
+      "",
+      "",
+      "[x39] Ki-21-IIa"
+    ],
+    [
+      "64th Sentai",
+      "F",
+      "Zondo",
+      "",
+      "41",
+      "",
+      "",
+      "",
+      "[x35] Ki-43-Ia, [x6] Ki-27b"
+    ],
+    [
+      "98th Heavy Sentai",
+      "HB",
+      "Saigon",
+      "",
+      "",
+      "42",
+      "",
+      "",
+      "[x42] Ki-21-IIa"
+    ],
+    [
+      "51st I. Chutai",
+      "Coop",
+      "Phom Penh",
+      "",
+      "",
+      "",
+      "3",
+      "3",
+      "[x3] Ki-15-II, [x3] Ki-46-II"
+    ],
+    [
+      "10th Air Brigade",
+      "",
+      "Krakor",
+      "",
+      "36",
+      "48",
+      "8",
+      "1"
+    ],
+    [
+      "HQ",
+      "",
+      "Krakor",
+      "",
+      "",
+      "2",
+      "",
+      "1",
+      "[x2] Ki-30, [x1] Ki-9a"
+    ],
+    [
+      "31st Light Sentai",
+      "LB",
+      "Siem Reap",
+      "",
+      "",
+      "24",
+      "",
+      "",
+      "[x24] Ki-30"
+    ],
+    [
+      "62nd Heavy Sentai",
+      "HB",
+      "Krakor",
+      "",
+      "",
+      "22",
+      "",
+      "",
+      "[x22] Ki-21-IIa"
+    ],
+    [
+      "77th Sentai",
+      "F",
+      "Siem Reap",
+      "",
+      "36",
+      "",
+      "",
+      "",
+      "[x36] Ki-27b"
+    ],
+    [
+      "70th I. Chutai",
+      "Coop",
+      "Krakor",
+      "",
+      "",
+      "",
+      "8",
+      "",
+      "[x8] Ki-15-II"
+    ],
+    [
+      "12th Air Brigade",
+      "",
+      "Kukang",
+      "",
+      "81",
+      "2",
+      "0",
+      "1"
+    ],
+    [
+      "HQ",
+      "",
+      "Kukang",
+      "",
+      "",
+      "2",
+      "",
+      "1",
+      "[x2] Ki-30, [x1] Ki-9a"
+    ],
+    [
+      "1st Sentai",
+      "F",
+      "Zando",
+      "",
+      "42",
+      "",
+      "",
+      "",
+      "[x42] Ki-27b"
+    ],
+    [
+      "11th Sentai",
+      "F",
+      "Kukang",
+      "",
+      "39",
+      "",
+      "",
+      "",
+      "[x39] Ki-27b"
+    ],
+    [
+      "5th Air Division",
+      "",
+      "Heito",
+      "",
+      "36",
+      "80",
+      "41",
+      "24"
+    ],
+    [
+      "40th Anti-Air Battalion",
+      "",
+      "Heito"
+    ],
+    [
+      "76th I. Chutai",
+      "Coop",
+      "Heito",
+      "",
+      "",
+      "",
+      "9",
+      "2",
+      "[x9] Ki-15-II, [x2] Ki-46-II"
+    ],
+    [
+      "11th Transport Chutai",
+      "",
+      "Taichung",
+      "",
+      "",
+      "",
+      "",
+      "9",
+      "[x9] Ki-57"
+    ],
+    [
+      "12th Transport Chutai",
+      "",
+      "Phom Penh",
+      "",
+      "",
+      "",
+      "",
+      "9",
+      "[x9] Ki-57"
+    ],
+    [
+      "4th Air Brigade",
+      "",
+      "Chiatung",
+      "",
+      "36",
+      "78",
+      "9",
+      "3"
+    ],
+    [
+      "HQ",
+      "",
+      "Chiatung",
+      "",
+      "",
+      "2",
+      "",
+      "1",
+      "[x2] Ki-30, [x1] Ki-9a"
+    ],
+    [
+      "8th Light Sentai",
+      "LB",
+      "Chiatung",
+      "",
+      "",
+      "27",
+      "9",
+      "2",
+      "[x27] Ki-48, [x9] Ki-15, [x2] Ki-46"
+    ],
+    [
+      "14th Heavy Sentai",
+      "HB",
+      "Chauchou",
+      "",
+      "",
+      "18",
+      "",
+      "",
+      "[x18] Ki-21"
+    ],
+    [
+      "16th Light Sentai",
+      "LB",
+      "Chiatung",
+      "",
+      "",
+      "31",
+      "",
+      "",
+      "[x31] Ki-30"
+    ],
+    [
+      "50th Sentai",
+      "F",
+      "Hengchun",
+      "",
+      "36",
+      "",
+      "",
+      "",
+      "[x36] Ki-27b"
+    ],
+    [
+      "10th Air Unit",
+      "",
+      "Pingtung",
+      "",
+      "0",
+      "2",
+      "23",
+      "1"
+    ],
+    [
+      "HQ",
+      "",
+      "Pingtung",
+      "",
+      "",
+      "2",
+      "",
+      "1",
+      "[x2] Ki-30, [x1] Ki-9a"
+    ],
+    [
+      "52nd I. Chutai",
+      "CAS",
+      "Pingtung",
+      "",
+      "",
+      "",
+      "13",
+      "",
+      "[x13] Ki-51"
+    ],
+    [
+      "74th Hikotai",
+      "Coop",
+      "Pingtung",
+      "",
+      "",
+      "",
+      "10",
+      "",
+      "[x10] Ki-36"
+    ]
+  ]
+}

@@ -1,0 +1,3929 @@
+[
+  {
+    "sheet": "IJA REAL",
+    "sheetId": 922527601,
+    "rows": [
+      {
+        "row": 1,
+        "name": "Unit",
+        "color": ""
+      },
+      {
+        "row": 2,
+        "name": "Empire of Japan",
+        "color": "4c1130"
+      },
+      {
+        "row": 3,
+        "name": "Imperial Japanese Army - Imperial GHQ",
+        "color": "741b47"
+      },
+      {
+        "row": 4,
+        "name": "4th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 5,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 6,
+        "name": "8th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 7,
+        "name": "37th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 8,
+        "name": "61st Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 9,
+        "name": "4th Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 10,
+        "name": "4th Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 11,
+        "name": "South Seas Detachment",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 12,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 13,
+        "name": "144th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 14,
+        "name": "I/47th Anti-Air Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 15,
+        "name": "I/55th Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 16,
+        "name": "III/55th Cavalry Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 17,
+        "name": "General Defense Command",
+        "color": "ad1457"
+      },
+      {
+        "row": 18,
+        "name": "Northern District Army",
+        "color": "a64d79"
+      },
+      {
+        "row": 19,
+        "name": "Kitachishima Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 20,
+        "name": "North Chishima Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 21,
+        "name": "Tsugaru Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 22,
+        "name": "Soya Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 23,
+        "name": "Paramushio Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 24,
+        "name": "Muroran Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 25,
+        "name": "Nemuro Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 26,
+        "name": "Chishima Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 27,
+        "name": "31st Anti-Aircraft Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 28,
+        "name": "33rd Anti-Aircraft Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 29,
+        "name": "[x7] Anti-Air Batteries",
+        "color": "ead1dc"
+      },
+      {
+        "row": 30,
+        "name": "32nd Anti-Aircraft Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 31,
+        "name": "34th Anti-Aircraft Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 32,
+        "name": "43rd Anti-Aircraft Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 33,
+        "name": "7th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 34,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 35,
+        "name": "26th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 36,
+        "name": "27th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 37,
+        "name": "28th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 38,
+        "name": "7th Mtn Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 39,
+        "name": "7th Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 40,
+        "name": "Karafuto I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 41,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 42,
+        "name": "25th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 43,
+        "name": "8th Depot Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 44,
+        "name": "Central District Army",
+        "color": "a64d79"
+      },
+      {
+        "row": 45,
+        "name": "Maizuru Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 46,
+        "name": "Yura Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 47,
+        "name": "64th I. Infantry Group",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 48,
+        "name": "106th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 49,
+        "name": "153rd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 50,
+        "name": "168th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 51,
+        "name": "53rd Division (D)",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 52,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 53,
+        "name": "119th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 54,
+        "name": "128th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 55,
+        "name": "151st Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 56,
+        "name": "153rd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 57,
+        "name": "53rd Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 58,
+        "name": "53rd Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 59,
+        "name": "54th Division (D)",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 60,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 61,
+        "name": "111th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 62,
+        "name": "121st Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 63,
+        "name": "154th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 64,
+        "name": "54th Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 65,
+        "name": "54th Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 66,
+        "name": "4th Depot Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 67,
+        "name": "5th Depot Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 68,
+        "name": "55th Depot Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 69,
+        "name": "Western District Army",
+        "color": "a64d79"
+      },
+      {
+        "row": 70,
+        "name": "Anami-O-Shima Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 71,
+        "name": "Nakajo-Wan Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 72,
+        "name": "Hoyo Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 73,
+        "name": "Shimonoseki Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 74,
+        "name": "Funauke Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 75,
+        "name": "Iki Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 76,
+        "name": "Nagasaki Fortres Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 77,
+        "name": "Tsushima Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 78,
+        "name": "Karimata Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 79,
+        "name": "Nakagusu Bay Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 80,
+        "name": "26th I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 81,
+        "name": "66th I. Infantry Group",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 82,
+        "name": "123rd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 83,
+        "name": "145th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 84,
+        "name": "147th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 85,
+        "name": "6th Depot Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 86,
+        "name": "56th Depot Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 87,
+        "name": "Eastern District Army",
+        "color": "a64d79"
+      },
+      {
+        "row": 88,
+        "name": "Tokyo Bay Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 89,
+        "name": "Chichijima Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 90,
+        "name": "52nd Division (D)",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 91,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 92,
+        "name": "69th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 93,
+        "name": "107th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 94,
+        "name": "150th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 95,
+        "name": "16th Mtn Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 96,
+        "name": "52nd Cavalry Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 97,
+        "name": "Imperial Guards Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 98,
+        "name": "1st Guards Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 99,
+        "name": "2nd Guards Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 100,
+        "name": "Guards Cavalry Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 101,
+        "name": "61st I. Infantry Group",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 102,
+        "name": "101st Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 103,
+        "name": "149th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 104,
+        "name": "157th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 105,
+        "name": "62nd I. Infantry Group",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 106,
+        "name": "129th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 107,
+        "name": "130th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 108,
+        "name": "158th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 109,
+        "name": "63rd I. Infantry Group",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 110,
+        "name": "118th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 111,
+        "name": "135th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 112,
+        "name": "136th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 113,
+        "name": "67th I. Infantry Group",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 114,
+        "name": "105th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 115,
+        "name": "125th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 116,
+        "name": "131st Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 117,
+        "name": "2nd Depot Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 118,
+        "name": "3rd Depot Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 119,
+        "name": "51st Depot Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 120,
+        "name": "57th Depot Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 121,
+        "name": "Korea Army",
+        "color": "a64d79"
+      },
+      {
+        "row": 122,
+        "name": "Chinhae Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 123,
+        "name": "Rashin Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 124,
+        "name": "Eiko Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 125,
+        "name": "Yosu Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 126,
+        "name": "41st Anti-Air Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 127,
+        "name": "42nd Anti-Air Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 128,
+        "name": "5th Reserve Anti-Air Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 129,
+        "name": "6th Reserve Anti-Air Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 130,
+        "name": "35th Anti-Air Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 131,
+        "name": "41st Anti-Air Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 132,
+        "name": "42nd Anti-Air Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 133,
+        "name": "43rd Anti-Air Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 134,
+        "name": "44th Anti-Air Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 135,
+        "name": "45th Anti-Air Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 136,
+        "name": "23rd I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 137,
+        "name": "19th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 138,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 139,
+        "name": "73rd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 140,
+        "name": "74th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 141,
+        "name": "75th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 142,
+        "name": "76th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 143,
+        "name": "19th Mtn Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 144,
+        "name": "19th Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 145,
+        "name": "47th Anti-Air Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 146,
+        "name": "20th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 147,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 148,
+        "name": "77th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 149,
+        "name": "78th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 150,
+        "name": "79th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 151,
+        "name": "80th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 152,
+        "name": "26th Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 153,
+        "name": "20th Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 154,
+        "name": "20th Depot Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 155,
+        "name": "Formosa Army",
+        "color": "a64d79"
+      },
+      {
+        "row": 156,
+        "name": "Penghu Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 157,
+        "name": "Keelung Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 158,
+        "name": "Kaosing (Takao) Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 159,
+        "name": "51st Anti-Air Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 160,
+        "name": "8th Reserve Anti-Air Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 161,
+        "name": "51st Anti-Air Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 162,
+        "name": "Kwantung Army",
+        "color": "ad1457"
+      },
+      {
+        "row": 163,
+        "name": "Manchurian Area Army",
+        "color": "a64d79"
+      },
+      {
+        "row": 164,
+        "name": "Ryojun Fortress Artillery",
+        "color": "ead1dc"
+      },
+      {
+        "row": 165,
+        "name": "9th Border Guard Unit",
+        "color": "ead1dc"
+      },
+      {
+        "row": 166,
+        "name": "7th Border Guard Unit",
+        "color": "ead1dc"
+      },
+      {
+        "row": 167,
+        "name": "Arshan Garrison Unit",
+        "color": "ead1dc"
+      },
+      {
+        "row": 168,
+        "name": "Hunchun Garrison Unit",
+        "color": "ead1dc"
+      },
+      {
+        "row": 169,
+        "name": "10th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 170,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 171,
+        "name": "10th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 172,
+        "name": "39th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 173,
+        "name": "63rd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 174,
+        "name": "10th Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 175,
+        "name": "10th Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 176,
+        "name": "28th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 177,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 178,
+        "name": "3rd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 179,
+        "name": "30th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 180,
+        "name": "36th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 181,
+        "name": "28th Mtn Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 182,
+        "name": "28th Cavalry Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 183,
+        "name": "29th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 184,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 185,
+        "name": "18th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 186,
+        "name": "38th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 187,
+        "name": "50th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 188,
+        "name": "29th Mtn Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 189,
+        "name": "29th Cavalry Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 190,
+        "name": "Kwantung Defense Army",
+        "color": "c27ba0"
+      },
+      {
+        "row": 191,
+        "name": "1st I. Garrison Unit",
+        "color": "ead1dc"
+      },
+      {
+        "row": 192,
+        "name": "2nd I. Garrison Unit",
+        "color": "ead1dc"
+      },
+      {
+        "row": 193,
+        "name": "3rd I. Garrison Unit",
+        "color": "ead1dc"
+      },
+      {
+        "row": 194,
+        "name": "5th I. Garrison Unit",
+        "color": "ead1dc"
+      },
+      {
+        "row": 195,
+        "name": "9th I. Garrison Unit",
+        "color": "ead1dc"
+      },
+      {
+        "row": 196,
+        "name": "3rd Army",
+        "color": "c27ba0"
+      },
+      {
+        "row": 197,
+        "name": "9th I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 198,
+        "name": "27th I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 199,
+        "name": "9th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 200,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 201,
+        "name": "7th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 202,
+        "name": "19th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 203,
+        "name": "35th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 204,
+        "name": "9th Mtn Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 205,
+        "name": "9th Cavalry Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 206,
+        "name": "12th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 207,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 208,
+        "name": "24th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 209,
+        "name": "46th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 210,
+        "name": "48th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 211,
+        "name": "12th Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 212,
+        "name": "12th Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 213,
+        "name": "1st Tank Group",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 214,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 215,
+        "name": "3rd Tank Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 216,
+        "name": "5th Tank Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 217,
+        "name": "9th Tank Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 218,
+        "name": "4th Army",
+        "color": "c27ba0"
+      },
+      {
+        "row": 219,
+        "name": "1st Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 220,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 221,
+        "name": "1st Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 222,
+        "name": "49th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 223,
+        "name": "57th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 224,
+        "name": "1st Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 225,
+        "name": "1st Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 226,
+        "name": "14th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 227,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 228,
+        "name": "2nd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 229,
+        "name": "15th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 230,
+        "name": "59th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 231,
+        "name": "20th Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 232,
+        "name": "14th Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 233,
+        "name": "57th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 234,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 235,
+        "name": "52nd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 236,
+        "name": "117th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 237,
+        "name": "132nd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 238,
+        "name": "57th Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 239,
+        "name": "57th Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 240,
+        "name": "1st Border Guard Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 241,
+        "name": "5th Border Guard Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 242,
+        "name": "6th Border Guard Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 243,
+        "name": "7th Border Guard Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 244,
+        "name": "8th Border Guard Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 245,
+        "name": "13th Border Guard Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 246,
+        "name": "5th Army",
+        "color": "c27ba0"
+      },
+      {
+        "row": 247,
+        "name": "7th I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 248,
+        "name": "22th I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 249,
+        "name": "24th I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 250,
+        "name": "11th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 251,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 252,
+        "name": "12th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 253,
+        "name": "43rd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 254,
+        "name": "44th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 255,
+        "name": "11th Mtn Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 256,
+        "name": "11th Cavalry Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 257,
+        "name": "24th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 258,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 259,
+        "name": "22nd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 260,
+        "name": "32nd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 261,
+        "name": "89th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 262,
+        "name": "24th Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 263,
+        "name": "24th Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 264,
+        "name": "2nd Tank Group",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 265,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 266,
+        "name": "10th Tank Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 267,
+        "name": "11th Tank Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 268,
+        "name": "4th Border Guards Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 269,
+        "name": "12th Border Guards Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 270,
+        "name": "3rd Cavalry Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 271,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 272,
+        "name": "23rd Cavalry Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 273,
+        "name": "24th Cavalry Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 274,
+        "name": "3rd Horse Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 275,
+        "name": "Anti-Tank Company",
+        "color": "ead1dc"
+      },
+      {
+        "row": 276,
+        "name": "Tank Unit",
+        "color": "ead1dc"
+      },
+      {
+        "row": 277,
+        "name": "6th Army",
+        "color": "c27ba0"
+      },
+      {
+        "row": 278,
+        "name": "23rd Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 279,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 280,
+        "name": "64th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 281,
+        "name": "71st Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 282,
+        "name": "72nd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 283,
+        "name": "17th Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 284,
+        "name": "23rd Recon Regiment (Mot)",
+        "color": "ead1dc"
+      },
+      {
+        "row": 285,
+        "name": "8th Border Guards Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 286,
+        "name": "20th Army",
+        "color": "c27ba0"
+      },
+      {
+        "row": 287,
+        "name": "8th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 288,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 289,
+        "name": "5th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 290,
+        "name": "17th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 291,
+        "name": "31st Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 292,
+        "name": "8th Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 293,
+        "name": "8th Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 294,
+        "name": "25th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 295,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 296,
+        "name": "14th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 297,
+        "name": "40th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 298,
+        "name": "70th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 299,
+        "name": "15th Mtn Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 300,
+        "name": "25th Cavalry Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 301,
+        "name": "2nd Border Guards Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 302,
+        "name": "3rd Border Guards Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 303,
+        "name": "10th Border Guards Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 304,
+        "name": "11th Border Guards Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 305,
+        "name": "North China Area Army",
+        "color": "ad1457"
+      },
+      {
+        "row": 306,
+        "name": "15th Tank Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 307,
+        "name": "27th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 308,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 309,
+        "name": "1st China Occupation Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 310,
+        "name": "2nd China Occupation Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 311,
+        "name": "3rd China Occupation Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 312,
+        "name": "27th Mtn Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 313,
+        "name": "27th Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 314,
+        "name": "35th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 315,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 316,
+        "name": "219th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 317,
+        "name": "220th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 318,
+        "name": "221st Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 319,
+        "name": "35th Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 320,
+        "name": "110th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 321,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 322,
+        "name": "110th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 323,
+        "name": "139th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 324,
+        "name": "140th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 325,
+        "name": "163rd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 326,
+        "name": "110th Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 327,
+        "name": "110th Cavalry Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 328,
+        "name": "1st I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 329,
+        "name": "7th I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 330,
+        "name": "8th I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 331,
+        "name": "15th I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 332,
+        "name": "1st Army",
+        "color": "c27ba0"
+      },
+      {
+        "row": 333,
+        "name": "36th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 334,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 335,
+        "name": "222nd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 336,
+        "name": "223rd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 337,
+        "name": "224th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 338,
+        "name": "36th Mtn Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 339,
+        "name": "36th Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 340,
+        "name": "37th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 341,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 342,
+        "name": "225th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 343,
+        "name": "226th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 344,
+        "name": "227th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 345,
+        "name": "37th Mtn Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 346,
+        "name": "41st Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 347,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 348,
+        "name": "237th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 349,
+        "name": "238th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 350,
+        "name": "239th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 351,
+        "name": "41st Mtn Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 352,
+        "name": "3rd I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 353,
+        "name": "5th I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 354,
+        "name": "6th I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 355,
+        "name": "9th I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 356,
+        "name": "16th I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 357,
+        "name": "12th Army",
+        "color": "c27ba0"
+      },
+      {
+        "row": 358,
+        "name": "4th I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 359,
+        "name": "10th I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 360,
+        "name": "15th I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 361,
+        "name": "32nd Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 362,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 363,
+        "name": "210th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 364,
+        "name": "211th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 365,
+        "name": "212th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 366,
+        "name": "32nd Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 367,
+        "name": "Mongolian Army",
+        "color": "c27ba0"
+      },
+      {
+        "row": 368,
+        "name": "21st Anti-Air Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 369,
+        "name": "26th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 370,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 371,
+        "name": "11th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 372,
+        "name": "12th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 373,
+        "name": "13th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 374,
+        "name": "11th Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 375,
+        "name": "26th Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 376,
+        "name": "36th Cavalry Group",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 377,
+        "name": "1st Mongol Cavalry Division",
+        "color": "ead1dc"
+      },
+      {
+        "row": 378,
+        "name": "2nd Mongol Cavalry Division",
+        "color": "ead1dc"
+      },
+      {
+        "row": 379,
+        "name": "3rd Mongol Cavalry Division",
+        "color": "ead1dc"
+      },
+      {
+        "row": 380,
+        "name": "4th Mongol Cavalry Division",
+        "color": "ead1dc"
+      },
+      {
+        "row": 381,
+        "name": "5th Mongol Cavalry Division",
+        "color": "ead1dc"
+      },
+      {
+        "row": 382,
+        "name": "6th Mongol Cavalry Division",
+        "color": "ead1dc"
+      },
+      {
+        "row": 383,
+        "name": "7th Mongol Cavalry Division",
+        "color": "ead1dc"
+      },
+      {
+        "row": 384,
+        "name": "8th Mongol Cavalry Division",
+        "color": "ead1dc"
+      },
+      {
+        "row": 385,
+        "name": "9th Mongol Cavalry Division",
+        "color": "ead1dc"
+      },
+      {
+        "row": 386,
+        "name": "4th Cavalry Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 387,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 388,
+        "name": "3rd Cavalry Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 389,
+        "name": "25th Cavalry Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 390,
+        "name": "26th Cavalry Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 391,
+        "name": "Anti-Tank Company",
+        "color": "ead1dc"
+      },
+      {
+        "row": 392,
+        "name": "2nd I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 393,
+        "name": "China Expeditionary Army",
+        "color": "ad1457"
+      },
+      {
+        "row": 394,
+        "name": "11th Army",
+        "color": "c27ba0"
+      },
+      {
+        "row": 395,
+        "name": "13th Tank regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 396,
+        "name": "2nd I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 397,
+        "name": "8th I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 398,
+        "name": "3rd Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 399,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 400,
+        "name": "6th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 401,
+        "name": "18th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 402,
+        "name": "34th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 403,
+        "name": "68th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 404,
+        "name": "3rd Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 405,
+        "name": "3rd Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 406,
+        "name": "6th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 407,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 408,
+        "name": "13th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 409,
+        "name": "23rd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 410,
+        "name": "45th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 411,
+        "name": "6th Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 412,
+        "name": "6th Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 413,
+        "name": "13th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 414,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 415,
+        "name": "58th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 416,
+        "name": "65th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 417,
+        "name": "104th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 418,
+        "name": "116th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 419,
+        "name": "13th Mtn Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 420,
+        "name": "13th Cavalry Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 421,
+        "name": "34th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 422,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 423,
+        "name": "216th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 424,
+        "name": "217th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 425,
+        "name": "218th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 426,
+        "name": "34th Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 427,
+        "name": "34th Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 428,
+        "name": "39th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 429,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 430,
+        "name": "231st Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 431,
+        "name": "232nd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 432,
+        "name": "233rd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 433,
+        "name": "39th Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 434,
+        "name": "39th Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 435,
+        "name": "40th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 436,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 437,
+        "name": "234th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 438,
+        "name": "235th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 439,
+        "name": "236th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 440,
+        "name": "40th Mtn Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 441,
+        "name": "40th Cavalry Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 442,
+        "name": "14th I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 443,
+        "name": "18th I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 444,
+        "name": "13th Army",
+        "color": "c27ba0"
+      },
+      {
+        "row": 445,
+        "name": "15th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 446,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 447,
+        "name": "51st Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 448,
+        "name": "60th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 449,
+        "name": "67th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 450,
+        "name": "21st Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 451,
+        "name": "17th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 452,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 453,
+        "name": "53rd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 454,
+        "name": "54th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 455,
+        "name": "81st Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 456,
+        "name": "23rd Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 457,
+        "name": "22nd Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 458,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 459,
+        "name": "84th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 460,
+        "name": "85th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 461,
+        "name": "86th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 462,
+        "name": "52nd Mtn Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 463,
+        "name": "116th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 464,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 465,
+        "name": "109th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 466,
+        "name": "120th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 467,
+        "name": "133rd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 468,
+        "name": "138th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 469,
+        "name": "122nd Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 470,
+        "name": "120th Cavalry Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 471,
+        "name": "11th I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 472,
+        "name": "12th I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 473,
+        "name": "13th I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 474,
+        "name": "17th I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 475,
+        "name": "20th I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 476,
+        "name": "23rd Army",
+        "color": "c27ba0"
+      },
+      {
+        "row": 477,
+        "name": "10th Independent Mtn Gun Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 478,
+        "name": "20th I. Mtn Gun Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 479,
+        "name": "2nd I. Rapid Fire Artillery Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 480,
+        "name": "5th I. Rapid Fire Artillery Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 481,
+        "name": "1st Artillery Group",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 482,
+        "name": "1st Heavy Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 483,
+        "name": "14th Heavy Field Gun Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 484,
+        "name": "2nd I. Heavy Artillery Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 485,
+        "name": "3rd I. Heavy Artillery Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 486,
+        "name": "2nd Heavy Mortar Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 487,
+        "name": "51st Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 488,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 489,
+        "name": "102nd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 490,
+        "name": "115th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 491,
+        "name": "14th Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 492,
+        "name": "51st Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 493,
+        "name": "104th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 494,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 495,
+        "name": "108th Division",
+        "color": "ead1dc"
+      },
+      {
+        "row": 496,
+        "name": "137th Division",
+        "color": "ead1dc"
+      },
+      {
+        "row": 497,
+        "name": "161st Division",
+        "color": "ead1dc"
+      },
+      {
+        "row": 498,
+        "name": "104th Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 499,
+        "name": "104th Cavalry Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 500,
+        "name": "38th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 501,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 502,
+        "name": "228th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 503,
+        "name": "229th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 504,
+        "name": "230th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 505,
+        "name": "38th Mtn Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 506,
+        "name": "Armor Squadrons",
+        "color": "ead1dc"
+      },
+      {
+        "row": 507,
+        "name": "Araki Detachment",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 508,
+        "name": "66th Regiment (w/support)",
+        "color": "ead1dc"
+      },
+      {
+        "row": 509,
+        "name": "19th I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 510,
+        "name": "Southern Expeditionary Army",
+        "color": "ad1457"
+      },
+      {
+        "row": 511,
+        "name": "19th I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 512,
+        "name": "20th I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 513,
+        "name": "4th I. Mixed Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 514,
+        "name": "23rd Anti-Air Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 515,
+        "name": "21st Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 516,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 517,
+        "name": "62nd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 518,
+        "name": "82nd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 519,
+        "name": "83rd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 520,
+        "name": "51st Mtn Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 521,
+        "name": "21st Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 522,
+        "name": "21st I. Mixed Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 523,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 524,
+        "name": "170th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 525,
+        "name": " 1st Airborne Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 526,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 527,
+        "name": "1st Parachute Raiding Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 528,
+        "name": "2nd Parachute Raiding Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 529,
+        "name": "1st Amphibious Landing Group",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 530,
+        "name": "6th I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 531,
+        "name": "28th I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 532,
+        "name": "2nd Amphibious Landing Group",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 533,
+        "name": "10th I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 534,
+        "name": "11th I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 535,
+        "name": "14th I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 536,
+        "name": "26th I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 537,
+        "name": "14th Army (Philippines)",
+        "color": "c27ba0"
+      },
+      {
+        "row": 538,
+        "name": "4th Tank Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 539,
+        "name": "7th Tank Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 540,
+        "name": "1st Heavy Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 541,
+        "name": "8th Heavy Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 542,
+        "name": "9th I. Heavy Field Artillery Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 543,
+        "name": "3rd I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 544,
+        "name": "21st I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 545,
+        "name": "45th Anti-Air Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 546,
+        "name": "47th Anti-Air Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 547,
+        "name": "48th Anti-Air Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 548,
+        "name": "[x2] Anti-Air Batteries",
+        "color": "ead1dc"
+      },
+      {
+        "row": 549,
+        "name": "[x4] Rapid Fire Companies",
+        "color": "ead1dc"
+      },
+      {
+        "row": 550,
+        "name": "16th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 551,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 552,
+        "name": "9th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 553,
+        "name": "20th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 554,
+        "name": "33rd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 555,
+        "name": "22nd Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 556,
+        "name": "16th Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 557,
+        "name": "48th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 558,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 559,
+        "name": "1st Formosa Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 560,
+        "name": "2nd Formosa Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 561,
+        "name": "47th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 562,
+        "name": "48th Mtn Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 563,
+        "name": "48th Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 564,
+        "name": "65th Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 565,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 566,
+        "name": "122nd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 567,
+        "name": "141st Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 568,
+        "name": "142nd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 569,
+        "name": "15th Army (Burma)",
+        "color": "c27ba0"
+      },
+      {
+        "row": 570,
+        "name": "33rd Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 571,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 572,
+        "name": "213th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 573,
+        "name": "214th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 574,
+        "name": "215th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 575,
+        "name": "33rd Mtn Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 576,
+        "name": "55th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 577,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 578,
+        "name": "112th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 579,
+        "name": "143rd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 580,
+        "name": "144th Regiment",
+        "color": "cfe2f3"
+      },
+      {
+        "row": 581,
+        "name": "55th Mtn Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 582,
+        "name": "55th Cavalry Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 583,
+        "name": "16th Army (DEI)",
+        "color": "c27ba0"
+      },
+      {
+        "row": 584,
+        "name": "8th Tank Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 585,
+        "name": "1st I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 586,
+        "name": "16th Anti-Air Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 587,
+        "name": "44th Anti-Air Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 588,
+        "name": "17th Heavy Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 589,
+        "name": "2nd Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 590,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 591,
+        "name": "4th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 592,
+        "name": "16th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 593,
+        "name": "29th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 594,
+        "name": "2nd Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 595,
+        "name": "2nd Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 596,
+        "name": "Sakaguchi Detachment (56th)",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 597,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 598,
+        "name": "146th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 599,
+        "name": "25th Army (Malaya)",
+        "color": "c27ba0"
+      },
+      {
+        "row": 600,
+        "name": "3rd Heavy Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 601,
+        "name": "18th Heavy Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 602,
+        "name": "21st Heavy Field Artillery Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 603,
+        "name": "3rd Mortar Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 604,
+        "name": "5th Mortar Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 605,
+        "name": "14th I. Mortar Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 606,
+        "name": "x3 Anti-Air Companies",
+        "color": "ead1dc"
+      },
+      {
+        "row": 607,
+        "name": "1st Anti-Tank Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 608,
+        "name": "4th I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 609,
+        "name": "15th I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 610,
+        "name": "23rd I. Engineer Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 611,
+        "name": "Imperial Guards Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 612,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 613,
+        "name": "3rd Guards Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 614,
+        "name": "4th Guards Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 615,
+        "name": "5th Guards Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 616,
+        "name": "Guards Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 617,
+        "name": "Guards Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 618,
+        "name": "5th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 619,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 620,
+        "name": "11th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 621,
+        "name": "21st Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 622,
+        "name": "41st Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 623,
+        "name": "42nd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 624,
+        "name": "5th Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 625,
+        "name": "5th Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 626,
+        "name": "18th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 627,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 628,
+        "name": "55th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 629,
+        "name": "56th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 630,
+        "name": "114th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 631,
+        "name": "124th Regiment",
+        "color": "c9daf8"
+      },
+      {
+        "row": 632,
+        "name": "18th Mtn Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 633,
+        "name": "22nd Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 634,
+        "name": "12th Transport Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 635,
+        "name": "56th Division",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 636,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 637,
+        "name": "133rd Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 638,
+        "name": "148th Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 639,
+        "name": "56th Field Artillery Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 640,
+        "name": "56th Recon Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 641,
+        "name": "3rd Tank Group",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 642,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 643,
+        "name": "1st Tank Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 644,
+        "name": "2nd Tank Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 645,
+        "name": "6th Tank Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 646,
+        "name": "14th Tank Regiment",
+        "color": "ead1dc"
+      }
+    ]
+  },
+  {
+    "sheet": "IJAAS",
+    "sheetId": 1768168502,
+    "rows": [
+      {
+        "row": 1,
+        "name": "Unit",
+        "color": ""
+      },
+      {
+        "row": 2,
+        "name": "Empire of Japan",
+        "color": "4c1130"
+      },
+      {
+        "row": 3,
+        "name": "Imperial Japanese Army - Imperial GHQ",
+        "color": "741b47"
+      },
+      {
+        "row": 4,
+        "name": "General Defense Command",
+        "color": "ad1457"
+      },
+      {
+        "row": 5,
+        "name": "Northern District Army",
+        "color": "a64d79"
+      },
+      {
+        "row": 6,
+        "name": "Central District Army",
+        "color": "a64d79"
+      },
+      {
+        "row": 7,
+        "name": "13th Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 8,
+        "name": "1st Air Division",
+        "color": "c27ba0"
+      },
+      {
+        "row": 9,
+        "name": "101st Training Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 10,
+        "name": "102nd Training Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 11,
+        "name": "103rd Training Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 12,
+        "name": "Western District Army",
+        "color": "a64d79"
+      },
+      {
+        "row": 13,
+        "name": "I Training/4th Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 14,
+        "name": "Eastern District Army",
+        "color": "a64d79"
+      },
+      {
+        "row": 15,
+        "name": "17th Air Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 16,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 17,
+        "name": "5th Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 18,
+        "name": "144th Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 19,
+        "name": "105th Heavy Training Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 20,
+        "name": "2nd Training Unit",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 21,
+        "name": "7th Training Unit",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 22,
+        "name": "8th Training Unit",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 23,
+        "name": "Korea Army",
+        "color": "a64d79"
+      },
+      {
+        "row": 24,
+        "name": "Formosa Army",
+        "color": "a64d79"
+      },
+      {
+        "row": 25,
+        "name": "4th Training Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 26,
+        "name": "Kwantung Army",
+        "color": "ad1457"
+      },
+      {
+        "row": 27,
+        "name": "Kwantung Air Corps",
+        "color": "a64d79"
+      },
+      {
+        "row": 28,
+        "name": "7th Heavy Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 29,
+        "name": "70th Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 30,
+        "name": "6th CAS Hentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 31,
+        "name": "7th CAS Hentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 32,
+        "name": "3rd Transport Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 33,
+        "name": "4th Transport Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 34,
+        "name": "5th Transport Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 35,
+        "name": "6th Transport Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 36,
+        "name": "Air Photo Unit",
+        "color": "ead1dc"
+      },
+      {
+        "row": 37,
+        "name": "13th Air Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 38,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 39,
+        "name": "85th Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 40,
+        "name": "87th Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 41,
+        "name": "9th Air Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 42,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 43,
+        "name": "24th Sentai",
+        "color": "d9d2e9"
+      },
+      {
+        "row": 44,
+        "name": "45th Light Sentai",
+        "color": "d9d2e9"
+      },
+      {
+        "row": 45,
+        "name": "61st Heavy Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 46,
+        "name": "2nd Air Division",
+        "color": "c27ba0"
+      },
+      {
+        "row": 47,
+        "name": "2nd Air Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 48,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 49,
+        "name": "6th Light Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 50,
+        "name": "9th Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 51,
+        "name": "65th Light Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 52,
+        "name": "8th Air Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 53,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 54,
+        "name": "32nd Light Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 55,
+        "name": "33rd Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 56,
+        "name": "58th Heavy Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 57,
+        "name": "28th Flight Unit",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 58,
+        "name": "63rd I. Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 59,
+        "name": "81st I. Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 60,
+        "name": "29th Flight Unit",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 61,
+        "name": "66th Hikotai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 62,
+        "name": "87th I. Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 63,
+        "name": "Kwantung Army Flight School",
+        "color": "c27ba0"
+      },
+      {
+        "row": 64,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 65,
+        "name": "206th Training Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 66,
+        "name": "208th Training Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 67,
+        "name": "54th Training Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 68,
+        "name": "China Expeditionary Army",
+        "color": "ad1457"
+      },
+      {
+        "row": 69,
+        "name": "1st Air Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 70,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 71,
+        "name": "44th Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 72,
+        "name": "54th Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 73,
+        "name": "8th Hikotai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 74,
+        "name": "10th I. Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 75,
+        "name": "18th I. Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 76,
+        "name": "83rd I. Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 77,
+        "name": "29th Air Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 78,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 79,
+        "name": "6th Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 80,
+        "name": "7th Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 81,
+        "name": "66th Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 82,
+        "name": "87th Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 83,
+        "name": "North China Area Army",
+        "color": "ad1457"
+      },
+      {
+        "row": 84,
+        "name": "Southern Expeditionary Army",
+        "color": "ad1457"
+      },
+      {
+        "row": 85,
+        "name": "7th Transport Sentai",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 86,
+        "name": "1st Transport Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 87,
+        "name": "2nd Transport Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 88,
+        "name": "13th Transport Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 89,
+        "name": "15th Transport Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 90,
+        "name": "83rd Sentai",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 91,
+        "name": "71st Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 92,
+        "name": "73rd Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 93,
+        "name": "89th Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 94,
+        "name": "3rd Air Division",
+        "color": "c27ba0"
+      },
+      {
+        "row": 95,
+        "name": "20th Anti-Air Regiment",
+        "color": "ead1dc"
+      },
+      {
+        "row": 96,
+        "name": "32nd Anti-Air Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 97,
+        "name": "36th Anti-Air Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 98,
+        "name": "81st Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 99,
+        "name": "15th Sentai (50th Chutai)",
+        "color": "ead1dc"
+      },
+      {
+        "row": 100,
+        "name": "3rd Air Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 101,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 102,
+        "name": "27th Light Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 103,
+        "name": "59th Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 104,
+        "name": "75th Light Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 105,
+        "name": "90th Light Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 106,
+        "name": "7th Air Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 107,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 108,
+        "name": "12th Heavy Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 109,
+        "name": "60th Heavy Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 110,
+        "name": "64th Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 111,
+        "name": "98th Heavy Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 112,
+        "name": "51st I. Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 113,
+        "name": "10th Air Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 114,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 115,
+        "name": "31st Light Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 116,
+        "name": "62nd Heavy Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 117,
+        "name": "77th Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 118,
+        "name": "70th I. Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 119,
+        "name": "12th Air Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 120,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 121,
+        "name": "1st Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 122,
+        "name": "11th Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 123,
+        "name": "5th Air Division",
+        "color": "c27ba0"
+      },
+      {
+        "row": 124,
+        "name": "40th Anti-Air Battalion",
+        "color": "ead1dc"
+      },
+      {
+        "row": 125,
+        "name": "76th I. Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 126,
+        "name": "11th Transport Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 127,
+        "name": "12th Transport Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 128,
+        "name": "4th Air Brigade",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 129,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 130,
+        "name": "8th Light Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 131,
+        "name": "14th Heavy Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 132,
+        "name": "16th Light Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 133,
+        "name": "50th Sentai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 134,
+        "name": "10th Air Unit",
+        "color": "d5a6bd"
+      },
+      {
+        "row": 135,
+        "name": "HQ",
+        "color": "ead1dc"
+      },
+      {
+        "row": 136,
+        "name": "52nd I. Chutai",
+        "color": "ead1dc"
+      },
+      {
+        "row": 137,
+        "name": "74th Hikotai",
+        "color": "ead1dc"
+      }
+    ]
+  }
+]

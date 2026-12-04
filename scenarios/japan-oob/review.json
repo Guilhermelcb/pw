@@ -1,0 +1,332 @@
+{
+  "source": "https://docs.google.com/spreadsheets/d/1XtWfBb2EPRfx5nuYVWT9hGCUleK3ur4CdHkN3_X_MIE/edit",
+  "capturedAt": "2026-12-04T04:36:04.395Z",
+  "campaignDate": "1941-12-08T00:00:00.000Z",
+  "counts": {
+    "command": 58,
+    "air": 90,
+    "ground": 618,
+    "faction": 1,
+    "installation": 39,
+    "aircraft-type": 22,
+    "equipment-type": 4
+  },
+  "sourceRows": 781,
+  "unplaced": 0,
+  "airbases": {
+    "total": 39,
+    "placed": 39,
+    "unresolved": 0
+  },
+  "mapPositions": "Town, province, corridor and field reference anchors; historical deployment and site confidence retained per record.",
+  "sourceAnalysis": {
+    "intendedGroundUnits": 618,
+    "intendedAirUnits": 90,
+    "reportedGhqPersonnel": 1336177,
+    "knownDirectPersonnelIncludingUnplaced": 1336177,
+    "unknownDirectPersonnelRows": 18,
+    "reportedGhqAircraft": 1322,
+    "aircraftTypeCompositionIncludingUnplaced": 1509,
+    "untypedAirRows": 8,
+    "note": "Source-analysis totals include all unit records, including pending drafts if present. Missing quantities remain unknown."
+  },
+  "issues": [
+    {
+      "sheet": "IJA REAL",
+      "row": 5,
+      "unit": "HQ",
+      "code": "equipment-total-mismatch",
+      "message": "Vehicles total 234 differs from textual breakdown 235. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 13,
+      "unit": "144th Regiment",
+      "code": "equipment-total-mismatch",
+      "message": "Artillery total 12 differs from textual breakdown 10. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 23,
+      "unit": "Paramushio Fortress Artillery",
+      "code": "equipment-total-mismatch",
+      "message": "Artillery total 34 differs from textual breakdown 36. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 34,
+      "unit": "HQ",
+      "code": "equipment-total-mismatch",
+      "message": "Vehicles total 234 differs from textual breakdown 235. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 138,
+      "unit": "HQ",
+      "code": "equipment-total-mismatch",
+      "message": "Vehicles total 234 differs from textual breakdown 235. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 147,
+      "unit": "HQ",
+      "code": "equipment-total-mismatch",
+      "message": "Vehicles total 234 differs from textual breakdown 235. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 170,
+      "unit": "HQ",
+      "code": "equipment-total-mismatch",
+      "message": "Vehicles total 234 differs from textual breakdown 235. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 177,
+      "unit": "HQ",
+      "code": "equipment-total-mismatch",
+      "message": "Vehicles total 234 differs from textual breakdown 235. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 207,
+      "unit": "HQ",
+      "code": "equipment-total-mismatch",
+      "message": "Vehicles total 234 differs from textual breakdown 235. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 220,
+      "unit": "HQ",
+      "code": "equipment-total-mismatch",
+      "message": "Vehicles total 234 differs from textual breakdown 235. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 227,
+      "unit": "HQ",
+      "code": "equipment-total-mismatch",
+      "message": "Vehicles total 234 differs from textual breakdown 235. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 258,
+      "unit": "HQ",
+      "code": "equipment-total-mismatch",
+      "message": "Vehicles total 234 differs from textual breakdown 235. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 280,
+      "unit": "64th Regiment",
+      "code": "equipment-total-mismatch",
+      "message": "Artillery total 28 differs from textual breakdown 20. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 281,
+      "unit": "71st Regiment",
+      "code": "equipment-total-mismatch",
+      "message": "Artillery total 28 differs from textual breakdown 20. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 282,
+      "unit": "72nd Regiment",
+      "code": "equipment-total-mismatch",
+      "message": "Artillery total 28 differs from textual breakdown 20. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 288,
+      "unit": "HQ",
+      "code": "equipment-total-mismatch",
+      "message": "Vehicles total 234 differs from textual breakdown 235. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 399,
+      "unit": "HQ",
+      "code": "equipment-total-mismatch",
+      "message": "Vehicles total 234 differs from textual breakdown 235. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 407,
+      "unit": "HQ",
+      "code": "equipment-total-mismatch",
+      "message": "Vehicles total 234 differs from textual breakdown 235. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 540,
+      "unit": "1st Heavy Field Artillery Regiment",
+      "code": "equipment-total-mismatch",
+      "message": "Artillery total 24 differs from textual breakdown 25. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 552,
+      "unit": "9th Regiment",
+      "code": "equipment-total-mismatch",
+      "message": "Artillery total 14 differs from textual breakdown 10. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 553,
+      "unit": "20th Regiment",
+      "code": "equipment-total-mismatch",
+      "message": "Artillery total 14 differs from textual breakdown 10. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 554,
+      "unit": "33rd Regiment",
+      "code": "equipment-total-mismatch",
+      "message": "Artillery total 14 differs from textual breakdown 10. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 577,
+      "unit": "HQ",
+      "code": "equipment-total-mismatch",
+      "message": "Vehicles total 263 differs from textual breakdown 178. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 588,
+      "unit": "17th Heavy Field Artillery Regiment",
+      "code": "equipment-total-mismatch",
+      "message": "Artillery total 24 differs from textual breakdown 25. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 591,
+      "unit": "4th Regiment",
+      "code": "equipment-total-mismatch",
+      "message": "Artillery total 14 differs from textual breakdown 10. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 592,
+      "unit": "16th Regiment",
+      "code": "equipment-total-mismatch",
+      "message": "Artillery total 14 differs from textual breakdown 10. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 593,
+      "unit": "29th Regiment",
+      "code": "equipment-total-mismatch",
+      "message": "Artillery total 14 differs from textual breakdown 10. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 600,
+      "unit": "3rd Heavy Field Artillery Regiment",
+      "code": "equipment-total-mismatch",
+      "message": "Artillery total 24 differs from textual breakdown 25. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 636,
+      "unit": "HQ",
+      "code": "equipment-total-mismatch",
+      "message": "Vehicles total 263 differs from textual breakdown 178. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 639,
+      "unit": "56th Field Artillery Regiment",
+      "code": "equipment-total-mismatch",
+      "message": "Artillery total 24 differs from textual breakdown 36. Reported total used; breakdown preserved."
+    },
+    {
+      "sheet": "IJAAS",
+      "row": 7,
+      "unit": "13th Sentai",
+      "code": "aircraft-count",
+      "message": "Aircraft category annotation is not a number; composition retained separately."
+    },
+    {
+      "sheet": "IJAAS",
+      "row": 13,
+      "unit": "I Training/4th Sentai",
+      "code": "unknown-aircraft",
+      "message": "No aircraft type composition supplied; blank quantities remain unknown."
+    },
+    {
+      "sheet": "IJAAS",
+      "row": 19,
+      "unit": "105th Heavy Training Sentai",
+      "code": "unknown-aircraft",
+      "message": "No aircraft type composition supplied; blank quantities remain unknown."
+    },
+    {
+      "sheet": "IJAAS",
+      "row": 25,
+      "unit": "4th Training Sentai",
+      "code": "unknown-aircraft",
+      "message": "No aircraft type composition supplied; blank quantities remain unknown."
+    },
+    {
+      "sheet": "IJAAS",
+      "row": 36,
+      "unit": "Air Photo Unit",
+      "code": "unknown-aircraft",
+      "message": "No aircraft type composition supplied; blank quantities remain unknown."
+    },
+    {
+      "sheet": "IJAAS",
+      "row": 64,
+      "unit": "HQ",
+      "code": "unknown-aircraft",
+      "message": "No aircraft type composition supplied; blank quantities remain unknown."
+    },
+    {
+      "sheet": "IJAAS",
+      "row": 65,
+      "unit": "206th Training Sentai",
+      "code": "unknown-aircraft",
+      "message": "No aircraft type composition supplied; blank quantities remain unknown."
+    },
+    {
+      "sheet": "IJAAS",
+      "row": 66,
+      "unit": "208th Training Sentai",
+      "code": "unknown-aircraft",
+      "message": "No aircraft type composition supplied; blank quantities remain unknown."
+    },
+    {
+      "sheet": "IJAAS",
+      "row": 67,
+      "unit": "54th Training Chutai",
+      "code": "unknown-aircraft",
+      "message": "No aircraft type composition supplied; blank quantities remain unknown."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 580,
+      "unit": "144th Regiment",
+      "code": "loan-merged",
+      "message": "Loan reference merged into 922527601:row:13; administrative and operational parents retained."
+    },
+    {
+      "sheet": "IJA REAL",
+      "row": 631,
+      "unit": "124th Regiment",
+      "code": "loan-review",
+      "message": "Loan destination cannot be resolved uniquely; no extra formation invented."
+    }
+  ],
+  "validationWarnings": [
+    "I Training/4th Sentai: present aircraft are unknown for host capacity.",
+    "105th Heavy Training Sentai: present aircraft are unknown for host capacity.",
+    "4th Training Sentai: present aircraft are unknown for host capacity.",
+    "Air Photo Unit: present aircraft are unknown for host capacity.",
+    "HQ: present aircraft are unknown for host capacity.",
+    "206th Training Sentai: present aircraft are unknown for host capacity.",
+    "208th Training Sentai: present aircraft are unknown for host capacity.",
+    "54th Training Chutai: present aircraft are unknown for host capacity."
+  ]
+}

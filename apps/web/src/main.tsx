@@ -355,7 +355,7 @@ function Editor({ s }: { s: Scenario }) {
   }, [ready, s.layers, fid, opacityPreview, renderedFeatures]);
   useEffect(() => {
     if (styleReady.current && map.current) renderMilitary(map.current, s.military.records, militaryId, militaryPrefs, representationOptions);
-  }, [ready, s.military.records, militaryId, militaryPrefs, representationOptions]);
+  }, [ready, s.military.records, militaryId, militaryPrefs, representationOptions, view]);
   useEffect(() => {
     if (styleReady.current && map.current)
       renderDraft(map.current, draft, mode === 'area' || mode === 'polygon');
