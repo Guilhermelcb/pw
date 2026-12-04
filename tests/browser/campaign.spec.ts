@@ -54,7 +54,7 @@ test('Regional clocks preview, confirm and persist a scheduled six-hour advancem
   await expect(panel.getByRole('status')).toHaveText('Advancement committed.', { timeout: 60_000 });
   await expect(page.getByText('Saved locally', { exact: true })).toBeVisible();
   const after = await portable(page);
-  expect(after.schemaVersion).toBe(6);
+  expect(after.schemaVersion).toBe(7);
   expect(after.campaign.regions.map((item) => item.at)).toEqual(after.campaign.regions.map(() => '1941-12-08T06:00:00.000Z'));
   expect(after.campaignDate).toBe('1941-12-08T06:00:00.000Z');
   expect(after.campaign.schedules.filter((item) => item.status === 'Started').length).toBeGreaterThan(0);

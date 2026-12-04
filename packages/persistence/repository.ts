@@ -53,7 +53,7 @@ export class LocalRepository extends Dexie implements ScenarioRepository {
   private hydrate(geography: Geography, revision: Revision | undefined, rows: MilitaryRow[], events: JournalRow[], orders: OrderRow[],
     extra: { executions?: ExecutionRow[]; assessments?: AssessmentRow[]; conditions?: ConditionRow[] } = {}) {
     if (!revision) return parseScenario(geography);
-    return parseScenario({ ...geography, schemaVersion: revision.campaign ? 6 : 5, campaign: revision.campaign, updatedAt: revision.timestamp, movementModes: revision.movementModes, orders: orders.map((row) => row.order), military: {
+    return parseScenario({ ...geography, schemaVersion: revision.campaign ? 7 : 5, campaign: revision.campaign, updatedAt: revision.timestamp, movementModes: revision.movementModes, orders: orders.map((row) => row.order), military: {
       records: rows.map((row) => row.record), capacityPolicy: revision.capacityPolicy, settings: revision.settings,
     }, journal: events.sort((a, b) => a.ordinal - b.ordinal).map((entry) => entry.event),
     mobility: revision.mobility, terrain: revision.terrain,

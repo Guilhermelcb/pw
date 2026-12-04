@@ -134,7 +134,7 @@ export const featureSchema = z.object({
 export type Feature = z.infer<typeof featureSchema>;
 export const scenarioSchema = z
   .object({
-    schemaVersion: z.literal(6),
+    schemaVersion: z.literal(7),
     id: title,
     name: title,
     description: z.string(),
@@ -211,7 +211,7 @@ export function newLayer(name: string, kind: Layer['kind'] = 'Custom', color = '
 export function newScenario(name: string): Scenario {
   const t = now();
   return {
-    schemaVersion: 6,
+    schemaVersion: 7,
     id: uid(),
     name,
     description: '',
@@ -253,7 +253,8 @@ export function newFeature(
 }
 export const homeCamera = { center: [130, 17] as [number, number], zoom: 3.25 };
 /**
- * Reads versions 1 through 6. See docs/DATA_MODEL.md for the v5 and v6 migrations. Older documents gain empty terrain,
+ * Reads versions 1 through 7. See docs/DATA_MODEL.md for the v5, v6 and v7 migrations. Version 6 documents need no
+ * data change for version 7, which adds optional resource quantities, reserves and consumption rules. Older documents gain empty terrain,
  * mobility, assessment and execution collections; legacy order acknowledgements are retained but never authorize.
  * Version 5 documents gain one default campaign-wide region at their campaign date. The default region's clock is
  * the scenario campaign date.
@@ -262,11 +263,12 @@ export function parseScenario(raw: unknown): Scenario {
   if (typeof raw === 'object' && raw !== null && 'schemaVersion' in raw) {
     if (raw.schemaVersion === 1) raw = { ...raw, schemaVersion: 5, military: { records: [], capacityPolicy: 'Warn' } };
     else if (raw.schemaVersion === 2 || raw.schemaVersion === 3 || raw.schemaVersion === 4) raw = { ...raw, schemaVersion: 5 };
-    else if (raw.schemaVersion !== 5 && raw.schemaVersion !== 6) throw Error('Unsupported scenario version. This editor reads versions 1 through 6.');
+    else if (raw.schemaVersion !== 5 && raw.schemaVersion !== 6 && raw.schemaVersion !== 7) throw Error('Unsupported scenario version. This editor reads versions 1 through 7.');
     if ((raw as { schemaVersion: number }).schemaVersion === 5) {
       const legacy = raw as { campaignDate?: unknown; executions?: unknown };
       raw = { ...legacy, schemaVersion: 6, campaign: migrateCampaign(legacy) };
     }
+    if ((raw as { schemaVersion: number }).schemaVersion === 6) raw = { ...(raw as object), schemaVersion: 7 };
   }
   const scenario = scenarioSchema.parse(raw);
   scenario.military.records = scenario.military.records.map(normalizeFuel);
