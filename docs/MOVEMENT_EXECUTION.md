@@ -1,6 +1,6 @@
 # Movement execution
 
-Execution turns a Ready movement order into actual, administrator-controlled movement. It is deterministic, previewed before it changes anything, and recorded in the journal. It does not consume fuel, ammunition, supplies, crews or equipment, and a manual advance does not move any regional campaign clock. [Regional campaign clocks](CAMPAIGN_CLOCKS.md) advance whole regions through the same engine.
+Execution turns a Ready movement order into actual, administrator-controlled movement. It is deterministic, previewed before it changes anything, and recorded in the journal. It consumes fuel and supplies as described in [Resources and consumption](RESOURCES.md), and stops at the furthest point the resources allow. It does not consume ammunition, crews or equipment, and a manual advance does not move any regional campaign clock. [Regional campaign clocks](CAMPAIGN_CLOCKS.md) advance whole regions through the same engine.
 
 ## Readiness
 

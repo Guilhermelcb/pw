@@ -27,11 +27,34 @@ export type MilitaryPosition = z.infer<typeof militaryPosition>;
 const base = z.object({
   id: recordId, name: recordId, shortName: optionalText, notes: optionalText, source: optionalText,
   sourceId: optionalText, createdAt: iso, updatedAt: iso, revision: recordId,
-  lastAction: z.enum(['create', 'edit', 'import', 'duplicate', 'reposition', 'detach', 'inventory']).optional(),
+  lastAction: z.enum(['create', 'edit', 'import', 'duplicate', 'reposition', 'detach', 'inventory', 'consumption']).optional(),
   additional: details,
 });
-const inventory = z.object({ resource: recordId, resourceId: recordId.optional(), quantity: numeric,
-  unit: recordId, capacity: numeric.optional(), capacityException: z.boolean().optional(), source: optionalText });
+/**
+ * An authoritative resource quantity held by one entity. v7: `quantity` may be omitted to record a resource whose
+ * amount is unknown, which is distinct from a known zero. `reserve` is the quantity movement may not consume.
+ */
+const inventory = z.object({ resource: recordId, resourceId: recordId.optional(), quantity: numeric.optional(),
+  unit: recordId, capacity: numeric.optional(), capacityException: z.boolean().optional(), reserve: numeric.optional(), source: optionalText });
+/** Activities that consume resources. Loading, unloading and waiting fall back to the stationary rate when not configured. */
+export const resourceActivities = ['Moving', 'Loading', 'Unloading', 'Waiting', 'Stationary'] as const;
+/**
+ * A configurable consumption rule in the resource's base unit. Rules are game data supplied by the scenario owner: no
+ * rate is assumed. A Moving rule without `modes` applies to every movement mode except railway transportation.
+ */
+export const consumptionRule = z.object({
+  resourceId: recordId, activity: z.enum(resourceActivities),
+  perHour: numeric.optional(), perKm: numeric.optional(), modes: z.array(recordId).optional(),
+  terrainModifiers: z.record(z.number().finite().min(0).max(10)).optional(),
+  status: z.enum(['Demonstration', 'Provisional', 'Approved']).optional(), note: optionalText,
+});
+export type ConsumptionRule = z.infer<typeof consumptionRule>;
+/** v7: resource capacities, reserves and consumption rules. Templates provide defaults; entities override by resource. */
+export const resourceProfile = z.object({
+  capacities: z.array(z.object({ resourceId: recordId, unit: recordId.optional(), capacity: numeric.optional(), reserve: numeric.optional() })).default([]),
+  rules: z.array(consumptionRule).default([]),
+});
+export type ResourceProfile = z.infer<typeof resourceProfile>;
 const managing = base.extend({
   factionId: recordId.optional(), parentId: recordId.optional(), operationalId: recordId.optional(), commandId: recordId.optional(),
 });
@@ -43,10 +66,11 @@ const entity = managing.extend({
   readiness: rating.optional(), position: militaryPosition,
   customValues: details.optional(),
   inventories: z.array(inventory).default([]),
+  resourceProfile: resourceProfile.optional(),
   minZoom: z.number().min(0).max(22).optional(),
   independentMinZoom: z.number().min(0).max(22).optional(),
   mapVisibility: z.enum(['Automatic', 'Always visible', 'Hidden']).optional(),
-  lastInventoryAdjustment: z.object({ resource: recordId, unit: recordId, previous: numeric, current: numeric, at: iso }).optional(),
+  lastInventoryAdjustment: z.object({ resource: recordId, unit: recordId, previous: numeric.optional(), current: numeric.optional(), at: iso }).optional(),
 });
 const composition = z.object({ templateId: recordId, quantity: count, note: optionalText });
 /**
@@ -94,7 +118,8 @@ const aircraftCharacteristics = z.object({
 });
 const customField = z.object({ key: recordId, label: recordId, type: z.enum(['text', 'number', 'boolean']), unit: optionalText,
   minimum: z.number().finite().optional(), maximum: z.number().finite().optional(), default: z.union([z.string(), z.number().finite(), z.boolean()]).optional(), description: optionalText });
-const template = base.extend({ nationality: optionalText, factionId: recordId.optional(), fields: z.array(customField).default([]), values: details });
+const template = base.extend({ nationality: optionalText, factionId: recordId.optional(), fields: z.array(customField).default([]), values: details,
+  resourceProfile: resourceProfile.optional() });
 const orientation = { heading: heading.optional(), headingOffset: heading.optional() };
 export const militaryRecordSchema = z.discriminatedUnion('kind', [
   base.extend({ kind: z.literal('faction'), color: z.string().regex(/^#[0-9a-f]{6}$/i).default('#8dc6cc'), symbol: optionalText,

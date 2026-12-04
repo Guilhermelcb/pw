@@ -763,3 +763,11 @@ button.date small { color: #8fa0a3; }
 .aviation-panel .mil-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.5rem; }
 .aviation-panel .allocation-row { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 0.3rem; }
 .aviation-panel .actions { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.35rem 0; }
+
+/* v0.6.3 resources */
+.resource-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin: 0.4rem 0; }
+.resource-table th, .resource-table td { text-align: left; padding: 0.2rem 0.3rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.resource-table tr.limiting td { color: #f0c27a; }
+.limiting-note { color: #f0c27a; }
+.resource-summary { margin: 0.3rem 0; }
+.resource-summary p { margin: 0.15rem 0; }

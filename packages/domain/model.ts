@@ -261,7 +261,7 @@ export function newFeature(
 }
 export const homeCamera = { center: [130, 17] as [number, number], zoom: 3.25 };
 /**
- * Reads versions 1 through 7. See docs/DATA_MODEL.md for the v5 and v6 migrations. Older documents gain empty terrain,
+ * Reads versions 1 through 7. Version 7 adds an aviation collection and optional resource rules. Older documents gain empty terrain,
  * mobility, assessment and execution collections; legacy order acknowledgements are retained but never authorize.
  * Version 5 documents gain one default campaign-wide region at their campaign date. The default region's clock is
  * the scenario campaign date.
@@ -276,7 +276,7 @@ export function parseScenario(raw: unknown): Scenario {
       raw = { ...legacy, schemaVersion: 6, campaign: migrateCampaign(legacy) };
     }
     // v6 → v7: no air missions yet. Aviation records, aircraft and installations keep their fields and meaning.
-    if ((raw as { schemaVersion: number }).schemaVersion === 6) raw = { ...(raw as object), schemaVersion: 7, aviation: emptyAviation() };
+    if ((raw as { schemaVersion: number }).schemaVersion === 6) raw = { ...(raw as object), schemaVersion: 7, aviation: (raw as { aviation?: unknown }).aviation ?? emptyAviation() };
   }
   const scenario = scenarioSchema.parse(raw);
   scenario.military.records = scenario.military.records.map(normalizeFuel);

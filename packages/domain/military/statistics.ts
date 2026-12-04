@@ -1,4 +1,5 @@
 import { isEntity, isTemplate, type Military, type MilitaryRecord } from './schema.js';
+import { resourceCatalog, unitFactor } from '../resources/definitions.js';
 
 type Squadron = Extract<MilitaryRecord, { kind: 'air' }>;
 const aircraftKeys = ['authorized', 'present', 'operational', 'damaged'] as const;
@@ -20,6 +21,7 @@ export const shipFuelResource = 'ship-fuel';
 type Ship = Extract<MilitaryRecord, { kind: 'ship' }>;
 type Inventory = Ship['inventories'][number];
 export function fuelQuantity(row: Inventory) {
+  if (row.quantity === undefined) return undefined;
   return row.unit.toLowerCase() === 't' ? row.quantity : row.unit.toLowerCase() === 'kg' ? row.quantity / 1000 : undefined;
 }
 
@@ -38,16 +40,17 @@ export function normalizeFuel(record: MilitaryRecord): MilitaryRecord {
   return { ...ship, inventories: usable ? ship.inventories.map((row) => row === chosen ? { ...row, resourceId: shipFuelResource } : row) : ship.inventories, fuelReview };
 }
 
-export function inventoryBasis(row: Inventory, resources: NonNullable<NonNullable<Military['settings']>['resources']>) {
-  if (row.resourceId === shipFuelResource) {
-    const quantity = fuelQuantity(row);
-    return quantity === undefined ? undefined : { unit: 't', quantity, name: 'Ship fuel' };
-  }
-  const definition = resources.find((resource) => resource.id === row.resourceId);
-  if (!definition) return row.resourceId ? undefined : { unit: row.unit, quantity: row.quantity, name: row.resource };
-  const factor = row.unit === definition.unit ? 1 : Object.hasOwn(definition.conversions, row.unit) ? definition.conversions[row.unit] : undefined;
-  return factor === undefined || !Number.isFinite(row.quantity * factor) ? undefined
-    : { unit: definition.unit, quantity: row.quantity * factor, name: definition.name };
+/**
+ * The row's quantity in its resource definition's base unit. Undefined when the unit is incompatible or the resource ID
+ * is unknown; `quantity` is undefined when the row records an unknown amount.
+ */
+export function inventoryBasis(row: Inventory, resources: NonNullable<NonNullable<Military['settings']>['resources']>): { unit: string; quantity?: number; name: string } | undefined {
+  if (!row.resourceId) return { unit: row.unit, quantity: row.quantity, name: row.resource };
+  const definition = resourceCatalog({ resources }).find((item) => item.id === row.resourceId);
+  const factor = definition && unitFactor(definition, row.unit);
+  if (!definition || factor === undefined) return undefined;
+  const quantity = row.quantity === undefined ? undefined : row.quantity * factor;
+  return quantity !== undefined && !Number.isFinite(quantity) ? undefined : { unit: definition.unit, quantity, name: definition.name };
 }
 
 export function effectiveCustomValues(record: MilitaryRecord, template?: MilitaryRecord) {
@@ -63,7 +66,7 @@ export function aggregateFormation(records: MilitaryRecord[], settings?: Militar
   const equipment = new Map<string, number>();
   const airTypes = new Map<string, { present?: number; operational?: number; damaged?: number; unknown: number }>();
   const shipTypes = new Map<string, number>(), statuses = new Map<string, number>();
-  const inventory = new Map<string, { name: string; unit: string; quantity: number }>();
+  const inventory = new Map<string, { name: string; unit: string; quantity: number; unknown: number }>();
   let formations = 0, units = 0, reportedEquipment = 0;
   for (const record of records) {
     if (!isEntity(record)) continue;
@@ -104,7 +107,9 @@ export function aggregateFormation(records: MilitaryRecord[], settings?: Militar
       const basis = inventoryBasis(row, settings?.resources ?? []);
       if (!basis) continue;
       const key = JSON.stringify([row.resourceId ?? row.resource.trim().toLowerCase(), basis.unit]);
-      inventory.set(key, { ...basis, quantity: (inventory.get(key)?.quantity ?? 0) + basis.quantity });
+      const prior = inventory.get(key);
+      inventory.set(key, { name: basis.name, unit: basis.unit, quantity: (prior?.quantity ?? 0) + (basis.quantity ?? 0),
+        unknown: (prior?.unknown ?? 0) + (basis.quantity === undefined ? 1 : 0) });
     }
   }
   return { formations, units, personnel: knownGround ? personnel : undefined, knownGround, ground,

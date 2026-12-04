@@ -10,6 +10,7 @@ export const eventKinds = ['Create', 'Modify', 'Delete', 'Administrative reassig
   'Execution completed', 'Execution cancelled', 'Execution reconciled', 'Assumption approved', 'Acknowledgement recorded',
   'Region created', 'Region modified', 'Region removed', 'Campaign advanced', 'Departure scheduled', 'Departure modified',
   'Regional transfer', 'Regional transfer pending', 'Synchronization override',
+  'Resource consumption', 'Resource exhaustion', 'Resource replenishment',
   // v0.7.0 air operations
   'Air mission planned', 'Air mission modified', 'Air mission validated', 'Air mission scheduled', 'Air mission cancelled',
   'Air mission launched', 'Air mission advanced', 'Air mission completed', 'Air mission interrupted', 'Air mission recalled',

@@ -4,7 +4,7 @@ import { isEntity, type MilitaryRecord } from '../military/schema.js';
 import { containsPoint } from '../terrain/overrides.js';
 import { routeGeodesicPieces } from '../terrain/route-spatial.js';
 import { EdgeIndex, unwrapPath } from '../terrain/spatial.js';
-import { metresBetween, pointAt } from '../movement/geometry.js';
+import { metresBetween, pointAt, routeMetrics } from '../movement/geometry.js';
 import type { MovementExecution } from '../movement/records.js';
 import type { MovementOrder } from '../movement/schema.js';
 import { defaultCampaign, defaultRegionId, type Campaign, type CampaignRegion, type SubjectClock } from './schema.js';
@@ -103,12 +103,26 @@ export const executionClock = (execution: Pick<MovementExecution, 'conditionCloc
 export function boundaryCrossing(s: RegionScenario, order: MovementOrder, from: number, to: number, regionId: string) {
   const { edges, shapes } = regionShapes(s);
   if (!shapes.length || to <= from) return undefined;
+  const total = routeMetrics(order).metres;
   const cuts: number[] = [];
+  let atStart = false;
   for (const piece of routeGeodesicPieces(order).flat()) {
     if (piece.at + piece.distance < from || piece.at > to) continue;
-    for (const hit of edges.intersections(piece)) if (hit.at > from + 0.01 && hit.at <= to + 1e-6) cuts.push(hit.at);
+    for (const hit of edges.intersections(piece)) {
+      // v0.6.3: a boundary at the route's end is an arrival, not a transfer; one at the current position is decided below.
+      if (hit.at > from + 0.01 && hit.at <= to + 1e-6 && hit.at < total - 0.01) cuts.push(hit.at);
+      else if (Math.abs(hit.at - from) <= 0.01) atStart = true;
+    }
   }
   cuts.sort((a, b) => a - b);
+  // v0.6.3: a formation standing exactly on a boundary (for example where its previous route ended) that moves into
+  // another region transfers before it moves, instead of entering the other region unsynchronized.
+  if (atStart) {
+    const next = cuts[0] ?? to;
+    const probe = pointAt(order, Math.min(from + Math.max(0.005, Math.min(0.5, (next - from) / 2)), Math.max(to, from + 0.01)));
+    const after = probe ? regionAt(s, probe) : undefined;
+    if (after && after.id !== regionId) return { at: from, regionId: after.id };
+  }
   for (let i = 0; i < cuts.length; i++) {
     if (i && cuts[i] - cuts[i - 1] < 0.01) continue;
     const next = cuts.find((value) => value > cuts[i] + 0.01) ?? Math.min(to, cuts[i] + 1);
@@ -124,7 +138,8 @@ export function boundaryCrossing(s: RegionScenario, order: MovementOrder, from: 
  * lose their own clock and follow their root. An entity that becomes independent inherits its former root's clock, so
  * detaching neither repeats nor skips simulated time.
  */
-export function syncSubjectClocks(before: Pick<Scenario, 'military' | 'campaign'> | undefined, after: Pick<Scenario, 'military' | 'campaign'>): Campaign {
+type ClockScenario = Pick<Scenario, 'military' | 'campaign'> & Partial<Pick<Scenario, 'features'>>;
+export function syncSubjectClocks(before: ClockScenario | undefined, after: ClockScenario): Campaign {
   const campaign = after.campaign;
   if (before && before.military.records === after.military.records) return campaign;
   const records = after.military.records, byId = new Map(records.map((item) => [item.id, item]));
@@ -140,6 +155,28 @@ export function syncSubjectClocks(before: Pick<Scenario, 'military' | 'campaign'
       const inherited = root ? clockFor(before.campaign, root) : undefined;
       const pose = poses.get(record.id);
       if (inherited && pose) subjects = [...subjects, { ...inherited, subjectId: record.id, position: pose.coordinates, override: undefined }];
+    }
+  }
+  if (before) {
+    // v0.6.3: attaching a root that was simulated further than its new root advances the new root's clock to the later
+    // time. The attached entity's elapsed time is never simulated again; the new root skips the gap rather than
+    // giving the attached entity duplicate movement or consumption.
+    const poses = resolvePoses(records);
+    for (const old of before.military.records) {
+      const current = byId.get(old.id);
+      if (!independent(old) || !current || independent(current)) continue;
+      const root = physicalRoot(records, current.id);
+      if (!root || root === current.id || !independent(byId.get(root))) continue;
+      const features = after.features ?? before.features ?? [];
+      const former = Date.parse(subjectTime({ features: before.features ?? features, military: before.military, campaign: before.campaign }, old.id));
+      const scenario = { features, military: after.military, campaign: { ...campaign, subjects } };
+      const target = Date.parse(subjectTime(scenario, root));
+      const pose = poses.get(root);
+      if (!(former > target) || !pose) continue;
+      const row = subjects.find((item) => item.subjectId === root);
+      const next = { subjectId: root, regionId: row?.regionId ?? governingRegion(scenario, root).id, lastSimulatedAt: new Date(former).toISOString(),
+        position: pose.coordinates, override: row?.override };
+      subjects = row ? subjects.map((item) => item === row ? next : item) : [...subjects, next];
     }
   }
   if (subjects.length === campaign.subjects.length && subjects.every((row, i) => row === campaign.subjects[i])) return campaign;
