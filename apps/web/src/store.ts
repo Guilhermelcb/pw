@@ -141,7 +141,7 @@ function commit(s: Scenario, next: Scenario) {
     assertExecutionConsistency(next.military, next.executions);
   // Simulation clocks follow physical membership; stored clocks follow edited region boundaries.
   let campaign = syncSubjectClocks(s, next);
-  if (s.features !== next.features) campaign = reassignRegions(next, campaign);
+  if (s.features !== next.features) campaign = reassignRegions(s, next, campaign);
   if (campaign !== next.campaign) next = { ...next, campaign };
   history.record(s);
   const events = [...correctionEvents(s, next), ...crossingEvents(s, next)];

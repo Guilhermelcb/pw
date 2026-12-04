@@ -10,6 +10,7 @@ import type { Assumption, MovementExecution, RouteAssessment } from './records.j
 import { defaultModes, type MovementOrder } from './schema.js';
 import { railEntry, railTrace } from './rail-state.js';
 import { describeSubject } from './subjects.js';
+import { ResourceTracker, applyConsumption, consumptionChanges, movementConsumers, type ResourceActivity } from '../resources/consumption.js';
 
 export type ExecutionScenario = AssessmentScenario & Pick<Scenario, 'executions' | 'assessments' | 'journal'>;
 const now = () => new Date().toISOString();
@@ -81,8 +82,8 @@ export function executionReview(scenario: ExecutionScenario, execution: Movement
   return reasons;
 }
 
-function event(scenario: ExecutionScenario, type: EventKind, summary: string, changes: JournalEvent['changes'], reason?: string) {
-  return administrativeEvent({ scenarioId: scenario.id, campaignDate: scenario.campaignDate }, type, summary, changes, reason);
+function event(scenario: ExecutionScenario, type: EventKind, summary: string, changes: JournalEvent['changes'], reason?: string, codes?: EventKind[]) {
+  return administrativeEvent({ scenarioId: scenario.id, campaignDate: scenario.campaignDate }, type, summary, changes, reason, codes);
 }
 const executionChange = (before: MovementExecution | undefined, after: MovementExecution) => {
   const fields: Record<string, { before?: unknown; after?: unknown }> = {};
@@ -172,6 +173,9 @@ export function previewAdvance(scenario: ExecutionScenario, executionId: string,
   const ruleApproval = (scope: string) => scenario.mobility.rules.policy === 'Strict' ? undefined : scopedApproval(execution, 'Accept rule warnings', scope);
   const crossingAllowed = (item: RouteAssessment['summary']['crossings'][number]) =>
     item.status === 'Passable' || item.status === 'Unknown' && !!ruleApproval(crossingScope(item));
+  // Resource consumption accrues inside the same loop as movement, so exhaustion stops progress at the exact distance.
+  const tracker = new ResourceTracker(scenario.military.records, scenario.military.settings, movementConsumers(subject));
+  const transitionActivity = (action?: string): ResourceActivity => action === 'Load rail' ? 'Loading' : action === 'Unload rail' ? 'Unloading' : 'Waiting';
   const requiredReviews = assessment.diagnostics.filter((item) => item.reviewRequired && item.from !== undefined && item.to !== undefined);
   const guard = assessment.intervals.length + assessment.transitions.length + assessment.summary.crossings.length * 2 + requiredReviews.length * 2 + 16;
   for (let iteration = 0; iteration <= guard && !blocked; iteration++) {
@@ -183,8 +187,16 @@ export function previewAdvance(scenario: ExecutionScenario, executionId: string,
       if (source?.status === 'Unknown' && !ruleApproval(transitionScope(source))) {
         blocked = 'Transition duration is unknown: ' + source.reasons.join(' '); break;
       }
-      const wait = Math.min(remaining, transition.remainingSeconds);
+      const activity = transitionActivity(source?.action);
+      const rates = tracker.rates({ activity });
+      const budget = tracker.maxSeconds(rates);
+      const wanted = Math.min(remaining, transition.remainingSeconds);
+      const wait = Math.min(wanted, budget.seconds);
+      tracker.charge(rates, activity, wait);
       remaining -= wait; waiting += wait; transition.remainingSeconds -= wait;
+      if (budget.limiting && budget.seconds < wanted - executionTolerance.seconds) {
+        blocked = tracker.exhausted(budget.limiting, new Date(stepStart + (stepSeconds - remaining) * 1000).toISOString()).message; break;
+      }
       if (transition.remainingSeconds > executionTolerance.seconds) break;
       if (source?.action === 'Load rail' && railState) railState = { ...railState, phase: 'Aboard' };
       if (source?.action === 'Unload rail') railState = undefined;
@@ -239,8 +251,20 @@ export function previewAdvance(scenario: ExecutionScenario, executionId: string,
     const isRail = (scenario.movementModes ?? defaultModes).find((item) => item.id === railLeg?.mode)?.infrastructure === 'Railways';
     const trace = isRail && railLeg && railTrace(railLeg, true);
     if (trace) railState = { ...trace, phase: 'Aboard' };
-    if (needed <= remaining + executionTolerance.seconds) { d = stop; remaining = Math.max(0, remaining - needed); moving += needed; }
-    else { d += remaining * speed.metersPerHour! / 3600; moving += remaining; remaining = 0; }
+    const rates = tracker.rates({ activity: 'Moving', modeId: interval.mode, railway: isRail, metersPerHour: speed.metersPerHour!, terrain: interval.terrain.dominant });
+    const unknownRate = tracker.blocking(rates);
+    if (unknownRate) { blocked = unknownRate; break; }
+    const planned = needed <= remaining + executionTolerance.seconds ? stop - d : remaining * speed.metersPerHour! / 3600;
+    const budget = tracker.maxMetres(rates, speed.metersPerHour!);
+    if (budget.limiting && budget.metres < planned - tol) {
+      const metres = Math.max(0, budget.metres), seconds = metres / speed.metersPerHour! * 3600;
+      tracker.charge(rates, 'Moving', seconds, metres);
+      d += metres; remaining = Math.max(0, remaining - seconds); moving += seconds;
+      blocked = tracker.exhausted(budget.limiting, new Date(stepStart + (stepSeconds - remaining) * 1000).toISOString()).message;
+      break;
+    }
+    if (needed <= remaining + executionTolerance.seconds) { tracker.charge(rates, 'Moving', needed, stop - d); d = stop; remaining = Math.max(0, remaining - needed); moving += needed; }
+    else { tracker.charge(rates, 'Moving', remaining, planned); d += planned; moving += remaining; remaining = 0; }
   }
   d = Math.min(total, d);
   const progress = routeProgress(order, d);
@@ -272,9 +296,9 @@ export function previewAdvance(scenario: ExecutionScenario, executionId: string,
     activeMode: progress.activeLeg?.mode, transition, arrived, blocked,
     participants: subject ? subject.active.map((item) => item.id) : [], passengers: subject ? subject.passive.map((item) => item.id) : [],
     movers: subject?.movers.map((item) => item.id) ?? [],
-    assumptions: [...assumptionsUsed.values()], notes: [...new Set(notes)],
+    assumptions: [...assumptionsUsed.values()], notes: [...new Set(notes)], resources: tracker.summary(),
     warnings: assessment.diagnostics.filter((item) => item.severity !== 'info' && (item.from === undefined || (item.to ?? item.from) >= execution.distanceMeters && item.from <= d)),
-    limitations: ['Fuel, ammunition, supplies, crews, personnel and equipment are not consumed.', 'Regional campaign clocks do not advance.',
+    limitations: ['Only configured fuel and supply consumption is charged; ammunition, crews, personnel and equipment are not consumed.', 'Regional campaign clocks do not advance.',
       ...assessment.summary.excludes.filter((item) => !item.startsWith('Fuel'))],
     next, guard: guardFingerprint,
   };
@@ -298,17 +322,18 @@ function moveRoot(records: MilitaryRecord[], id: string, coordinates: [number, n
   });
 }
 
-/** Apply a checked preview to the military records and execution list without any further validation. */
+/** Apply a checked preview to the military records (pose and consumed inventories) and execution list without any further validation. */
 export function applyPreview(scenario: Pick<ExecutionScenario, 'military' | 'executions'>, preview: ExecutionPreview) {
   const next = preview.next;
-  const records = preview.travelledMeters > 0 || next.lastCommittedHeading !== undefined
+  const moved = preview.travelledMeters > 0 || next.lastCommittedHeading !== undefined
     ? moveRoot(scenario.military.records, next.subjectId, next.lastCommittedPosition, next.lastCommittedHeading) : scenario.military.records;
+  const records = applyConsumption(moved, preview.resources, scenario.military.settings);
   return { records, executions: scenario.executions.map((item) => item.id === next.id ? next : item) };
 }
 
 /**
  * Apply a preview. Rejects a preview created against a different scenario state. Only the movement root and the execution
- * record change; physically attached descendants follow through the pose resolver. Resources and campaign date are unchanged.
+ * record change; physically attached descendants follow through the pose resolver. Consumed inventories change with it; the campaign date does not.
  */
 export function commitAdvance(scenario: ExecutionScenario, preview: ExecutionPreview, env: AssessmentEnvironment) {
   const execution = scenario.executions.find((item) => item.id === preview.executionId);
@@ -326,6 +351,8 @@ export function commitAdvance(scenario: ExecutionScenario, preview: ExecutionPre
   const { records } = applyPreview(scenario, preview);
   const root = records.find((item) => item.id === execution.subjectId)!;
   const type: EventKind = next.status === 'Completed' ? 'Execution completed' : 'Execution advanced';
+  const codes: EventKind[] = [type, ...(preview.resources.entries.some((item) => item.used > 0) ? ['Resource consumption' as const] : []),
+    ...(preview.resources.limit ? ['Resource exhaustion' as const] : [])];
   const journal = event(scenario, type, type + ' · ' + order.name + ' · ' + (preview.travelledMeters / 1000).toFixed(2) + ' km in ' +
     (preview.consumedSeconds / 3600).toFixed(2) + ' h', [
     { recordId: root.id, name: root.name, fields: { position: { before: preview.fromPosition, after: next.lastCommittedPosition },
@@ -333,7 +360,8 @@ export function commitAdvance(scenario: ExecutionScenario, preview: ExecutionPre
     { ...executionChange(execution, next), fields: { ...executionChange(execution, next).fields,
       requestedSeconds: { after: preview.requestedSeconds }, consumedSeconds: { after: preview.consumedSeconds },
       rules: { after: execution.dependencies.rules }, assumptions: { after: preview.assumptions } } },
-  ], preview.assumptions.map((item) => item.kind + ': ' + item.reason).join(' ') || undefined);
+    ...consumptionChanges(preview.resources),
+  ], preview.assumptions.map((item) => item.kind + ': ' + item.reason).join(' ') || undefined, codes);
   return { records, executions: scenario.executions.map((item) => item.id === next.id ? next : item), event: journal, execution: next };
 }
 

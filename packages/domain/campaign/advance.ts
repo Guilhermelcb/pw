@@ -8,16 +8,19 @@ import { metresBetween } from '../movement/geometry.js';
 import { openExecution } from '../movement/orders.js';
 import type { MovementExecution, RouteAssessment } from '../movement/records.js';
 import { assessRouteStreamed, assessmentState, nextEffectiveBoundary, type AssessmentEnvironment } from '../terrain/analysis.js';
-import { boundaryCrossing, clockFor, defaultRegion, executionClock, governingRegion, movementRoots, regionById, transferFor } from './clocks.js';
+import { boundaryCrossing, clockFor, defaultRegion, executionClock, governingRegion, movementRoots, regionById, subjectTime, transferFor } from './clocks.js';
 import type { Campaign, PendingTransfer, ScheduledDeparture, SubjectClock } from './schema.js';
+import { consumptionChanges, emptySummary, mergeSummaries, type ResourceSummary } from '../resources/consumption.js';
+import { stationaryConsumers, stationaryConsumption, type StationaryWindow } from '../resources/stationary.js';
 
 const iso = (ms: number) => new Date(ms).toISOString();
 const uid = () => crypto.randomUUID();
 const seconds = 1000;
 /** Upper bound of engine steps for one subject in one advancement (condition boundaries, transfers, departures). */
-const stepLimit = 64;
+export const defaultStepLimit = 64;
 
-export type AdvanceRequest = { regionIds: string[]; durationSeconds?: number; targetAt?: string };
+/** `stepLimit` bounds engine steps per subject (default 64); exceeding it produces an explicit diagnostic. */
+export type AdvanceRequest = { regionIds: string[]; durationSeconds?: number; targetAt?: string; stepLimit?: number };
 export type SubjectAdvance = {
   subjectId: string; name: string; fromRegionId: string; regionId: string; startAt: string; endAt: string;
   campaignSeconds: number; movingSeconds: number; waitingSeconds: number; travelledMeters: number;
@@ -28,6 +31,8 @@ export type SubjectAdvance = {
   transfers: { toRegionId: string; at: string; status: 'Completed' | 'Pending' | 'Override' }[];
   conditions: { at: string; orderId: string; message: string }[];
   blocked?: string; diagnostics: string[];
+  /** v0.6.3: seconds of simulated movement and transitions; the rest of the window is waiting or stationary time. */
+  activeSeconds: number; resources: ResourceSummary;
 };
 export type CampaignPreview = Awaited<ReturnType<typeof previewCampaignAdvance>>;
 type Working = Scenario;
@@ -78,16 +83,18 @@ export async function previewCampaignAdvance(scenario: Scenario, request: Advanc
     w.campaign = { ...w.campaign, transfers: w.campaign.transfers.filter((item) => item.id !== transfer.id) };
     handled.add(transfer.subjectId);
     const result = await simulate(w, transfer.subjectId, { regionId: transfer.toRegionId, startAt: Date.parse(transfer.arrivalAt), limit, env, scheduleNotes,
-      completedTransfer: transfer });
+      completedTransfer: transfer, stepLimit: request.stepLimit });
     if (result) results.push(result);
   }
   for (const { record } of movementRoots(scenario.military.records).sort((a, b) => a.record.id.localeCompare(b.record.id))) {
     if (handled.has(record.id) || transferFor(w.campaign, record.id)) continue;
     const region = governingRegion(w, record.id);
     if (!targets.has(region.id)) continue;
-    const result = await simulate(w, record.id, { regionId: region.id, startAt: undefined, limit, env, scheduleNotes });
+    const result = await simulate(w, record.id, { regionId: region.id, startAt: undefined, limit, env, scheduleNotes, stepLimit: request.stepLimit });
     if (result) results.push(result);
   }
+  // Stationary and waiting consumption for the simulated time each physical root did not spend moving.
+  const resources = chargeStationary(scenario, w, targets, results);
   // Stored clocks of stationary subjects in advanced regions move with their region.
   let campaign = w.campaign;
   campaign = { ...campaign, subjects: campaign.subjects.flatMap((row): SubjectClock[] => {
@@ -110,15 +117,44 @@ export async function previewCampaignAdvance(scenario: Scenario, request: Advanc
     regions: scenario.campaign.regions.map((region) => ({ id: region.id, name: region.name, color: region.color, from: region.at,
       to: targets.has(region.id) ? iso(targets.get(region.id)!) : region.at, advancing: targets.has(region.id) })),
     subjects: results, schedules: scheduleNotes, conditionChanges: changes,
-    pendingTransfers: campaign.transfers,
-    digest: outcomeDigest(next, results),
+    pendingTransfers: campaign.transfers, resources,
+    digest: outcomeDigest(next, results, resources),
     next,
   };
 }
 
+/**
+ * Charge stationary and waiting consumption over each root's simulated window. Roots that moved use the time not
+ * spent moving; other roots in advancing regions use the span from their own simulation time to the region target.
+ */
+function chargeStationary(scenario: Scenario, w: Working, targets: Map<string, number>, results: SubjectAdvance[]): ResourceSummary {
+  const windows = new Map<string, StationaryWindow>();
+  for (const item of results) {
+    const execution = w.executions.find((other) => other.subjectId === item.subjectId && openExecution(other.status));
+    windows.set(item.subjectId, { rootId: item.subjectId, startAt: item.startAt, endAt: item.endAt,
+      seconds: Math.max(0, item.campaignSeconds - item.activeSeconds), activity: item.blocked || execution ? 'Waiting' : 'Stationary' });
+  }
+  for (const { rootId } of stationaryConsumers(w.military.records)) {
+    if (windows.has(rootId) || transferFor(w.campaign, rootId)) continue;
+    const region = governingRegion(w, rootId), target = targets.get(region.id);
+    if (target === undefined) continue;
+    const from = Date.parse(subjectTime(scenario, rootId));
+    if (target > from) windows.set(rootId, { rootId, startAt: iso(from), endAt: iso(target), seconds: (target - from) / seconds, activity: 'Stationary' });
+  }
+  if (!windows.size) return emptySummary();
+  const charged = stationaryConsumption(w.military.records, w.military.settings, windows);
+  if (charged.records !== w.military.records) w.military = { ...w.military, records: charged.records };
+  for (const item of results) {
+    const own = charged.byRoot.get(item.subjectId);
+    if (own) item.resources = mergeSummaries([item.resources, own]);
+  }
+  return mergeSummaries([...results.map((item) => item.resources),
+    ...[...charged.byRoot].filter(([root]) => !results.some((item) => item.subjectId === root)).map(([, summary]) => summary)]);
+}
+
 type SimulateOptions = {
   regionId: string; startAt?: number; limit: (regionId: string) => number; env: AssessmentEnvironment;
-  scheduleNotes: { scheduleId: string; orderId: string; message: string }[];
+  scheduleNotes: { scheduleId: string; orderId: string; message: string }[]; stepLimit?: number;
   completedTransfer?: PendingTransfer; override?: { reason: string; limit: number; fromRegionId: string };
 };
 
@@ -135,7 +171,7 @@ async function simulate(w: Working, subjectId: string, options: SimulateOptions)
     subjectId, name: record.name, fromRegionId: options.completedTransfer?.fromRegionId ?? options.override?.fromRegionId ?? region, regionId: region,
     startAt: iso(t), endAt: iso(t), campaignSeconds: 0, movingSeconds: 0, waitingSeconds: 0, travelledMeters: 0,
     fromPosition: startPose.coordinates, toPosition: startPose.coordinates, fromHeading: startPose.heading, toHeading: startPose.heading,
-    segments: [], departures: [], arrivals: [], transfers: [], conditions: [], diagnostics: [],
+    segments: [], departures: [], arrivals: [], transfers: [], conditions: [], diagnostics: [], activeSeconds: 0, resources: emptySummary(),
   };
   if (options.completedTransfer) result.transfers.push({ toRegionId: region, at: options.completedTransfer.arrivalAt, status: 'Completed' });
   if (options.override) result.transfers.push({ toRegionId: region, at: iso(t), status: 'Override' });
@@ -143,7 +179,9 @@ async function simulate(w: Working, subjectId: string, options: SimulateOptions)
   const hasWork = () => !!open() || w.campaign.schedules.some((item) => item.subjectId === subjectId && item.status === 'Scheduled');
   if (!hasWork() && !row && !options.completedTransfer) return undefined;
   let pending: PendingTransfer | undefined;
-  for (let step = 0; step < stepLimit && t < limit - executionTolerance.seconds * seconds; step++) {
+  let step = 0;
+  const stepLimit = options.stepLimit ?? defaultStepLimit;
+  for (; step < stepLimit && t < limit - executionTolerance.seconds * seconds; step++) {
     let execution = open();
     if (!execution) {
       const started = await depart(w, subjectId, t, limit, options, result);
@@ -177,6 +215,8 @@ async function simulate(w: Working, subjectId: string, options: SimulateOptions)
     w.military = applied.records === w.military.records ? w.military : { ...w.military, records: applied.records };
     w.executions = applied.executions;
     result.movingSeconds += preview.movingSeconds; result.waitingSeconds += preview.waitingSeconds; result.travelledMeters += preview.travelledMeters;
+    result.activeSeconds += preview.consumedSeconds;
+    result.resources = mergeSummaries([result.resources, preview.resources]);
     if (preview.travelledMeters > 0 || preview.consumedSeconds > 0)
       result.segments.push({ orderId: order.id, from: preview.fromDistance, to: preview.toDistance, blocked: !!preview.blocked && !reached });
     const stepStart = t;
@@ -206,6 +246,16 @@ async function simulate(w: Working, subjectId: string, options: SimulateOptions)
     }
     if (preview.consumedSeconds <= executionTolerance.seconds) break;
   }
+  if (step >= stepLimit && t < limit - executionTolerance.seconds * seconds && !pending) {
+    // v0.6.3: never stop silently. The clock still reaches the target; the formation stays where the last step left it.
+    result.blocked ??= 'Simulation step limit reached (' + stepLimit + ' steps) at ' + iso(t).slice(0, 16).replace('T', ' ') +
+      '. Movement after this time was not simulated; advance again or review the route conditions.';
+    result.diagnostics.push(result.blocked);
+  }
+  // v0.6.3: a departure scheduled exactly at the target starts in this advancement with no movement yet.
+  if (!pending && !open() && Math.abs(Math.max(t, limit) - limit) < seconds && w.campaign.schedules.some((item) => item.subjectId === subjectId &&
+      item.status === 'Scheduled' && Math.abs(Date.parse(item.departureAt) - limit) <= executionTolerance.seconds * seconds))
+    await depart(w, subjectId, limit, limit + 1, options, result);
   const end = pending ? t : Math.max(t, limit);
   const pose = resolvePoses(w.military.records).get(subjectId)!;
   result.endAt = iso(end); result.regionId = region;
@@ -291,13 +341,14 @@ function conditionChanges(s: Scenario, request: AdvanceRequest, targets: Map<str
 }
 
 /** A stable digest of the proposed outcome, independent of generated identifiers and wall-clock times. */
-function outcomeDigest(next: Scenario, results: SubjectAdvance[]) {
+function outcomeDigest(next: Scenario, results: SubjectAdvance[], resources: ResourceSummary = emptySummary()) {
   const round = (value: number) => Math.round(value * 1e6) / 1e6;
   return fingerprint([next.campaign.regions.map((item) => [item.id, item.at]),
     results.map((item) => [item.subjectId, item.regionId, item.endAt, round(item.travelledMeters), item.toPosition.map(round), item.blocked ?? '',
       item.transfers.map((transfer) => [transfer.toRegionId, transfer.at, transfer.status]), item.departures.map((departure) => [departure.orderId, departure.at])]),
     next.campaign.transfers.map((item) => [item.subjectId, item.toRegionId, item.arrivalAt]),
-    next.campaign.schedules.map((item) => [item.id, item.status, item.diagnostic ?? ''])]);
+    next.campaign.schedules.map((item) => [item.id, item.status, item.diagnostic ?? '']),
+    resources.entries.map((item) => [item.entityId, item.resourceId, round(item.used)]), resources.limit?.message ?? '']);
 }
 
 /** One journal event describing a committed advancement, with codes for each kind of change it contains. */
@@ -317,6 +368,9 @@ export function advancementEvent(before: Scenario, preview: CampaignPreview, rea
       movement: { after: { travelledMeters: item.travelledMeters, movingSeconds: item.movingSeconds, waitingSeconds: item.waitingSeconds, campaignSeconds: item.campaignSeconds,
         departures: item.departures, arrivals: item.arrivals, transfers: item.transfers, blocked: item.blocked } } } });
   }
+  if (preview.resources?.entries.some((item) => item.used > 0)) codes.add('Resource consumption');
+  if (preview.resources?.limit || preview.resources?.shortages.length) codes.add('Resource exhaustion');
+  changes.push(...consumptionChanges(preview.resources ?? emptySummary()));
   const advanced = preview.regions.filter((item) => item.advancing);
   const summary = 'Campaign advanced · ' + advanced.map((item) => item.name + ' to ' + item.to.slice(0, 16).replace('T', ' ')).join(', ') +
     ' · ' + preview.subjects.filter((item) => item.travelledMeters > 0).length + ' formations moved';
@@ -355,6 +409,7 @@ export async function previewTransferOverride(scenario: Scenario, transferId: st
   return { request: { regionIds: [], override: transferId } as AdvanceRequest & { override: string }, guard: campaignGuard(scenario, env),
     regions: scenario.campaign.regions.map((region) => ({ id: region.id, name: region.name, color: region.color, from: region.at, to: region.at, advancing: false })),
     subjects: result ? [result] : [], schedules: scheduleNotes, conditionChanges: [], pendingTransfers: next.campaign.transfers,
+    resources: result?.resources ?? emptySummary(),
     digest: outcomeDigest(next, result ? [result] : []), next, reason: reason.trim() };
 }
 

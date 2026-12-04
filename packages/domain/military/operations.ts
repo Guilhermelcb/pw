@@ -136,7 +136,7 @@ export function validateMilitary(state: Military): string[] {
       const basis = inventoryBasis(row, resources);
       if (row.resourceId && !basis) throw Error(item.name + ': incompatible resource unit or unknown resource ID.');
       const key = row.resourceId ?? JSON.stringify([row.resource.toLowerCase(), row.unit.toLowerCase()]);
-      if (keys.has(key) || (row.capacity !== undefined && row.quantity > row.capacity && !row.capacityException)) throw Error(`${item.name}: duplicate inventory row or quantity exceeds capacity.`);
+      if (keys.has(key) || (row.capacity !== undefined && row.quantity !== undefined && row.quantity > row.capacity && !row.capacityException)) throw Error(`${item.name}: duplicate inventory row or quantity exceeds capacity.`);
       keys.add(key);
     }
     if (item.kind === 'ship') {
