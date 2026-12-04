@@ -18,13 +18,15 @@ Open **http://127.0.0.1:4173/Pacific-Atlas.html** for the bundled standalone edi
 2. Choose **Sea lanes** and use **Line**. Click two or more vertices, then choose **Finish** or press Enter. Esc cancels the sketch. Polygon drawing needs three distinct vertices.
 3. Choose **Edit vertices** in the inspector. Drag a handle to move it, click a midpoint to insert a vertex, or right-click a handle to remove it. Undo and redo apply to completed edits.
 4. Use **Import** to preview a WGS 84 GeoJSON file. Choose a destination layer or create one with a category, inspect the preview, then import. Choose **Pacific Atlas GeoJSON** when exchanging several layers and their categories.
-5. The scenario name in the header opens local files. Create, duplicate, rename, delete, or start a fresh sandbox there. Use **Use current map view on reopen** to save a preferred opening camera.
+5. The scenario name in the header opens local files. Create, duplicate, rename, delete, or start a fresh sandbox there. Use **Use current map view on reopen** to save a preferred opening camera. The fresh sandbox, which is also the first scenario on a new browser, includes a fictional demonstration order of battle: the Meridian Commonwealth (demo) with a division of regiments and template-based battalions on Luzon, a fleet of three task forces whose carriers host squadrons, and four installations. All of it is labeled as demonstration data, not historical records.
 6. Choose **Military sandbox** in the scenario menu for a fictional order of battle, or open **Military** in any scenario to author factions, commands, units, installations and templates. Search for a record and use **Locate** to inspect its position on the map.
 7. Choose **Formation sandbox** to explore deep hierarchies and nested physical positions. In **Military**, change the hierarchy perspective, select **Seaward Group**, and open **Physical formation** to inspect its ships, change the heading, or preview a layout. Use **Event journal** to review the resulting administrative actions.
 
 8. Choose **Movement sandbox** to plot or reopen a fictional route. Select **Movement orders** to compare drafts and review the seeded road, railway and Date Line routes. [Movement order guide](docs/MOVEMENT_ORDERS.md)
 9. Choose **Terrain & Movement sandbox** for fictional analytical terrain, historical corrections and demonstration mobility profiles. Open **Analytical terrain** in the sidebar to choose an analytical layer or **Inspect terrain at a map point**. Then open the **Kestrel road march** order, choose **Assess route**, **Start execution**, **Preview advance** and **Confirm advance** to move the division. [Movement execution](docs/MOVEMENT_EXECUTION.md)
 10. On the development server or an HTTP-served build, **Analytical terrain → Register Singapore and Johor pilot dataset** adds real modern land cover and elevation for that region. [Terrain datasets](docs/TERRAIN_DATASETS.md)
+
+11. **Analytical terrain → Register Luzon pilot datasets** adds modern regional vectors, land cover, elevation and observed surface water. Use **Dataset coverage** to locate registered footprints. [Regional data pipeline](docs/TERRAIN_DATASETS.md)
 
 ## Develop
 
@@ -52,4 +54,4 @@ The offline builder can also use an installed TypeScript compiler via the `TYPES
 
 ## Project guide
 
-See the [military editor guide](docs/MILITARY_DOMAIN.md), [map workflow](docs/MAP_SYSTEM.md), [architecture](docs/ARCHITECTURE.md), [data format](docs/DATA_MODEL.md), [terrain datasets](docs/TERRAIN_DATASETS.md), [terrain analytics](docs/TERRAIN_ANALYTICS.md), [historical corrections](docs/HISTORICAL_TERRAIN_CORRECTIONS.md), [ground mobility](docs/GROUND_MOBILITY.md), [movement execution](docs/MOVEMENT_EXECUTION.md) and the [v0.5.0 report](docs/V0_5_0_REPORT.md). Third-party notices are in `licenses/`.
+See the [military editor guide](docs/MILITARY_DOMAIN.md), [map workflow](docs/MAP_SYSTEM.md), [architecture](docs/ARCHITECTURE.md), [data format](docs/DATA_MODEL.md), [terrain datasets](docs/TERRAIN_DATASETS.md), [terrain analytics](docs/TERRAIN_ANALYTICS.md), [historical corrections](docs/HISTORICAL_TERRAIN_CORRECTIONS.md), [ground mobility](docs/GROUND_MOBILITY.md), [movement execution](docs/MOVEMENT_EXECUTION.md), [infrastructure crossings](docs/INFRASTRUCTURE_CROSSINGS.md) and the [v0.6.1 report](docs/V0_6_1_REPORT.md). Third-party notices are in `licenses/`.

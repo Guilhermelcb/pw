@@ -111,7 +111,7 @@ test('Blocking crossings and unknown terrain stop movement unless an assumption 
   const done = previewAdvance(s, execution.id, 1000 * 3600, env);
   expect(done.arrived).toBe(true);
   expect(done.assumptions.map((item) => item.kind)).toContain('Provisional speed for unknown intervals');
-  expect(() => approveAssumption(s, execution.id, { kind: 'Speed override', reason: 'x' })).toThrow(/positive speed/);
+  expect(() => approveAssumption(s, execution.id, { kind: 'Speed override', reason: 'x' })).toThrow(/governing rule/);
 });
 
 test('Strict policy refuses unknown intervals even with assumptions', () => {

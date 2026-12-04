@@ -1,0 +1,64 @@
+{
+  "id": "laguna-elevation",
+  "name": "Laguna de Bay land cover and elevation",
+  "bounds": [
+    121.0,
+    14.1,
+    121.55,
+    14.7
+  ],
+  "evidence": "Modern baseline",
+  "resolutionMeters": 550,
+  "limitations": [
+    "Mean, extrema and variation from surface elevation. Slope uses source gradients.",
+    "Surface elevation can include vegetation and structures.",
+    "WorldCover tree cover indicates a class, not measured density, height or historical vegetation. Unknown pixels stay nodata."
+  ],
+  "kind": "raster-tiles",
+  "sources": [
+    {
+      "name": "Copernicus DEM GLO-90",
+      "license": "Copernicus DEM public licence",
+      "attribution": "Contains modified Copernicus DEM data 2021, produced using DLR/TanDEM-X data.",
+      "version": "GLO-90",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N14_00_E121_00_DEM/Copernicus_DSM_COG_30_N14_00_E121_00_DEM.tif",
+      "note": "Source SHA-256: dec23fa34ff3d11c665dc67813684831001234102342b9b9f89a343bd20756a7"
+    },
+    {
+      "name": "ESA WorldCover 2021",
+      "license": "CC BY 4.0",
+      "attribution": "ESA WorldCover project 2021, modified by Pacific Atlas.",
+      "version": "v200",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N12E120_Map.tif",
+      "note": "Source SHA-256: 7b4250aad81026b4d597cfd25f80d13cb3bc1b21bac1daa223a26d14a418b48b"
+    }
+  ],
+  "revision": "d1a858ac8bbe766a57bedf6e",
+  "provides": [
+    "elevationMaxMeters",
+    "elevationMeters",
+    "elevationMinMeters",
+    "landCover",
+    "landFraction",
+    "ruggedness",
+    "slopeDegrees",
+    "slopeMaxDegrees",
+    "surface",
+    "urbanFraction",
+    "wetness"
+  ],
+  "url": "/terrain/laguna-elevation/{column}/{row}.paat",
+  "cellDegrees": 0.005,
+  "tileCells": 40,
+  "tileSha256": {
+    "0/0": "71fb2bc962f6d0f2ab3d812baf31ec75628dd32063dc9c30696048f44bbb1d96",
+    "0/1": "44732bc9a46036bca6c25c29d17a016d60144859de3efe716e8003a9afba5b5a",
+    "0/2": "01938b44c9ad313b329529ab09cf3a372f797ad716b831850750711a895bb65d",
+    "1/0": "d9bbdb027ad4d0acbf4c8026a643fa2f323f6b078d09ba5b77b89b6ded87167f",
+    "1/1": "e202e83f35e2033c94d52c38f0eebf6f87a3ee5d66e2c645c039c3fc124c601b",
+    "1/2": "fcab99734c56d5d7a739797c781667ef727a89b7f994fa39237ddfc8d85bc353",
+    "2/0": "62037a33876588e91abede0b86613c5298820273f20639ff2da182158ab11590",
+    "2/1": "79ce85ae025c9c989b51790087ea894b2a91723f339eaa174116436a78ce84ba",
+    "2/2": "de596050abf3effaf86bf4175255c34ef18924adbe50e6f456fbf14efab85c61"
+  }
+}

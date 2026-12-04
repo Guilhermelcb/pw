@@ -40,7 +40,7 @@ export function groundSpeed(profile: MobilityProfile, piece: PieceInput): SpeedR
   const t = piece.terrain;
   if (piece.infrastructure === 'Railways') {
     if (!profile.railway.eligible) return impassable(profile.name + ' is not eligible for railway movement.');
-    if (piece.road && (piece.road.condition === 'Closed' || piece.road.condition === 'Destroyed')) return impassable('The railway is ' + piece.road.condition.toLowerCase() + '.');
+    if (piece.road && ['Closed', 'Destroyed', 'Under repair'].includes(piece.road.condition)) return impassable('The railway is ' + piece.road.condition.toLowerCase() + '.');
     if (profile.railway.metersPerHour === undefined) return unknown('Railway speed is not configured for ' + profile.name + '.');
     factors.push({ name: 'Railway speed', value: profile.railway.metersPerHour });
     return { status: 'Passable', metersPerHour: profile.railway.metersPerHour, reasons, factors };
@@ -48,11 +48,11 @@ export function groundSpeed(profile: MobilityProfile, piece: PieceInput): SpeedR
   let speed: number;
   const slope = t.slopeDegrees;
   if (piece.infrastructure === 'Roads') {
+    const condition = piece.road?.condition ?? 'Unknown';
+    if (['Closed', 'Destroyed', 'Under repair'].includes(condition)) return impassable('The road is ' + condition.toLowerCase() + '.');
     if (profile.roadMetersPerHour === undefined) return unknown('Road speed is not configured for ' + profile.name + '.');
     speed = profile.roadMetersPerHour;
     factors.push({ name: 'Road speed', value: speed });
-    const condition = piece.road?.condition ?? 'Unknown';
-    if (condition === 'Closed' || condition === 'Destroyed') return impassable('The road is ' + condition.toLowerCase() + '.');
     const classification = piece.road?.classification?.toLowerCase();
     const classModifier = classification ? Object.entries(profile.roadClassModifiers).find(([key]) => key.toLowerCase() === classification)?.[1] : undefined;
     if (classModifier !== undefined) { speed *= classModifier; factors.push({ name: 'Road class ' + classification, value: classModifier }); }

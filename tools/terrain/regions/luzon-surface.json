@@ -1,0 +1,60 @@
+{
+  "id": "luzon-surface",
+  "name": "Luzon modern coast and inland water",
+  "kind": "vector",
+  "vectorRole": "surface",
+  "bounds": [
+    119.6,
+    13.5,
+    122.5,
+    15.5
+  ],
+  "evidence": "Coarse reference",
+  "resolutionMeters": 1500,
+  "provides": [
+    "surface",
+    "landFraction"
+  ],
+  "limitations": [
+    "Generalized modern cartography at 1:10m scale. Resolution is indicative.",
+    "Modern coastline, lakes and river centerlines do not establish historical conditions or navigability."
+  ],
+  "sources": [
+    {
+      "file": "ne_10m_land.zip",
+      "role": "land",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_land.zip",
+      "sha256": "e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc",
+      "credit": {
+        "name": "Natural Earth 1:10m land",
+        "license": "Public domain",
+        "attribution": "Made with Natural Earth",
+        "version": "5.1.1"
+      }
+    },
+    {
+      "file": "ne_10m_lakes.zip",
+      "role": "lake",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_lakes.zip",
+      "sha256": "0803a06f9c3cb4671d89b68c48b142aad9366ba40f665245e12a913fbc61722a",
+      "credit": {
+        "name": "Natural Earth 1:10m lake",
+        "license": "Public domain",
+        "attribution": "Made with Natural Earth",
+        "version": "5.0.0"
+      }
+    },
+    {
+      "file": "ne_10m_rivers_lake_centerlines.zip",
+      "role": "river",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_rivers_lake_centerlines.zip",
+      "sha256": "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38",
+      "credit": {
+        "name": "Natural Earth 1:10m river",
+        "license": "Public domain",
+        "attribution": "Made with Natural Earth",
+        "version": "5.0.0"
+      }
+    }
+  ]
+}

@@ -13,7 +13,7 @@ export type MovementContext = Pick<Scenario, 'id' | 'campaignDate' | 'military' 
   & Partial<Pick<Scenario, 'executions' | 'infrastructureConditions'>>;
 /** Executions that still hold their participants. */
 export const openExecution = (status: string) => status === 'Active' || status === 'Paused';
-export const modesFor = (scenario: MovementContext) => scenario.movementModes ?? defaultModes;
+export const modesFor = (scenario: Pick<Scenario, 'movementModes'>) => scenario.movementModes ?? defaultModes;
 const modeSignature = (scenario: MovementContext, order: MovementOrder) => JSON.stringify(modesFor(scenario)
   .filter((mode) => order.legs.some((leg) => leg.mode === mode.id)).sort((a, b) => a.id.localeCompare(b.id)));
 export function newOrder(scenario: MovementContext, subjectId: string): MovementOrder {
@@ -141,6 +141,12 @@ export function validateOrder(scenario: MovementContext, order: MovementOrder, c
         add('stale-snap', 'error', 'Snapped infrastructure changed. Snap the waypoint again or clear its reference.',
           { waypointId: point.id, featureId: point.infrastructure.featureId });
     }
+    if (point.crossingId) {
+      const crossing = scenario.features.find((item) => item.id === point.crossingId);
+      if (crossing?.geometry.type !== 'Point' || !crossing.properties.crossing ||
+        metresBetween([crossing.geometry.coordinates[0], crossing.geometry.coordinates[1]], point.coordinates) > 2)
+        add('stale-crossing', 'error', 'The referenced crossing moved or was removed. Select the crossing again.', { waypointId: point.id, featureId: point.crossingId });
+    }
     if (point.installationId) {
       const installation = poses?.get(point.installationId);
       if (installation?.kind !== 'installation' || installation.position.mode !== 'independent' ||
@@ -179,7 +185,7 @@ export function validateOrder(scenario: MovementContext, order: MovementOrder, c
   if (checkConflicts && subject) {
     const moving = heldParticipants(scenario, order.subjectId);
     for (const other of scenario.orders) {
-      if (other.id === order.id || other.status !== 'Ready') continue;
+      if (other.id === order.id || other.status !== 'Ready' || scenario.executions?.some((item) => item.orderId === other.id && item.status === 'Completed')) continue;
       const held = heldParticipants(scenario, other.subjectId, other.snapshot?.participantIds);
       if ([...held].some((id) => moving.has(id)) && !validateOrder(scenario, other, false).some((issue) => issue.severity === 'error'))
         add('conflict', 'error', 'Ready order overlaps physical participants: ' + other.name, { entityId: other.subjectId });

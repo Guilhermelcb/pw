@@ -213,8 +213,8 @@ test('Switching visual basemaps does not change analytical results, and exports 
   await page.getByLabel('Basemap mode').selectOption('modern');
   await expect(page.getByText(/Online basemap unavailable/)).toBeVisible();
   await inspector.getByRole('button', { name: 'Reassess route', exact: true }).click();
-  const after = (await inspector.locator('.assessment').innerText()).replace(/assessed [^·]+·/, '');
-  expect(after).toBe(summary.replace(/assessed [^·]+·/, ''));
+  const analyticalText = (value: string) => value.replace(/assessed [^·]+·/, '').replace(/^Effective .+UTC$/m, '');
+  expect(analyticalText(await inspector.locator('.assessment').innerText())).toBe(analyticalText(summary));
   const exported = await portable(page);
   expect(exported.executions).toHaveLength(1);
   await page.getByRole('button', { name: 'Import', exact: true }).click();
@@ -225,4 +225,79 @@ test('Switching visual basemaps does not change analytical results, and exports 
   expect(reopened.executions.map((item) => item.distanceMeters)).toEqual(exported.executions.map((item) => item.distanceMeters));
   const order = await selectOrder(page, 'Copper road and rail');
   await expect(order.locator('.execution-panel .metric')).toHaveText(/^Active ·/);
+});
+
+test('A mapped island between raster samples blocks the fictional naval route and exposes exact distances', async ({ page }) => {
+  await sandbox(page);
+  const s = await portable(page), order = s.orders.find((item) => item.name.startsWith('Tern'))!;
+  const layer = s.layers.find((item) => item.kind === 'Terrain corrections')!;
+  const island = { id: 'browser-small-island', layerId: layer.id, name: 'Fictional narrow island',
+    createdAt: s.createdAt, updatedAt: s.updatedAt,
+    geometry: { type: 'Polygon', coordinates: [[[125.639, 17.167], [125.645, 17.167], [125.645, 17.168],
+      [125.639, 17.168], [125.639, 17.167]]] },
+    properties: { terrainCorrection: { evidence: 'Fictional', terrain: { surface: 'land' } } } };
+  await page.getByRole('button', { name: 'Import', exact: true }).click();
+  await page.getByLabel('Import file').setInputFiles({ name: 'narrow-island.pw4.json', mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({ ...s, name: 'Fictional island review', features: [...s.features, island] })) });
+  await page.getByRole('dialog').getByRole('button', { name: 'Import', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Fictional island review', exact: true })).toBeVisible();
+  const inspector = await assess(page, 'Tern');
+  await expect(inspector.locator('.assessment .metric')).toHaveText('Blocked');
+  await expect(inspector.getByRole('button', { name: /route intersects land/ }).first()).toBeVisible();
+  await expect(inspector.getByRole('button', { name: 'Start execution', exact: true })).toBeDisabled();
+  const stored = (await portable(page)).assessments.find((item) => item.orderId === order.id)!;
+  expect(stored.diagnostics.find((item) => item.featureId === island.id)?.to).toBeGreaterThan(0);
+});
+
+test('Luzon layers register with source metadata and analysis can be toggled independently from coverage display', async ({ page }) => {
+  await sandbox(page);
+  await page.getByText('Analytical terrain', { exact: true }).click();
+  await page.getByRole('button', { name: 'Register Luzon pilot datasets', exact: true }).click();
+  const line = page.getByText('Luzon modern coast and inland water · Available · Coarse reference', { exact: true });
+  await line.click();
+  await expect(page.getByText(/Natural Earth 1:10m land · Public domain/)).toBeVisible();
+  await page.getByLabel('Analytical layer', { exact: true }).selectOption('Dataset coverage');
+  await page.getByRole('button', { name: 'Disable analysis', exact: true }).click();
+  await expect(page.getByText('Luzon modern coast and inland water · Disabled · Coarse reference', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('Analytical layer', { exact: true })).toHaveValue('Dataset coverage');
+});
+
+test('A discovered bridge can be registered, destroyed, repaired and reloaded with the same ID', async ({ page }) => {
+  test.setTimeout(90000);
+  await sandbox(page);
+  await page.getByRole('button', { name: /^Fictional Kestrel roads \d+$/ }).click();
+  await page.getByRole('button', { name: 'Show inspector', exact: true }).click();
+  await page.getByRole('button', { name: /^Kestrel Meadow Road$/ }).click();
+  await page.getByRole('button', { name: 'Fit feature', exact: true }).click();
+  await page.getByRole('button', { name: 'Close inspector', exact: true }).click();
+  await page.getByText('Infrastructure crossings', { exact: true }).click();
+  await expect(async () => {
+    await page.getByRole('button', { name: 'Discover crossings in map view', exact: true }).click({ timeout: 1500 });
+    await expect(page.getByRole('button', { name: /^Kestrel Meadow Road road bridge · Inferred/ })).toBeVisible({ timeout: 1500 });
+  }).toPass({ timeout: 12000 });
+  await page.getByRole('button', { name: /^Kestrel Meadow Road road bridge · Inferred/ }).click();
+  const details = page.getByRole('region', { name: 'Crossing details' });
+  await details.getByRole('button', { name: 'Register crossing', exact: true }).click();
+  await details.getByText(/^Campaign condition \(/).click();
+  await details.getByLabel('New condition').selectOption('Destroyed');
+  await details.getByLabel('Condition reason').fill('Fictional bridge damage');
+  await details.getByRole('button', { name: 'Record campaign condition', exact: true }).click();
+  await expect(details.getByText('bridge · Destroyed · Inferred', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Kestrel Valley Road road bridge · .*Operational|^Kestrel Road Bridge · .*Operational/ })).toBeVisible();
+
+  await details.getByLabel('New condition').selectOption('Operational');
+  await details.getByLabel('Condition effective from time (UTC)').fill('18:00');
+  await details.getByLabel('Condition reason').fill('Fictional repair');
+  await details.getByRole('button', { name: 'Record campaign condition', exact: true }).click();
+  await expect(page.getByText('Saved locally', { exact: true })).toBeVisible();
+  const saved = await portable(page);
+  const bridge = saved.features.find((item) => item.name === 'Kestrel Meadow Road road bridge')!;
+  const matching = (scenario: Scenario) => scenario.infrastructureConditions.filter((item) => item.featureId === bridge.id);
+  expect(matching(saved).map((item) => item.condition)).toEqual(['Destroyed', 'Operational']);
+  expect(saved.journal.filter((item) => item.type === 'Crossing registered').map((item) => item.changes[0].recordId)).toContain(bridge.id);
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Fictional Terrain & Movement sandbox', exact: true })).toBeVisible();
+  const reloaded = await portable(page);
+  expect(reloaded.features.find((item) => item.id === bridge.id)).toEqual(bridge);
+  expect(matching(reloaded)).toEqual(matching(saved));
 });

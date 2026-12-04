@@ -1,0 +1,48 @@
+{
+  "id": "laguna-surface-water",
+  "kind": "raster-tiles",
+  "name": "Laguna de Bay observed surface water",
+  "bounds": [
+    121.0,
+    14.1,
+    121.55,
+    14.7
+  ],
+  "evidence": "Modern baseline",
+  "resolutionMeters": 550,
+  "cellDegrees": 0.005,
+  "tileCells": 40,
+  "sources": [
+    {
+      "role": "occurrence",
+      "file": "occurrence_120E_20N_v1_5_2024.tif",
+      "url": "https://s3.waw4-1.cloudferro.com/swift/v1/global-surface-water/download2024/Aggregated/VER1-5/occurrence/occurrence_120E_20N_v1_5_2024.tif",
+      "sha256": "5c749de4ee74c351a550e6b5d6fc6a411f627b451b15855efc4a0b9f20545c88",
+      "credit": {
+        "name": "JRC Global Surface Water occurrence",
+        "license": "Copernicus Programme open-use terms",
+        "attribution": "Source: EC JRC/Google; Pekel et al. (2016), doi:10.1038/nature20584.",
+        "version": "1.5",
+        "observed": "1984\u20132024 occurrence"
+      }
+    },
+    {
+      "role": "seasonality",
+      "file": "seasonality_120E_20N_v1_5_2024.tif",
+      "url": "https://s3.waw4-1.cloudferro.com/swift/v1/global-surface-water/download2024/Aggregated/VER1-5/seasonality/seasonality_120E_20N_v1_5_2024.tif",
+      "sha256": "4c9f40cdc4b1919fbf347dc6c8a53e8353d3bf13b36dc2f0ef76e28b93f51cf7",
+      "credit": {
+        "name": "JRC Global Surface Water seasonality",
+        "license": "Copernicus Programme open-use terms",
+        "attribution": "Source: EC JRC/Google; Pekel et al. (2016), doi:10.1038/nature20584.",
+        "version": "1.5",
+        "observed": "2024 seasonal product"
+      }
+    }
+  ],
+  "limitations": [
+    "Occurrence is the source pixel observation percentage averaged over valid pixels.",
+    "Seasonal and permanent values are shares of valid source pixels classified with respectively 1\u201311 or 12 months of water.",
+    "Satellite observations are provisional and do not establish historical flooding or navigability."
+  ]
+}

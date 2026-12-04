@@ -1,0 +1,36 @@
+{
+  "id": "singapore-johor-gshhg",
+  "name": "Singapore–Johor detailed GSHHG coastline",
+  "revision": "7c850640e4ab8f44c213",
+  "kind": "vector",
+  "vectorRole": "surface",
+  "evidence": "Modern baseline",
+  "detailedCoastline": true,
+  "bounds": [
+    103.45,
+    1.1,
+    104.15,
+    1.65
+  ],
+  "resolutionMeters": 200,
+  "provides": [
+    "surface",
+    "landFraction"
+  ],
+  "url": "/terrain/singapore-johor-gshhg/data.geojson",
+  "assetSha256": "7c850640e4ab8f44c213ef803242d9f0616f478d48f40f0daf22abea1d68b14b",
+  "sources": [
+    {
+      "name": "GSHHG full-resolution shoreline",
+      "version": "2.3.7",
+      "license": "LGPL-3.0-or-later",
+      "attribution": "Paul Wessel and Walter H. F. Smith, University of Hawaiʻi and NOAA",
+      "url": "https://github.com/GenericMappingTools/gshhg-gmt/releases/download/2.3.7/gshhg-shp-2.3.7.zip",
+      "note": "Source SHA-256 8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41. Regional clip derived from levels L1–L4."
+    }
+  ],
+  "limitations": [
+    "Full resolution has variable vertex spacing. The 200 m value is indicative, not an accuracy guarantee.",
+    "Modern compilation. Historical waterways, reclamation and navigability require separate evidence."
+  ]
+}

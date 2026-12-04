@@ -1,0 +1,46 @@
+{
+  "id": "laguna-elevation",
+  "name": "Laguna de Bay land cover and elevation",
+  "kind": "raster-tiles",
+  "bounds": [
+    121.0,
+    14.1,
+    121.55,
+    14.7
+  ],
+  "evidence": "Modern baseline",
+  "resolutionMeters": 550,
+  "cellDegrees": 0.005,
+  "tileCells": 40,
+  "limitations": [
+    "Mean, extrema and variation from surface elevation. Slope uses source gradients.",
+    "Surface elevation can include vegetation and structures.",
+    "WorldCover tree cover indicates a class, not measured density, height or historical vegetation. Unknown pixels stay nodata."
+  ],
+  "sources": [
+    {
+      "file": "Copernicus_DSM_COG_30_N14_00_E121_00_DEM.tif",
+      "role": "elevation",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N14_00_E121_00_DEM/Copernicus_DSM_COG_30_N14_00_E121_00_DEM.tif",
+      "sha256": "dec23fa34ff3d11c665dc67813684831001234102342b9b9f89a343bd20756a7",
+      "credit": {
+        "name": "Copernicus DEM GLO-90",
+        "license": "Copernicus DEM public licence",
+        "attribution": "Contains modified Copernicus DEM data 2021, produced using DLR/TanDEM-X data.",
+        "version": "GLO-90"
+      }
+    },
+    {
+      "role": "worldcover",
+      "file": "ESA_WorldCover_10m_2021_v200_N12E120_Map.tif",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N12E120_Map.tif",
+      "sha256": "7b4250aad81026b4d597cfd25f80d13cb3bc1b21bac1daa223a26d14a418b48b",
+      "credit": {
+        "name": "ESA WorldCover 2021",
+        "license": "CC BY 4.0",
+        "attribution": "ESA WorldCover project 2021, modified by Pacific Atlas.",
+        "version": "v200"
+      }
+    }
+  ]
+}

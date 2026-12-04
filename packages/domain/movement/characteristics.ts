@@ -5,9 +5,9 @@ import type { Feature, Layer } from '../model.js';
  * Route-relevant infrastructure characteristics interpreted from the existing free-form feature properties.
  * Source properties are never rewritten; unrecognized values remain available as provenance.
  */
-export const infrastructureConditions = ['Operational', 'Damaged', 'Closed', 'Destroyed', 'Unknown'] as const;
+export const infrastructureConditions = ['Operational', 'Damaged', 'Closed', 'Destroyed', 'Restricted', 'Under repair', 'Unknown'] as const;
 export type InfrastructureConditionValue = typeof infrastructureConditions[number];
-export const crossingTypes = ['bridge', 'ford', 'ferry', 'tunnel', 'none'] as const;
+export const crossingTypes = ['bridge', 'ford', 'ferry', 'causeway', 'canal', 'tunnel', 'none'] as const;
 export type CrossingType = typeof crossingTypes[number];
 export const evidenceCategories = ['Documented', 'Interpreted', 'Modern baseline', 'Provisional', 'Fictional', 'Unknown'] as const;
 export type EvidenceCategory = typeof evidenceCategories[number];
@@ -19,6 +19,8 @@ function condition(value: unknown): InfrastructureConditionValue {
   if (!v) return 'Unknown';
   if (/destroy|demolish|blown/.test(v)) return 'Destroyed';
   if (/clos|block|cut|impass/.test(v)) return 'Closed';
+  if (/repair/.test(v)) return 'Under repair';
+  if (/restrict/.test(v)) return 'Restricted';
   if (/damag|degrad|partial|limited/.test(v)) return 'Damaged';
   if (/open|operat|good|serviceable|active|intact/.test(v)) return 'Operational';
   return 'Unknown';
@@ -38,7 +40,9 @@ export function interpretInfrastructure(feature: Feature, layerKind?: Layer['kin
     condition: condition(p.condition), conditionText: text(p.condition),
     availableFrom: day(p.effectiveDate), availableUntil: day(p.endDate),
     crossing, bridgeId: text(p.bridgeId), capacity, capacityUnit: text(p.capacityUnit),
-    source: text(p.source), confidence: confidence(p.confidence),
+    source: text(p.source), confidence: confidence(p.confidence ?? p.evidence),
+    navigable: typeof p.navigable === 'boolean' ? p.navigable : undefined,
+    widthMeters: typeof p.widthMeters === 'number' && p.widthMeters > 0 && Number.isFinite(p.widthMeters) ? p.widthMeters : undefined,
   };
 }
 export type InfrastructureCharacteristics = ReturnType<typeof interpretInfrastructure>;
@@ -60,9 +64,10 @@ export type InfrastructureCondition = z.infer<typeof infrastructureConditionSche
 
 /** Campaign conditions applicable at a campaign time, ordered so the last entry wins. */
 export function applicableConditions(conditions: readonly InfrastructureCondition[], featureId: string, at: string) {
-  return conditions.filter((item) => item.enabled && item.featureId === featureId && item.effectiveFrom <= at &&
-    (!item.effectiveUntil || at < item.effectiveUntil))
-    .sort((a, b) => a.effectiveFrom.localeCompare(b.effectiveFrom) || a.priority - b.priority || a.id.localeCompare(b.id));
+  const time = Date.parse(at);
+  return conditions.filter((item) => item.enabled && item.featureId === featureId && Date.parse(item.effectiveFrom) <= time &&
+    (!item.effectiveUntil || time < Date.parse(item.effectiveUntil)))
+    .sort((a, b) => Date.parse(a.effectiveFrom) - Date.parse(b.effectiveFrom) || a.priority - b.priority || a.id.localeCompare(b.id));
 }
 
 /** Infrastructure state on a date: source characteristics, then campaign conditions in deterministic order. */

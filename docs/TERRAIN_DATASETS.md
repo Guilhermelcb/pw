@@ -63,3 +63,60 @@ To use the pilot, open **Analytical terrain** in the map sidebar and choose **Re
 ## Adding a dataset
 
 Produce PAAT tiles and a manifest with the same fields, publish them on an HTTP origin the editor can reach, and add the manifest to a scenario through the store's `registerDataset` command (the pilot button is an example). Do not commit large global rasters. Keep source checksums and licences in the manifest.
+
+## v0.6.0 regional assets
+
+| Package | Data source | Use and evidence |
+| --- | --- | --- |
+| Luzon surface | Natural Earth 1:10m land 5.1.1, lakes and river centerlines 5.0.0 | Regional archived vector outlines and coastline warnings. Natural Earth is public domain. [Terms](https://www.naturalearthdata.com/about/terms-of-use/) |
+| Laguna de Bay terrain | ESA WorldCover 2021 v200 and Copernicus DEM GLO-90 | Land-cover fractions, mean and extreme elevation, slope, ruggedness at 0.005°. WorldCover uses CC BY 4.0. The DEM uses its public licence with attribution. [WorldCover](https://esa-worldcover.org/), [Copernicus DEM](https://registry.opendata.aws/copernicus-dem/) |
+| Laguna de Bay water | JRC Global Surface Water v1.5 occurrence and seasonality source tiles | Modern observation occurrence and seasonal and permanent pixel shares at 0.005°. Source EC JRC/Google. Cite Pekel et al. (2016), DOI 10.1038/nature20584. [Data and use terms](https://global-surface-water.appspot.com/download) |
+| Luzon rivers, optional local package | HydroRIVERS v1, Australasia partition | Regional river centerlines with upstream drainage area, stream order and estimated mean discharge where supplied. The published HydroSHEDS v1 licence governs redistribution. [HydroRIVERS](https://www.hydrosheds.org/products/hydrorivers), [Technical documentation and licence](https://data.hydrosheds.org/file/technical-documentation/HydroSHEDS_TechDoc_v1_4.pdf) |
+
+The Luzon vectors are more detailed than the bundled Natural Earth fallback and still have cartographic generalization. The detailed Singapore–Johor GSHHG clip is described below. HydroLAKES is available under CC BY 4.0 and would provide more lake geometry with a larger source archive. The current pilot integrates Natural Earth lakes and verifies HydroRIVERS separately. [NOAA GSHHG](https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html), [HydroLAKES](https://www.hydrosheds.org/products/hydrolakes)
+
+Modern water observations remain provisional for the campaign. Seasonal and permanent shares describe observation categories in the source product. Occurrence is an average of valid source percentages. Intermittency, canopy height, canopy density and floodplain metrics remain unknown unless an appropriate source or historical correction supplies them. WorldCover's vegetation classes retain their source meaning.
+
+### Build a region
+
+Use a Python 3.11+ environment with NumPy, rasterio, Shapely and PyShp. The project includes declarative inventories under `tools/terrain/regions`. List explicit versioned source URLs, SHA-256 values and attribution entries. Source discovery follows publisher catalogs and the selected region inventory. The builder resumes HTTP range downloads where the server permits and reuses files that match the pinned digest. Inputs can be ordinary north-up GeoTIFFs with a supported coordinate system or WGS84 shapefile archives. Use one package per footprint and split Date Line regions into adjacent packages during generation.
+
+```sh
+python3 -m pip install numpy rasterio shapely pyshp
+python3 tools/terrain/region.py build tools/terrain/regions/luzon-surface.json --cache .terrain-cache/laguna --fetch
+python3 tools/terrain/region.py build tools/terrain/regions/laguna-elevation.json --cache .terrain-cache/laguna --fetch
+python3 tools/terrain/region.py build tools/terrain/regions/laguna-surface-water.json --cache .terrain-cache/laguna --fetch
+python3 tools/terrain/check-luzon.py --cache .terrain-cache/laguna
+```
+
+Raw source caches and temporary clips stay out of Git. The three distributed Luzon products together use about 0.6 MB. Source downloads for these products take about 106 MB. The optional river archive adds about 47 MiB and its derived regional result uses about 2.8 MiB. Budget more disk space for temporary Shapefile extraction. Reprojection and aggregation operate one output tile at a time. When packages supply the same property, documented evidence precedes modern sources, finer compatible sources precede coarser sources, and a missing band leaves the property available to another source. Source-specific implications are spelled out in each manifest. The existing Singapore–Johor scripts and grid remain reproducible.
+
+Build and serve the optional licensed river package locally, then register `/terrain/local/luzon-hydrorivers/manifest.json` in Analytical terrain. The HydroRIVERS Asia archive has no reaches in the selected Luzon footprint. Use the Australasia configuration.
+
+```sh
+python3 tools/terrain/region.py build tools/terrain/regions/luzon-hydrorivers.json --cache .terrain-cache/laguna --out apps/web/public/terrain/local --fetch
+python3 tools/terrain/region.py verify apps/web/public/terrain/local/luzon-hydrorivers/manifest.json
+```
+
+Complete scenarios preserve manifest IDs, revisions, asset locations, coverage and checksums. Serve separate regional asset packages under those paths or register explicit HTTPS URLs. The HTTP build's `terrain/local` directory is for local data and the standalone HTML uses its fictional fixture and coarse fallback. A future shared backend can serve immutable revisioned assets over HTTP and keep scenario-level manifest assignments in authenticated storage.
+
+See the [binary format and validation procedure](PAAT_FORMAT.md).
+
+### Singapore–Johor detailed shoreline
+
+Register **Singapore–Johor detailed GSHHG coastline** in Analytical terrain. The distributed marine and land surface clip uses GSHHG 2.3.7 full-resolution shoreline geometry at longitude 103.45–104.15° E and latitude 1.10–1.65° N. It is available from the static build and the standalone HTML. The manifest identifies its modern evidence and indicative 200 m resolution. Vertex spacing and positional quality vary with the original mapping. The Johor Strait and Pulau Ubin are included in the automated geographic checks.
+
+Paul Wessel and Walter H. F. Smith assembled GSHHG from the World Vector Shoreline and other sources. The clip is distributed under LGPL-3.0-or-later with the source notice and GNU license texts alongside the asset. NOAA and the authors describe five detail levels. The source archive contains worldwide data. The regional generator clips full-resolution levels L1–L4, rebuilds the land and lake hierarchy, checks validity and overlap, and records the SHA-256 of the clipped GeoJSON. Package boundaries and raw sources are independent of the visual basemap. [GSHHG release and checksums](https://github.com/GenericMappingTools/gshhg-gmt/releases/tag/2.3.7), [NOAA coastline documentation](https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html), [GSHHG authors](https://www.soest.hawaii.edu/pwessel/gshhg/)
+
+```sh
+mkdir -p .terrain-cache/gshhg
+curl -fL https://github.com/GenericMappingTools/gshhg-gmt/releases/download/2.3.7/gshhg-shp-2.3.7.zip \
+  -o .terrain-cache/gshhg/gshhg-shp-2.3.7.zip
+python3 -m pip install shapely pyshp
+python3 tools/terrain/gshhg.py .terrain-cache/gshhg/gshhg-shp-2.3.7.zip apps/web/public/terrain/singapore-johor-gshhg
+pnpm exec vitest run tests/unit/movement-v061.test.ts
+```
+
+The pinned archive SHA-256 is `8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41`. The downloadable archive stays in the ignored terrain cache. The release includes one detailed real coastline footprint. The existing Luzon and Laguna products retain their original resolution and evidence categories.
+
+OpenStreetMap's processed coastline is a possible source for future releases. Its full split land archive is substantially larger and carries ODbL-derived data requirements. A project-owner historical coastline can also register as documented analytical evidence. [OpenStreetMap land polygons](https://osmdata.openstreetmap.de/data/land-polygons.html)

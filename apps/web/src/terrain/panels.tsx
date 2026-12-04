@@ -6,17 +6,34 @@ import { terrainClasses, terrainLabel } from '../../../../packages/domain/terrai
 import { correctionKey, overrideIndex, overrideLayers } from '../../../../packages/domain/terrain/overrides.js';
 import { sampleTerrain } from '../../../../packages/domain/terrain/sampling.js';
 import { applicableConditions, effectiveInfrastructure, infrastructureConditions } from '../../../../packages/domain/movement/characteristics.js';
-import { editFeature, registerDataset, removeDataset, saveInfrastructureCondition } from '../store.js';
-import type { TerrainEnvironment } from './environment.js';
+import { editFeature, registerDataset, updateMobility, removeDataset, saveInfrastructureCondition } from '../store.js';
+import type { Bounds } from '../../../../packages/terrain-data/provider.js';
+import { bundledTerrainAsset, type TerrainEnvironment } from './environment.js';
 import { terrainModes, type TerrainMode } from './map.js';
 
+const detailedCoastManifest = '/terrain/singapore-johor-gshhg/manifest.json';
 const pilotManifest = '/terrain/singapore-johor-pilot/manifest.json';
+const luzonManifests = ['/terrain/luzon-surface/manifest.json', '/terrain/laguna-elevation/manifest.json', '/terrain/laguna-surface-water/manifest.json'];
+async function loadManifest(url: string) {
+  const bundled = bundledTerrainAsset(url);
+  if (bundled !== undefined) return JSON.parse(bundled);
+  const location = new URL(url, window.location.href);
+  if (!['https:', 'http:'].includes(location.protocol))
+    throw Error('Use an HTTP(S) manifest URL or open the editor through a local web server.');
+  const response = await fetch(location);
+  if (!response.ok) throw Error('Manifest request failed (HTTP ' + response.status + ').');
+  const manifest = await response.json();
+  if (typeof manifest.url === 'string' && !manifest.url.startsWith('/') && !/^https?:/i.test(manifest.url))
+    manifest.url = decodeURI(new URL(manifest.url, location).href);
+  return manifest;
+}
 const explain = (failure: unknown) => failure instanceof Error ? failure.message : String(failure);
 const units: Partial<Record<TerrainProperty, string>> = { elevationMeters: ' m', elevationMinMeters: ' m', elevationMaxMeters: ' m',
-  slopeDegrees: '°', slopeMaxDegrees: '°', ruggedness: ' m' };
+  slopeDegrees: '°', slopeMaxDegrees: '°', ruggedness: ' m', vegetationHeightMeters: ' m' };
 const labels: Record<TerrainProperty, string> = { surface: 'Surface', landFraction: 'Land fraction', landCover: 'Land cover', elevationMeters: 'Elevation',
   elevationMinMeters: 'Minimum elevation', elevationMaxMeters: 'Maximum elevation', slopeDegrees: 'Slope', slopeMaxDegrees: 'Maximum slope',
-  ruggedness: 'Ruggedness', vegetationDensity: 'Vegetation density', wetness: 'Wetness', seasonalWater: 'Seasonal water', urbanFraction: 'Urban fraction' };
+  ruggedness: 'Ruggedness', vegetationDensity: 'Vegetation density', vegetationHeightMeters: 'Vegetation height', permanentWater: 'Permanent water',
+  waterOccurrence: 'Water occurrence', intermittentWater: 'Intermittent water', floodplain: 'Floodplain', wetness: 'Wetness', seasonalWater: 'Seasonal water', urbanFraction: 'Urban fraction' };
 export function formatTerrain(key: TerrainProperty, value: unknown) {
   if (value === undefined) return 'Unknown';
   if (key === 'landCover') return Object.entries(value as Record<string, number>).sort((a, b) => b[1] - a[1])
@@ -26,10 +43,18 @@ export function formatTerrain(key: TerrainProperty, value: unknown) {
 }
 
 /** Left-panel controls: registered datasets, analytical visualization and the terrain probe. */
-export function TerrainPanel({ terrain, mode, setMode, probing, setProbing }: {
-  terrain: TerrainEnvironment; mode: TerrainMode; setMode: (mode: TerrainMode) => void; probing: boolean; setProbing: (on: boolean) => void;
+export function TerrainPanel({ s, terrain, mode, setMode, probing, setProbing, fitBounds }: {
+  s: Scenario; terrain: TerrainEnvironment; mode: TerrainMode; setMode: (mode: TerrainMode) => void; probing: boolean; setProbing: (on: boolean) => void; fitBounds: (bounds: Bounds) => void;
 }) {
-  const [error, setError] = useState('');
+  const [error, setError] = useState(''), [url, setUrl] = useState('');
+  const [busy, setBusy] = useState(false);
+  const register = async (urls: string[]) => {
+    setError(''); setBusy(true);
+    try {
+      const items = await Promise.all(urls.map(loadManifest));
+      for (const item of items) registerDataset(item);
+    } catch (failure) { setError(explain(failure)); } finally { setBusy(false); }
+  };
   return <details className="reference-controls terrain-panel">
     <summary>Analytical terrain</summary>
     <label>Analytical layer<select aria-label="Analytical layer" value={mode} onChange={(e) => setMode(e.target.value as TerrainMode)}>
@@ -37,20 +62,34 @@ export function TerrainPanel({ terrain, mode, setMode, probing, setProbing }: {
     </select></label>
     <button type="button" aria-pressed={probing} onClick={() => setProbing(!probing)}>{probing ? 'Stop terrain inspection' : 'Inspect terrain at a map point'}</button>
     <p className="hint">Analytical values come from registered datasets, not from the visual basemap.</p>
-    {terrain.status.map((item) => <p key={item.id} className={item.state === 'Unavailable' ? 'error' : ''}>
-      <strong>{item.name}</strong> · {item.state} · {item.evidence} · ~{item.resolutionMeters} m
-      {item.detail && <><br />{item.detail}</>}
-      {item.failed?.length ? <><br />Tiles failed: {item.failed.slice(0, 3).join('; ')}</> : null}
-    </p>)}
-    {terrain.status.length === 1 && <p>No regional analytical dataset is registered for this scenario. Results rely on coarse coastlines only.</p>}
-    {terrain.status.slice(0, -1).map((item) => <button key={item.id} type="button" onClick={() => removeDataset(item.id)}>Unregister {item.name}</button>)}
-    <button type="button" onClick={async () => {
-      try {
-        const response = await fetch(pilotManifest);
-        if (!response.ok) throw Error('The pilot manifest is unavailable (' + response.status + ').');
-        registerDataset(await response.json()); setError('');
-      } catch (failure) { setError(explain(failure) + ' The standalone file cannot load tiles; use the local web build.'); }
-    }}>Register Singapore and Johor pilot dataset</button>
+    {terrain.status.map((item, i) => <details key={item.id}>
+      <summary>{item.name} · {item.state} · {item.evidence}</summary>
+      <p>~{item.resolutionMeters} m · revision {item.manifest.revision}</p>
+      <p>Bounds {item.manifest.bounds.join(', ')}</p>
+      <p>{item.manifest.provides.length ? item.manifest.provides.map((key) => labels[key]).join(', ') : 'Vector hydrography'}</p>
+      <p>{item.manifest.url ?? 'Bundled source'}</p>
+      {item.manifest.sources.map((source, j) => <p key={j}>{source.name} · {source.license} · {source.attribution}</p>)}
+      {item.cache && <p>Cache {item.cache.cached}/{item.cache.limit}</p>}
+      {item.detail && <p className="error">{item.detail}</p>}
+      {item.failed?.length ? <p className="error">{item.failed.slice(0, 3).join('; ')}</p> : null}
+      {i < terrain.status.length - 1 && <div className="actions">
+        <button type="button" onClick={() => { setMode('Dataset coverage'); fitBounds(item.manifest.bounds); }}>Locate coverage</button>
+        <button type="button" onClick={() => registerDataset({ ...item.manifest, enabled: item.state === 'Disabled' })}>
+          {item.state === 'Disabled' ? 'Enable analysis' : 'Disable analysis'}
+        </button>
+        <button type="button" onClick={() => removeDataset(item.id)}>Unregister {item.name}</button>
+      </div>}
+    </details>)}
+    {terrain.status.length === 1 && <p>No regional analytical dataset registered. The coarse coastline is the available fallback.</p>}
+    <label>Detailed modern coastline<select value={s.mobility.rules.detailedCoastTreatment ?? 'Block'} onChange={(event) => {
+      try { updateMobility({ ...s.mobility, rules: { ...s.mobility.rules, detailedCoastTreatment: event.target.value } }); }
+      catch (failure) { setError(explain(failure)); }
+    }}><option value="Block">Block land intersections</option><option value="Review">Review land intersections</option></select></label>
+    <button type="button" disabled={busy} onClick={() => register([detailedCoastManifest])}>Register detailed Singapore–Johor coastline</button>
+    <button type="button" disabled={busy} onClick={() => register([pilotManifest])}>Register Singapore and Johor pilot dataset</button>
+    <button type="button" disabled={busy} onClick={() => register(luzonManifests)}>Register Luzon pilot datasets</button>
+    <label>Analytical manifest URL<input value={url} onChange={(event) => setUrl(event.target.value)} /></label>
+    <button type="button" disabled={busy || !url.trim()} onClick={() => register([url.trim()])}>Register dataset manifest</button>
     {error && <p className="error" role="alert">{error}</p>}
   </details>;
 }
@@ -83,7 +122,7 @@ export function TerrainInspector({ s, terrain, point, close, locate }: {
             + ' · ' + source.evidence : '—'}{conflict && <><br /><span className="error">Conflict with {conflict.overrideIds.map((id) => names.get(id) ?? id).join(', ')}</span></>}</td></tr>;
       })}</tbody></table>
     <details><summary>Datasets ({sample.datasets.length})</summary>
-      {sample.datasets.map((item) => <p key={item.id}>{item.id} · {item.covered ? 'covers this point' : 'no coverage or not loaded'} · {item.evidence} · ~{item.resolutionMeters} m</p>)}
+      {sample.datasets.map((item) => <p key={item.id}>{item.id} · {item.state ?? (item.covered ? 'available' : 'outside coverage')} · {item.evidence} · ~{item.resolutionMeters} m{item.missing?.length ? ' · missing: ' + item.missing.map((key) => labels[key]).join(', ') : ''}</p>)}
     </details>
     <details open={!!sample.appliedOverrides.length}><summary>Applied corrections ({sample.appliedOverrides.length})</summary>
       {sample.appliedOverrides.map((id) => <p key={id}>{names.get(id) ?? id}</p>)}
@@ -120,6 +159,8 @@ export function CorrectionForm({ feature, layer }: { feature: Feature; layer: La
       <option value="">Not overridden</option>{surfaceClasses.map((item) => <option key={item}>{item}</option>)}
     </select></label>
     {number('landFraction', 'Land fraction (0–1)')}{number('wetness', 'Wetness (0–1)')}{number('seasonalWater', 'Seasonal water (0–1)')}
+    {number('permanentWater', 'Permanent water (0–1)')}{number('intermittentWater', 'Intermittent water (0–1)')}
+    {number('waterOccurrence', 'Water occurrence (0–1)')}{number('floodplain', 'Floodplain (0–1)')}{number('vegetationHeightMeters', 'Vegetation height (m)')}
     {number('vegetationDensity', 'Vegetation density (0–1)')}{number('urbanFraction', 'Urban fraction (0–1)')}
     {number('elevationMeters', 'Elevation (m)')}{number('slopeDegrees', 'Slope (°)')}
     <label>Effective from<input type="date" value={draft.effectiveFrom?.slice(0, 10) ?? ''} onChange={(e) => setDraft({ ...draft, effectiveFrom: e.target.value ? e.target.value + 'T00:00:00.000Z' : undefined })} /></label>
@@ -130,6 +171,9 @@ export function CorrectionForm({ feature, layer }: { feature: Feature; layer: La
       {evidenceKinds.map((item) => <option key={item}>{item}</option>)}
     </select></label>
     <label>Source or citation<input value={draft.source ?? ''} onChange={(e) => setDraft({ ...draft, source: e.target.value || undefined })} /></label>
+    <label>Exclude modern hydrography IDs (comma-separated)<input defaultValue={draft.excludedHydrology?.join(', ') ?? ''}
+      key={feature.id + ':' + stored?.revision} onBlur={(e) => setDraft({ ...draft,
+        excludedHydrology: e.target.value.split(',').map((id) => id.trim()).filter(Boolean) })} /></label>
     <label>Correction notes<textarea value={draft.notes ?? ''} onChange={(e) => setDraft({ ...draft, notes: e.target.value || undefined })} /></label>
     <div className="actions">
       <button className="primary" onClick={() => {
@@ -149,13 +193,14 @@ export function CorrectionForm({ feature, layer }: { feature: Feature; layer: La
   </details>;
 }
 
-const infrastructureKinds = new Set(['Roads', 'Railways', 'Rivers']);
+const infrastructureKinds = new Set(['Roads', 'Railways', 'Rivers', 'Crossings']);
 export const conditionLayer = (layer?: Layer) => !!layer && infrastructureKinds.has(layer.kind);
 /** Campaign conditions of an infrastructure feature, kept separate from its historical characteristics. */
 export function ConditionPanel({ s, feature }: { s: Scenario; feature: Feature }) {
   const [condition, setCondition] = useState<typeof infrastructureConditions[number]>('Closed');
   const [from, setFrom] = useState(s.campaignDate.slice(0, 10)), [until, setUntil] = useState(''), [reason, setReason] = useState('');
   const [crossing, setCrossing] = useState(''), [error, setError] = useState('');
+  const [fromTime, setFromTime] = useState('00:00'), [untilTime, setUntilTime] = useState('00:00');
   const state = effectiveInfrastructure(s, feature, s.campaignDate);
   const list = s.infrastructureConditions.filter((item) => item.featureId === feature.id);
   const active = new Set(applicableConditions(s.infrastructureConditions, feature.id, s.campaignDate).map((item) => item.id));
@@ -163,7 +208,7 @@ export function ConditionPanel({ s, feature }: { s: Scenario; feature: Feature }
     <summary>Campaign condition ({state.condition}{state.available ? '' : ', unavailable'})</summary>
     <p>On {s.campaignDate.slice(0, 10)}: {state.condition} · {state.available ? 'available' : 'unavailable'}{state.conditionSource ? ' · ' + state.conditionSource : ''}</p>
     {list.map((item) => <div key={item.id} className="route-point">
-      <p><strong>{item.condition}</strong> from {item.effectiveFrom.slice(0, 10)}{item.effectiveUntil ? ' until ' + item.effectiveUntil.slice(0, 10) : ''}
+      <p><strong>{item.condition}</strong> from {item.effectiveFrom.slice(0, 16).replace('T', ' ') + ' UTC'}{item.effectiveUntil ? ' until ' + item.effectiveUntil.slice(0, 16).replace('T', ' ') + ' UTC' : ''}
         {active.has(item.id) ? ' · applies now' : ''}{item.enabled ? '' : ' · disabled'} · {item.reason}</p>
       <button onClick={() => { try { saveInfrastructureCondition({ ...item, enabled: !item.enabled }); } catch (failure) { setError(explain(failure)); } }}>
         {item.enabled ? 'Disable condition' : 'Enable condition'}</button>
@@ -175,14 +220,16 @@ export function ConditionPanel({ s, feature }: { s: Scenario; feature: Feature }
       <option value="">Not specified</option><option value="true">Yes</option><option value="false">No</option>
     </select></label>
     <label>Condition effective from<input type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
+    <label>Condition effective from time (UTC)<input type="time" value={fromTime} onChange={(e) => setFromTime(e.target.value)} /></label>
     <label>Condition effective until<input type="date" value={until} onChange={(e) => setUntil(e.target.value)} /></label>
+    <label>Condition effective until time (UTC)<input type="time" value={untilTime} onChange={(e) => setUntilTime(e.target.value)} /></label>
     <label>Condition reason<textarea value={reason} onChange={(e) => setReason(e.target.value)} /></label>
     <button onClick={() => {
       try {
         if (!from) throw Error('Choose the date the condition takes effect.');
         saveInfrastructureCondition({ featureId: feature.id, condition, reason, priority: 0, enabled: true,
           crossingAvailable: crossing === '' ? undefined : crossing === 'true',
-          effectiveFrom: from + 'T00:00:00.000Z', effectiveUntil: until ? until + 'T00:00:00.000Z' : undefined });
+          effectiveFrom: from + 'T' + (fromTime || '00:00') + ':00.000Z', effectiveUntil: until ? until + 'T' + (untilTime || '00:00') + ':00.000Z' : undefined });
         setReason(''); setError('');
       } catch (failure) { setError(explain(failure)); }
     }}>Record campaign condition</button>

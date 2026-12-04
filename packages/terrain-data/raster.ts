@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import type { DatasetManifest, TerrainProperties, TerrainProperty } from '../domain/terrain/schema.js';
 import { waterClasses } from '../domain/terrain/taxonomy.js';
 
@@ -49,18 +50,46 @@ export function encodeTile(header: Omit<TileHeader, 'format' | 'version'>, value
   return buffer;
 }
 
+export class TileFormatError extends Error {
+  constructor(message: string, readonly unsupported = false) { super(message); }
+}
+const bandSchema = z.object({ name: z.string().min(1).max(80), type: z.enum(['int16', 'uint16', 'uint8']),
+  scale: z.number().finite().positive(), offset: z.number().finite(), nodata: z.number().int(),
+  components: z.array(z.string().min(1)).min(1).max(64).optional() });
+const headerSchema = z.object({ format: z.literal('PAAT'), version: z.literal(1), dataset: z.string().min(1), revision: z.string().min(1),
+  column: z.number().int().nonnegative(), row: z.number().int().nonnegative(), west: z.number().finite().min(-180).max(540),
+  north: z.number().finite().min(-90).max(90), cellDegrees: z.number().finite().positive().max(180),
+  columns: z.number().int().positive().max(2048), rows: z.number().int().positive().max(2048),
+  bands: z.array(bandSchema).min(1).max(64) });
+
 export function decodeTile(buffer: ArrayBuffer): Tile {
+  const invalid = (message: string): never => { throw new TileFormatError(message); };
+  if (buffer.byteLength < 8) return invalid('Truncated PAAT tile.');
   const length = new DataView(buffer).getUint32(0, true);
-  const header = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, length))) as TileHeader;
-  if (header.format !== 'PAAT' || header.version !== 1) throw Error('Unsupported analytical tile format.');
+  if (!length || length > 65536 || length > buffer.byteLength - 4) return invalid('Invalid PAAT header length.');
+  let raw: unknown;
+  try { raw = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(new Uint8Array(buffer, 4, length))); }
+  catch { return invalid('Corrupt PAAT JSON header.'); }
+  if (raw && typeof raw === 'object' && 'format' in raw && raw.format === 'PAAT' && 'version' in raw && raw.version !== 1)
+    throw new TileFormatError('Unsupported PAAT version ' + String(raw.version) + '.', true);
+  const parsed = headerSchema.safeParse(raw);
+  if (!parsed.success) return invalid('Invalid PAAT header: ' + parsed.error.issues[0]?.path.join('.'));
+  const header = parsed.data;
   let offset = Math.ceil((4 + length) / 4) * 4;
   const cells = header.columns * header.rows, data = new Map<string, Arrays>();
+  const ranges = { int16: [-32768, 32767], uint16: [0, 65535], uint8: [0, 255] };
   for (const band of header.bands) {
+    const [min, max] = ranges[band.type];
+    if (data.has(band.name) || band.nodata < min || band.nodata > max || (band.components &&
+      (band.name !== 'landCover' || new Set(band.components).size !== band.components.length)))
+      return invalid('Invalid or duplicate PAAT band ' + band.name + '.');
     const count = cells * (band.components?.length ?? 1), Type = constructors[band.type];
-    // Copy so the tile does not depend on the alignment of the source buffer.
-    data.set(band.name, new Type(buffer.slice(offset, offset + count * Type.BYTES_PER_ELEMENT)));
-    offset += Math.ceil(count * Type.BYTES_PER_ELEMENT / 4) * 4;
+    const bytes = count * Type.BYTES_PER_ELEMENT, end = offset + Math.ceil(bytes / 4) * 4;
+    if (end > buffer.byteLength) return invalid('Truncated PAAT band ' + band.name + '.');
+    data.set(band.name, new Type(buffer, offset, count));
+    offset = end;
   }
+  if (offset !== buffer.byteLength) return invalid('Unexpected trailing PAAT payload.');
   return { ...header, data };
 }
 
@@ -80,7 +109,7 @@ export function readCell(tile: Tile, cell: number, provides: readonly TerrainPro
       let nodata = false, total = 0;
       band.components.forEach((name, i) => {
         const raw = data[cell * band.components!.length + i];
-        if (raw === band.nodata) nodata = true;
+        if (raw === undefined || raw === band.nodata) nodata = true;
         else if (raw > 0) { cover[name] = raw * band.scale; total += raw * band.scale; }
       });
       if (nodata || total <= 0) missing.add('landCover');
@@ -93,7 +122,7 @@ export function readCell(tile: Tile, cell: number, provides: readonly TerrainPro
     }
     const raw = data[cell];
     const key = band.name as TerrainProperty;
-    if (raw === band.nodata) { missing.add(key); continue; }
+    if (raw === undefined || raw === band.nodata) { missing.add(key); continue; }
     if (key === 'surface') values.surface = surfaces[raw];
     else (values as Record<string, number>)[key] = raw * band.scale + band.offset;
   }

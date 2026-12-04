@@ -1,3 +1,4 @@
+import { assertExecutionConsistency } from '../domain/movement/reservations.js';
 import Dexie, { type Table } from 'dexie';
 import { parseScenario, type Scenario } from '../domain/model.js';
 import type { Military, MilitaryRecord } from '../domain/military/schema.js';
@@ -113,6 +114,8 @@ export class LocalRepository extends Dexie implements ScenarioRepository {
   async save(value: Scenario, expected: string | null, previous?: Scenario) {
     const prior = previous?.id === value.id && previous.updatedAt === expected ? previous : undefined;
     const { military, journal, orders, movementModes, executions, assessments, infrastructureConditions, mobility, terrain, ...geo } = prior ? value : parseScenario(value);
+    if (prior && (prior.military.records !== military.records || prior.executions !== executions))
+      assertExecutionConsistency(military, executions);
     await this.transaction('rw', this.allTables, async () => {
       const revision = await this.revisions.get(geo.id);
       if ((revision?.timestamp ?? (await this.scenarios.get(geo.id))?.updatedAt ?? null) !== expected)

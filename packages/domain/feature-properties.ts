@@ -28,7 +28,7 @@ const transport: Field[] = [
 const availability: Field[] = [
   { key: 'effectiveDate', label: 'Available from', type: 'date' },
   { key: 'endDate', label: 'Available until', type: 'date' },
-  { key: 'crossing', label: 'Crossing type (bridge, ford, ferry, tunnel, none)', type: 'text' },
+  { key: 'crossing', label: 'Crossing type (bridge, ford, ferry, causeway, canal, tunnel, none)', type: 'text' },
   { key: 'bridgeId', label: 'Bridge ID', type: 'text' },
   { key: 'confidence', label: 'Source confidence (documented, interpreted, provisional, fictional)', type: 'text' },
 ];
@@ -55,7 +55,12 @@ const fieldsByCategory: Partial<Record<Layer['kind'], readonly Field[]>> = {
     ...transport,
   ],
   Railways: landTransport,
-  Rivers: [...transport, ...availability],
+  Rivers: [...transport, ...availability,
+    { key: 'navigable', label: 'Documented navigability', type: 'boolean' },
+    { key: 'widthMeters', label: 'Documented width (m)', type: 'number', min: 0 },
+    { key: 'meanDischargeM3s', label: 'Estimated mean discharge (m³/s)', type: 'number', min: 0 },
+    { key: 'drainageKm2', label: 'Upstream drainage (km²)', type: 'number', min: 0 },
+  ],
   Territories: territory,
   Occupation: territory,
   'Contested areas': territory,

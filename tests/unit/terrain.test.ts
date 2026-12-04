@@ -74,7 +74,7 @@ test('Unloaded tiles stay unknown and loader failures are reported, not invented
   const tiles = fixtureTiles();
   const lazy = new MemoryTileProvider(fixtureManifest, tiles);
   const before = lazy.sample([124.2, 16.6])!;
-  expect(before).toMatchObject({ notLoaded: true, values: {} });
+  expect(before).toMatchObject({ state: 'unloaded', values: {} });
   expect(sampleTerrain([124.2, 16.6], { sources: [lazy] }).completeness).toBe('unknown');
   await lazy.ensure([124.1, 16.5, 124.3, 16.7]);
   expect(lazy.sample([124.2, 16.6])!.values).toMatchObject({ surface: 'land' });
