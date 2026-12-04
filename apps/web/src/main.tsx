@@ -1,3 +1,4 @@
+import { latestAssessment } from '../../../packages/domain/movement/execution.js';
 import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { Map as GLMap, MapMouseEvent } from 'maplibre-gl';
@@ -30,10 +31,10 @@ import { descendants, organizationIndex } from '../../../packages/domain/militar
 import type { Draft } from './military/fields.js';
 import { useRoutePlanner } from './movement/planner.js';
 import { OrderInspector, OrderWorkspace, RouteLayers } from './movement/panels.js';
-import { drawProgress, type PreviewDisplay } from './movement/map.js';
+import { drawObstacles, drawProgress, type PreviewDisplay } from './movement/map.js';
 import { useTerrainEnvironment } from './terrain/environment.js';
 import { ConditionPanel, CorrectionForm, TerrainInspector, TerrainPanel, conditionLayer } from './terrain/panels.js';
-import { drawTerrainGrid, terrainGrid, type TerrainMode } from './terrain/map.js';
+import { drawTerrainGrid, terrainCoverage, terrainGrid, type TerrainMode } from './terrain/map.js';
 import { overrideIndex, overrideLayers } from '../../../packages/domain/terrain/overrides.js';
 import { Icon } from './icons.js';
 import './style.css';
@@ -329,11 +330,12 @@ function Editor({ s }: { s: Scenario }) {
     const m = map.current;
     if (!styleReady.current || !m) return;
     if (terrainMode === 'Off') { drawTerrainGrid(m, []); return; }
+    if (terrainMode === 'Dataset coverage') { drawTerrainGrid(m, terrainCoverage(s.terrain.datasets)); return; }
     const b = m.getBounds(), bounds: [number, number, number, number] = [wrap(b.getWest()), Math.max(-85, b.getSouth()), wrap(b.getEast()), Math.min(85, b.getNorth())];
     let live = true;
-    void terrain.ensure(bounds).then(() => { if (live && map.current) drawTerrainGrid(map.current, terrainGrid(bounds, terrainMode, terrain.env.sources, terrainOverrides, s.campaignDate)); });
+    void terrain.ensure(bounds).then(() => { if (live && map.current && styleReady.current) drawTerrainGrid(map.current, terrainGrid(bounds, terrainMode, terrain.env.sources, terrainOverrides, s.campaignDate)); });
     return () => { live = false; };
-  }, [ready, view, terrainMode, terrain.env, terrainOverrides, s.campaignDate]);
+  }, [ready, view, terrainMode, terrain.env, terrainOverrides, s.campaignDate, s.terrain.datasets]);
   useEffect(() => {
     const m = map.current;
     if (!styleReady.current || !m) return;
@@ -342,7 +344,11 @@ function Editor({ s }: { s: Scenario }) {
       return order && item.distanceMeters > 0 ? [{ order, distance: item.distanceMeters, status: item.status }] : [];
     });
     drawProgress(m, items, preview && s.orders.some((order) => order.id === preview.order.id) ? preview : undefined);
-  }, [ready, s.executions, s.orders, preview]);
+    const order = !plan.draft ? s.orders.find((order) => order.id === plan.selected) : undefined;
+    const assessment = order && latestAssessment(s, order.id);
+    drawObstacles(m, order, assessment?.orderRevision === order?.revision ? assessment?.diagnostics : []);
+
+  }, [ready, s.executions, s.orders, s.assessments, plan.selected, !!plan.draft, preview]);
   useVertexHandles(map.current, f, !!(ready && vertex && l?.editable && l.visible && vertexCount <= vertexHandleLimit), setWarning, error);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -495,6 +501,7 @@ function Editor({ s }: { s: Scenario }) {
             )}
             <RouteLayers s={s} plan={plan} />
             <TerrainPanel terrain={terrain} mode={terrainMode} setMode={setTerrainMode} probing={probing}
+              fitBounds={([w, s, e, n]) => map.current?.fitBounds([w, Math.max(-85, s), e < w ? e + 360 : e, Math.min(85, n)], { padding: 45 })}
               setProbing={(on) => { setProbing(on); if (on) { choose('select'); setRight(true); } }} />
             <ReferenceControls prefs={prefs} update={updateReference} active={activeBasemap} notice={basemapNotice}
               terrainNotice={terrainNotice} showLand={showLand} setLand={setLand}
@@ -551,7 +558,7 @@ function Editor({ s }: { s: Scenario }) {
             )}
             <div className="sidefoot">
               <span>Scenario editor</span>
-              <small>v0.5.0</small>
+              <small>v0.6.0</small>
             </div>
           </aside>
         )}

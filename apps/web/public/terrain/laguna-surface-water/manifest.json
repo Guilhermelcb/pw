@@ -1,0 +1,58 @@
+{
+  "id": "laguna-surface-water",
+  "name": "Laguna de Bay observed surface water",
+  "bounds": [
+    121.0,
+    14.1,
+    121.55,
+    14.7
+  ],
+  "evidence": "Modern baseline",
+  "resolutionMeters": 550,
+  "limitations": [
+    "Occurrence is the source pixel observation percentage averaged over valid pixels.",
+    "Seasonal and permanent values are shares of valid source pixels classified with respectively 1\u201311 or 12 months of water.",
+    "Satellite observations are provisional and do not establish historical flooding or navigability."
+  ],
+  "kind": "raster-tiles",
+  "sources": [
+    {
+      "name": "JRC Global Surface Water occurrence",
+      "license": "Copernicus Programme open-use terms",
+      "attribution": "Source: EC JRC/Google; Pekel et al. (2016), doi:10.1038/nature20584.",
+      "version": "1.5",
+      "observed": "1984\u20132024 occurrence",
+      "url": "https://s3.waw4-1.cloudferro.com/swift/v1/global-surface-water/download2024/Aggregated/VER1-5/occurrence/occurrence_120E_20N_v1_5_2024.tif",
+      "note": "Source SHA-256: 5c749de4ee74c351a550e6b5d6fc6a411f627b451b15855efc4a0b9f20545c88"
+    },
+    {
+      "name": "JRC Global Surface Water seasonality",
+      "license": "Copernicus Programme open-use terms",
+      "attribution": "Source: EC JRC/Google; Pekel et al. (2016), doi:10.1038/nature20584.",
+      "version": "1.5",
+      "observed": "2024 seasonal product",
+      "url": "https://s3.waw4-1.cloudferro.com/swift/v1/global-surface-water/download2024/Aggregated/VER1-5/seasonality/seasonality_120E_20N_v1_5_2024.tif",
+      "note": "Source SHA-256: 4c9f40cdc4b1919fbf347dc6c8a53e8353d3bf13b36dc2f0ef76e28b93f51cf7"
+    }
+  ],
+  "revision": "9153631c40e456baef55f1c3",
+  "provides": [
+    "permanentWater",
+    "seasonalWater",
+    "waterOccurrence"
+  ],
+  "url": "/terrain/laguna-surface-water/{column}/{row}.paat",
+  "cellDegrees": 0.005,
+  "tileCells": 40,
+  "tileSha256": {
+    "0/0": "6eb151bcddd49a83d283c2793f089a35f32da288810cb73860a4be5504d440aa",
+    "0/1": "1c7c7b37779f4d821673764c9cc6757a51c893a593b05bafa2ae9a43dac4a6a8",
+    "0/2": "351588a5c000bc4bb7dfe5cb9f4d3939aefd8ce05c2aa72981411b44ab1b5570",
+    "1/0": "188f0a56aef547ddd05cb0e45561f43ce2aed77316ffa5b22b164b338009fa88",
+    "1/1": "ea5a6984c8bdc5cc26461f89e970e2c8d06a7cafe626441e4df8ac5f56c6e66b",
+    "1/2": "80b3f2d91b9b4aa5aa0d6ad3ea78a6fcc9c2bfb8270b9ceb04e6f3c616cd6f08",
+    "2/0": "05232fabf1a6d30cb8aeac8081672bb846f9ebf40acf743c369f2dbe406e4a27",
+    "2/1": "416bbe959d02f8509d1a4c4e272e323bfa127475e1c780d8a880a8232333a92c",
+    "2/2": "851b2eba7f5989f7535ddd6852a6d5addfb9bb83749c2bf774f4d9b281ebc90d"
+  }
+}

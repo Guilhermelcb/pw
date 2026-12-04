@@ -1,93 +1,48 @@
 import type { Feature, Scenario } from '../model.js';
 import { fingerprint } from '../hash.js';
-import { longitude, type Location } from '../military/positions.js';
-import { continuousLine, pointAt, routeMetrics } from '../movement/geometry.js';
+import type { Location } from '../military/positions.js';
+import { metresBetween, pointAt, routeMetrics } from '../movement/geometry.js';
 import { infrastructureIndex, getComponent } from '../movement/infrastructure.js';
 import { effectiveInfrastructure } from '../movement/characteristics.js';
 import { modesFor } from '../movement/orders.js';
 import type { MovementOrder } from '../movement/schema.js';
 import { describeSubject, type MovementSubject } from '../movement/subjects.js';
 import type { Dependencies, ExecutionDiagnostic, RouteAssessment, RouteInterval } from '../movement/records.js';
+import { KNOT_METRES_PER_HOUR } from '../mobility/schema.js';
 import { formationGroundSpeed, navalSpeed, profileFor, transitionSeconds, type PieceInput } from '../mobility/evaluate.js';
 import type { TerrainSource, Bounds } from '../../terrain-data/provider.js';
-import { overrideIndex, overridesInBounds } from './overrides.js';
-import { sampleTerrain } from './sampling.js';
+import { effectiveAt, overrideIndex, overridesAt } from './overrides.js';
+import { sampleTerrain, sortedSources, streamTerrain } from './sampling.js';
+import { corridor, featureIndex, isCrossing, referenceEvidence, routeBounds, routeCuts, routeFingerprint, vectorSurface } from './route-spatial.js';
 import type { TerrainSample } from './schema.js';
 
 export type AssessmentEnvironment = { sources: readonly TerrainSource[]; requestedKnots?: number; at?: string };
 export type AssessmentScenario = Pick<Scenario, 'id' | 'campaignDate' | 'military' | 'features' | 'layers' | 'orders' | 'movementModes' |
   'mobility' | 'infrastructureConditions' | 'terrain'>;
 
-/** Route bounding box [west, south, east, north]; west > east crosses the Date Line. */
-export function routeBounds(order: MovementOrder, padding = 0.02): Bounds {
-  const points = continuousLine(routeMetrics(order).legs.flatMap((leg) => leg.vertices));
-  if (!points.length) return [0, 0, 0, 0];
-  let w = Infinity, e = -Infinity, s = Infinity, n = -Infinity;
-  for (const [x, y] of points) { w = Math.min(w, x); e = Math.max(e, x); s = Math.min(s, y); n = Math.max(n, y); }
-  if (e - w >= 359) return [-180, Math.max(-90, s - padding), 180, Math.min(90, n + padding)];
-  return [longitude(w - padding), Math.max(-90, s - padding), longitude(e + padding), Math.min(90, n + padding)];
-}
-const boxCache = new WeakMap<Feature, Bounds>();
-function featureBox(feature: Feature): Bounds {
-  const cached = boxCache.get(feature);
-  if (cached) return cached;
-  const coords: number[][] = [];
-  const walk = (value: unknown) => { if (Array.isArray(value) && typeof value[0] === 'number') coords.push(value as number[]); else if (Array.isArray(value)) value.forEach(walk); };
-  walk(feature.geometry.coordinates);
-  const line = continuousLine(coords.map(([x, y]) => [x, y] as Location));
-  const box: Bounds = [Infinity, Infinity, -Infinity, -Infinity];
-  for (const [x, y] of line) { box[0] = Math.min(box[0], x); box[1] = Math.min(box[1], y); box[2] = Math.max(box[2], x); box[3] = Math.max(box[3], y); }
-  boxCache.set(feature, box);
-  return box;
-}
-function intersects([w, s, e, n]: Bounds, box: Bounds) {
-  if (box[1] > n || box[3] < s) return false;
-  const east = w <= e ? e : e + 360;
-  return [0, 360, -360].some((shift) => box[0] + shift <= east && box[2] + shift >= w);
-}
-const linearKinds = new Set(['Roads', 'Railways', 'Rivers', 'Sea lanes']);
-/** Infrastructure and hydrography features relevant to a route's bounding box. */
-export function relevantFeatures(scenario: Pick<Scenario, 'features' | 'layers'>, bounds: Bounds) {
-  const kinds = new Map(scenario.layers.map((layer) => [layer.id, layer.kind]));
-  return scenario.features.filter((feature) => {
-    const kind = kinds.get(feature.layerId);
-    const crossing = feature.geometry.type === 'Point' && (feature.properties.crossing !== undefined || feature.properties.bridge === true || feature.properties.junction === true);
-    return (linearKinds.has(kind ?? '') || crossing) && intersects(bounds, featureBox(feature));
-  });
-}
-const routeFingerprint = (order: MovementOrder) => fingerprint([order.waypoints.map((item) => item.coordinates),
-  order.legs.map((leg) => [leg.mode, leg.vertices ?? null, leg.trace ?? null])]);
+export { routeBounds } from './route-spatial.js';
+export const relevantFeatures = (scenario: Pick<Scenario, 'features' | 'layers'>, bounds: Bounds) => featureIndex(scenario).features.query(bounds);
+const campaignAt = (scenario: AssessmentScenario, order: MovementOrder, env: AssessmentEnvironment) =>
+  env.at ?? order.requestedDeparture ?? scenario.campaignDate;
 
 /** Dependency revisions for a route assessment. Only overrides and conditions near the route are included. */
 export function assessmentDependencies(scenario: AssessmentScenario, order: MovementOrder, env: AssessmentEnvironment, subject = describeSubject(scenario.military.records, order.subjectId)): Dependencies {
-  const bounds = routeBounds(order);
-  const overrides = overridesInBounds(overrideIndex(scenario.features, scenario.layers), bounds);
-  const features = relevantFeatures(scenario, bounds);
-  const ids = new Set(features.map((feature) => feature.id));
+  const overrides = corridor(order, overrideIndex(scenario.features, scenario.layers).spatial);
+  const features = corridor(order, featureIndex(scenario).features);
+  const at = campaignAt(scenario, order, env);
   return {
     route: routeFingerprint(order),
     subject: subject?.structureSignature ?? 'missing',
-    datasets: fingerprint([env.sources.map((source) => [source.manifest.id, source.manifest.revision]), scenario.terrain.datasets.map((item) => [item.id, item.revision])]),
-    overrides: fingerprint(overrides.map((item) => [item.id, item.revision, item.layer, item.fields.enabled])),
-    conditions: fingerprint(scenario.infrastructureConditions.filter((item) => ids.has(item.featureId)).map((item) => [item.id, item.revision, item.enabled])),
-    infrastructure: fingerprint(features.map((feature) => [feature.id, feature.updatedAt])),
-    rules: fingerprint([scenario.mobility, modesFor(scenario), env.requestedKnots ?? null, env.at ?? null]),
+    datasets: fingerprint([env.sources.map((source) => [source.manifest.id, source.manifest.revision, source.manifest.assetSha256, source.manifest.url]), scenario.terrain.datasets.map((item) => [item.id, item.revision, item.enabled, item.assetSha256, item.url])]),
+    overrides: fingerprint(overrides.filter((item) => item.fields.enabled && !item.issue && effectiveAt(item, at)).map((item) => [item.id, item.revision, item.layer]).sort()),
+    conditions: fingerprint(features.map((feature) => {
+      const state = effectiveInfrastructure(scenario, feature, at);
+      return [feature.id, state.condition, state.available, state.crossingAvailable, state.conditionId, state.conditionRevision];
+    }).sort()),
+    infrastructure: fingerprint(features.map((feature) => [feature.id, feature.updatedAt]).sort()),
+    rules: fingerprint([scenario.mobility, modesFor(scenario), env.requestedKnots ?? null, 'vector-boundaries-v1']),
   };
 }
-
-/** Planar segment intersection in an unwrapped longitude frame. Returns the fraction along a→b. */
-function crossingFraction(a: Location, b: Location, c: Location, d: Location) {
-  const shift = (p: Location): Location => [a[0] + longitude(p[0] - a[0]), p[1]];
-  const [B, C, D] = [shift(b), shift(c), shift(d)];
-  const r = [B[0] - a[0], B[1] - a[1]], q = [D[0] - C[0], D[1] - C[1]];
-  const denominator = r[0] * q[1] - r[1] * q[0];
-  if (Math.abs(denominator) < 1e-15) return undefined;
-  const t = ((C[0] - a[0]) * q[1] - (C[1] - a[1]) * q[0]) / denominator;
-  const u = ((C[0] - a[0]) * r[1] - (C[1] - a[1]) * r[0]) / denominator;
-  return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? t : undefined;
-}
-const lines = (feature: Feature): Location[][] => feature.geometry.type === 'LineString' ? [feature.geometry.coordinates.map(([x, y]) => [x, y] as Location)]
-  : feature.geometry.type === 'MultiLineString' ? feature.geometry.coordinates.map((line) => line.map(([x, y]) => [x, y] as Location)) : [];
 
 /** Datasets coarser than this cannot on their own block movement at land/water boundaries. */
 export const coarseResolutionMeters = 2000;
@@ -95,7 +50,7 @@ function evidenceOf(sample: TerrainSample): PieceInput['surfaceEvidence'] {
   const source = sample.sources.surface ?? sample.sources.landFraction;
   if (!source) return undefined;
   if (source.layer !== 'dataset') return ['Documented', 'Interpreted', 'Fictional'].includes(source.evidence) ? 'documented' : 'coarse';
-  return source.evidence === 'Coarse reference' || (source.resolutionMeters ?? Infinity) > coarseResolutionMeters ? 'coarse' : 'fine';
+  return referenceEvidence(source.evidence) || (source.resolutionMeters ?? Infinity) > coarseResolutionMeters ? 'coarse' : 'fine';
 }
 const slopeBucket = (slope?: number) => slope === undefined ? 'u' : String(Math.floor(slope / 2));
 
@@ -104,43 +59,68 @@ const slopeBucket = (slope?: number) => slope === undefined ? 'u' : String(Math.
  * than the sampling distance; each piece is sampled at its midpoint and evaluated; consecutive pieces with the same
  * result merge into intervals. The order is not modified.
  */
-export function assessRoute(scenario: AssessmentScenario, order: MovementOrder, env: AssessmentEnvironment): RouteAssessment {
+function planAssessment(scenario: AssessmentScenario, order: MovementOrder, env: AssessmentEnvironment) {
+  const { rules } = scenario.mobility, at = campaignAt(scenario, order, env);
+  const route = routeMetrics(order), sources = sortedSources(env.sources);
+  return { sources, legs: routeCuts(scenario, order, sources, at, Math.max(rules.samplingMeters, route.metres / rules.maxSamplesPerRoute)) };
+}
+export function assessRoute(scenario: AssessmentScenario, order: MovementOrder, env: AssessmentEnvironment,
+  plan = planAssessment(scenario, order, env), prepared?: TerrainSample[]) : RouteAssessment {
   const subject = describeSubject(scenario.military.records, order.subjectId);
   const rules = scenario.mobility.rules;
   const route = routeMetrics(order);
-  const step = Math.max(rules.samplingMeters, route.metres / rules.maxSamplesPerRoute);
   const records = new Map(scenario.military.records.map((item) => [item.id, item]));
   const modes = new Map(modesFor(scenario).map((mode) => [mode.id, mode]));
   const index = infrastructureIndex(scenario.features, scenario.layers);
   const overrides = overrideIndex(scenario.features, scenario.layers);
-  const at = env.at ?? order.requestedDeparture ?? scenario.campaignDate;
+  const at = campaignAt(scenario, order, env);
+  const context = { sources: plan.sources, overrides, at };
+  const waterEvidence = featureIndex(scenario).features;
+  let cursor = 0;
+  const availability = new Map<string, number>();
+  const crossingNear = (point: Location, traced?: Feature) => {
+    const dx = Math.min(180, 0.003 / Math.max(0.01, Math.cos(point[1] * Math.PI / 180)));
+    const candidates = waterEvidence.query([point[0] - dx, point[1] - 0.003, point[0] + dx, point[1] + 0.003]).filter(isCrossing);
+    const bridgeId = traced?.properties.bridgeId;
+    return candidates.filter((feature) => feature.geometry.type === 'Point' &&
+      (feature.id === bridgeId || metresBetween(point, [feature.geometry.coordinates[0], feature.geometry.coordinates[1]]) <= 250))
+      .sort((a, b) => Number(b.id === bridgeId) - Number(a.id === bridgeId)).map((feature) => effectiveInfrastructure(scenario, feature, at))
+      .find((state) => state.crossing && state.crossing !== 'none') ??
+      (traced ? effectiveInfrastructure(scenario, traced, at) : undefined);
+  };
   const diagnostics: ExecutionDiagnostic[] = [];
   const intervals: RouteInterval[] = [];
   const terrainMeters: Record<string, number> = {};
   let elevationMin: number | undefined, elevationMax: number | undefined, slopeMax: number | undefined;
   const naval = subject?.domain === 'naval' && subject ? navalSpeed(subject, records, env.requestedKnots) : undefined;
+  const limits = naval?.ships.flatMap((ship) => [ship.maximumKnots, ship.restrictionKnots].filter((n): n is number => n !== undefined)) ?? [];
   const warn = (code: string, message: string, extra: Partial<ExecutionDiagnostic> = {}) => {
     if (!diagnostics.some((item) => item.code === code && item.legId === extra.legId && item.message === message))
       diagnostics.push({ code, severity: 'warning', message, ...extra });
   };
   if (!subject) diagnostics.push({ code: 'subject', severity: 'error', message: 'The movement subject is unavailable.' });
   if (naval && naval.status !== 'Passable') for (const reason of naval.reasons) warn('naval-speed', reason, { entityId: naval.limitingEntityId });
-  for (const leg of route.legs) {
+  for (const [j, leg] of route.legs.entries()) {
     const mode = modes.get(leg.leg.mode);
     const component = leg.leg.trace ? getComponent(index, leg.leg.trace.start) : undefined;
     const road = component ? effectiveInfrastructure(scenario, component.feature, at) : undefined;
-    const pieces = Math.max(1, Math.ceil(leg.length / step));
-    for (let i = 0; i < pieces && leg.length > 0; i++) {
-      const from = leg.start + leg.length * i / pieces, to = leg.start + leg.length * (i + 1) / pieces;
-      const point = pointAt(order, (from + to) / 2)!;
-      const sample = sampleTerrain(point, { sources: env.sources, overrides, at });
-      const t = sample.effective;
+    for (const { from, to, point } of plan.legs[j].pieces) {
+      const sample = prepared?.[cursor] ?? sampleTerrain(point, context);
+      cursor++;
+      for (const item of sample.datasets) if (item.state && item.state !== 'available' && item.state !== 'outside') {
+        const key = item.id + ' · ' + item.state;
+        availability.set(key, (availability.get(key) ?? 0) + to - from);
+      }
+      const vector = vectorSurface(point, plan.sources, sample);
+      const reliable = vector && !referenceEvidence(vector.evidence);
+      const t = reliable ? { ...sample.effective, surface: vector.surface,
+        landFraction: vector.surface === 'land' ? 1 : ['sea', 'inland-water'].includes(vector.surface ?? '') ? 0 : sample.effective.landFraction } : sample.effective;
       for (const conflict of sample.conflicts)
         warn('override-conflict', 'Overlapping corrections with equal precedence define ' + conflict.property + ': ' + conflict.overrideIds.join(', '), { legId: leg.leg.id });
       if (t.elevationMeters !== undefined) { elevationMin = Math.min(elevationMin ?? Infinity, t.elevationMinMeters ?? t.elevationMeters); elevationMax = Math.max(elevationMax ?? -Infinity, t.elevationMaxMeters ?? t.elevationMeters); }
       if (t.slopeDegrees !== undefined) slopeMax = Math.max(slopeMax ?? 0, t.slopeMaxDegrees ?? t.slopeDegrees);
       const input: PieceInput = { mode: leg.leg.mode, domain: mode?.domain ?? 'ground', infrastructure: mode?.infrastructure, terrain: t,
-        completeness: sample.completeness, surfaceEvidence: evidenceOf(sample),
+        completeness: sample.completeness, surfaceEvidence: reliable ? 'documented' : evidenceOf(sample),
         road: road ? { classification: road.classification, condition: road.available ? road.condition : 'Closed' } : undefined };
       let status: RouteInterval['status'], metersPerHour: number | undefined, limitingEntityId: string | undefined, reasons: string[];
       if (!subject) { status = 'Unknown'; reasons = ['Subject unavailable.']; }
@@ -154,22 +134,42 @@ export function assessRoute(scenario: AssessmentScenario, order: MovementOrder, 
         if (t.surface === undefined && t.landFraction === undefined) {
           reasons.push('Land/water classification is unavailable.');
           if (status === 'Passable') status = 'Unknown';
-        } else if (land && (evidence === 'fine' || evidence === 'documented') && rules.navalLandBlocking === 'Fine evidence only' && !leg.leg.trace) {
-          status = 'Impassable'; reasons.push('Naval route crosses land (' + (evidence === 'documented' ? 'documented correction' : 'fine analytical raster') + ').');
-          diagnostics.push({ code: 'naval-land', severity: 'error', message: 'The naval route crosses land. Adjust the route manually.', legId: leg.leg.id, from, to, evidence });
-        } else if (land || t.surface === 'mixed') {
-          warn('naval-land-uncertain', 'Coarse or mixed land/water evidence near the naval route. Verify the passage against detailed charts.', { legId: leg.leg.id, from, to, evidence });
+        }
+        if (vector?.surface === 'land' && reliable || land && (rules.navalLandBlocking === 'Fine evidence only' || evidence === 'documented') && (evidence === 'fine' || evidence === 'documented') && !leg.leg.trace) {
+          status = 'Impassable'; metersPerHour = undefined;
+          reasons.push('The assessed section intersects land.');
+          diagnostics.push({ code: 'naval-land', severity: 'error', message: 'The naval route intersects land. Review the plotted section.',
+            legId: leg.leg.id, from, to, featureId: vector?.sourceId, evidence: vector?.evidence ?? evidence });
+        } else if (land || t.surface === 'mixed' || vector?.surface === 'land') {
+          diagnostics.push({ code: 'naval-land-uncertain', severity: 'warning', message: 'Provisional land or mixed shoreline evidence intersects this section.',
+            legId: leg.leg.id, from, to, featureId: vector?.sourceId, evidence: vector?.evidence ?? evidence });
         }
       } else {
         const result = formationGroundSpeed(scenario.mobility, subject, records, input);
         status = result.status; metersPerHour = result.status === 'Passable' ? result.metersPerHour : undefined;
         limitingEntityId = result.limitingEntityId; reasons = result.reasons;
-        if ((t.surface === 'sea' || t.surface === 'inland-water' || (t.landFraction ?? 1) < 0.5) && mode?.infrastructure)
-          warn('infrastructure-over-water', 'Traced infrastructure crosses analytical water; confirm a bridge, causeway or ferry.', { legId: leg.leg.id, from, to });
-        else if (status === 'Impassable' && reasons.some((reason) => reason.includes('water')))
-          diagnostics.push({ code: 'ground-water', severity: 'error', message: 'Ground movement crosses sea or lake.', legId: leg.leg.id, from, to, evidence: input.surfaceEvidence });
-        else if (status === 'Unknown' && reasons.some((reason) => reason.includes('Coarse land/water')))
-          warn('ground-water-uncertain', 'Coarse land/water evidence indicates water on this ground route.', { legId: leg.leg.id, from, to, evidence: 'coarse' });
+        const vectorWater = vector?.surface === 'sea' || vector?.surface === 'inland-water';
+        const sampledWater = t.surface === 'sea' || t.surface === 'inland-water' || (t.landFraction ?? 1) < 0.5;
+        if (vectorWater || sampledWater) {
+          const crossing = (mode?.infrastructure || vectorWater) && crossingNear(point, component?.feature);
+          const documentedCrossing = crossing && crossing.crossing && crossing.crossing !== 'none' && !referenceEvidence(crossing.confidence);
+          const closed = crossing && (!crossing.available || crossing.crossingAvailable === false || ['Closed', 'Destroyed'].includes(crossing.condition));
+          if (closed || (reliable && vectorWater && !mode?.infrastructure && !documentedCrossing)) {
+            status = 'Impassable'; metersPerHour = undefined; reasons = [...reasons, closed ? 'The documented crossing is unavailable.' : 'Water intersects the route.'];
+          } else if (documentedCrossing && !closed && status === 'Impassable' && reasons.every((reason) => reason.includes('water'))) {
+            const allowed = formationGroundSpeed(scenario.mobility, subject, records, { ...input, terrain: { ...t, surface: 'land', landFraction: 1 } });
+            status = allowed.status; reasons = allowed.reasons; metersPerHour = allowed.status === 'Passable' ? allowed.metersPerHour : undefined;
+          } else if (reliable && vectorWater && !documentedCrossing && mode?.infrastructure && status === 'Passable') {
+            status = 'Unknown'; metersPerHour = undefined; reasons = [...reasons, 'A crossing structure or transition is unverified.'];
+          }
+          if (!documentedCrossing || closed) {
+            const blocking = status === 'Impassable';
+            diagnostics.push({ code: blocking ? 'ground-water' : 'ground-water-uncertain', severity: blocking ? 'error' : 'warning',
+              message: closed ? 'The water crossing is closed or destroyed.' : blocking ? 'The ground route intersects water.' :
+                'Water intersects this section. Check crossing conditions and available evidence.',
+              legId: leg.leg.id, from, to, featureId: vector?.sourceId, evidence: vector?.evidence ?? input.surfaceEvidence });
+          }
+        }
         if (t.surface === 'mixed' && !mode?.infrastructure && status !== 'Impassable')
           warn('coast-mixed', 'The ground route crosses a mixed land and water cell. Verify the coastline.', { legId: leg.leg.id, from, to, evidence: input.surfaceEvidence });
         if ((t.wetness ?? 0) >= 0.3 && !mode?.infrastructure) warn('wetland', 'The route crosses wetland.', { legId: leg.leg.id, from, to });
@@ -190,47 +190,29 @@ export function assessRoute(scenario: AssessmentScenario, order: MovementOrder, 
       else intervals.push({ from, to, legId: leg.leg.id, mode: leg.leg.mode, terrain, overrides: overridesHere, status, metersPerHour, limitingEntityId, reasons });
     }
   }
-  // Water crossings: intersections between route segments and river lines. Intersection alone never implies a bridge.
   const crossings: RouteAssessment['summary']['crossings'] = [];
   if (subject?.domain === 'ground') {
-    const bounds = routeBounds(order);
-    const nearby = relevantFeatures(scenario, bounds);
-    const kinds = new Map(scenario.layers.map((layer) => [layer.id, layer.kind]));
-    const rivers = nearby.filter((feature) => kinds.get(feature.layerId) === 'Rivers');
-    const points = nearby.filter((feature) => feature.geometry.type === 'Point');
     const policies = subject.movers.filter((item) => item.kind === 'ground').map((item) => {
       const resolved = profileFor(scenario.mobility, item, records);
       return resolved && 'profile' in resolved ? resolved.profile?.riverCrossing : undefined;
     });
-    for (const leg of route.legs) for (const segment of leg.segments) for (const river of rivers) for (const line of lines(river)) for (let j = 0; j < line.length - 1; j++) {
-      const fraction = crossingFraction(segment.from, segment.end, line[j], line[j + 1]);
-      if (fraction === undefined) continue;
-      const distance = segment.at + segment.distance * fraction;
-      const where = pointAt(order, distance)!;
-      const nearPoint = points.find((feature) => {
-        const c = feature.geometry.coordinates as number[];
-        return Math.hypot(longitude(c[0] - where[0]) * Math.cos(where[1] * Math.PI / 180), c[1] - where[1]) * 111320 <= 250 &&
-          (feature.properties.crossing !== undefined || feature.properties.bridge === true);
-      });
-      const legMode = modes.get(leg.leg.mode);
+    for (const [j, leg] of route.legs.entries()) for (const hit of plan.legs[j].rivers) {
+      const where = pointAt(order, hit.at)!;
+      if (referenceEvidence(hit.evidence) && overridesAt(overrides, where, at).some((item) =>
+        !referenceEvidence(item.fields.evidence) && item.fields.excludedHydrology?.includes(hit.id))) continue;
       const traced = leg.leg.trace ? getComponent(index, leg.leg.trace.start)?.feature : undefined;
-      const documented = nearPoint ?? (traced && (traced.properties.crossing === 'bridge' || traced.properties.bridge === true || traced.properties.bridgeId) ? traced : undefined);
-      const state = documented ? effectiveInfrastructure(scenario, documented, at) : undefined;
-      const kind = state?.crossing ?? (river.properties.crossing === 'ford' ? 'ford' : undefined);
-      let status: 'Passable' | 'Unknown' | 'Impassable', reason: string;
-      if (state && (state.condition === 'Destroyed' || state.condition === 'Closed' || state.crossingAvailable === false || !state.available)) {
-        status = policies.every((policy) => policy === 'Allowed') && !leg.leg.trace ? 'Passable' : 'Impassable';
-        reason = 'The documented ' + (kind ?? 'crossing') + ' is ' + (state.available ? state.condition.toLowerCase() : 'unavailable on this date') + '.';
-      } else if (kind) { status = 'Passable'; reason = 'Documented ' + kind + '.'; }
-      else if (!leg.leg.trace && leg.leg.mode && !legMode?.infrastructure && policies.length && policies.every((policy) => policy === 'Allowed')) {
-        status = 'Passable'; reason = 'Mobility profiles allow river crossing without a documented crossing.';
-      } else { status = 'Unknown'; reason = 'The route intersects a river without bridge or ford information.'; }
-      if (crossings.some((item) => item.featureId === river.id && Math.abs(item.at - distance) < 1)) continue;
-      crossings.push({ featureId: river.id, name: river.name, at: distance, legId: leg.leg.id, crossing: kind ?? 'unverified', status, reason });
-      if (status !== 'Passable') diagnostics.push({ code: 'river-crossing', severity: status === 'Impassable' ? 'error' : 'warning', message: river.name + ': ' + reason,
-        legId: leg.leg.id, featureId: river.id, from: distance, to: distance });
+      const condition = crossingNear(where, traced);
+      const kind = condition?.crossing ?? (hit.feature?.properties.crossing === 'ford' ? 'ford' : undefined);
+      const closed = condition && (!condition.available || condition.crossingAvailable === false || ['Closed', 'Destroyed'].includes(condition.condition));
+      const allowed = !modes.get(leg.leg.mode)?.infrastructure && policies.length > 0 && policies.every((policy) => policy === 'Allowed');
+      const status = closed ? 'Impassable' : kind && kind !== 'none' || allowed ? 'Passable' : 'Unknown';
+      const reason = closed ? 'The documented crossing is closed, destroyed or unavailable.'
+        : kind && kind !== 'none' ? 'Documented ' + kind + '.' : allowed ? 'The scenario crossing rule allows this crossing.'
+        : 'The route intersects a river without a documented crossing.';
+      crossings.push({ featureId: hit.id, name: hit.name, at: hit.at, legId: leg.leg.id, crossing: kind ?? 'unverified', status, reason });
+      if (status !== 'Passable') diagnostics.push({ code: 'river-crossing', severity: status === 'Impassable' ? 'error' : 'warning',
+        message: hit.name + ': ' + reason, legId: leg.leg.id, featureId: hit.id, from: hit.at, to: hit.at, evidence: hit.evidence });
     }
-    crossings.sort((a, b) => a.at - b.at);
   }
   // Mode transitions at exact leg boundaries.
   const transitions: RouteAssessment['transitions'] = [];
@@ -254,15 +236,19 @@ export function assessRoute(scenario: AssessmentScenario, order: MovementOrder, 
   const dependencies = assessmentDependencies(scenario, order, env, subject);
   return {
     id: crypto.randomUUID(), orderId: order.id, orderRevision: order.revision, createdAt: new Date().toISOString(), policy: rules.policy,
-    dependencies, fingerprint: fingerprint(dependencies), intervals, diagnostics, transitions,
-    speed: { knots: naval?.status === 'Passable' ? naval.knots : undefined, limitingEntityId: naval?.limitingEntityId, dutyCycle: duty },
+    dependencies, fingerprint: fingerprint(dependencies), effectiveAt: at,
+    nextEffectiveAt: nextEffectiveBoundary(scenario, order, at),
+    dataRecovery: Object.fromEntries(env.sources.flatMap((source) => [...availability.keys()].some((key) => key.startsWith(source.manifest.id + ' · '))
+      ? [[source.manifest.id, source.availabilityRevision?.(routeBounds(order)) ?? '']] : [])), intervals, diagnostics: mergeDiagnostics(diagnostics), transitions,
+    speed: { requestedKnots: env.requestedKnots, limitMetersPerHour: limits.length ? Math.min(...limits) * KNOT_METRES_PER_HOUR : undefined,
+      knots: naval?.status === 'Passable' ? naval.knots : undefined, limitingEntityId: naval?.limitingEntityId, dutyCycle: duty },
     summary: {
       totalMeters: route.metres, byMode: Object.fromEntries(route.byMode), terrainMeters, unknownMeters, impassableMeters,
       elevationMin, elevationMax, slopeMax, movingSeconds, transitionSeconds: transitions.every((item) => item.status === 'Passable') ? transitions.reduce((sum, item) => sum + item.seconds, 0) : undefined,
       excludes: [...(duty === undefined && subject?.domain === 'ground' ? ['Rest periods, duty cycles and daily movement limits are not configured and are excluded.'] : []),
         'Fuel, ammunition and supply consumption are not calculated in this release.'],
       feasibility: blocked ? 'Blocked' : incomplete ? 'Incomplete' : diagnostics.some((item) => item.severity === 'warning') ? 'Feasible with warnings' : 'Feasible',
-      crossings,
+      crossings, availability: Object.fromEntries(availability),
     },
   };
 }
@@ -283,5 +269,53 @@ export function assessmentState(scenario: AssessmentScenario, order: MovementOrd
   if (!assessment) return { state: 'Not assessed' as const, changed: [] as string[] };
   const current = assessmentDependencies(scenario, order, env);
   const changed = (Object.keys(current) as (keyof Dependencies)[]).filter((key) => current[key] !== assessment.dependencies[key]);
+  if (!changed.includes('datasets') && assessment.dataRecovery) {
+    const bounds = routeBounds(order);
+    if (env.sources.some((source) => {
+      const before = assessment.dataRecovery?.[source.manifest.id];
+      const after = source.availabilityRevision?.(bounds);
+      return before !== undefined && !!after && after !== before;
+    })) changed.push('datasets');
+  }
   return { state: changed.length ? 'Stale' as const : 'Current' as const, changed };
+}
+
+function mergeDiagnostics(rows: ExecutionDiagnostic[]) {
+  const last = new Map<string, ExecutionDiagnostic>(), result: ExecutionDiagnostic[] = [];
+  for (const row of rows) {
+    const key = JSON.stringify([row.code, row.legId, row.featureId, row.severity, row.evidence, row.message]);
+    const previous = last.get(key);
+    if (previous && previous.to !== undefined && row.from !== undefined && Math.abs(previous.to - row.from) <= 0.0001)
+      previous.to = row.to;
+    else { const copy = { ...row }; result.push(copy); last.set(key, copy); }
+  }
+  return result;
+}
+
+export function nextEffectiveBoundary(scenario: AssessmentScenario, order: MovementOrder, at: string) {
+  const features = corridor(order, featureIndex(scenario).features), ids = new Set(features.map((item) => item.id));
+  const boundaries = corridor(order, overrideIndex(scenario.features, scenario.layers).spatial)
+    .filter((item) => item.fields.enabled && !item.issue).flatMap((item) => [item.fields.effectiveFrom, item.fields.effectiveUntil]);
+  for (const condition of scenario.infrastructureConditions) if (condition.enabled && ids.has(condition.featureId))
+    boundaries.push(condition.effectiveFrom, condition.effectiveUntil);
+  for (const feature of features) {
+    for (const [key, extraDay] of [['effectiveDate', 0], ['endDate', 1]] as const) {
+      const value = feature.properties[key];
+      if (typeof value !== 'string') continue;
+      const day = Date.parse(value.slice(0, 10) + 'T00:00:00Z');
+      if (Number.isFinite(day)) boundaries.push(new Date(day + extraDay * 86400000).toISOString());
+    }
+  }
+  const next = boundaries.filter((value): value is string => !!value && Date.parse(value) > Date.parse(at))
+    .sort((a, b) => Date.parse(a) - Date.parse(b))[0];
+  return next && new Date(Date.parse(next)).toISOString();
+}
+
+export async function assessRouteStreamed(scenario: AssessmentScenario, order: MovementOrder, env: AssessmentEnvironment) {
+  await Promise.all(env.sources.map((source) => source.prepare?.(routeBounds(order))));
+  const plan = planAssessment(scenario, order, env);
+  const points = plan.legs.flatMap(({ pieces }) => pieces.map((item) => item.point));
+  const samples = await streamTerrain(points, { sources: plan.sources, overrides: overrideIndex(scenario.features, scenario.layers),
+    at: campaignAt(scenario, order, env) });
+  return assessRoute(scenario, order, env, plan, samples);
 }

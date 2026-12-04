@@ -7,7 +7,7 @@ import type { Feature, Layer } from '../model.js';
  */
 export const infrastructureConditions = ['Operational', 'Damaged', 'Closed', 'Destroyed', 'Unknown'] as const;
 export type InfrastructureConditionValue = typeof infrastructureConditions[number];
-export const crossingTypes = ['bridge', 'ford', 'ferry', 'tunnel', 'none'] as const;
+export const crossingTypes = ['bridge', 'ford', 'ferry', 'causeway', 'canal', 'tunnel', 'none'] as const;
 export type CrossingType = typeof crossingTypes[number];
 export const evidenceCategories = ['Documented', 'Interpreted', 'Modern baseline', 'Provisional', 'Fictional', 'Unknown'] as const;
 export type EvidenceCategory = typeof evidenceCategories[number];
@@ -38,7 +38,9 @@ export function interpretInfrastructure(feature: Feature, layerKind?: Layer['kin
     condition: condition(p.condition), conditionText: text(p.condition),
     availableFrom: day(p.effectiveDate), availableUntil: day(p.endDate),
     crossing, bridgeId: text(p.bridgeId), capacity, capacityUnit: text(p.capacityUnit),
-    source: text(p.source), confidence: confidence(p.confidence),
+    source: text(p.source), confidence: confidence(p.confidence ?? p.evidence),
+    navigable: typeof p.navigable === 'boolean' ? p.navigable : undefined,
+    widthMeters: typeof p.widthMeters === 'number' && p.widthMeters > 0 && Number.isFinite(p.widthMeters) ? p.widthMeters : undefined,
   };
 }
 export type InfrastructureCharacteristics = ReturnType<typeof interpretInfrastructure>;

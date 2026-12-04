@@ -213,8 +213,8 @@ test('Switching visual basemaps does not change analytical results, and exports 
   await page.getByLabel('Basemap mode').selectOption('modern');
   await expect(page.getByText(/Online basemap unavailable/)).toBeVisible();
   await inspector.getByRole('button', { name: 'Reassess route', exact: true }).click();
-  const after = (await inspector.locator('.assessment').innerText()).replace(/assessed [^·]+·/, '');
-  expect(after).toBe(summary.replace(/assessed [^·]+·/, ''));
+  const analyticalText = (value: string) => value.replace(/assessed [^·]+·/, '').replace(/^Effective .+UTC$/m, '');
+  expect(analyticalText(await inspector.locator('.assessment').innerText())).toBe(analyticalText(summary));
   const exported = await portable(page);
   expect(exported.executions).toHaveLength(1);
   await page.getByRole('button', { name: 'Import', exact: true }).click();
@@ -225,4 +225,39 @@ test('Switching visual basemaps does not change analytical results, and exports 
   expect(reopened.executions.map((item) => item.distanceMeters)).toEqual(exported.executions.map((item) => item.distanceMeters));
   const order = await selectOrder(page, 'Copper road and rail');
   await expect(order.locator('.execution-panel .metric')).toHaveText(/^Active ·/);
+});
+
+test('A mapped island between raster samples blocks the fictional naval route and exposes exact distances', async ({ page }) => {
+  await sandbox(page);
+  const s = await portable(page), order = s.orders.find((item) => item.name.startsWith('Tern'))!;
+  const layer = s.layers.find((item) => item.kind === 'Terrain corrections')!;
+  const island = { id: 'browser-small-island', layerId: layer.id, name: 'Fictional narrow island',
+    createdAt: s.createdAt, updatedAt: s.updatedAt,
+    geometry: { type: 'Polygon', coordinates: [[[125.639, 17.167], [125.645, 17.167], [125.645, 17.168],
+      [125.639, 17.168], [125.639, 17.167]]] },
+    properties: { terrainCorrection: { evidence: 'Fictional', terrain: { surface: 'land' } } } };
+  await page.getByRole('button', { name: 'Import', exact: true }).click();
+  await page.getByLabel('Import file').setInputFiles({ name: 'narrow-island.pw4.json', mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({ ...s, name: 'Fictional island review', features: [...s.features, island] })) });
+  await page.getByRole('dialog').getByRole('button', { name: 'Import', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Fictional island review', exact: true })).toBeVisible();
+  const inspector = await assess(page, 'Tern');
+  await expect(inspector.locator('.assessment .metric')).toHaveText('Blocked');
+  await expect(inspector.getByRole('button', { name: /route intersects land/ }).first()).toBeVisible();
+  await expect(inspector.getByRole('button', { name: 'Start execution', exact: true })).toBeDisabled();
+  const stored = (await portable(page)).assessments.find((item) => item.orderId === order.id)!;
+  expect(stored.diagnostics.find((item) => item.featureId === island.id)?.to).toBeGreaterThan(0);
+});
+
+test('Luzon layers register with source metadata and analysis can be toggled independently from coverage display', async ({ page }) => {
+  await sandbox(page);
+  await page.getByText('Analytical terrain', { exact: true }).click();
+  await page.getByRole('button', { name: 'Register Luzon pilot datasets', exact: true }).click();
+  const line = page.getByText('Luzon modern coast and inland water · Available · Coarse reference', { exact: true });
+  await line.click();
+  await expect(page.getByText(/Natural Earth 1:10m land · Public domain/)).toBeVisible();
+  await page.getByLabel('Analytical layer', { exact: true }).selectOption('Dataset coverage');
+  await page.getByRole('button', { name: 'Disable analysis', exact: true }).click();
+  await expect(page.getByText('Luzon modern coast and inland water · Disabled · Coarse reference', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('Analytical layer', { exact: true })).toHaveValue('Dataset coverage');
 });

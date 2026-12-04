@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import type { Scenario } from '../../../../packages/domain/model.js';
 import type { Location } from '../../../../packages/domain/military/positions.js';
-import { executionFor, executionReview, latestAssessment, orderReadiness, previewAdvance, type ExecutionPreview } from '../../../../packages/domain/movement/execution.js';
+import { executionEnvironment, executionFor, executionReview, latestAssessment, orderReadiness, previewAdvance, type ExecutionPreview } from '../../../../packages/domain/movement/execution.js';
 import { pointAt, routeMetrics } from '../../../../packages/domain/movement/geometry.js';
 import { openExecution } from '../../../../packages/domain/movement/orders.js';
 import type { Assumption } from '../../../../packages/domain/movement/records.js';
@@ -9,7 +9,6 @@ import type { MovementOrder } from '../../../../packages/domain/movement/schema.
 import { describeSubject } from '../../../../packages/domain/movement/subjects.js';
 import { KNOT_METRES_PER_HOUR } from '../../../../packages/domain/mobility/schema.js';
 import { terrainLabel } from '../../../../packages/domain/terrain/taxonomy.js';
-import { routeBounds } from '../../../../packages/domain/terrain/analysis.js';
 import { approveMovementAssumption, assessOrder, beginExecution, cancelMovement, confirmAdvance, pauseMovement, reconcileMovement, resumeMovement } from '../store.js';
 import type { TerrainEnvironment } from '../terrain/environment.js';
 import type { PreviewDisplay } from './map.js';
@@ -22,29 +21,27 @@ export const hours = (seconds: number) => {
 };
 const speed = (metresPerHour?: number, naval = false) => metresPerHour === undefined ? 'Unknown'
   : naval ? (metresPerHour / KNOT_METRES_PER_HOUR).toFixed(1) + ' kn' : (metresPerHour / 1000).toFixed(1) + ' km/h';
-const assumptionKinds: Assumption['kind'][] = ['Provisional speed for unknown intervals', 'Accept rule warnings', 'Speed override', 'Requested naval speed'];
+const assumptionKinds: Assumption['kind'][] = ['Provisional speed for unknown intervals', 'Accept rule warnings'];
 
 /** Readiness facets, route terrain assessment, and the deterministic execution controls for one saved order. */
 export function MovementAnalysis({ s, order, terrain, locate, setPreview }: {
   s: Scenario; order: MovementOrder; terrain: TerrainEnvironment; locate: (point: Location) => void; setPreview: (preview?: PreviewDisplay) => void;
 }) {
-  const [error, setError] = useState(''), [busy, setBusy] = useState(false), [knots, setKnots] = useState('');
-  const naval = describeSubject(s.military.records, order.subjectId)?.domain === 'naval';
-  const env = useMemo(() => ({ ...terrain.env, requestedKnots: knots ? Number(knots) : undefined }), [terrain.env, knots]);
-  const readiness = useMemo(() => orderReadiness(s, order, env), [s, order, env]);
   const assessment = latestAssessment(s, order.id);
   const execution = executionFor(s, order.id);
+  const [error, setError] = useState(''), [busy, setBusy] = useState(false),
+    [knots, setKnots] = useState(assessment?.speed.requestedKnots?.toString() ?? '');
+  const naval = describeSubject(s.military.records, order.subjectId)?.domain === 'naval';
+  const env = useMemo(() => executionEnvironment(execution && openExecution(execution.status) ? execution : undefined,
+    { ...terrain.env, requestedKnots: knots ? Number(knots) : undefined }, s.campaignDate), [terrain.env, knots, execution, s.campaignDate]);
+  const readiness = useMemo(() => orderReadiness(s, order, env), [s, order, env]);
   const history = s.executions.filter((item) => item.orderId === order.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const [showAll, setShowAll] = useState(false);
   const attempt = async (action: () => unknown) => {
     setError(''); setBusy(true);
     try { await action(); } catch (failure) { setError(explain(failure)); } finally { setBusy(false); }
   };
-  const assess = () => attempt(async () => {
-    const failed = await terrain.ensure(routeBounds(order));
-    assessOrder(order.id, env);
-    if (failed.length) setError('Some analytical tiles failed to load and remain unknown: ' + failed.map(([id]) => id).join(', ') + '.');
-  });
+  const assess = () => attempt(() => assessOrder(order.id, env));
   return <>
     <details open className="readiness"><summary>Readiness</summary>
       <dl>
@@ -85,6 +82,8 @@ function AssessmentView({ s, order, assessment, naval, locate, showAll, setShowA
   return <div className="assessment">
     <p className="metric">{summary.feasibility}</p>
     <p>{km(summary.totalMeters)} · assessed {assessment.createdAt.slice(0, 16).replace('T', ' ')} · {assessment.policy} policy</p>
+    {assessment.effectiveAt && <p>Effective {assessment.effectiveAt.replace('T', ' ').slice(0, 16)} UTC
+      {assessment.nextEffectiveAt && ' · next condition boundary ' + assessment.nextEffectiveAt.replace('T', ' ').slice(0, 16) + ' UTC'}</p>}
     {summary.movingSeconds !== undefined && <p>Estimated moving time {hours(summary.movingSeconds)}{summary.transitionSeconds ? ' + transitions ' + hours(summary.transitionSeconds) : ''}
       {assessment.speed.dutyCycle !== undefined && assessment.speed.dutyCycle < 1 ? ' · duty cycle ' + Math.round(assessment.speed.dutyCycle * 100) + '%' : ''}</p>}
     {summary.movingSeconds === undefined && <p>No complete time estimate: some speeds are unknown.</p>}
@@ -106,8 +105,15 @@ function AssessmentView({ s, order, assessment, naval, locate, showAll, setShowA
       </button>)}
       {assessment.intervals.length > 30 && <button onClick={() => setShowAll(!showAll)}>{showAll ? 'Show fewer intervals' : 'Show all intervals'}</button>}
     </details>
+    {!!Object.keys(summary.availability ?? {}).length && <details open><summary>Analytical data availability</summary>
+      {Object.entries(summary.availability ?? {}).map(([state, metres]) => <p key={state}>{state} · {km(metres)}</p>)}
+    </details>}
     {!!assessment.diagnostics.length && <details open><summary>Assessment diagnostics ({assessment.diagnostics.length})</summary>
-      {assessment.diagnostics.map((item, i) => <p key={i} className={item.severity === 'error' ? 'error' : ''}>{item.message}</p>)}</details>}
+      {assessment.diagnostics.map((item, i) => item.from !== undefined
+        ? <button type="button" key={i} className={'entry' + (item.severity === 'error' ? ' error' : '')} onClick={() => at((item.from! + (item.to ?? item.from!)) / 2)}>
+          {km(item.from)}{item.to !== undefined && item.to > item.from ? '–' + km(item.to) : ''} · {item.message}
+          {item.evidence && ' · ' + item.evidence}</button>
+        : <p key={i} className={item.severity === 'error' ? 'error' : ''}>{item.message}</p>)}</details>}
     {!!summary.excludes.length && <p className="hint">Not modelled: {summary.excludes.join(' ')}</p>}
   </div>;
 }

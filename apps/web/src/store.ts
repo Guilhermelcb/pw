@@ -12,7 +12,7 @@ import { saveOrder } from '../../../packages/domain/movement/orders.js';
 import { modeSchema, type MovementMode, type MovementOrder } from '../../../packages/domain/movement/schema.js';
 import { LocalRepository, ScenarioConflict } from '../../../packages/persistence/repository.js';
 import { correctionEvents } from '../../../packages/domain/terrain/history.js';
-import { assessRoute, type AssessmentEnvironment } from '../../../packages/domain/terrain/analysis.js';
+import { assessRouteStreamed, assessmentState, type AssessmentEnvironment } from '../../../packages/domain/terrain/analysis.js';
 import { approveAssumption, cancelExecution, commitAdvance, pauseExecution, reconcileExecution, resumeExecution, startExecution,
   type ExecutionPreview, type StartOptions } from '../../../packages/domain/movement/execution.js';
 import { openExecution } from '../../../packages/domain/movement/orders.js';
@@ -231,11 +231,15 @@ export function updateMovementModes(modes: MovementMode[]) {
 }
 
 /** Assess a route against loaded analytical terrain and store the result (replacing earlier assessments of the order). */
-export function assessOrder(orderId: string, env: AssessmentEnvironment) {
+export async function assessOrder(orderId: string, env: AssessmentEnvironment) {
   const s = current(), order = s.orders.find((item) => item.id === orderId);
   if (!order) throw Error('The movement order is unavailable.');
-  const assessment = assessRoute(s, order, env);
-  commit(s, { ...s, assessments: [...s.assessments.filter((item) => item.orderId !== orderId), assessment], updatedAt: nextStamp(s) });
+  const assessment = await assessRouteStreamed(s, order, env);
+  const latest = current(), updated = latest.orders.find((item) => item.id === orderId);
+  if (latest.id !== s.id || !updated || updated.revision !== order.revision ||
+      assessmentState(latest, updated, assessment, env).state !== 'Current')
+    throw Error('The scenario or its analytical dependencies changed. Reassess the route.');
+  commit(latest, { ...latest, assessments: [...latest.assessments.filter((item) => item.orderId !== orderId), assessment], updatedAt: nextStamp(latest) });
   return assessment;
 }
 const applyExecution = (s: Scenario, result: { executions: MovementExecution[]; event: JournalEvent; records?: Scenario['military']['records']; orders?: Scenario['orders'] }) =>

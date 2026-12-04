@@ -3,7 +3,9 @@ export class BoundedCache<K, V> {
   private entries = new Map<K, V>();
   hits = 0;
   misses = 0;
-  constructor(readonly limit: number) {}
+  constructor(readonly limit: number) {
+    if (!Number.isInteger(limit) || limit < 1) throw Error('Cache capacity must be a positive integer.');
+  }
   get(key: K) {
     const value = this.entries.get(key);
     if (value === undefined) { this.misses++; return undefined; }

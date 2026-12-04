@@ -1,3 +1,4 @@
+import { MobilityEditor } from './mobility-editor.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { Scenario } from '../../../../packages/domain/model.js';
 import type { Location } from '../../../../packages/domain/military/positions.js';
@@ -87,6 +88,7 @@ export function OrderWorkspace({ s, plan }: { s: Scenario; plan: Planner }) {
         }}>Save transportation modes</button>
       </details>
       <details><summary>Mobility profiles and movement rules</summary>
+        <MobilityEditor mobility={s.mobility} saved={(value) => setMobility(JSON.stringify(value, null, 2))} />
         <p className="hint">Profiles and rules are scenario configuration. Speeds are metres per hour; null terrain modifiers mean impassable. Demonstration values are fictional.</p>
         <label>Mobility configuration (JSON)<textarea rows={14} value={mobility} onChange={(e) => setMobility(e.target.value)} /></label>
         <button onClick={() => {

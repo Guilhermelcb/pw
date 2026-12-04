@@ -29,8 +29,8 @@ export type RouteInterval = z.infer<typeof intervalSchema>;
 
 /** A stored route assessment. It is derived data: the order geometry is never changed by assessment. */
 export const assessmentSchema = z.object({
-  id, orderId: id, orderRevision: id, createdAt: timestamp, policy: z.enum(['Strict', 'Warning', 'Assumption']),
-  dependencies: dependencySchema, fingerprint: z.string(),
+  id, orderId: id, orderRevision: id, createdAt: timestamp, effectiveAt: timestamp.optional(), nextEffectiveAt: timestamp.optional(), policy: z.enum(['Strict', 'Warning', 'Assumption']),
+  dependencies: dependencySchema, fingerprint: z.string(), dataRecovery: z.record(z.string()).optional(),
   intervals: z.array(intervalSchema),
   diagnostics: z.array(diagnostic).default([]),
   summary: z.object({
@@ -38,12 +38,13 @@ export const assessmentSchema = z.object({
     impassableMeters: z.number(), elevationMin: z.number().optional(), elevationMax: z.number().optional(), slopeMax: z.number().optional(),
     movingSeconds: z.number().optional(), transitionSeconds: z.number().optional(), excludes: z.array(z.string()).default([]),
     feasibility: z.enum(['Feasible', 'Feasible with warnings', 'Incomplete', 'Blocked']),
+    availability: z.record(z.number().nonnegative()).optional(),
     crossings: z.array(z.object({ featureId: z.string(), name: z.string(), at: z.number(), legId: z.string(), crossing: z.string(),
       status: z.enum(['Passable', 'Unknown', 'Impassable']), reason: z.string() })).default([]),
   }),
   transitions: z.array(z.object({ at: z.number(), fromLegId: z.string(), toLegId: z.string(), fromMode: z.string(), toMode: z.string(),
     seconds: z.number().min(0), status: z.enum(['Passable', 'Unknown']), reasons: z.array(z.string()).default([]) })).default([]),
-  speed: z.object({ knots: z.number().optional(), limitingEntityId: z.string().optional(), dutyCycle: z.number().optional() }).default({}),
+  speed: z.object({ requestedKnots: z.number().optional(), limitMetersPerHour: z.number().nonnegative().optional(), knots: z.number().optional(), limitingEntityId: z.string().optional(), dutyCycle: z.number().optional() }).default({}),
 });
 export type RouteAssessment = z.infer<typeof assessmentSchema>;
 
@@ -51,7 +52,7 @@ export const executionStatuses = ['Active', 'Paused', 'Completed', 'Cancelled'] 
 /** Assumptions an administrator approved for unknown terrain or movement characteristics. */
 export const assumptionSchema = z.object({
   kind: z.enum(['Provisional speed for unknown intervals', 'Accept rule warnings', 'Speed override', 'Requested naval speed']),
-  metersPerHour: z.number().positive().optional(), reason: z.string().trim().min(1), actor: z.string().min(1), at: timestamp,
+  metersPerHour: z.number().positive().optional(), reason: z.string().trim().min(1), actor: z.string().min(1), at: timestamp, conditionFingerprint: z.string().optional(),
 });
 export type Assumption = z.infer<typeof assumptionSchema>;
 
@@ -61,6 +62,7 @@ export const executionSchema = z.object({
   status: z.enum(executionStatuses),
   distanceMeters: z.number().finite().min(0),
   elapsedSeconds: z.number().finite().min(0),
+  conditionClockStart: timestamp.optional(),
   movingSeconds: z.number().finite().min(0),
   waitingSeconds: z.number().finite().min(0),
   /** Transition being performed at a mode boundary: the leg it leads into and the seconds still required. */

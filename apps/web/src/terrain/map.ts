@@ -2,9 +2,10 @@ import type { GeoJSONSource, Map as GLMap } from 'maplibre-gl';
 import type { Feature as GeoFeature, FeatureCollection } from 'geojson';
 import type { OverrideIndex } from '../../../../packages/domain/terrain/overrides.js';
 import { sampleTerrain } from '../../../../packages/domain/terrain/sampling.js';
+import type { DatasetManifest } from '../../../../packages/domain/terrain/schema.js';
 import type { TerrainSource } from '../../../../packages/terrain-data/provider.js';
 
-export const terrainModes = ['Off', 'Land cover', 'Slope', 'Wetness', 'Data completeness', 'Corrections applied'] as const;
+export const terrainModes = ['Off', 'Land cover', 'Slope', 'Wetness', 'Data completeness', 'Corrections applied', 'Dataset coverage'] as const;
 export type TerrainMode = typeof terrainModes[number];
 const classColors: Record<string, string> = {
   'open-ground': '#d9cf9a', grassland: '#b9d77d', scrub: '#a7b36a', agricultural: '#e8d36f', plantation: '#8fbf5a', forest: '#3f8f4a',
@@ -42,6 +43,19 @@ export function terrainGrid(bounds: [number, number, number, number], mode: Terr
       geometry: { type: 'Polygon', coordinates: [[[x, y], [x + dx, y], [x + dx, y + dy], [x, y + dy], [x, y]]] } });
   }
   return features;
+}
+
+export function terrainCoverage(manifests: readonly DatasetManifest[]) {
+  return manifests.flatMap((manifest): GeoFeature[] => {
+    const [west, south, east, north] = manifest.bounds;
+    const parts = west > east ? [[west, 180], [-180, east]] : [[west, east]];
+    return parts.map(([w, e], part) => ({
+      type: 'Feature', id: manifest.id + '-' + part, properties: { name: manifest.name,
+        color: manifest.enabled === false ? '#a7a9b2' : manifest.kind === 'vector' ? '#66d4c2' : '#9587e9',
+        opacity: manifest.enabled === false ? 0.14 : 0.35 },
+      geometry: { type: 'Polygon', coordinates: [[[w, south], [e, south], [e, north], [w, north], [w, south]]] },
+    }));
+  });
 }
 
 export function drawTerrainGrid(map: GLMap, features: GeoFeature[]) {

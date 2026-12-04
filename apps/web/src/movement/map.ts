@@ -111,3 +111,24 @@ export function drawProgress(map: GLMap, items: ProgressDisplay[], preview?: Pre
   map.addLayer({ id: 'route:preview-point', type: 'circle', source: id, filter: ['==', ['get', 'kind'], 'preview-point'],
     paint: { 'circle-radius': 8, 'circle-color': ['case', ['get', 'blocked'], '#ff995e', color.preview], 'circle-stroke-color': '#192735', 'circle-stroke-width': 2 } });
 }
+
+export function drawObstacles(map: GLMap, order?: MovementOrder, diagnostics: readonly {
+  from?: number; to?: number; code: string; severity: string;
+}[] = []) {
+  const id = 'movement-obstacles';
+  const items = diagnostics.filter((item) => item.from !== undefined && /^(naval-land|ground-water|river-crossing)/.test(item.code));
+  if (!items.length && !map.getSource(id)) return;
+  const features = order ? items.flatMap((item, i) => {
+    const line = sliceRoute(order, item.from!, item.to ?? item.from!);
+    const focus = atDistance(order, item.from!)?.point;
+    return line.length >= 2 ? [feature('obstacle-' + i, { type: 'LineString', coordinates: continuousLine(line) }, { severity: item.severity })]
+      : focus ? [feature('obstacle-' + i, { type: 'Point', coordinates: focus }, { severity: item.severity })] : [];
+  }) : [];
+  put(map, id, features);
+  if (map.getLayer('route:obstacle')) return;
+  const paint: ExpressionSpecification = ['case', ['==', ['get', 'severity'], 'error'], '#ff585f', '#ffb65b'];
+  map.addLayer({ id: 'route:obstacle', type: 'line', source: id, filter: ['==', ['geometry-type'], 'LineString'],
+    paint: { 'line-color': paint, 'line-width': 6, 'line-opacity': 0.9, 'line-dasharray': [1, 1] } });
+  map.addLayer({ id: 'route:crossing', type: 'circle', source: id, filter: ['==', ['geometry-type'], 'Point'],
+    paint: { 'circle-color': paint, 'circle-stroke-color': '#192735', 'circle-stroke-width': 2, 'circle-radius': 6 } });
+}

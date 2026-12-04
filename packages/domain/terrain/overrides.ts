@@ -1,6 +1,7 @@
 import type { Feature, Layer } from '../model.js';
 import { fingerprint } from '../hash.js';
-import { longitude, type Location } from '../military/positions.js';
+import type { Location } from '../military/positions.js';
+import { EdgeIndex, SpatialIndex, unwrapPath } from './spatial.js';
 import { correctionSchema, terrainPropertyKeys, type CorrectionFields, type TerrainProperties, type TerrainProperty } from './schema.js';
 
 /** Layer kinds whose polygon features are terrain overrides, with their precedence rank. */
@@ -15,16 +16,17 @@ export type TerrainOverride = {
   rings: Location[][][]; issue?: string;
 };
 
-function unwrap(ring: number[][]): Location[] {
-  let previous = ring[0]?.[0] ?? 0;
-  return ring.map(([lon, lat]) => { previous += longitude(lon - previous); return [previous, lat]; });
-}
 const parsed = new WeakMap<Feature, TerrainOverride | undefined>();
 function toOverride(feature: Feature, layer: OverrideLayer): TerrainOverride | undefined {
   if (parsed.has(feature)) return parsed.get(feature);
   const g = feature.geometry;
   if (g.type !== 'Polygon' && g.type !== 'MultiPolygon') { parsed.set(feature, undefined); return; }
-  const polygons = (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map((polygon) => polygon.map(unwrap));
+  const polygons = (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map((polygon) => polygon.map((ring, i) => {
+    const points = unwrapPath(ring);
+    if (!i) return points;
+    const shift = Math.round((polygon[0][0][0] - points[0][0]) / 360) * 360;
+    return points.map(([x, y]): Location => [x + shift, y]);
+  }));
   const result = correctionSchema.safeParse(feature.properties[correctionKey] ?? {});
   const fields = result.success ? result.data : correctionSchema.parse({ enabled: false });
   const properties: TerrainProperties = { ...fields.terrain };
@@ -35,34 +37,26 @@ function toOverride(feature: Feature, layer: OverrideLayer): TerrainOverride | u
     west = Math.min(west, lon); east = Math.max(east, lon); south = Math.min(south, lat); north = Math.max(north, lat);
   }
   const value: TerrainOverride = { id: feature.id, name: feature.name, layer, feature, fields, properties, defined,
-    revision: fields.revision ?? fingerprint([g, fields]), bbox: [west, south, east, north], rings: polygons,
+    revision: fingerprint([g, fields]), bbox: [west, south, east, north], rings: polygons,
     issue: result.success ? undefined : 'Correction fields are invalid and the correction is disabled: ' + result.error.issues[0]?.message };
   parsed.set(feature, value);
   return value;
 }
 
-const cell = 1;
 const indexCache = new WeakMap<Feature[], WeakMap<Layer[], ReturnType<typeof build>>>();
 function build(features: Feature[], layers: Layer[]) {
   const kinds = new Map(layers.map((layer) => [layer.id, layer.kind]));
   const all: TerrainOverride[] = [];
-  const grid = new Map<string, TerrainOverride[]>();
   for (const feature of features) {
     const kind = kinds.get(feature.layerId) as keyof typeof overrideLayers | undefined;
     const layer = kind && overrideLayers[kind];
     if (!layer) continue;
     const item = toOverride(feature, layer);
-    if (!item) continue;
-    all.push(item);
-    const [w, s, e, n] = item.bbox;
-    for (let y = Math.floor(s / cell); y <= Math.floor(n / cell); y++)
-      for (let x = Math.floor(w / cell); x <= Math.floor(e / cell); x++) {
-        const key = (((x * cell + 180) % 360 + 360) % 360 - 180) + ':' + y;
-        if (!grid.has(key)) grid.set(key, []);
-        grid.get(key)!.push(item);
-      }
+    if (item) all.push(item);
   }
-  return { all, grid, revision: fingerprint(all.map((item) => [item.id, item.revision, item.layer])) };
+  return { all, spatial: new SpatialIndex(all.map((value) => ({ bbox: value.bbox, value }))),
+    edges: new EdgeIndex(all.flatMap((value) => value.rings.flatMap((polygon) => polygon.map((points) => ({ points, value }))))),
+    revision: fingerprint(all.map((item) => [item.id, item.revision, item.layer])) };
 }
 /** Spatial index of terrain override polygons. Rebuilt only when the feature or layer collection changes. */
 export function overrideIndex(features: Feature[], layers: Layer[]) {
@@ -96,8 +90,8 @@ export const effectiveAt = (item: TerrainOverride, at?: string) => !at ||
 
 /** Enabled overrides that contain a point, effective at a campaign time. */
 export function overridesAt(index: OverrideIndex, point: Location, at?: string) {
-  const key = Math.floor(longitude(point[0]) / cell) * cell + ':' + Math.floor(point[1] / cell);
-  return (index.grid.get(key) ?? []).filter((item) => item.fields.enabled && !item.issue && effectiveAt(item, at) && containsPoint(item, point));
+  const [lon, lat] = point;
+  return index.spatial.query([lon, lat, lon, lat]).filter((item) => item.fields.enabled && !item.issue && effectiveAt(item, at) && containsPoint(item, point));
 }
 
 /**
@@ -119,10 +113,6 @@ export function resolveProperty(candidates: TerrainOverride[], property: Terrain
 }
 
 /** Override records intersecting a bounding box, used for affected-only invalidation of route assessments. */
-export function overridesInBounds(index: OverrideIndex, [west, south, east, north]: [number, number, number, number]) {
-  return index.all.filter((item) => {
-    const [w, s, e, n] = item.bbox;
-    if (s > north || n < south) return false;
-    return [0, 360, -360].some((shift) => w + shift <= east && e + shift >= west);
-  });
+export function overridesInBounds(index: OverrideIndex, bounds: [number, number, number, number]) {
+  return index.spatial.query(bounds);
 }
