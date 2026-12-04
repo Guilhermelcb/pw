@@ -22,9 +22,9 @@ import { applyReferenceVisibility, elevationId, fetchBasemap, referenceKey, refe
 import { ReferenceControls } from './reference-controls.js';
 import { boot, change, changeMilitary, editLayer, retrySave, state, travel } from './store.js';
 import { Dialog, download, message, type Screen } from './forms.js';
-import { MilitaryInspector, MilitaryWorkspace } from './military/workspace.js';
+import { MilitaryCounterList, MilitaryInspector, MilitaryWorkspace } from './military/workspace.js';
 import { ResourcePanel } from './military/resource-panel.js';
-import { defaultMilitaryMapPrefs, groupLabel, militaryGroups, renderMilitary } from './military/map.js';
+import { defaultMilitaryMapPrefs, groupLabel, militaryGroups, militaryStackHits, renderMilitary } from './military/map.js';
 import { nextMilitaryHit } from './military/hit-cycle.js';
 import { reposition, resolvePositions, type Location } from '../../../packages/domain/military/operations.js';
 import type { MilitaryRecord, RecordKind } from '../../../packages/domain/military/schema.js';
@@ -112,6 +112,7 @@ function Editor({ s, openShared }: { s: Scenario; openShared?: () => void }) {
     [isolate, setIsolate] = useState<string>(),
     [militaryOpen, setMilitaryOpen] = useState(false),
     [militaryId, setMilitaryId] = useState(''),
+    [militaryHits, setMilitaryHits] = useState<string[]>([]),
     [militaryEdit, setMilitaryEdit] = useState<{ kind: RecordKind; original?: MilitaryRecord; initial?: Draft }>(),
     [placement, setPlacement] = useState(''),
     [warning, setWarning] = useState('');
@@ -253,8 +254,11 @@ function Editor({ s, openShared }: { s: Scenario; openShared?: () => void }) {
         if (id) { setSelectedCrossing(String(id)); setLeft(true); return; }
       }
       const hits = map.current.queryRenderedFeatures(e.point);
-      const next = nextMilitaryHit(hits.filter((v) => v.layer.id.startsWith('military:') && v.layer.id !== 'military:selected' && v.properties.militaryId)
-        .map((v) => String(v.properties.militaryId)), militaryId);
+      const counters = militaryStackHits(map.current, hits.filter((v) =>
+        v.layer.id.startsWith('military:') && v.layer.id !== 'military:selected' && v.properties.militaryId)
+        .map((v) => String(v.properties.militaryId)));
+      setMilitaryHits(counters);
+      const next = nextMilitaryHit(counters, militaryId);
       if (next) { selectMilitary(next); return; }
       const hit = hits.find((v) => v.layer.id.startsWith('edit:') && v.properties.fid);
       const v = s.features.find((x) => x.id === hit?.properties.fid);
@@ -724,7 +728,10 @@ function Editor({ s, openShared }: { s: Scenario; openShared?: () => void }) {
               locate={(point) => map.current?.easeTo({ center: point })}
               openSubject={(id) => { const record = s.military.records.find((item) => item.id === id);
                 if (record) { setMilitaryId(id); openMilitary(); } }} />
-            : militaryRecord ? <><MilitaryInspector record={militaryRecord} records={s.military.records}
+            : militaryRecord ? <>
+              {militaryHits.length > 1 && militaryHits.includes(militaryId) && <MilitaryCounterList
+                records={s.military.records} ids={militaryHits} selected={militaryId} select={selectMilitary} />}
+              <MilitaryInspector record={militaryRecord} records={s.military.records}
               location={locations.get(militaryId)} open={() => openMilitary(militaryRecord)}
               locate={() => locateMilitary(militaryId)} reposition={() => beginPlacement(militaryId)} select={selectMilitary} />
               <AviationSummary key={militaryId} s={s} record={militaryRecord} rings={ringsFor === militaryId} setRings={(on) => { setRingsFor(on ? militaryId : undefined); if (on) setShowAir(true); }}

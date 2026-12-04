@@ -4,14 +4,16 @@ import { test, expect } from 'vitest';
 import { convertOobSheets, type OobPlace } from '../packages/domain/military/oob-sheet.js';
 import { newScenario, parseScenario } from '../packages/domain/model.js';
 import { defaultCampaign } from '../packages/domain/campaign/schema.js';
+import { militaryRecordSchema } from '../packages/domain/military/schema.js';
 import { applyOffset, geographicOffset } from '../packages/domain/military/positions.js';
 
 const directory = new URL('../scenarios/japan-oob/', import.meta.url);
 const read = async (path: string) => JSON.parse(await readFile(new URL(path, directory), 'utf8'));
 test('convert the captured Japan OOB into portable scenario and military imports', async () => {
-  const [army, air, hierarchy, locations, airbaseData, nameResearch] = await Promise.all([
+  const [army, air, hierarchy, locations, airbaseData, nameResearch, aircraftResearch, groundResearch] = await Promise.all([
     read('source/ija.json'), read('source/ijaas.json'), read('source/hierarchy.json'), read('source/locations.json'),
     read('source/airbases.json'), read('source/place-name-research.json'),
+    read('source/aircraft-characteristics.json'), read('source/ground-mobility.json'),
   ]);
   for (const place of Object.values(locations.places) as (OobPlace & { corridorEndpoints?: [[number, number], [number, number]] })[]) {
     if (!place.corridorEndpoints) continue;
@@ -24,6 +26,24 @@ test('convert the captured Japan OOB into portable scenario and military imports
     tabs: [{ ...hierarchy[0], name: hierarchy[0].sheet, hierarchy: hierarchy[0].rows, branch: 'army', values: army.values },
       { ...hierarchy[1], name: hierarchy[1].sheet, hierarchy: hierarchy[1].rows, branch: 'air', values: air.values }],
     places: locations.places as Record<string, OobPlace>, airbases: { sites: airbaseData.sites }, inheritedSpacingMeters: 250 });
+  const research = new Map(Object.entries(aircraftResearch.aircraft));
+  const records = converted.records.map((record) => {
+    if (record.kind !== 'aircraft-type') return record;
+    const data = aircraftResearch.aircraft[record.name];
+    expect(data, 'historical aircraft evidence for ' + record.name).toBeDefined();
+    research.delete(record.name);
+    const estimate = data.periodEstimate;
+    const knotsFromMph = (mph: number) => Math.round(mph * 1609.344 / 1852 * 10) / 10;
+    const performance = estimate ? {
+      cruisingKnots: knotsFromMph(estimate.normalCruise.mph), maximumKnots: knotsFromMph(estimate.maximumSpeed.mph),
+      provisional: ['cruisingKnots', 'maximumKnots'],
+    } : {};
+    const references = data.references.map((id: string) => aircraftResearch.references[id]);
+    expect(references.every(Boolean)).toBe(true);
+    return militaryRecordSchema.parse({ ...record, specs: { ...record.specs, ...data.specs, ...performance }, notes: data.notes,
+      additional: { ...record.additional, aircraftEvidence: { references, ...(estimate ? { periodEstimate: estimate } : {}) } } });
+  });
+  expect(research.size).toBe(0);
   const campaignDate = '1941-12-08T00:00:00.000Z';
   const scenario = parseScenario({ ...newScenario('Japan OOB — December 8, 1941 (source draft)'),
     id: 'japan-oob-1941-12-08', createdAt: capturedAt, updatedAt: capturedAt, campaignDate,
@@ -35,8 +55,9 @@ test('convert the captured Japan OOB into portable scenario and military imports
       + 'Map symbols use approximate city and marine-region reference anchors, including inherited parent locations, not verified historical deployments. '
       + 'Source colors imply organization. Category totals and textual equipment breakdowns require reconciliation. '
       + 'No reinforcements or template tabs included. Date selected by the project owner. Source: ' + source,
-    military: { records: converted.records, capacityPolicy: 'Warn' },
+    military: { records, capacityPolicy: 'Warn' },
     campaign: defaultCampaign(campaignDate, capturedAt),
+    mobility: { profiles: groundResearch.profiles.map((profile: object) => ({ ...profile, updatedAt: capturedAt })) },
   });
   // Stabilize generated region identities so rebuilding an unchanged snapshot is reproducible.
   scenario.campaign.regions[0].id = 'japan-oob-campaign-wide';
@@ -66,6 +87,11 @@ test('convert the captured Japan OOB into portable scenario and military imports
     issues: converted.issues, validationWarnings: converted.warnings };
   expect(checked.schemaVersion).toBe(7);
   expect(checked.aviation.missions).toEqual([]);
+  expect(counts['aircraft-type']).toBe(22);
+  expect(review.sourceAnalysis).toMatchObject({ reportedGhqAircraft: 1322, aircraftTypeCompositionIncludingUnplaced: 1509,
+    unknownDirectPersonnelRows: 18, untypedAirRows: 8 });
+  expect(converted.issues.filter((item) => item.code === 'equipment-total-mismatch')).toHaveLength(30);
+  expect(aircraft.every((record) => record.operationalAircraft === undefined && record.aircraft.every((part) => part.operational === undefined))).toBe(true);
   // Unplaced review commands can sit under a ground formation. Keep the policy warnings in the report.
   expect(converted.sourceRows).toBe(army.values.length + air.values.length - 2);
   const represented = checked.military.records.flatMap((record) => record.additional.sourceRows as {sheetId: number; row: number}[] ?? []);

@@ -2,7 +2,7 @@ import 'fake-indexeddb/auto';
 import { beforeAll, expect, test } from 'vitest';
 import { fixtureProvider } from '../../packages/terrain-data/fixture.js';
 import { terrainSandbox } from '../../packages/domain/movement/terrain-sandbox.js';
-import { campaignSandbox, withSandboxRegions } from '../../packages/domain/campaign/sandbox.js';
+import { campaignSandbox, sandboxRegions, withSandboxRegions } from '../../packages/domain/campaign/sandbox.js';
 import { commitCampaignAdvance, holdTransfer, previewCampaignAdvance, type AdvanceRequest } from '../../packages/domain/campaign/advance.js';
 import { reassignRegions, scheduleDeparture } from '../../packages/domain/campaign/admin.js';
 import { refreshOrder } from '../../packages/domain/movement/orders.js';
@@ -195,6 +195,33 @@ test('Stationary consumption charges campaign time once and records a shortage w
   expect(later.s.journal.at(-1)!.codes).toContain('Resource exhaustion');
   // Hosted aircraft and independent ships without stationary rules are untouched.
   expect(quantity(later.s, 'puffin-flight', 'aviation-fuel')).toBe(5000);
+});
+
+test('An installation keeps its simulated time when a revised boundary moves it to a slower region', async () => {
+  const fresh = fuelled(['west']);
+  const field = militaryRecordSchema.parse({ id: 'fictional-coast-depot', kind: 'installation', name: 'Fictional Coast Depot',
+    createdAt: at(0), updatedAt: at(0), revision: 'initial-depot', position: { mode: 'independent', coordinates: [124.1, 17.2] },
+    inventories: [supplies(10)], resourceProfile: { rules: [{ resourceId: 'general-supplies', activity: 'Stationary', perHour: 1 }] } });
+  fresh.military = { ...fresh.military, records: [...fresh.military.records, field] };
+  const west = region(fresh, 'West'), outside = fresh.campaign.regions[0];
+  const first = (await advance(fresh, { regionIds: [west.id], targetAt: at(4) })).s;
+  expect(quantity(first, field.id, 'general-supplies')).toBe(6);
+
+  const revised: Scenario = { ...first, features: first.features.map((feature) => feature.id === west.boundaryFeatureId
+    ? { ...feature, geometry: { type: 'Polygon', coordinates: [sandboxRegions.river.ring] } } : feature) };
+  revised.campaign = reassignRegions(first, revised, first.campaign);
+  const reopened = parseScenario(JSON.parse(JSON.stringify(revised)));
+  expect(governingRegion(reopened, field.id).id).toBe(outside.id);
+  expect(subjectTime(reopened, field.id)).toBe(at(4));
+
+  const partial = await advance(reopened, { regionIds: [outside.id], targetAt: at(2) });
+  expect(partial.preview.resources.entries.some((entry) => entry.entityId === field.id)).toBe(false);
+  expect(quantity(partial.s, field.id, 'general-supplies')).toBe(6);
+  const end = await advance(partial.s, { regionIds: [outside.id], targetAt: at(7) });
+  const combined = await advance(reopened, { regionIds: [outside.id], targetAt: at(7) });
+  expect(quantity(end.s, field.id, 'general-supplies')).toBe(3);
+  expect(quantity(end.s, field.id, 'general-supplies')).toBe(quantity(combined.s, field.id, 'general-supplies'));
+  expect(end.s.campaign.transfers.some((item) => item.subjectId === field.id)).toBe(false);
 });
 
 test('Partial, manual and regional advances charge the same consumption without duplicates', async () => {

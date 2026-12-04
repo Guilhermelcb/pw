@@ -1,0 +1,69 @@
+{
+  "references": [
+    {
+      "title": "US War Department, TM-E 30-480, chapter VIII, field ration scales and figure 164",
+      "url": "https://ibiblio.org/hyperwar/Japan/IJA/HB/HB-8.html"
+    }
+  ],
+  "evidenceScope": "The 1944 US handbook compiles period observations and estimates. Figure 164 concerns average level roads and short hourly rests; daily distances are multi-day averages. Personnel provisions distinguish field and garrison contexts. None of the cited figures establishes a 1941 unit inventory or a fleet-wide rate.",
+  "profiles": [
+    {
+      "id": "japan-ground-infantry",
+      "name": "Japan 1941 · Infantry",
+      "status": "Provisional",
+      "notes": "Foot movement with support transport modeled separately where recorded. Road evidence is for an all-arms force at 4 km/h and 24–40 km/day, not an infantry-specific 1941 measurement. Personnel rations. Include fuel and forage only for the transport present in the record.",
+      "revision": "japan-oob-mobility-reference-1"
+    },
+    {
+      "id": "japan-ground-motorized",
+      "name": "Japan 1941 · Motorized formations",
+      "status": "Provisional",
+      "notes": "Road transport by vehicles. Confirm that vehicle category and quantity are sufficient for the formation. The handbook gives a motor-car company 12–20 km/h by day. The provisional road default uses the low end of that range. Vehicle fuel measured by fleet, duty and terrain. Use personnel data for future ration calculations.",
+      "revision": "japan-oob-mobility-reference-1",
+      "roadMetersPerHour": 12000
+    },
+    {
+      "id": "japan-ground-mechanized",
+      "name": "Japan 1941 · Mechanized formations",
+      "status": "Provisional",
+      "notes": "Mixed tracked and wheeled fleets and carried infantry. The handbook estimates different speeds for truck and tank companies. A mixed formation needs its own composition and constraints. Require tracked and wheeled equipment evidence before rate or capacity assignment.",
+      "revision": "japan-oob-mobility-reference-1"
+    },
+    {
+      "id": "japan-ground-armored",
+      "name": "Japan 1941 · Armored formations",
+      "status": "Provisional",
+      "notes": "Tank and tankette formations with accompanying service elements. Daytime highway march figures are 12 km/h for medium tanks and 16 km/h for light tanks and tankettes. The provisional road default uses the medium-tank figure. Use actual vehicle models and workloads for fuel. The Armor count alone cannot determine inventory or consumption.",
+      "revision": "japan-oob-mobility-reference-1",
+      "roadMetersPerHour": 12000
+    },
+    {
+      "id": "japan-ground-artillery",
+      "name": "Japan 1941 · Artillery",
+      "status": "Provisional",
+      "notes": "Treat foot or pack units, horse-drawn pieces and motor towing separately. The handbook uses 10 km/h for a fast horse-drawn march and 10–20 km/h for motorized field artillery by day. Confirm tow method before setting speed. Track fuel or forage when applicable. No ammunition rate follows from weapon counts.",
+      "revision": "japan-oob-mobility-reference-1"
+    },
+    {
+      "id": "japan-ground-cavalry",
+      "name": "Japan 1941 · Cavalry and animal transport",
+      "status": "Provisional",
+      "notes": "Mounted formations and horse or pack transport. Mounted cavalry examples are 6–10 km/h by day on average level roads. Pack and draught loads require separate evidence. Forage, water and personnel rations. Animal totals do not identify species, loads or actual use.",
+      "revision": "japan-oob-mobility-reference-1"
+    },
+    {
+      "id": "japan-ground-headquarters",
+      "name": "Japan 1941 · Headquarters",
+      "status": "Provisional",
+      "notes": "A physical headquarters follows its own transport evidence. Pure organizational commands have no physical mobility. No transferable headquarters march rate was established. Only assign directly held inventories and direct headquarters staff use.",
+      "revision": "japan-oob-mobility-reference-1"
+    },
+    {
+      "id": "japan-ground-garrison",
+      "name": "Japan 1941 · Fortress and garrison",
+      "status": "Provisional",
+      "notes": "Stationary default. Define a separate detachment for documented mobile personnel. No mobile route speed was established for a fortress or a garrison as a whole. Keep stationary stocks separate from mobile detachments and preserve unknown rates.",
+      "revision": "japan-oob-mobility-reference-1"
+    }
+  ]
+}
