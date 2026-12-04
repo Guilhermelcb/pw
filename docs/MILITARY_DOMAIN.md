@@ -39,7 +39,7 @@ A positioned unit can be represented by a nearby ancestor below its own threshol
 
 Map controls expand one level, show all descendants, collapse within dispersion limits, or isolate a formation. Reset restores automatic behavior. Military display preferences control labels and indicators. Symbol features have stable IDs and carry faction, status and class details. Display changes leave the organization and positions intact.
 
-Visible symbols that would overlap are arrayed around their geographic anchors in screen space, with parent symbols placed first. Dashed leader lines connect displaced symbols to their actual anchors. Labels and indicators receive spacing too. Placement updates after zooming, panning, rotating, pitching or resizing the view. Selection and hit detection follow the displayed symbols. This arrangement is derived map data: stored positions, physical offsets, measurements, movement orders and exported scenario coordinates are unchanged.
+Visible symbols that would overlap are arrayed around their geographic anchors in screen space, with parent symbols placed first. Displacement is capped; when space runs out, nearby symbols represent the remaining units until zooming in reveals more. Dashed leader lines connect displaced symbols to their actual anchors. Labels and indicators receive spacing too. Placement updates after zooming, panning, rotating, pitching or resizing the view. Selection and hit detection follow the displayed symbols. This arrangement is derived map data: stored positions, physical offsets, measurements, movement orders and exported scenario coordinates are unchanged.
 
 ## Statistics, templates and inventory
 

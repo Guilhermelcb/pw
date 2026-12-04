@@ -39,7 +39,7 @@ The final owner-supplied placements resolve the remaining 13 units: **33rd Divis
 
 All **618 ground units and 90 air units** have positions. The [unresolved-location report](UNRESOLVED_LOCATIONS.md) is empty of unit entries, and no unresolved base review records remain.
 
-When visible military symbols would overlap, the editor arrays them around their geographic anchors in screen space. Parents get placement priority; displaced symbols have dashed leader lines to their anchors. Spacing is recomputed for the view and includes labels and indicators. This display arrangement leaves scenario coordinates, physical inheritance, measurements and movement unchanged.
+When visible military symbols would overlap, the editor arrays them around their geographic anchors in screen space. Parents get placement priority; displaced symbols have dashed leader lines to their anchors. Spacing is recomputed for the view and includes labels and indicators. Displacement is capped; crowded units are represented by nearby symbols until zooming in reveals more. This display arrangement leaves scenario coordinates, physical inheritance, measurements and movement unchanged.
 
 ## Modern place names and airbase hosts
 
