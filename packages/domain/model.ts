@@ -11,6 +11,7 @@ import { mobilitySchema } from './mobility/schema.js';
 import { datasetManifestSchema } from './terrain/schema.js';
 import { campaignSchema, defaultCampaign } from './campaign/schema.js';
 import { defaultRegion, migrateCampaign, syncSubjectClocks } from './campaign/clocks.js';
+import { aviationSchema, emptyAviation } from './aviation/schema.js';
 
 export const position = z
   .tuple([z.number().finite().min(-180).max(180), z.number().finite().min(-90).max(90)])
@@ -134,7 +135,7 @@ export const featureSchema = z.object({
 export type Feature = z.infer<typeof featureSchema>;
 export const scenarioSchema = z
   .object({
-    schemaVersion: z.literal(6),
+    schemaVersion: z.literal(7),
     id: title,
     name: title,
     description: z.string(),
@@ -157,6 +158,8 @@ export const scenarioSchema = z
     executions: z.array(executionSchema).default([]),
     /** v6: operational regions with independent campaign clocks, scheduled departures, subject clocks and transfers. */
     campaign: campaignSchema,
+    /** v7: air missions and their flight state. Aviation units, aircraft and airfields are military records. */
+    aviation: aviationSchema.default({ missions: [], revision: 'aviation-initial' }),
   })
   .superRefine((s, ctx) => {
     const ids = new Map(s.layers.map((l) => [l.id, l]));
@@ -175,6 +178,10 @@ export const scenarioSchema = z
       ctx.addIssue({ code: 'custom', message: 'Duplicate execution or execution without its movement order.' });
     if (s.campaign.schedules.some((item) => orderSubjects.get(item.orderId) !== item.subjectId))
       ctx.addIssue({ code: 'custom', message: 'A scheduled departure references a missing movement order.' });
+    const records = new Set(s.military.records.map((item) => item.id));
+    if (s.aviation.missions.some((item) => [item.originId, item.recoveryId, item.alternateRecoveryId, ...item.allocations.flatMap((a) => [a.unitId, a.templateId])]
+      .some((ref) => ref !== undefined && !records.has(ref)) && !['Cancelled', 'Completed'].includes(item.status)))
+      ctx.addIssue({ code: 'custom', message: 'An open air mission references a missing military record.' });
     const executionIds = new Set(s.executions.map((item) => item.id));
     if (s.campaign.transfers.some((item) => !executionIds.has(item.executionId)))
       ctx.addIssue({ code: 'custom', message: 'A pending transfer references a missing execution.' });
@@ -211,7 +218,7 @@ export function newLayer(name: string, kind: Layer['kind'] = 'Custom', color = '
 export function newScenario(name: string): Scenario {
   const t = now();
   return {
-    schemaVersion: 6,
+    schemaVersion: 7,
     id: uid(),
     name,
     description: '',
@@ -231,6 +238,7 @@ export function newScenario(name: string): Scenario {
     assessments: [],
     executions: [],
     campaign: defaultCampaign('1941-12-08T00:00:00.000Z', t),
+    aviation: emptyAviation(),
   };
 }
 const movementRulesDefaults = () => mobilitySchema.parse({}).rules;
@@ -253,7 +261,7 @@ export function newFeature(
 }
 export const homeCamera = { center: [130, 17] as [number, number], zoom: 3.25 };
 /**
- * Reads versions 1 through 6. See docs/DATA_MODEL.md for the v5 and v6 migrations. Older documents gain empty terrain,
+ * Reads versions 1 through 7. See docs/DATA_MODEL.md for the v5 and v6 migrations. Older documents gain empty terrain,
  * mobility, assessment and execution collections; legacy order acknowledgements are retained but never authorize.
  * Version 5 documents gain one default campaign-wide region at their campaign date. The default region's clock is
  * the scenario campaign date.
@@ -262,11 +270,13 @@ export function parseScenario(raw: unknown): Scenario {
   if (typeof raw === 'object' && raw !== null && 'schemaVersion' in raw) {
     if (raw.schemaVersion === 1) raw = { ...raw, schemaVersion: 5, military: { records: [], capacityPolicy: 'Warn' } };
     else if (raw.schemaVersion === 2 || raw.schemaVersion === 3 || raw.schemaVersion === 4) raw = { ...raw, schemaVersion: 5 };
-    else if (raw.schemaVersion !== 5 && raw.schemaVersion !== 6) throw Error('Unsupported scenario version. This editor reads versions 1 through 6.');
+    else if (raw.schemaVersion !== 5 && raw.schemaVersion !== 6 && raw.schemaVersion !== 7) throw Error('Unsupported scenario version. This editor reads versions 1 through 7.');
     if ((raw as { schemaVersion: number }).schemaVersion === 5) {
       const legacy = raw as { campaignDate?: unknown; executions?: unknown };
       raw = { ...legacy, schemaVersion: 6, campaign: migrateCampaign(legacy) };
     }
+    // v6 → v7: no air missions yet. Aviation records, aircraft and installations keep their fields and meaning.
+    if ((raw as { schemaVersion: number }).schemaVersion === 6) raw = { ...(raw as object), schemaVersion: 7, aviation: emptyAviation() };
   }
   const scenario = scenarioSchema.parse(raw);
   scenario.military.records = scenario.military.records.map(normalizeFuel);

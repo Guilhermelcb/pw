@@ -123,7 +123,7 @@ export function change(edit: (s: Scenario) => void) {
   next.updatedAt = nextStamp(s);
   const valid = parseScenario(next);
   commit(s, { ...valid, military: s.military, journal: s.journal, orders: s.orders, executions: s.executions, assessments: s.assessments,
-    infrastructureConditions: s.infrastructureConditions, mobility: s.mobility, terrain: s.terrain, campaign: s.campaign });
+    infrastructureConditions: s.infrastructureConditions, mobility: s.mobility, terrain: s.terrain, campaign: s.campaign, aviation: s.aviation });
 }
 
 export function changeMilitary(military: Military, context?: { type?: EventKind; summary?: string; reason?: string }) {
