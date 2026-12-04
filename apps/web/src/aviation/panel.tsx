@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import type { MissionInput } from '../../../../packages/domain/aviation/admin.js';
 import type { Scenario } from '../../../../packages/domain/model.js';
 import type { Location } from '../../../../packages/domain/military/positions.js';
 import type { MilitaryRecord } from '../../../../packages/domain/military/schema.js';
@@ -23,12 +24,12 @@ const coords = ([lon, lat]: Location) => lat.toFixed(3) + '°, ' + lon.toFixed(3
 type Squadron = Extract<MilitaryRecord, { kind: 'air' }>;
 type Resolution = NonNullable<NonNullable<AirMission['outcome']>['resolution']>['action'];
 type Draft = {
-  id?: string; name: string; type: MissionType; originId: string; departureAt: string; recoveryId: string; alternateRecoveryId: string;
+  id?: string; revision?: string; name: string; type: MissionType; originId: string; departureAt: string; recoveryId: string; alternateRecoveryId: string;
   allocations: { unitId: string; templateId: string; quantity: number }[]; waypoints: Location[]; speedKnots: string; timeOnStationMinutes: string;
   preparationMinutes: string; areaRadiusKm: string; profile: string; notes: string;
 };
 const optional = (value: string) => value.trim() === '' ? undefined : Number(value);
-const toDraft = (mission: AirMission): Draft => ({ id: mission.id, name: mission.name, type: mission.type, originId: mission.originId, departureAt: toInput(mission.departureAt),
+const toDraft = (mission: AirMission): Draft => ({ id: mission.id, revision: mission.revision, name: mission.name, type: mission.type, originId: mission.originId, departureAt: toInput(mission.departureAt),
   recoveryId: mission.recoveryId, alternateRecoveryId: mission.alternateRecoveryId ?? '', allocations: mission.allocations.map((item) => ({ ...item })),
   waypoints: mission.waypoints.map((point) => [...point] as Location), speedKnots: mission.speedKnots?.toString() ?? '',
   timeOnStationMinutes: mission.timeOnStationMinutes?.toString() ?? '', preparationMinutes: mission.preparationMinutes?.toString() ?? '',
@@ -61,10 +62,12 @@ function PlanSummary({ plan, names }: { plan: MissionPlan; names: Map<string, st
 }
 
 /** Air operations: mission queue, planning, validation, scheduling, active mission progress and adjudication. */
-export function AirOperationsPanel({ s, selected, select, setPlotting, setDraftPoints, locate, close }: {
+export function AirOperationsPanel({ s, selected, select, setPlotting, setDraftPoints, locate, close, shared }: {
   s: Scenario; selected?: string; select: (id?: string) => void;
   setPlotting: (handler?: (point: Location) => void) => void; setDraftPoints: (points?: Location[]) => void;
   locate: (point: Location) => void; close: () => void;
+  shared?: { save?: (mission: MissionInput & { id?: string }, expected: string | null,
+    action: 'Draft' | 'Validate' | 'Schedule') => Promise<AirMission> };
 }) {
   const records = s.military.records;
   const names = useMemo(() => new Map(records.map((item) => [item.id, item.name])), [records]);
@@ -72,6 +75,9 @@ export function AirOperationsPanel({ s, selected, select, setPlotting, setDraftP
   const squadrons = useMemo(() => records.filter((item): item is Squadron => item.kind === 'air'), [records]);
   const mission = s.aviation.missions.find((item) => item.id === selected);
   const [draft, setDraft] = useState<Draft>();
+  const previous = useRef<AirMission>();
+  const saving = useRef(false);
+  const [busy, setBusy] = useState(false);
   const [plotting, setPlot] = useState(false);
   const [error, setError] = useState(''), [notice, setNotice] = useState(''), [reason, setReason] = useState('');
   const [statusFilter, setStatusFilter] = useState<'Open' | 'All'>('Open');
@@ -79,7 +85,16 @@ export function AirOperationsPanel({ s, selected, select, setPlotting, setDraftP
   const [resolution, setResolution] = useState<{ action: Resolution; hostId: string }>({ action: 'Returned to unit', hostId: '' });
   useEffect(() => {
     // A new, unsaved draft survives deselection; selecting a mission replaces the draft with that mission.
-    setDraft((current) => mission ? revisable.has(mission.status) ? toDraft(mission) : undefined : current && !current.id ? current : undefined);
+    const observed = previous.current;
+    previous.current = mission;
+    setDraft((current) => {
+      if (!mission) return current && !current.id ? current : undefined;
+      if (shared && !shared.save) return undefined;
+      if (!revisable.has(mission.status)) return undefined;
+      if (shared && !saving.current && current?.id === mission.id && observed?.id === mission.id &&
+        JSON.stringify(fromDraft(current)) !== JSON.stringify(fromDraft(toDraft(observed)))) return current;
+      return toDraft(mission);
+    });
     if (mission) setPlot(false);
     setError('');
     if (mission) setRecovery({ recoveryId: mission.recoveryId, alternateRecoveryId: mission.alternateRecoveryId ?? '' }); }, [mission?.id, mission?.revision]);
@@ -89,10 +104,14 @@ export function AirOperationsPanel({ s, selected, select, setPlotting, setDraftP
     return () => setPlotting(undefined);
   }, [plotting]);
   useEffect(() => () => setDraftPoints(undefined), []);
-  const attempt = (action: () => unknown, done?: string) => {
-    setError(''); setNotice('');
-    try { action(); if (done) setNotice(done); } catch (failure) { setError(explain(failure)); }
-  };
+  async function attempt(action: () => unknown | Promise<unknown>, done?: string) {
+    if (saving.current) return;
+    saving.current = true;
+    setBusy(true); setError(''); setNotice('');
+    try { await action(); if (done) setNotice(done); }
+    catch (failure) { setError(explain(failure)); }
+    finally { saving.current = false; setBusy(false); }
+  }
   const preview = useMemo(() => {
     if (!draft || !draft.originId || !draft.recoveryId || !draft.departureAt) return undefined;
     const input = fromDraft(draft);
@@ -131,7 +150,7 @@ export function AirOperationsPanel({ s, selected, select, setPlotting, setDraftP
       <p className="hint">Air missions launch, fly and recover as regional campaign clocks advance. Aircraft are counted by unit and type; a mission's aircraft
         follow the flight, not their carrier, until recovery.</p>
       <div className="actions">
-        <button type="button" className="primary" disabled={!hosts.length} onClick={newMission}>New air mission</button>
+        {(!shared || shared.save) && <button type="button" className="primary" disabled={!hosts.length || busy} onClick={newMission}>New air mission</button>}
         <label className="check"><input type="checkbox" checked={statusFilter === 'All'} onChange={(event) => setStatusFilter(event.target.checked ? 'All' : 'Open')} /> Show finished missions</label>
       </div>
       {!hosts.length && <p className="hint">Create an installation with an airfield capability or a carrier-capable ship first.</p>}
@@ -200,21 +219,34 @@ export function AirOperationsPanel({ s, selected, select, setPlotting, setDraftP
       <label>Notes<input value={draft.notes} onChange={(event) => set({ notes: event.target.value })} /></label>
       {preview && <PlanSummary plan={preview} names={names} />}
       <div className="actions">
-        <button type="button" className="primary" onClick={() => attempt(() => { const saved = planAirMission(fromDraft(draft)); setPlot(false); select(saved.id); }, 'Mission saved as draft.')}>Save draft</button>
+        <button type="button" className="primary" disabled={busy} onClick={() => void attempt(async () => {
+          const input = fromDraft(draft);
+          const saved = shared?.save ? await shared.save(input, draft.revision ?? null, 'Draft') : planAirMission(input);
+          if (shared) setDraft(toDraft(saved));
+          setPlot(false); select(saved.id);
+        }, 'Mission saved as draft.')}>Save draft</button>
         {dirty && <p className="hint">Save the draft before validating or scheduling this revision.</p>}
-        {draft.id && mission?.status === 'Draft' && <button type="button" disabled={dirty} onClick={() => attempt(() => {
-          const review = validateAirMission(draft.id!);
-          if (review.errors.length) throw Error('Validation failed: ' + review.errors.join(' '));
+        {shared && draft.revision && mission?.revision !== draft.revision && <p className="warning">This mission changed while you were editing. Reopen it to review the changes.
+          <button type="button" disabled={busy || !mission} onClick={() => { if (mission) setDraft(toDraft(mission)); }}>Reload mission</button></p>}
+        {draft.id && mission?.status === 'Draft' && <button type="button" disabled={dirty || busy} onClick={() => void attempt(async () => {
+          if (shared?.save) await shared.save(fromDraft(draft), draft.revision ?? null, 'Validate');
+          else {
+            const review = validateAirMission(draft.id!);
+            if (review.errors.length) throw Error('Validation failed: ' + review.errors.join(' '));
+          }
         }, 'Mission validated.')}>Validate</button>}
-        {mission?.status === 'Validated' && <button type="button" disabled={dirty} onClick={() => attempt(() => scheduleAirMission(mission.id), 'Launch scheduled.')}>Schedule launch</button>}
-        {mission && revisable.has(mission.status) && <button type="button" className="danger" onClick={() => attempt(() => cancelAirMission(mission.id, reason || undefined), 'Mission cancelled.')}>Cancel mission</button>}
+        {mission?.status === 'Validated' && <button type="button" disabled={dirty || busy} onClick={() => void attempt(async () => {
+          if (shared?.save) await shared.save(fromDraft(draft), draft.revision ?? null, 'Schedule');
+          else scheduleAirMission(mission.id);
+        }, 'Launch scheduled.')}>Schedule launch</button>}
+        {!shared && mission && revisable.has(mission.status) && <button type="button" className="danger" onClick={() => void attempt(() => cancelAirMission(mission.id, reason || undefined), 'Mission cancelled.')}>Cancel mission</button>}
         {!draft.id && <button type="button" onClick={() => { setDraft(undefined); setPlot(false); }}>Discard</button>}
       </div>
       {mission && mission.diagnostics.length > 0 && <details open><summary>Latest validation ({mission.diagnostics.length})</summary>
         {mission.diagnostics.map((text, i) => <p key={i} className="hint">{text}</p>)}</details>}
     </section>}
 
-    {mission && !revisable.has(mission.status) && <section aria-label="Mission progress">
+    {mission && (!revisable.has(mission.status) || (shared && !shared.save)) && <section aria-label="Mission progress">
       <h3>{mission.name}</h3>
       <p><span className={'mission-status ' + mission.status.toLowerCase()}>{mission.status}</span> {mission.type} · {mission.allocations.map((item) => item.quantity + ' × ' + names.get(item.templateId) + ' (' + names.get(item.unitId) + ')').join(', ')}</p>
       {mission.flight && <>
@@ -231,7 +263,7 @@ export function AirOperationsPanel({ s, selected, select, setPlotting, setDraftP
       {mission.outcome && <p className={mission.outcome.kind === 'Unresolved' ? 'error' : mission.outcome.kind === 'Recovered away' && !mission.outcome.resolution ? 'warning' : ''}>
         {mission.outcome.message}{mission.outcome.resolution ? ' · ' + mission.outcome.resolution.action + ': ' + mission.outcome.resolution.reason : ''}</p>}
       {mission.diagnostics.map((text, i) => <p key={i} className="warning">{text}</p>)}
-      {(mission.status === 'Active' || mission.status === 'Interrupted') && <details open={mission.status === 'Interrupted'}><summary>Recovery instructions</summary>
+      {!shared && (mission.status === 'Active' || mission.status === 'Interrupted') && <details open={mission.status === 'Interrupted'}><summary>Recovery instructions</summary>
         <div className="mil-form-grid">
           <label>Recovery<select aria-label="Revised recovery" value={recovery.recoveryId} onChange={(event) => setRecovery({ ...recovery, recoveryId: event.target.value })}>
             {hosts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
@@ -244,7 +276,7 @@ export function AirOperationsPanel({ s, selected, select, setPlotting, setDraftP
           {mission.status === 'Active' && <button type="button" disabled={!reason.trim()} onClick={() => attempt(() => { recallAirMission(mission.id, reason); setReason(''); }, 'Mission recalled.')}>Recall</button>}
         </div>
       </details>}
-      {mission.outcome && !mission.outcome.resolution && mission.outcome.kind !== 'Recovered' && <details open><summary>Adjudicate outcome</summary>
+      {!shared && mission.outcome && !mission.outcome.resolution && mission.outcome.kind !== 'Recovered' && <details open><summary>Adjudicate outcome</summary>
         <p className="hint">Nothing is destroyed automatically. Record what happened to the aircraft.</p>
         <div className="mil-form-grid">
           <label>Decision<select aria-label="Adjudication" value={resolution.action} onChange={(event) => setResolution({ ...resolution, action: event.target.value as typeof resolution.action })}>

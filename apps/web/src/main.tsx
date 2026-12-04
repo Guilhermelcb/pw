@@ -47,6 +47,7 @@ import { AirOperationsPanel, useMissionPlans } from './aviation/panel.js';
 import { AviationSummary } from './aviation/inspector.js';
 import { aviationPointLayer, drawAviation } from './aviation/map.js';
 import { enduranceRing, rangeRings } from '../../../packages/domain/aviation/overlays.js';
+import { setSharedLocation, SharedApp, sharedMode } from './shared/lobby.js';
 import './style.css';
 const modes = {
   select: 'Select',
@@ -99,7 +100,7 @@ function labelMetric(g: Geometry) {
         m.unit +
         (m.unit === 'km' ? ' · ' + (m.value / 1.852).toFixed(1) + ' nm' : '');
 }
-function Editor({ s }: { s: Scenario }) {
+function Editor({ s, openShared }: { s: Scenario; openShared?: () => void }) {
   const db = useSyncExternalStore(state.subscribe, state.getState);
   const canvas = useRef<HTMLDivElement>(null),
     map = useRef<GLMap | null>(null),
@@ -553,6 +554,7 @@ function Editor({ s }: { s: Scenario }) {
           <Icon name="import" />
           Import
         </button>
+        {openShared && <button onClick={openShared}>Shared campaigns</button>}
         <button className="outlined" onClick={() => setScreen('export')}>
           <Icon name="export" />
           Export
@@ -856,19 +858,26 @@ function Editor({ s }: { s: Scenario }) {
   );
 }
 function App() {
-  const { scenario, status } = useSyncExternalStore(state.subscribe, state.getState),
-    [err, setErr] = useState('');
+  const { scenario, status } = useSyncExternalStore(state.subscribe, state.getState);
+  const [err, setErr] = useState('');
+  const [shared, setShared] = useState(sharedMode);
+  const sharedAvailable = location.protocol !== 'file:';
+  function changeMode(enabled: boolean) {
+    setSharedLocation(enabled);
+    setShared(enabled);
+  }
   useEffect(() => {
-    boot().catch((e) => setErr(message(e)));
-  }, []);
+    if (!shared && !state.getState().scenario) boot().catch((e) => setErr(message(e)));
+  }, [shared]);
   useEffect(() => {
     if (status === 'clean') return;
     const warn = (event: BeforeUnloadEvent) => event.preventDefault();
     window.addEventListener('beforeunload', warn);
     return () => window.removeEventListener('beforeunload', warn);
   }, [status]);
+  if (shared) return <SharedApp local={() => changeMode(false)} />;
   return scenario ? (
-    <Editor key={scenario.id} s={scenario} />
+    <Editor key={scenario.id} s={scenario} openShared={sharedAvailable ? () => changeMode(true) : undefined} />
   ) : (
     <p role="status">{err || 'Opening Pacific Atlas…'}</p>
   );

@@ -1,0 +1,454 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import type { Map as GLMap, MapMouseEvent } from 'maplibre-gl';
+import { featureSchema, type Feature, type Scenario } from '../../../../packages/domain/model.js';
+import { wrap } from '../../../../packages/domain/gis.js';
+import { isEntity, militaryRecordSchema, type MilitaryRecord } from '../../../../packages/domain/military/schema.js';
+import { resolvePoses, type Location } from '../../../../packages/domain/military/positions.js';
+import { defaultZoomProfile } from '../../../../packages/domain/military/representation.js';
+import type { MovementOrder } from '../../../../packages/domain/movement/schema.js';
+import { latestAssessment } from '../../../../packages/domain/movement/execution.js';
+import { subjectTime } from '../../../../packages/domain/campaign/clocks.js';
+import type { CampaignRole, SharedSnapshot } from '../../../../packages/shared-campaign/protocol.js';
+import { createMap, fit, home } from '../map.js';
+import { renderScenario } from '../scenario-renderer.js';
+import { defaultMilitaryMapPrefs, renderMilitary } from '../military/map.js';
+import { MilitaryInspector } from '../military/workspace.js';
+import { RecordForm } from '../military/record-form.js';
+import { recordLabels } from '../military/fields.js';
+import { ResourcePanel } from '../military/resource-panel.js';
+import { useRoutePlanner } from '../movement/planner.js';
+import { OrderInspector } from '../movement/panels.js';
+import { drawProgress } from '../movement/map.js';
+import { drawAviation, aviationPointLayer } from '../aviation/map.js';
+import { AirOperationsPanel, useMissionPlans } from '../aviation/panel.js';
+import { AviationSummary } from '../aviation/inspector.js';
+import { enduranceRing, rangeRings } from '../../../../packages/domain/aviation/overlays.js';
+import { drawCampaign } from '../campaign/map.js';
+import { clock } from '../campaign/panel.js';
+import { conditionLayer, ConditionPanel } from '../terrain/panels.js';
+import { download, message } from '../forms.js';
+import { changedMission, SharedError, sharedAPI, useSharedCampaign, type Operation } from './client.js';
+import { SharedAdvancement } from './advancement.js';
+
+const panels = ['Military records', 'Geographical features', 'Movement orders', 'Air operations', 'Regional clocks'] as const;
+type Panel = typeof panels[number];
+const pageSize = 35;
+const labelsKey = 'atlas.shared.labels';
+
+export function SharedWorkspace({ id, showLobby }: { id: string; showLobby: () => void }) {
+  const { snapshot, accept, problem, connection } = useSharedCampaign(id);
+  if (!snapshot) return <section className="shared-lobby">
+    {problem ? <p role="alert">{message(problem)}</p> : <p role="status">Loading shared campaign…</p>}
+    <div className="actions">
+      <button type="button" onClick={showLobby}>Back to campaigns</button>
+      {problem instanceof SharedError && problem.status === 401 && <a href={sharedAPI.login()}>Sign in with Discord</a>}
+    </div>
+  </section>;
+  return <SharedMap snapshot={snapshot} accept={(change) => accept.current?.(change)} connection={connection} showLobby={showLobby} />;
+}
+
+function SharedMap({ snapshot, accept, connection, showLobby }: {
+  snapshot: SharedSnapshot;
+  accept: NonNullable<ReturnType<typeof useSharedCampaign>['accept']['current']>;
+  connection: ReturnType<typeof useSharedCampaign>['connection'];
+  showLobby: () => void;
+}) {
+  const { scenario: s, role, id } = snapshot;
+  const editable = role === 'admin';
+  const [panel, setPanel] = useState<Panel>('Military records');
+  const [recordId, selectRecord] = useState('');
+  const [featureId, selectFeature] = useState('');
+  const [missionId, selectMission] = useState<string>();
+  const [draftAir, setDraftAir] = useState<Location[]>();
+  const [ringsId, setRingsId] = useState('');
+  const [edit, setEdit] = useState<MilitaryRecord>();
+  const [stack, setStack] = useState<string[]>([]);
+  const [labels, setLabels] = useState(() => {
+    try { return localStorage.getItem(labelsKey) === 'true'; } catch { return false; }
+  });
+  const [error, setError] = useState('');
+  const [mapError, setMapError] = useState('');
+  const ref = useRef<HTMLDivElement>(null);
+  const picker = useRef<((point: Location) => void) | undefined>();
+  const ready = useRef(false);
+  const [map, setMap] = useState<GLMap | null>(null);
+  const [style, setStyle] = useState(0);
+  const [view, updateView] = useState(0);
+  const [zoom, setZoom] = useState(s.camera.zoom);
+  const records = s.military.records;
+  const poses = useMemo(() => resolvePoses(records), [records]);
+  const orderNames = useMemo(() => new Map(s.orders.map((order) => [order.id, order])), [s.orders]);
+  const record = records.find((item) => item.id === recordId);
+  const feature = s.features.find((item) => item.id === featureId);
+  const layer = s.layers.find((item) => item.id === feature?.layerId);
+  const position = poses.get(recordId)?.coordinates;
+  const missionPlans = useMissionPlans(s);
+  const profile = s.military.settings?.zoom ?? defaultZoomProfile;
+  const options = useMemo(() => ({ zoom, profile }), [zoom, profile]);
+  const prefs = useMemo(() => ({ ...defaultMilitaryMapPrefs, labels }), [labels]);
+  const orders = useRoutePlanner(s, map, style, ready, recordId, () => setPanel('Movement orders'));
+  const track = useMemo(() => s.executions.flatMap((entry) => {
+    const order = orderNames.get(entry.orderId);
+    return order && entry.status !== 'Cancelled' ? [{ order, distance: entry.distanceMeters, status: entry.status }] : [];
+  }), [orderNames, s.executions]);
+  const hidden = useMemo(() => new Set(records.flatMap((entry) =>
+    entry.kind === 'installation' && entry.originFeatureId && !entry.showOrigin ? [entry.originFeatureId] : [])), [records]);
+  const visibleFeatures = useMemo(() => hidden.size ? s.features.filter((entry) => !hidden.has(entry.id)) : s.features, [s.features, hidden]);
+  const rings = useMemo(() => {
+    if (!ringsId) return [];
+    const live = s.aviation.missions.find((entry) => entry.id === missionId && entry.status === 'Active');
+    const endurance = live && enduranceRing(s, live);
+    return [...rangeRings(s, ringsId), ...(endurance ? [endurance] : [])];
+  }, [s.aviation.missions, records, ringsId, missionId]);
+
+  function setPanelAndPlot(next: Panel) {
+    if (next !== 'Air operations') picker.current = undefined;
+    if (next !== 'Movement orders') {
+      orders.setPlot(false);
+      orders.setPlacement(undefined);
+    }
+    setPanel(next);
+  }
+
+  function inspectRecord(next: string) {
+    if (next !== recordId) setEdit(undefined);
+    selectRecord(next);
+    setPanelAndPlot('Military records');
+  }
+
+  const mapClick = useRef<(event: MapMouseEvent) => void>();
+  mapClick.current = (event) => {
+    if (!map || !ready.current) return;
+    if (picker.current) { picker.current([wrap(event.lngLat.lng), event.lngLat.lat]); return; }
+    if (panel === 'Movement orders' && orders.handleClick(event)) return;
+    setStack([]);
+    const hits = map.queryRenderedFeatures(event.point);
+    const air = hits.find((hit) => hit.layer.id === aviationPointLayer)?.properties.missionId;
+    if (air) { selectMission(String(air)); setPanelAndPlot('Air operations'); return; }
+    const ids = [...new Set(hits.flatMap((hit) =>
+      hit.layer.id.startsWith('military:') && hit.layer.id !== 'military:selected' && hit.properties.militaryId ? [String(hit.properties.militaryId)] : []))];
+    if (ids.length) {
+      setStack(ids.length > 1 ? ids : []);
+      const current = ids.indexOf(recordId);
+      inspectRecord(ids[(current + 1) % ids.length]);
+      return;
+    }
+    const order = orderNames.get(String(hits.find((hit) => hit.layer.id === 'route:lines')?.properties.orderId));
+    if (order && !orders.draft) { orders.select(order); return; }
+    const geographic = hits.find((hit) => hit.layer.id.startsWith('edit:'))?.properties.fid;
+    if (geographic) { selectFeature(String(geographic)); setPanelAndPlot('Geographical features'); }
+  };
+
+  useEffect(() => {
+    if (!ref.current) return;
+    let instance: GLMap;
+    try { instance = createMap(ref.current, s.camera); }
+    catch (failure) { setMapError('Map unavailable. ' + message(failure)); return; }
+    setMap(instance);
+    instance.on('style.load', () => { ready.current = true; setStyle((current) => current + 1); });
+    instance.on('moveend', () => { setZoom(instance.getZoom()); updateView((current) => current + 1); });
+    instance.on('click', (event) => mapClick.current?.(event));
+    const observer = new ResizeObserver(() => instance.resize());
+    observer.observe(ref.current);
+    return () => { ready.current = false; observer.disconnect(); instance.remove(); };
+  }, []);
+  useEffect(() => {
+    if (map && ready.current) renderScenario(map, { ...s, features: visibleFeatures }, featureId);
+  }, [map, style, s.layers, visibleFeatures, featureId]);
+  useEffect(() => {
+    if (map && ready.current) renderMilitary(map, records, recordId, prefs, options);
+  }, [map, style, view, records, recordId, prefs, options]);
+  useEffect(() => {
+    if (map && ready.current) drawProgress(map, track);
+  }, [map, style, track]);
+  useEffect(() => {
+    if (map && ready.current) drawAviation(map, s, { show: true, selectedMission: missionId, plans: missionPlans, rings, draft: draftAir, zoom });
+  }, [map, style, s.aviation.missions, missionId, missionPlans, rings, draftAir, zoom]);
+  useEffect(() => {
+    if (map && ready.current) drawCampaign(map, s);
+  }, [map, style, s.campaign.regions, s.features]);
+
+  const locate = (point: Location) => map?.easeTo({ center: point, zoom: Math.max(7, map.getZoom()) });
+  const submit = async (operation: Operation) => {
+    if (connection !== 'Live') throw Error('The connection is recovering. Wait for live updates before saving.');
+    const change = await sharedAPI.operation(id, operation);
+    accept(change);
+    return change;
+  };
+  const doExport = async () => {
+    setError('');
+    try { download(s.name + '.pw4.json', await sharedAPI.export(id)); }
+    catch (failure) { setError(message(failure)); }
+  };
+  const listTab = (name: Panel) => (
+    <button key={name} type="button" className={panel === name ? 'active' : ''} aria-pressed={panel === name} onClick={() => setPanelAndPlot(name)}>
+      {name}
+    </button>
+  );
+
+  return <>
+    <div className="shared-banner">
+      <div><h1>{snapshot.name}</h1><p>{snapshot.visibility === 'administrator-only' ? 'Administrator-only' : 'Unrestricted testing'} · {editable ? 'Administrator' : 'Member'}</p></div>
+      <span className="flex" />
+      <button type="button" onClick={showLobby}>All campaigns</button>
+      <button type="button" className="outlined" onClick={() => void doExport()}>Export portable scenario</button>
+    </div>
+    <div className="body shared-body">
+      <section className="mapstage shared-canvas" aria-label="Shared campaign map">
+        <div className="canvas" data-basemap="offline" ref={ref} />
+        {mapError && <p role="alert" className="shared-map-error">{mapError}</p>}
+        <div className="mapnav">
+          <button type="button" aria-label="Zoom in" onClick={() => map?.zoomIn()}>+</button>
+          <button type="button" aria-label="Zoom out" onClick={() => map?.zoomOut()}>−</button>
+          <button type="button" onClick={() => { if (map) home(map); }}>Theater view</button>
+        </div>
+        <div className="attribution">Natural Earth</div>
+      </section>
+      <aside className="right shared-panel" aria-label="Campaign inspector">
+        <nav className="shared-views" aria-label="Shared campaign views">{panels.map(listTab)}</nav>
+        <label className="check shared-labels"><input type="checkbox" checked={labels} onChange={(event) => {
+          setLabels(event.target.checked);
+          try { localStorage.setItem(labelsKey, String(event.target.checked)); } catch { /* Optional display preference. */ }
+        }} /> Military unit labels</label>
+        {panel === 'Military records' && <>
+          {stack.length > 1 && <section aria-label="Military counter stack">
+            <h2>Counter stack ({stack.length})</h2>
+            {stack.map((item) => <button type="button" className="entry" key={item} aria-pressed={item === recordId} onClick={() => inspectRecord(item)}>
+              {records.find((candidate) => candidate.id === item)?.name ?? item}
+            </button>)}
+          </section>}
+          <section>
+            <RecordList ariaLabel="Search military records" items={records} selected={recordId} select={inspectRecord}
+              describe={(item) => recordLabels[item.kind]} />
+          </section>
+          {record && <>
+            <MilitaryInspector record={record} records={records} location={position} select={inspectRecord}
+              locate={() => { if (position) locate(position); }} open={editable ? () => setEdit(record) : undefined} />
+            {edit?.id === record.id && <section aria-label="Edit military record">
+              <RecordForm key={edit.revision} kind={edit.kind} original={edit} records={records}
+                location={position ?? [s.camera.center[0], s.camera.center[1]]} resolvedHeading={poses.get(recordId)?.heading}
+                save={async (draft) => {
+                  await submit({ kind: 'military.save', record: militaryRecordSchema.parse(draft), expected: edit.revision });
+                  setEdit(undefined);
+                }} cancel={() => setEdit(undefined)} />
+            </section>}
+            <AviationSummary key={record.id} s={s} record={record} rings={ringsId === record.id}
+              setRings={(on) => setRingsId(on ? record.id : '')}
+              openMission={(mission) => { selectMission(mission); setPanelAndPlot('Air operations'); }}
+              readOnly />
+            {isEntity(record) && <section><ResourcePanel key={record.id} military={s.military} id={record.id}
+              setQuantity={editable ? async (entityId, resourceId, quantity, reason, expected) => {
+                await submit({ kind: 'resource.adjust', entityId, resourceId, quantity, reason, expected });
+              } : undefined} /></section>}
+          </>}
+        </>}
+        {panel === 'Geographical features' && <>
+          <section><RecordList ariaLabel="Search geographical features" items={s.features} selected={featureId} select={selectFeature} /></section>
+          {feature && <section aria-label="Feature inspector">
+            <span className="eyebrow">{feature.geometry.type}</span><h2>{feature.name}</h2>
+            <p>{layer?.name}</p>
+            <button type="button" onClick={() => { if (map) fit(map, [feature]); }}>Fit feature</button>
+            {editable && layer?.editable && <FeatureEditor key={feature.id} feature={feature} save={async (next, expected) => {
+              await submit({ kind: 'feature.save', feature: next, expected });
+            }} />}
+            {conditionLayer(layer) && <ConditionPanel key={feature.id} s={s} feature={feature} readOnly={!editable}
+              persist={async (condition, expected) => { await submit({ kind: 'condition.save', condition, expected }); }} />}
+          </section>}
+        </>}
+        {panel === 'Movement orders' && <>
+          <section>
+            {editable && <NewMovement scenario={s} disabled={!!orders.draft} create={orders.create} />}
+            <RecordList ariaLabel="Search movement orders" items={s.orders} selected={orders.selected}
+              select={(key) => { const order = orderNames.get(key); if (order && !orders.draft) orders.select(order); }}
+              describe={(item) => item.status} />
+          </section>
+          {orders.current && <OrderInspector key={orders.current.id} s={s} plan={orders} locate={locate} openSubject={inspectRecord}
+            setPreview={() => undefined} shared={{
+              save: editable ? async (order, status, expected) => { await submit({ kind: 'order.save', order, status, expected }); } : undefined,
+            }} />}
+          {orders.current && !orders.draft && <SharedAssessment key={orders.current.id} scenario={s} order={orders.current}
+            assess={editable ? async (orderId, expected, requestedKnots) => {
+              await submit({ kind: 'order.assess', orderId, expected, requestedKnots });
+            } : undefined} />}
+          {orders.current && <OrderDeparture key={orders.current.id} scenario={s} order={orders.current} editable={editable && !orders.draft}
+            schedule={async (departureAt, reason, expected) => {
+              await submit({ kind: 'order.schedule', orderId: orders.current!.id, departureAt, expected, reason });
+            }} />}
+        </>}
+        {panel === 'Air operations' && <AirOperationsPanel s={s} selected={missionId} select={selectMission} setDraftPoints={setDraftAir}
+          setPlotting={(handler) => { picker.current = handler; }} locate={locate} close={() => setPanelAndPlot('Military records')} shared={{
+            save: editable ? async (mission, expected, action) => changedMission(await submit({ kind: 'air.save', mission, action, expected })) : undefined,
+          }} />}
+        {panel === 'Regional clocks' && <SharedAdvancement snapshot={snapshot} accept={accept} canEdit={connection === 'Live' && editable} />}
+        {editable && <section><ManageAccess id={id} /></section>}
+      </aside>
+    </div>
+    {error && <p className="alert" role="alert">{error}</p>}
+    <div className="status">
+      <span role="status">{connection === 'Live' ? 'Live updates' : connection + '…'} · Revision {snapshot.revision}</span>
+      <span>{records.length} military records</span>
+      <span className="flex" />
+      <span>{clock(s.campaignDate)}</span>
+    </div>
+  </>;
+}
+
+function RecordList<T extends { id: string; name: string }>({ ariaLabel, items, selected, select, describe }: {
+  ariaLabel: string; items: T[]; selected: string; select: (id: string) => void; describe?: (item: T) => string;
+}) {
+  const [query, setQuery] = useState('');
+  const [page, setPage] = useState(0);
+  const matching = useMemo(() => items.filter((item) => item.name.toLowerCase().includes(query.trim().toLowerCase())), [items, query]);
+  return <>
+    <label>{ariaLabel}<input type="search" value={query} onChange={(event) => { setQuery(event.target.value); setPage(0); }} /></label>
+    <div className="shared-list">
+      {matching.slice(page * pageSize, (page + 1) * pageSize).map((item) => <button type="button" className="entry" key={item.id}
+        aria-pressed={item.id === selected} onClick={() => select(item.id)}>{item.name}{describe && <small>{describe(item)}</small>}</button>)}
+      {!matching.length && <p>No matching records.</p>}
+    </div>
+    {matching.length > pageSize && <div className="actions">
+      <button type="button" onClick={() => setPage(page - 1)} disabled={!page}>Previous</button>
+      <p>{page * pageSize + 1}–{Math.min((page + 1) * pageSize, matching.length)} of {matching.length}</p>
+      <button type="button" onClick={() => setPage(page + 1)} disabled={(page + 1) * pageSize >= matching.length}>Next</button>
+    </div>}
+  </>;
+}
+
+function FeatureEditor({ feature, save }: { feature: Feature; save: (next: Feature, expected: string) => Promise<void> }) {
+  const [original, setOriginal] = useState<Feature>();
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  return original ? <form className="shared-form" aria-label="Edit feature" onSubmit={async (event) => {
+    event.preventDefault();
+    if (busy) return;
+    const data = new FormData(event.currentTarget);
+    setBusy(true); setError('');
+    try {
+      const next = featureSchema.parse({ ...original, name: String(data.get('name')).trim(),
+        geometry: JSON.parse(String(data.get('geometry'))), properties: JSON.parse(String(data.get('properties'))),
+      });
+      await save(next, original.updatedAt);
+      setOriginal(undefined);
+    } catch (failure) { setError(message(failure)); }
+    finally { setBusy(false); }
+  }}>
+    <label>Feature name<input name="name" required defaultValue={original.name} /></label>
+    <label>Geometry (GeoJSON)<textarea name="geometry" rows={5} defaultValue={JSON.stringify(original.geometry, null, 2)} required /></label>
+    <label>Feature properties (JSON)<textarea name="properties" rows={5} defaultValue={JSON.stringify(original.properties, null, 2)} required /></label>
+    <div className="actions">
+      <button type="button" disabled={busy} onClick={() => setOriginal(undefined)}>Discard feature edit</button>
+      <button className="primary" disabled={busy}>Save feature</button>
+    </div>
+    {error && <p role="alert" className="error">{error}</p>}
+  </form> : <button type="button" onClick={() => { setError(''); setOriginal(feature); }}>Edit feature</button>;
+}
+
+function NewMovement({ scenario, create, disabled }: { scenario: Scenario; create: (id: string) => void; disabled: boolean }) {
+  const [subject, setSubject] = useState('');
+  const [error, setError] = useState('');
+  const subjects = scenario.military.records.filter((item) => (item.kind === 'ground' || item.kind === 'naval' || item.kind === 'ship') &&
+    item.position.mode === 'independent');
+  return <form className="shared-form" onSubmit={(event) => {
+    event.preventDefault();
+    setError('');
+    try { create(subject); } catch (failure) { setError(message(failure)); }
+  }}>
+    <label>Movement subject<select value={subject} onChange={(event) => setSubject(event.target.value)}>
+      <option value="">Choose a subject</option>
+      {subjects.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+    </select></label>
+    <button disabled={!subject || disabled}>Plan movement</button>
+    {error && <p role="alert" className="error">{error}</p>}
+  </form>;
+}
+
+function SharedAssessment({ scenario, order, assess }: {
+  scenario: Scenario; order: MovementOrder; assess?: (orderId: string, expected: string, requestedKnots?: number) => Promise<void>;
+}) {
+  const [knots, setKnots] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const previous = latestAssessment(scenario, order.id);
+  const naval = scenario.military.records.some((record) => record.id === order.subjectId && (record.kind === 'naval' || record.kind === 'ship'));
+  return <section aria-label="Server route assessment">
+    <h3>Route assessment</h3>
+    {assess && <form className="shared-form" onSubmit={async (event) => {
+      event.preventDefault();
+      if (busy) return;
+      setBusy(true); setError('');
+      try { await assess(order.id, order.revision, naval && knots ? Number(knots) : undefined); }
+      catch (failure) { setError(message(failure)); }
+      finally { setBusy(false); }
+    }}>
+      {naval && <label>Requested speed (kn)<input type="number" step="any" min="0.01" value={knots} onChange={(event) => setKnots(event.target.value)} /></label>}
+      <button disabled={busy || order.waypoints.length < 2}>{busy ? 'Assessing…' : 'Assess route'}</button>
+    </form>}
+    {previous && <>
+      <p><strong>{previous.summary.feasibility}</strong>{previous.orderRevision !== order.revision ? ' · route was edited after this assessment' : ''}</p>
+      <p>{(previous.summary.totalMeters / 1000).toFixed(1)} km assessed · {(previous.summary.unknownMeters / 1000).toFixed(1)} km unknown · {(previous.summary.impassableMeters / 1000).toFixed(1)} km impassable</p>
+      {previous.diagnostics.map((detail, index) => <p key={index} className={detail.severity === 'error' ? 'error' : 'hint'}>{detail.message}</p>)}
+    </>}
+    {error && <p className="error" role="alert">{error}</p>}
+  </section>;
+}
+
+function OrderDeparture({ scenario, order, editable, schedule }: {
+  scenario: Scenario; order: MovementOrder; editable: boolean; schedule: (departureAt: string, reason: string, expected: string) => Promise<void>;
+}) {
+  const [departure, setDeparture] = useState('');
+  const [basis, setBasis] = useState('');
+  const [reason, setReason] = useState('');
+  const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
+  const schedules = scenario.campaign.schedules.filter((item) => item.orderId === order.id);
+  const execution = scenario.executions.find((item) => item.orderId === order.id && item.status !== 'Cancelled');
+  return <section aria-label="Order departures">
+    {schedules.map((item) => <p key={item.id}>{item.status} · {clock(item.departureAt)}</p>)}
+    {execution && <p>Execution: {execution.status} · {(execution.distanceMeters / 1000).toFixed(1)} km travelled</p>}
+    {editable && order.status === 'Ready' && !schedules.some((item) => item.status === 'Scheduled') && !execution &&
+      <form className="shared-form" onSubmit={async (event) => {
+        event.preventDefault();
+        if (saving) return;
+        setError(''); setSaving(true);
+        try {
+          await schedule(new Date((departure || subjectTime(scenario, order.subjectId).slice(0, 16)) + 'Z').toISOString(), reason, basis || order.revision);
+          setDeparture(''); setBasis(''); setReason('');
+        } catch (failure) { setError(message(failure)); }
+        finally { setSaving(false); }
+      }}>
+        <label>Scheduled departure (UTC)<input type="datetime-local" value={departure || subjectTime(scenario, order.subjectId).slice(0, 16)}
+          onChange={(event) => { if (!basis) setBasis(order.revision); setDeparture(event.target.value); }} required /></label>
+        <label>Departure note<input value={reason} onChange={(event) => { if (!basis) setBasis(order.revision); setReason(event.target.value); }} /></label>
+        <button disabled={saving}>Schedule departure</button>
+      </form>}
+    {error && <p className="error" role="alert">{error}</p>}
+  </section>;
+}
+
+function ManageAccess({ id }: { id: string }) {
+  const [userId, setUserId] = useState('');
+  const [role, setRole] = useState<CampaignRole>('member');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+  return <details><summary>Campaign access</summary>
+    <form className="shared-form" onSubmit={async (event) => {
+      event.preventDefault();
+      if (busy) return;
+      setError(''); setNotice(''); setBusy(true);
+      try {
+        await sharedAPI.member(id, userId.trim(), role);
+        setNotice('Campaign access updated.');
+      } catch (failure) { setError(message(failure)); }
+      finally { setBusy(false); }
+    }}>
+      <label>Atlas account ID<input value={userId} onChange={(event) => setUserId(event.target.value)} required /></label>
+      <label>Campaign role<select value={role} onChange={(event) => setRole(event.target.value as CampaignRole)}>
+        <option value="member">Member</option><option value="admin">Administrator</option>
+      </select></label>
+      <button disabled={busy}>Grant campaign access</button>
+    </form>
+    {notice && <p role="status">{notice}</p>}
+    {error && <p className="error" role="alert">{error}</p>}
+  </details>;
+}

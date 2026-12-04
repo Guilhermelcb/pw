@@ -54,7 +54,7 @@ function rows(records: MilitaryRecord[], open: Set<string>, flat: boolean, persp
 
 export function MilitaryInspector({ record, records, location, open, locate, reposition, select }: {
   record: MilitaryRecord; records: MilitaryRecord[]; location?: Location;
-  open: () => void; locate: () => void; reposition: () => void; select: (id: string) => void;
+  open?: () => void; locate: () => void; reposition?: () => void; select: (id: string) => void;
 }) {
   const index = useMemo(() => new Map(records.map((item) => [item.id, item])), [records]);
   const name = (id: string | undefined) => (id && index.get(id)?.name) || 'Unassigned';
@@ -106,9 +106,9 @@ export function MilitaryInspector({ record, records, location, open, locate, rep
     {!!hosted.length && <details><summary>Physically attached ({hosted.length})</summary>
       {hosted.slice(0, pageSize).map((item) => <button type="button" className="entry" key={item.id} onClick={() => select(item.id)}>{item.name}</button>)}</details>}
     <div className="actions">
-      <button type="button" onClick={open}>Edit record</button>
+      {open && <button type="button" onClick={open}>Edit record</button>}
       {location && <button type="button" onClick={locate}>Locate</button>}
-      {isEntity(record) && record.position.mode === 'independent' && <button type="button" onClick={reposition}>Reposition on map</button>}
+      {reposition && isEntity(record) && record.position.mode === 'independent' && <button type="button" onClick={reposition}>Reposition on map</button>}
     </div>
   </section>;
 }

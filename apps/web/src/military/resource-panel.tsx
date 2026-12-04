@@ -23,7 +23,10 @@ function planningKnots(military: Military, id: string) {
  * Inspect and replenish resources: authoritative inventories per consumer, fuel percentage, consumption estimates,
  * endurance and range at a planning speed, derived totals and the limiting unit or ship.
  */
-export function ResourcePanel({ military, id, commit }: { military: Military; id: string; commit: MilitaryCommit }) {
+export function ResourcePanel({ military, id, commit, setQuantity }: {
+  military: Military; id: string; commit?: MilitaryCommit;
+  setQuantity?: (entityId: string, resourceId: string, quantity: number, reason: string, expected: string) => Promise<void>;
+}) {
   const record = military.records.find((item) => item.id === id);
   const naval = describeSubject(military.records, id)?.domain === 'naval';
   const [speed, setSpeed] = useState(() => String(planningKnots(military, id) ?? ''));
@@ -32,6 +35,8 @@ export function ResourcePanel({ military, id, commit }: { military: Military; id
   const [amount, setAmount] = useState('');
   const [reason, setReason] = useState('');
   const [error, setError] = useState('');
+  const [expected, setExpected] = useState<string>();
+  const [saving, setSaving] = useState(false);
   const metersPerHour = speed === '' ? undefined : naval ? knots(Number(speed)) : Number(speed) * 1000;
   const outlook = useMemo(() => resourceOutlook(military, id, { metersPerHour, modeId: mode, railway: mode === 'railway' }),
     [military, id, metersPerHour, mode]);
@@ -39,15 +44,26 @@ export function ResourcePanel({ military, id, commit }: { military: Military; id
   const catalog = resourceCatalog(military.settings);
   const rows = outlook.rows;
   const [entityId, resourceId] = target ? target.split('\u0000') : [record.id, catalog[0].id];
-  const apply = (change: Parameters<typeof adjustInventory>[3]) => {
+  const apply = async (change: Parameters<typeof adjustInventory>[3]) => {
+    if (saving) return;
     setError('');
+    setSaving(true);
     try {
+      if (setQuantity && change.mode === 'set') {
+        if (!expected) throw Error('Select the inventory and enter a quantity.');
+        await setQuantity(entityId, resourceId, change.quantity ?? 0, reason, expected);
+        setAmount('');
+        setExpected(undefined);
+        return;
+      }
+      if (!commit) return;
       const next = adjustInventory(military, entityId, resourceId, change);
       const name = military.records.find((item) => item.id === entityId)?.name ?? entityId;
       const resource = catalog.find((item) => item.id === resourceId)?.name ?? resourceId;
       commit(next, { type: 'Resource replenishment', summary: 'Resource replenishment · ' + name + ' · ' + resource, reason: reason || undefined });
       setAmount('');
     } catch (failure) { setError(failure instanceof Error ? failure.message : String(failure)); }
+    finally { setSaving(false); }
   };
   return <details className="mil-section" open>
     <summary>Resources</summary>
@@ -75,25 +91,29 @@ export function ResourcePanel({ military, id, commit }: { military: Military; id
       {outlook.limiting.rangeKm !== undefined ? ', ' + outlook.limiting.rangeKm.toFixed(0) + ' km' : ''})</p>}
     {outlook.derived.length > 0 && rows.some((row) => row.entityId !== id) && <p>Derived totals (not authoritative): {outlook.derived.map((item) =>
       item.resource + ' ' + show(item.quantity, item.unit) + (item.unknown ? ' + ' + item.unknown + ' unknown' : '')).join(' · ')}</p>}
-    <fieldset>
+    {(commit || setQuantity) && <fieldset disabled={saving}>
       <legend>Replenish or correct</legend>
       <div className="mil-form-grid">
-        <label>Inventory<select aria-label="Inventory to adjust" value={target} onChange={(event) => setTarget(event.target.value)}>
+        <label>Inventory<select aria-label="Inventory to adjust" value={target} onChange={(event) => { setTarget(event.target.value); setAmount(''); setExpected(undefined); }}>
           <option value="">{record.name} · {catalog[0].name}</option>
           {[record.id, ...rows.map((row) => row.entityId)].filter((item, i, all) => all.indexOf(item) === i).flatMap((entity) => catalog.map((resource) =>
             <option key={entity + resource.id} value={entity + '\u0000' + resource.id}>{military.records.find((item) => item.id === entity)?.name} · {resource.name}</option>))}
         </select></label>
-        <label>Quantity<input aria-label="Resource quantity" type="number" min="0" step="any" value={amount} onChange={(event) => setAmount(event.target.value)} /></label>
+        <label>Quantity<input aria-label="Resource quantity" type="number" min="0" step="any" value={amount} onChange={(event) => {
+          setAmount(event.target.value);
+          if (setQuantity && (!expected || !event.target.value))
+            setExpected(event.target.value ? military.records.find((item) => item.id === entityId)?.revision : undefined);
+        }} /></label>
         <label>Reason<input aria-label="Resource reason" value={reason} onChange={(event) => setReason(event.target.value)} /></label>
       </div>
       <div className="actions">
-        <button type="button" onClick={() => apply({ mode: 'fill' })}>Fill to capacity</button>
-        <button type="button" disabled={amount === ''} onClick={() => apply({ mode: 'add', quantity: Number(amount) })}>Add quantity</button>
-        <button type="button" disabled={amount === ''} onClick={() => apply({ mode: 'set', quantity: Number(amount) })}>Set quantity</button>
-        <button type="button" onClick={() => apply({ mode: 'unknown' })}>Mark unknown</button>
+        {commit && <button type="button" onClick={() => apply({ mode: 'fill' })}>Fill to capacity</button>}
+        {commit && <button type="button" disabled={amount === ''} onClick={() => apply({ mode: 'add', quantity: Number(amount) })}>Add quantity</button>}
+        <button type="button" disabled={amount === '' || (setQuantity && !reason.trim())} onClick={() => apply({ mode: 'set', quantity: Number(amount) })}>Set quantity</button>
+        {commit && <button type="button" onClick={() => apply({ mode: 'unknown' })}>Mark unknown</button>}
       </div>
       {error && <p className="error" role="alert">{error}</p>}
-    </fieldset>
+    </fieldset>}
   </details>;
 }
 

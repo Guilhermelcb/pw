@@ -1,0 +1,169 @@
+import { useEffect, useRef, useState } from 'react';
+import type { Feature, Scenario } from '../../../../packages/domain/model.js';
+import type { AdvanceRequest } from '../../../../packages/domain/campaign/advance.js';
+import type { AirMission } from '../../../../packages/domain/aviation/schema.js';
+import type { MissionInput } from '../../../../packages/domain/aviation/admin.js';
+import type { MilitaryRecord } from '../../../../packages/domain/military/schema.js';
+import type { MovementOrder } from '../../../../packages/domain/movement/schema.js';
+import type { InfrastructureCondition } from '../../../../packages/domain/movement/characteristics.js';
+import type { CampaignRole, CampaignVisibility, CampaignSummary, SharedAdvancePreview,
+  SharedChange, SharedSnapshot, SharedUpdates } from '../../../../packages/shared-campaign/protocol.js';
+import { applySharedChange } from '../../../../packages/shared-campaign/records.js';
+
+export type Session = { id: string; name: string };
+export type Operation =
+  | { kind: 'military.save'; record: MilitaryRecord; expected: string | null }
+  | { kind: 'feature.save'; feature: Feature; expected: string | null }
+  | { kind: 'order.save'; order: MovementOrder; status: 'Draft' | 'Ready'; expected: string | null }
+  | { kind: 'resource.adjust'; entityId: string; resourceId: string; quantity: number; reason: string; expected: string }
+  | { kind: 'air.save'; mission: MissionInput & { id?: string }; action: 'Draft' | 'Validate' | 'Schedule'; expected: string | null }
+  | { kind: 'condition.save'; condition: Omit<InfrastructureCondition, 'id' | 'createdAt' | 'updatedAt' | 'revision' | 'actor'> & { id?: string };
+    expected: string | null }
+  | { kind: 'order.schedule'; orderId: string; departureAt: string; expected: string; reason?: string }
+  | { kind: 'order.assess'; orderId: string; expected: string; requestedKnots?: number };
+
+export function changedMission(change: SharedChange) {
+  const mission = change.rows.find((row) => row.collection === 'aviation.missions' && row.value !== null)?.value;
+  if (!mission) throw Error('The server did not return the saved air mission.');
+  return mission as AirMission;
+}
+
+function baseURL() {
+  const configured = document.querySelector<HTMLMetaElement>('meta[name="atlas-shared-api"]')?.content.trim();
+  const root = configured ? new URL(configured, location.origin).href.replace(/\/$/, '') : location.origin;
+  return root.endsWith('/api/v1') ? root : root + '/api/v1';
+}
+
+export class SharedError extends Error {
+  constructor(message: string, readonly status: number) { super(message); }
+}
+
+async function request<T>(path: string, method = 'GET', body?: unknown, signal?: AbortSignal): Promise<T> {
+  const response = await fetch(baseURL() + path, {
+    method, credentials: 'include', signal, cache: 'no-store',
+    ...(body === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
+  });
+  if (!response.ok) {
+    const payload = await response.json().catch(() => undefined);
+    throw new SharedError(payload?.message ?? (response.status === 404
+      ? 'Shared campaigns are unavailable at this address.' : 'The server returned HTTP ' + response.status + '.'), response.status);
+  }
+  if (response.status === 204) return undefined as T;
+  if (!response.headers.get('Content-Type')?.includes('application/json'))
+    throw new Error('The shared campaign server returned an unexpected response.');
+  return await response.json() as T;
+}
+
+const campaignPath = (id: string) => '/campaigns/' + encodeURIComponent(id);
+export const sharedAPI = {
+  session: (signal?: AbortSignal) => request<Session>('/auth/session', 'GET', undefined, signal),
+  login: () => baseURL() + '/auth/discord',
+  logout: () => request<void>('/auth/logout', 'POST', {}),
+  list: (signal?: AbortSignal) => request<{ campaigns: CampaignSummary[] }>('/campaigns', 'GET', undefined, signal),
+  create: (input: { scenario: unknown } | { name: string }, visibility: CampaignVisibility) =>
+    request<SharedSnapshot>('/campaigns', 'POST', { ...input, visibility }),
+  snapshot: (id: string, signal?: AbortSignal) => request<SharedSnapshot>(campaignPath(id), 'GET', undefined, signal),
+  export: (id: string) => request<Scenario>(campaignPath(id) + '/export'),
+  operation: (id: string, operation: Operation) => request<SharedChange>(campaignPath(id) + '/operations', 'POST', operation),
+  preview: (id: string, advance: AdvanceRequest) => request<SharedAdvancePreview>(campaignPath(id) + '/advance/preview', 'POST', advance),
+  confirm: (id: string, previewId: string) => request<SharedChange>(campaignPath(id) + '/advance/confirm', 'POST', { previewId }),
+  member: (id: string, userId: string, role: CampaignRole) => request<void>(campaignPath(id) + '/members/' + encodeURIComponent(userId), 'PUT', { role }),
+};
+
+type Connection = 'Loading' | 'Connecting' | 'Live' | 'Reconnecting';
+type SharedView = { snapshot?: SharedSnapshot; connection: Connection; problem?: unknown };
+
+/** Subscribe from the snapshot revision so commits between loading and subscribing also arrive. */
+export function useSharedCampaign(id: string) {
+  const [view, setView] = useState<SharedView>({ connection: 'Loading' });
+  const accept = useRef<(change: SharedChange) => void>();
+  useEffect(() => {
+    const requests = new AbortController();
+    let current: SharedSnapshot | undefined, stream: EventSource | undefined, retry: number | undefined;
+    let backoff = 500, address = 0;
+    const active = () => !requests.signal.aborted;
+    function publish(snapshot: SharedSnapshot, connection?: Connection) {
+      current = snapshot;
+      setView((old) => ({ snapshot, connection: connection ?? old.connection }));
+    }
+    function apply(change: SharedChange) {
+      if (!current || change.revision !== current.revision + 1) return false;
+      const scenario = applySharedChange(current.scenario, change);
+      publish({ ...current, revision: change.revision, name: scenario.name, scenario });
+      return true;
+    }
+    function reconnect(full = false, problem?: unknown) {
+      ++address;
+      stream?.close();
+      window.clearTimeout(retry);
+      if (!active()) return;
+      if (problem instanceof SharedError && [401, 403, 404].includes(problem.status)) {
+        current = undefined;
+        setView({ connection: 'Loading', problem });
+        return;
+      }
+      setView((old) => ({ ...old, connection: 'Reconnecting', problem }));
+      retry = window.setTimeout(() => void open(full), backoff);
+      backoff = Math.min(backoff * 2, 8000);
+    }
+    function consume(batch: SharedUpdates) {
+      if (!current || batch.reset) return false;
+      for (const change of batch.changes) {
+        if (change.revision <= current.revision) continue;
+        if (!apply(change)) return false;
+      }
+      return current.revision >= batch.revision;
+    }
+    async function open(full = false) {
+      const nextAddress = ++address;
+      try {
+        if (!current || full) {
+          const snapshot = await sharedAPI.snapshot(id, requests.signal);
+          if (!active() || nextAddress !== address) return;
+          if (!current || snapshot.revision >= current.revision) publish(snapshot, 'Connecting');
+        } else {
+          const path = campaignPath(id) + '/updates?after=' + current.revision;
+          const updates = await request<SharedUpdates>(path, 'GET', undefined, requests.signal);
+          if (!active() || nextAddress !== address) return;
+          if (!consume(updates)) { reconnect(true); return; }
+        }
+        if (!current) return;
+        stream = new EventSource(baseURL() + campaignPath(id) + '/events?after=' + current.revision, { withCredentials: true });
+        stream.onopen = () => {
+          if (!active() || nextAddress !== address) return;
+          backoff = 500;
+          if (current) publish(current, 'Live');
+        };
+        stream.onmessage = (event) => {
+          if (!active() || nextAddress !== address) return;
+          try {
+            if (!consume(JSON.parse(event.data) as SharedUpdates)) reconnect(true);
+          } catch {
+            reconnect(true);
+          }
+        };
+        stream.onerror = () => {
+          if (active() && nextAddress === address) reconnect();
+        };
+      } catch (error) {
+        if (active() && nextAddress === address) reconnect(full, error);
+      }
+    }
+    accept.current = (change) => {
+      if (!active() || (current && change.revision <= current.revision)) return;
+      try {
+        if (!apply(change)) reconnect();
+      } catch {
+        reconnect(true);
+      }
+    };
+    void open(true);
+    return () => {
+      accept.current = undefined;
+      requests.abort();
+      stream?.close();
+      window.clearTimeout(retry);
+    };
+  }, [id]);
+  return { ...view, accept };
+}
