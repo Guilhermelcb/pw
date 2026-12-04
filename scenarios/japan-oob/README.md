@@ -27,7 +27,7 @@ The portable file contains 832 military records: 58 organizational commands, 618
 
 ## Location rules
 
-Blank locations inherit the nearest ancestor's named deployment, as instructed by the project owner. This applies even while that place still awaits geocoding. A ground child with no explicit location follows a positioned ground parent using a zero-distance physical offset. Units that inherit a command's city receive a city reference anchor because commands have no persisted position.
+Blank locations inherit the nearest ancestor's named deployment, as instructed by the project owner. This applies even while that place still awaits geocoding. A ground child with no explicit location follows a positioned ground parent using a small physical offset (250 meters times the square root of its sibling number). Units that inherit a command’s city receive a small representative geographic offset from that city anchor because commands have no persisted position.
 
 Owner-supplied mappings resolve **Tungan → Mishan**, **Yeho → Chengde**, and **Keinei → Jingyu**. **Near Hong Kong** uses an approximate regional point north of Hong Kong at 114.183064° E, 22.6° N. **Thai Border** uses a Natural Earth boundary vertex near Poipet at 102.54235° E, 13.669709° N on the Cambodia–Thailand boundary. These five mappings place 69 additional ground records, including descendants inheriting their locations. Original sheet spellings and the owner instructions remain in provenance.
 
@@ -39,7 +39,7 @@ The final owner-supplied placements resolve the remaining 13 units: **33rd Divis
 
 All **618 ground units and 90 air units** have positions. The [unresolved-location report](UNRESOLVED_LOCATIONS.md) is empty of unit entries, and no unresolved base review records remain.
 
-When visible military symbols would overlap, the editor arrays them around their geographic anchors in screen space. Parents get placement priority; displaced symbols have dashed leader lines to their anchors. Spacing is recomputed for the view and includes labels and indicators. Displacement is capped; crowded units are represented by nearby symbols until zooming in reveals more. This display arrangement leaves scenario coordinates, physical inheritance, measurements and movement unchanged.
+Military symbols are drawn at their actual scenario positions. Units sharing a coordinate appear as a stack, and repeated clicks cycle through overlapping units. These small formation offsets are representative and do not claim historically verified positions.
 
 ## Modern place names and airbase hosts
 
