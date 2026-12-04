@@ -165,14 +165,19 @@ export function RecordForm({ kind, original, initial, records, location, resolve
       field('quantity', 'Quantity', 'number'), field('note', 'Note')], { quantity: 0 })}
     {kind === 'air' && rows('aircraft', 'Aircraft composition', [ref('templateId', 'Aircraft type', 'aircraft-type'),
       field('quantity', 'Quantity', 'number'), field('authorized', 'Authorized', 'number'), field('present', 'Present', 'number'),
-      field('operational', 'Operational', 'number'), field('damaged', 'Damaged', 'number'), field('note', 'Note')], {})}
+      field('operational', 'Operational', 'number'), field('damaged', 'Unserviceable', 'number'), field('unavailable', 'Unavailable (other)', 'number'),
+      field('note', 'Note')], {})}
     {kind === 'installation' && rows('capabilities', 'Capability', installationFields, { category: 'Airfield' })}
     {kind === 'ship' && <details className="mil-section"><summary>Ship class overrides</summary>
       <Fields fields={overrideFields} draft={draft} change={change} records={records} /></details>}
     {kind === 'ship-class' && rows('specs.fuelProfile', 'Fuel profile', [field('knots', 'Speed (kn)', 'number'),
       field('tonnesPerHour', 'Fuel (t/h)', 'number')], {})}
     {kind === 'aircraft-type' && rows('specs.profiles', 'Mission profile', [field('label', 'Profile'), field('radiusKm', 'Radius (km)', 'number'),
-      field('enduranceHours', 'Endurance (h)', 'number'), field('payloadKg', 'Payload (kg)', 'number')], {})}
+      field('enduranceHours', 'Endurance (h)', 'number'), field('payloadKg', 'Payload (kg)', 'number'), field('cruisingKnots', 'Cruise (kn)', 'number'),
+      field('ferryKm', 'Ferry range (km)', 'number'), field('reserveMinutes', 'Reserve (min)', 'number'), field('litresPerHour', 'Fuel (L/h)', 'number'),
+      field('provisional', 'Provisional', 'boolean'), field('note', 'Note')], {})}
+    {kind === 'aircraft-type' && rows('specs.fuelProfile', 'Aircraft fuel profile', [field('knots', 'Speed (kn)', 'number'),
+      field('litresPerHour', 'Fuel per aircraft (L/h)', 'number')], {})}
     <details className="mil-section"><summary>Provenance and additional fields</summary>
       <Fields fields={commonFields.slice(1)} draft={draft} change={change} records={records} />
       <Json label="Additional fields (JSON object)" value={advanced} change={setAdvanced} />

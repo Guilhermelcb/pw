@@ -415,8 +415,12 @@ export function planMission(s: FlightScenario, mission: AirMission, hostAt: Host
       if (needed > perf.fuelCapacityLitres.value + 1e-6)
         add('error', 'fuel', perf.name + ' needs ' + Math.round(needed) + ' L per aircraft including reserve; capacity is ' + perf.fuelCapacityLitres.value + ' L.');
     }
+    const labels: Record<string, string> = { cruisingKnots: 'cruise speed', maximumKnots: 'maximum speed', ferryKm: 'ferry range', radiusKm: 'radius',
+      enduranceHours: 'endurance', reserveMinutes: 'reserve', fuelCapacityLitres: 'fuel capacity', litresPerHour: 'fuel use', payloadKg: 'payload',
+      minimumRunwayMeters: 'runway requirement', reconnaissanceRangeKm: 'reconnaissance range' };
     const provisional = [...new Set(g.perfs.flatMap((perf) => (Object.entries(perf) as [string, unknown][])
-      .filter(([, value]) => value && typeof value === 'object' && (value as Value).provisional && (value as Value).value !== undefined).map(([key]) => perf.name + ' ' + key)))];
+      .filter(([, value]) => value && typeof value === 'object' && (value as Value).provisional && (value as Value).value !== undefined)
+      .map(([key]) => perf.name + ' ' + (labels[key] ?? key))))];
     if (provisional.length) add('info', 'provisional', 'Uses provisional values: ' + provisional.join(', ') + '.');
   }
   const feasibility = checks.some((item) => item.severity === 'error') ? 'Infeasible' as const

@@ -27,7 +27,7 @@ test('Regional clocks preview, confirm and persist a scheduled six-hour advancem
   const panel = page.locator('.campaign-panel');
   await expect(panel.getByText('Regional campaign clocks')).toBeVisible();
   await expect(panel.locator('.region-row')).toHaveCount(4);
-  await expect(panel.locator('.schedule-row')).toHaveCount(3);
+  await expect(panel.locator(".schedule-row")).toHaveCount(4);
 
   // Advance only the West Kestrel sector first: other clocks stay put.
   for (const name of ['Campaign-wide', 'Fictional Kestrel River sector', 'Fictional Tern sea sector'])
@@ -54,7 +54,7 @@ test('Regional clocks preview, confirm and persist a scheduled six-hour advancem
   await expect(panel.getByRole('status')).toHaveText('Advancement committed.', { timeout: 60_000 });
   await expect(page.getByText('Saved locally', { exact: true })).toBeVisible();
   const after = await portable(page);
-  expect(after.schemaVersion).toBe(6);
+  expect(after.schemaVersion).toBe(7);
   expect(after.campaign.regions.map((item) => item.at)).toEqual(after.campaign.regions.map(() => '1941-12-08T06:00:00.000Z'));
   expect(after.campaignDate).toBe('1941-12-08T06:00:00.000Z');
   expect(after.campaign.schedules.filter((item) => item.status === 'Started').length).toBeGreaterThan(0);
