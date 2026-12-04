@@ -1,7 +1,9 @@
 import { newScenario, newLayer, newFeature, type Geometry, type Position } from './model.js';
+import { demoMilitary } from './military/demo.js';
 export function sandbox() {
   const s = newScenario('Western Pacific sandbox');
-  s.description = 'Fictional survey features on real geography.';
+  s.description = 'Fictional survey features and a fictional demonstration order of battle on real geography. Units, ships, aircraft and installations are demonstration data, not historical records.';
+  s.military = demoMilitary();
   const sites = newLayer('Survey stations', 'Installations', '#eeb575'),
     lanes = newLayer('Sea lanes', 'Sea lanes', '#9bd6df'),
     roads = newLayer('Roads', 'Roads', '#d8bb8b'),
