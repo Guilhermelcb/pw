@@ -73,7 +73,9 @@ export const executionSchema = z.object({
   transition: z.object({ toLegId: id, remainingSeconds: z.number().finite().min(0), totalSeconds: z.number().finite().min(0).optional() }).optional(),
   completedTransitions: z.array(id).default([]),
   railState: z.object({ phase: z.enum(['Loading', 'Aboard', 'Unloading']), featureId: id, component: z.number().int().nonnegative() }).optional(),
-  railEntry: z.object({ executionId: id, featureId: id, component: z.number().int().nonnegative(), changedParticipants: z.boolean().optional() }).optional(),
+  railEntry: z.object({ executionId: id, featureId: id, component: z.number().int().nonnegative(), changedParticipants: z.boolean().optional(),
+    /** v0.6.2: an interrupted loading or unloading and its remaining duration carry over to the next order. */
+    phase: z.enum(['Loading', 'Aboard', 'Unloading']).optional(), remainingSeconds: z.number().finite().min(0).optional() }).optional(),
   lastCommittedPosition: coordinates,
   lastCommittedHeading: z.number().finite().optional(),
   headingPolicy: z.enum(['Follow route', 'Keep heading']),

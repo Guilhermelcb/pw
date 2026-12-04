@@ -143,7 +143,8 @@ export type ExecutionPreview = ReturnType<typeof previewAdvance>;
  * Deterministically advance an execution by a requested duration without changing any state. Position derives from the
  * cumulative route distance; ten one-hour advances equal one ten-hour advance within the documented tolerances.
  */
-export function previewAdvance(scenario: ExecutionScenario, executionId: string, requestedSeconds: number, env: AssessmentEnvironment) {
+export function previewAdvance(scenario: ExecutionScenario, executionId: string, requestedSeconds: number, env: AssessmentEnvironment,
+  options: { stopAt?: number } = {}) {
   const execution = scenario.executions.find((item) => item.id === executionId);
   if (!execution) throw Error('The execution is unavailable.');
   if (execution.status !== 'Active') throw Error(execution.status === 'Paused' ? 'Resume the execution before advancing it.' : 'The execution has ended.');
@@ -192,6 +193,8 @@ export function previewAdvance(scenario: ExecutionScenario, executionId: string,
       continue;
     }
     if (remaining <= executionTolerance.seconds) break;
+    // A regional boundary: the campaign engine decides whether the formation may continue into the next region.
+    if (options.stopAt !== undefined && d >= options.stopAt - tol) break;
     const pendingTransition = assessment.transitions.find((item) => Math.abs(item.at - d) <= boundaryTolerance && !completedTransitions.includes(item.toLegId));
     if (pendingTransition) {
       if (pendingTransition.status === 'Unknown') {
@@ -227,7 +230,7 @@ export function previewAdvance(scenario: ExecutionScenario, executionId: string,
     const speed = intervalSpeed(scenario, execution, interval, assessment.speed.dutyCycle, assessment.speed.limitMetersPerHour);
     if ('blocked' in speed) { blocked = speed.blocked; break; }
     if (speed.assumption) assumptionsUsed.set(speed.assumption.kind, speed.assumption);
-    const stops = [interval.to, total, ...requiredReviews.filter((item) => item.from! > d + tol).map((item) => item.from!),
+    const stops = [interval.to, total, ...(options.stopAt !== undefined && options.stopAt > d + tol ? [options.stopAt] : []), ...requiredReviews.filter((item) => item.from! > d + tol).map((item) => item.from!),
       ...assessment.transitions.filter((item) => item.at > d + tol && !completedTransitions.includes(item.toLegId)).map((item) => item.at),
       ...assessment.summary.crossings.filter((item) => item.at > d + tol).map((item) => item.at)];
     const stop = Math.min(...stops);
@@ -271,7 +274,7 @@ export function previewAdvance(scenario: ExecutionScenario, executionId: string,
     movers: subject?.movers.map((item) => item.id) ?? [],
     assumptions: [...assumptionsUsed.values()], notes: [...new Set(notes)],
     warnings: assessment.diagnostics.filter((item) => item.severity !== 'info' && (item.from === undefined || (item.to ?? item.from) >= execution.distanceMeters && item.from <= d)),
-    limitations: ['Fuel, ammunition, supplies, crews, personnel and equipment are not consumed.', 'The campaign date does not advance.',
+    limitations: ['Fuel, ammunition, supplies, crews, personnel and equipment are not consumed.', 'Regional campaign clocks do not advance.',
       ...assessment.summary.excludes.filter((item) => !item.startsWith('Fuel'))],
     next, guard: guardFingerprint,
   };
@@ -295,6 +298,14 @@ function moveRoot(records: MilitaryRecord[], id: string, coordinates: [number, n
   });
 }
 
+/** Apply a checked preview to the military records and execution list without any further validation. */
+export function applyPreview(scenario: Pick<ExecutionScenario, 'military' | 'executions'>, preview: ExecutionPreview) {
+  const next = preview.next;
+  const records = preview.travelledMeters > 0 || next.lastCommittedHeading !== undefined
+    ? moveRoot(scenario.military.records, next.subjectId, next.lastCommittedPosition, next.lastCommittedHeading) : scenario.military.records;
+  return { records, executions: scenario.executions.map((item) => item.id === next.id ? next : item) };
+}
+
 /**
  * Apply a preview. Rejects a preview created against a different scenario state. Only the movement root and the execution
  * record change; physically attached descendants follow through the pose resolver. Resources and campaign date are unchanged.
@@ -312,7 +323,7 @@ export function commitAdvance(scenario: ExecutionScenario, preview: ExecutionPre
   preview = checked;
   const order = scenario.orders.find((item) => item.id === execution.orderId)!;
   const next = preview.next;
-  const records = moveRoot(scenario.military.records, execution.subjectId, next.lastCommittedPosition, next.lastCommittedHeading);
+  const { records } = applyPreview(scenario, preview);
   const root = records.find((item) => item.id === execution.subjectId)!;
   const type: EventKind = next.status === 'Completed' ? 'Execution completed' : 'Execution advanced';
   const journal = event(scenario, type, type + ' · ' + order.name + ' · ' + (preview.travelledMeters / 1000).toFixed(2) + ' km in ' +

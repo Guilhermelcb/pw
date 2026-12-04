@@ -41,3 +41,7 @@ Terrain assessment and execution of Ready orders are described in [terrain analy
 A duplicate or import creates a new local scenario and records the parent ID, source revision and a branch event. Inherited events retain their original identity and scenario ID. Branches store their own current order records. Older histories without branch metadata remain readable.
 
 Use **Export route GeoJSON** for GIS inspection. It splits Date Line crossings into canonical parts. **Export order JSON** preserves planning fields and dependency references. Use complete scenario export and import when moving a plan between editor instances so its GIS and military dependencies travel together.
+
+## Scheduling a departure
+
+A Ready order can be scheduled from its **Execution** section for a departure time at or after its subject's current campaign time. A regional campaign advance starts it at that time. See [Regional campaign clocks](CAMPAIGN_CLOCKS.md#scheduled-departures).

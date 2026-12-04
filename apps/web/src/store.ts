@@ -23,6 +23,12 @@ import { datasetManifestSchema, type DatasetManifest } from '../../../packages/d
 import { infrastructureConditionSchema, interpretInfrastructure, type CrossingType, type InfrastructureCondition } from '../../../packages/domain/movement/characteristics.js';
 import type { Assumption, MovementExecution } from '../../../packages/domain/movement/records.js';
 import type { JournalEvent } from '../../../packages/domain/military/journal.js';
+import { executionClock, governingRegion, syncSubjectClocks, touchClock } from '../../../packages/domain/campaign/clocks.js';
+import { createRegion, modifyDeparture, reassignRegions, removeRegion, scheduleDeparture, updateRegion } from '../../../packages/domain/campaign/admin.js';
+import { commitCampaignAdvance, commitTransferOverride, holdTransfer, previewCampaignAdvance, previewTransferOverride,
+  type AdvanceRequest, type CampaignPreview } from '../../../packages/domain/campaign/advance.js';
+import type { CampaignRegion } from '../../../packages/domain/campaign/schema.js';
+import { resolvePoses } from '../../../packages/domain/military/positions.js';
 export const repo = new LocalRepository(),
   history = new History<Scenario>();
 export const state = createStore<{
@@ -117,7 +123,7 @@ export function change(edit: (s: Scenario) => void) {
   next.updatedAt = nextStamp(s);
   const valid = parseScenario(next);
   commit(s, { ...valid, military: s.military, journal: s.journal, orders: s.orders, executions: s.executions, assessments: s.assessments,
-    infrastructureConditions: s.infrastructureConditions, mobility: s.mobility, terrain: s.terrain });
+    infrastructureConditions: s.infrastructureConditions, mobility: s.mobility, terrain: s.terrain, campaign: s.campaign });
 }
 
 export function changeMilitary(military: Military, context?: { type?: EventKind; summary?: string; reason?: string }) {
@@ -133,6 +139,10 @@ export function changeMilitary(military: Military, context?: { type?: EventKind;
 function commit(s: Scenario, next: Scenario) {
   if (s.military.records !== next.military.records || s.executions !== next.executions)
     assertExecutionConsistency(next.military, next.executions);
+  // Simulation clocks follow physical membership; stored clocks follow edited region boundaries.
+  let campaign = syncSubjectClocks(s, next);
+  if (s.features !== next.features) campaign = reassignRegions(next, campaign);
+  if (campaign !== next.campaign) next = { ...next, campaign };
   history.record(s);
   const events = [...correctionEvents(s, next), ...crossingEvents(s, next)];
   persist(events.length ? { ...next, journal: [...next.journal, ...events] } : next);
@@ -249,6 +259,9 @@ export function travel(direction: 'undo' | 'redo') {
       ? [] : [orderEvent(s, old.get(id), next.get(id), type)]);
     if (event) events.push(event);
     events.push(...executionEvents(s, prev, type), ...correctionEvents(s, prev, type), ...crossingEvents(s, prev, type), ...conditionHistory(s, prev, type));
+    if (s.campaign !== prev.campaign) events.push(administrativeEvent({ scenarioId: s.id, campaignDate: prev.campaignDate }, type, type + ' · campaign clocks and schedules',
+      [{ recordId: s.id, name: 'Campaign', fields: { regions: { before: s.campaign.regions.map((item) => [item.name, item.at]), after: prev.campaign.regions.map((item) => [item.name, item.at]) },
+        schedules: { before: s.campaign.schedules.length, after: prev.campaign.schedules.length }, transfers: { before: s.campaign.transfers.length, after: prev.campaign.transfers.length } } }]));
     persist({ ...prev, journal: events.length ? [...s.journal, ...events] : s.journal, updatedAt: nextStamp(s) });
   }
 }
@@ -317,7 +330,13 @@ export function beginExecution(orderId: string, env: AssessmentEnvironment, opti
 /** Commit a previewed advancement: root position, execution progress and one journal event in one transaction. */
 export function confirmAdvance(preview: ExecutionPreview, env: AssessmentEnvironment) {
   const s = current(), result = commitAdvance(s, preview, env);
-  applyExecution(s, result);
+  // A manual advance moves the formation ahead of its region; regional advancement will not repeat this time.
+  const records = result.records, clock = executionClock(result.execution);
+  const pose = resolvePoses(records).get(result.execution.subjectId);
+  const campaign = clock !== undefined && pose ? touchClock(s.campaign, { subjectId: result.execution.subjectId, lastSimulatedAt: new Date(clock).toISOString(),
+    regionId: governingRegion({ ...s, military: { ...s.military, records } }, result.execution.subjectId).id, position: pose.coordinates }) : s.campaign;
+  commit(s, { ...s, executions: result.executions, campaign, military: records !== s.military.records ? { ...s.military, records } : s.military,
+    journal: [...s.journal, result.event], updatedAt: nextStamp(s) });
   return result.execution;
 }
 export const pauseMovement = (id: string, reason?: string) => { const s = current(); applyExecution(s, pauseExecution(s, id, reason)); };
@@ -373,3 +392,27 @@ export function removeDataset(id: string) {
     [{ recordId: id, name: before.name, fields: { dataset: { before, after: undefined } } }]);
   commit(s, { ...s, terrain: { datasets: s.terrain.datasets.filter((item) => item.id !== id) }, journal: [...s.journal, event], updatedAt: nextStamp(s) });
 }
+
+/** Preview a regional campaign advancement. Nothing changes until it is confirmed. */
+export const previewCampaign = (request: AdvanceRequest, env: AssessmentEnvironment) => previewCampaignAdvance(current(), request, env);
+/** Commit a previewed advancement as one checked transaction; a stale preview is rejected. */
+export async function confirmCampaign(preview: CampaignPreview, env: AssessmentEnvironment, reason?: string) {
+  const s = current(), result = await commitCampaignAdvance(s, preview, env, reason);
+  if (current() !== s) throw Error('The scenario changed while the advancement was checked. Preview it again.');
+  commit(s, { ...result.scenario, updatedAt: nextStamp(s) });
+  return result.preview;
+}
+export const previewOverride = (transferId: string, reason: string, env: AssessmentEnvironment) => previewTransferOverride(current(), transferId, reason, env);
+export async function confirmOverride(preview: Awaited<ReturnType<typeof previewTransferOverride>>, env: AssessmentEnvironment) {
+  const s = current(), result = await commitTransferOverride(s, preview, env);
+  if (current() !== s) throw Error('The scenario changed while the override was checked. Preview it again.');
+  commit(s, { ...result.scenario, updatedAt: nextStamp(s) });
+}
+const campaignCommand = (edit: (s: Scenario) => Scenario) => { const s = current(), next = edit(s); if (next !== s) commit(s, { ...next, updatedAt: nextStamp(s) }); };
+export const holdPendingTransfer = (id: string, reason: string) => campaignCommand((s) => holdTransfer(s, id, reason));
+export const addRegion = (input: Parameters<typeof createRegion>[1]) => campaignCommand((s) => createRegion(s, input));
+export const editRegion = (id: string, patch: Partial<Pick<CampaignRegion, 'name' | 'color' | 'boundaryFeatureId'>>, reason?: string) =>
+  campaignCommand((s) => updateRegion(s, id, patch, reason));
+export const deleteRegion = (id: string, reason?: string) => campaignCommand((s) => removeRegion(s, id, reason));
+export const scheduleOrder = (orderId: string, departureAt: string, reason?: string) => campaignCommand((s) => scheduleDeparture(s, orderId, departureAt, reason));
+export const changeDeparture = (id: string, change: Parameters<typeof modifyDeparture>[2], reason?: string) => campaignCommand((s) => modifyDeparture(s, id, change, reason));

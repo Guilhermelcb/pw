@@ -1,6 +1,6 @@
-# Version 5 scenario JSON
+# Version 6 scenario JSON
 
-A complete export carries `schemaVersion: 5`, geography, camera and campaign date, military records and settings, and the administrative `journal`. The military collection includes templates and references by stable ID. **Include administrative journal** is enabled by default and can be cleared before export. Import creates a separate local scenario and assigns its journal entries to that scenario. A new branch event identifies the source revision. Inherited entries retain their original scenario IDs. Imports open their own history.
+A complete export carries `schemaVersion: 6`, geography, camera and campaign date, regional campaign clocks, military records and settings, and the administrative `journal`. The military collection includes templates and references by stable ID. **Include administrative journal** is enabled by default and can be cleared before export. Import creates a separate local scenario and assigns its journal entries to that scenario. A new branch event identifies the source revision. Inherited entries retain their original scenario IDs. Imports open their own history.
 
 Version 1 documents are upgraded on read. The migration preserves identifiers, layer order, geography, arbitrary properties, external raster references, camera and campaign date, and initializes an empty military collection. Version 2 upgrades preserve military IDs, links, templates, sources, inventory, and legacy east/north positions in the `geographic` frame. Existing aircraft rows and reported totals retain their original values. Former ship fuel is migrated as described in the [military editor guide](MILITARY_DOMAIN.md). Earlier documents start with an empty journal. Version 3 upgrades retain the journal and settings. Earlier formats initialize the movement collection as empty. Complete file import validates military integrity and checks geometry topology before writing. Missing or changed route dependencies are shown as review diagnostics so a planned geometry can be recovered.
 
@@ -32,10 +32,28 @@ Version 5 adds five collections. Each defaults to empty, so older documents need
 
 Two layer kinds are added: **Terrain corrections** and **Campaign terrain**. Correction fields are stored in the feature property `terrainCorrection`, so other user properties are kept. Ground units and templates gain `mobilityProfileId`, and ground units gain `movementRole`. Ships gain `speedRestriction`, and naval formations gain `aggregateMaximumKnots` and `aggregateCruisingKnots`. Movement orders gain condition-specific `acknowledgements` (code, target, condition fingerprint, actor, reason, time).
 
-**Migration.** Versions 1–4 are read and upgraded on import and on database open. Version 4 documents gain empty v5 collections and default rules (Warning policy, 500 m sampling). A legacy free-text order `acknowledgement` is retained and displayed, but it never authorizes a warning. Warnings must be acknowledged again against their current condition. Version 6 or later is rejected. IndexedDB version 5 adds `executions`, `assessments` and `conditions` tables keyed by scenario and record id, and stores mobility rules and dataset manifests with the scenario revision. A movement commit writes the moved military row, the execution row and the journal event in one revision-checked transaction.
+**Migration.** Versions 1–4 are read and upgraded on import and on database open. Version 4 documents gain empty v5 collections and default rules (Warning policy, 500 m sampling). A legacy free-text order `acknowledgement` is retained and displayed, but it never authorizes a warning. Warnings must be acknowledged again against their current condition. Version 5 documents are upgraded to version 6 as described below. IndexedDB version 5 adds `executions`, `assessments` and `conditions` tables keyed by scenario and record id, and stores mobility rules and dataset manifests with the scenario revision. A movement commit writes the moved military row, the execution row and the journal event in one revision-checked transaction.
 
 Branching a scenario (duplicate or import) assigns its executions to the new scenario id. Previous event identities are kept.
 
 ## v0.6.0 analytical additions
 
 Scenario schema remains version 5. Optional dataset flags, checksums, effective assessment timestamps, data availability and execution condition-clock fields are additive. Legacy scenarios and PAAT manifests keep their identifiers. Existing assessments created before continuous vector checks require reassessment through the changed analytical rule fingerprint. Execution progress and journal history remain portable.
+
+## Version 6 regional campaign clocks
+
+Version 6 adds a required `campaign` object. Version 5 and earlier documents are migrated on import and on database open.
+
+| Field | Contents |
+| --- | --- |
+| `regions` | Stable ID, name, clock `at`, optional `color`, optional `boundaryFeatureId` referencing a polygon feature, timestamps and revision. Exactly one region has `isDefault: true` and no boundary. |
+| `schedules` | Departure records: order ID, subject ID, `departureAt`, status (`Scheduled`, `Paused`, `Started` or `Cancelled`), optional execution ID, diagnostic and reason. At most one open schedule per order. |
+| `clocks` | Subject clock rows: independent subject ID, governing region ID, `lastSimulatedAt`, the position at that time and an optional override record. At most one row per subject. |
+| `transfers` | Pending regional transfers: subject, execution, origin and destination regions, boundary arrival time, distance and position. At most one per subject. |
+| `revision` | Changes with every campaign command. |
+
+`campaignDate` mirrors the default region's clock. Validation rejects unknown region, order, subject or execution references.
+
+**Migration.** A migrated scenario receives the **Campaign-wide** region at its existing `campaignDate` and no other regions, schedules or transfers. Executions that were advanced manually before v0.6.2 may have reached a later time than the campaign date. For each independent subject, the latest execution whose clock is beyond the region clock adds a subject clock row at the execution clock. A regional advance therefore continues from that time and does not repeat the movement. Executions, assessments, user feature properties and journal history are unchanged. Editors before v0.6.2 reject version 6 documents instead of silently discarding clocks. IndexedDB stores the `campaign` object with the scenario revision, so clock, position, execution and journal changes commit in one revision-checked transaction.
+
+Railway execution state gains optional `phase` and `remainingSeconds` fields so a cancelled or interrupted loading or unloading keeps its remaining transition time.

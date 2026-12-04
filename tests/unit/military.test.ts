@@ -10,7 +10,8 @@ import { sandbox } from '../../packages/domain/sandbox.js';
 test('Version 1 migration preserves geography and version 3 exports retain references', () => {
   const geography = { ...sandbox(), military: undefined };
   const imported = parseScenario({ ...geography, schemaVersion: 1 });
-  expect(imported).toEqual({ ...geography, schemaVersion: 5, military: { records: [], capacityPolicy: 'Warn' } });
+  expect(imported).toEqual({ ...geography, schemaVersion: 6, military: { records: [], capacityPolicy: 'Warn' }, campaign: imported.campaign });
+  expect(imported.campaign.regions[0]).toMatchObject({ isDefault: true, at: geography.campaignDate });
   const demo = militarySandbox();
   expect(parseScenario(JSON.parse(JSON.stringify(demo)))).toEqual(demo);
   const bad = { ...imported, features: [...imported.features, { ...imported.features[0], id: 'bad', name: 'Invalid ring',

@@ -13,3 +13,9 @@ Discovery intersects scenario road and railway components with effective river l
 Derived IDs use transportation feature, component, water feature and occurrence along the component. Registered points also retain that binding, source and station. The default association tolerance is 25 m and applies only to named associations. A unique match preserves a registered identity through small corrections. A missing or ambiguous association requires review. When major edits remove the intersection, the stored point remains in the scenario layer with its administrative history.
 
 Route dependencies use crossings on the actual traced portion or explicitly selected by waypoint. Related changes affect assessment and execution eligibility. Closing a neighboring bridge cannot close a different structure. Export and branching preserve points, bindings, time-stamped conditions and journal entries.
+
+## v0.6.2 corrections
+
+Discovery now treats a river met exactly where two connected road or railway features join as one crossing. The line is extended through the connected same-kind continuation before the water span is measured. The crossing belongs to the feature with the lower identity at the shared endpoint, so it is found once. A dead-end feature that only touches the river is not a crossing.
+
+When authored hydrography and an imported vector dataset represent the same river, the authored feature takes precedence. An imported intersection within the larger of 25 m and half the maximum span of an authored intersection on the same component is dropped, and the same rule removes overlapping hits between imported sources. Route assessment applies the same rule, so one physical river yields one inferred bridge.

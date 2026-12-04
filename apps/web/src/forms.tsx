@@ -13,6 +13,7 @@ import { inspectScenarioTopology, readGeoJSON, toGeoJSON } from '../../../packag
 import { movementSandbox } from '../../../packages/domain/movement/sandbox.js';
 import { terrainSandbox } from '../../../packages/domain/movement/terrain-sandbox.js';
 import { formationSandbox, militarySandbox } from '../../../packages/domain/military/sandbox.js';
+import { campaignSandbox } from '../../../packages/domain/campaign/sandbox.js';
 import { editFeatureProperties, featurePropertyEditor } from '../../../packages/domain/feature-properties.js';
 import { sandbox } from '../../../packages/domain/sandbox.js';
 import { change, editFeature, open, list, duplicate, importScenario, removeScenario } from './store.js';
@@ -568,7 +569,7 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit, warn }
               </button>
             ))}
             <div className="actions">
-              {['New', 'Duplicate', 'Fresh sandbox', 'Military sandbox', 'Formation sandbox', 'Movement sandbox', 'Terrain & Movement sandbox', 'Delete'].map((a) => (
+              {['New', 'Duplicate', 'Fresh sandbox', 'Military sandbox', 'Formation sandbox', 'Movement sandbox', 'Terrain & Movement sandbox', 'Campaign clocks sandbox', 'Delete'].map((a) => (
                 <button
                   type="button"
                   key={a}
@@ -585,6 +586,8 @@ export function Dialog({ screen, s, l, f, saveCamera, close, select, fit, warn }
                         if (!(await open(movementSandbox(), true))) return;
                       } else if (a === 'Terrain & Movement sandbox') {
                         if (!(await open(terrainSandbox(), true))) return;
+                      } else if (a === 'Campaign clocks sandbox') {
+                        if (!(await open(campaignSandbox(), true))) return;
                       } else if (a === 'Formation sandbox') {
                         if (!(await open(formationSandbox(), true))) return;
                       } else {

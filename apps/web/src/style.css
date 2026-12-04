@@ -708,3 +708,24 @@ dialog footer {
 @media (max-width: 660px) {
   .right.route-sidebar { width: min(300px, 76vw); }
 }
+
+/* Regional campaign clocks */
+button.date { display: inline-flex; align-items: center; gap: 0.35rem; background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 0.2rem 0.5rem; cursor: pointer; }
+button.date:hover, button.date.active { border-color: #536269; }
+button.date small { color: #8fa0a3; }
+.badge { background: #ffb65b; color: #192735; border-radius: 9px; padding: 0 0.45rem; font-size: 0.72rem; font-weight: 600; }
+.campaign-panel { border-bottom: 1px solid var(--line); }
+.campaign-panel section { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); }
+.campaign-panel h3 { margin: 0 0 0.35rem; font-size: 0.95rem; }
+.campaign-panel .panelhead { padding: 0; border: 0; }
+.campaign-panel button.link { background: none; border: 0; color: #8fc0d0; padding: 0; cursor: pointer; }
+.region-row, .schedule-row, .transfer-row { display: grid; gap: 0.2rem; padding: 0.45rem 0; border-top: 1px solid rgba(255,255,255,0.06); }
+.region-row .check { display: flex; align-items: center; gap: 0.35rem; }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.4); }
+.region-clock { font-family: ui-monospace, monospace; font-size: 0.85rem; color: #e6d7a8; }
+.segmented { display: inline-flex; border: 1px solid #536269; border-radius: 6px; overflow: hidden; margin-bottom: 0.4rem; }
+.segmented label { padding: 0.25rem 0.6rem; display: flex; gap: 0.3rem; align-items: center; }
+.segmented label:has(input:checked) { background: #2e4553; }
+.campaign-preview .subject-result { padding: 0.4rem 0; border-top: 1px solid rgba(255,255,255,0.06); }
+.campaign-panel .warning { color: #ffb65b; margin: 0.2rem 0; }
+.campaign-history p { margin: 0.25rem 0; font-size: 0.8rem; }

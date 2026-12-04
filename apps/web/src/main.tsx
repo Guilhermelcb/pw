@@ -39,6 +39,8 @@ import { CrossingsPanel, crossingMapLayer, drawCrossings } from './terrain/cross
 import { drawTerrainGrid, terrainCoverage, terrainGrid, type TerrainMode } from './terrain/map.js';
 import { overrideIndex, overrideLayers } from '../../../packages/domain/terrain/overrides.js';
 import { Icon } from './icons.js';
+import { CampaignPanel, clock } from './campaign/panel.js';
+import { drawCampaign } from './campaign/map.js';
 import './style.css';
 const modes = {
   select: 'Select',
@@ -126,6 +128,7 @@ function Editor({ s }: { s: Scenario }) {
   const [screen, setScreen] = useState<Screen | null>(null),
     [left, setLeft] = useState(window.innerWidth > 660),
     [right, setRight] = useState(false),
+    [campaignOpen, setCampaignOpen] = useState(false),
     [coords, setCoords] = useState<Position>([130, 17]),
     [zoom, setZoom] = useState(s.camera.zoom),
     [err, error] = useState(''),
@@ -384,6 +387,9 @@ function Editor({ s }: { s: Scenario }) {
     drawObstacles(m, order, assessment?.orderRevision === order?.revision ? assessment?.diagnostics : []);
 
   }, [ready, s.executions, s.orders, s.assessments, plan.selected, !!plan.draft, preview]);
+  useEffect(() => {
+    if (styleReady.current && map.current) drawCampaign(map.current, s, campaignOpen ? f?.id : undefined);
+  }, [ready, view, s.campaign, s.features, campaignOpen, f?.id]);
   useVertexHandles(map.current, f, !!(ready && vertex && l?.editable && l.visible && vertexCount <= vertexHandleLimit), setWarning, error);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -501,14 +507,12 @@ function Editor({ s }: { s: Scenario }) {
           <Icon name="down" size={14} />
         </button>
         <span className="flex" />
-        <span className="date">
-          {new Date(s.campaignDate).toLocaleDateString('en-GB', {
-            day: '2-digit',
-            month: 'short',
-            year: 'numeric',
-            timeZone: 'UTC',
-          })}
-        </span>
+        <button aria-label="Campaign clocks" className={'date' + (campaignOpen ? ' active' : '')} title="Regional campaign clocks, scheduled departures and advancement"
+          onClick={() => { setCampaignOpen(!campaignOpen || !right); setRight(true); }}>
+          {clock(s.campaignDate)}
+          {s.campaign.regions.length > 1 && <small> · {s.campaign.regions.length} regions</small>}
+          {s.campaign.transfers.length > 0 && <span className="badge" title="Formations held at a regional boundary">{s.campaign.transfers.length} pending</span>}
+        </button>
         <button onClick={() => openMilitary()}>Military</button>
         <button onClick={() => { choose('select'); plan.setWorkspace(true); }}>Movement orders</button>
         <button onClick={() => setScreen('import')}>
@@ -669,6 +673,10 @@ function Editor({ s }: { s: Scenario }) {
               <h2>Inspector</h2>
               {tool('close', 'Close inspector', () => { plan.setPlot(false); plan.setPlacement(undefined); setRight(false); })}
             </div>
+            {campaignOpen && <CampaignPanel s={s} terrain={terrain} selected={f} setPreview={setPreview}
+              locate={(point) => map.current?.easeTo({ center: point, zoom: Math.max(9, map.current.getZoom()) })}
+              fit={(b) => map.current?.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 60 })}
+              close={() => setCampaignOpen(false)} />}
             {probe && <TerrainInspector s={s} terrain={terrain} point={[probe[0], probe[1]]} locate={(point) => map.current?.easeTo({ center: point })}
               close={() => { setProbe(undefined); setProbing(false); }} />}
             {plan.current ? <OrderInspector key={plan.current.id} s={s} plan={plan} terrain={terrain} setPreview={setPreview}
