@@ -221,6 +221,9 @@ export function AirOperationsPanel({ s, selected, select, setPlotting, setDraftP
         <p>Phase <strong>{mission.flight.phase}</strong> · simulated to {clock(mission.flight.at)} · {coords(mission.flight.position)}</p>
         <p>Flown {km(mission.flight.flownMeters)} · airborne {duration(mission.flight.airborneSeconds)}
           {ctx?.enduranceSeconds !== undefined ? ' · remaining endurance ' + duration(Math.max(0, ctx.enduranceSeconds - mission.flight.airborneSeconds)) : ' · endurance unknown'}</p>
+        {mission.flight.fuel && <p>Onboard aviation fuel {Math.round(mission.flight.fuel.allocations.reduce((sum, row) => sum + row.remainingLitres, 0))} L remaining
+          {' · loaded from ' + (names.get(mission.flight.fuel.sourceId) ?? mission.flight.fuel.sourceId)}</p>}
+        {mission.flight.pendingRegionId && <p className="warning">Waiting for the destination region’s clock.</p>}
         {target && <p>Recovery destination <strong>{names.get(target)}</strong>{mission.flight.recoveryHostId && mission.flight.recoveryHostId !== mission.recoveryId ? ' (alternate)' : ''}
           {actual ? ' · now at ' + coords(actual.position) + (mission.flight.phase !== 'Complete' ? ' · ' + km(metresBetween(mission.flight.position, actual.position)) + ' away' : '') : ''}</p>}
         <button type="button" onClick={() => locate(mission.flight!.position)}>Locate aircraft</button>

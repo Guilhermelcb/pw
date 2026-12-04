@@ -16,7 +16,9 @@ export function geodesicCircle(center: Location, radiusMeters: number, segments 
     const bearing = (i % segments) / segments * 2 * Math.PI;
     points.push(applyOffset(center, radiusMeters * Math.sin(bearing), radiusMeters * Math.cos(bearing)));
   }
-  return continuousLine(points);
+  const ring = continuousLine(points);
+  if (Math.abs(ring[0][0] - ring.at(-1)![0]) < 1e-8) ring[ring.length - 1] = ring[0];
+  return ring;
 }
 
 type AircraftType = Extract<MilitaryRecord, { kind: 'aircraft-type' }>;

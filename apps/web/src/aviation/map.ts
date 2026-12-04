@@ -66,6 +66,8 @@ export function drawAviation(map: GLMap, s: Scenario, display: AviationDisplay) 
       properties: { kind: 'waypoint', color, label: label(map, String(i + 1), color) } }));
   }
   if (display.show && display.draft?.length) {
+    if (display.draft.length > 1) features.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: continuousLine(display.draft) },
+      properties: { kind: 'route', color: '#fff1c7', selected: true, planned: true } });
     features.push(...display.draft.map((point, i): Feature => ({ type: 'Feature', geometry: { type: 'Point', coordinates: point },
       properties: { kind: 'waypoint', color: '#fff1c7', label: label(map, String(i + 1), '#fff1c7') } })));
   }

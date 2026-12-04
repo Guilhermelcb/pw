@@ -76,3 +76,8 @@ Advances consume fuel and supplies as described in [Resources and consumption](R
 - When an independent formation is attached to a root whose clock is behind, the root takes the later time and the gap is not simulated. Detached units keep the root's time.
 
 Out of scope: pathfinding, combat, air missions, multiplayer, permissions and real-time simulation.
+
+
+### Aviation in v0.7.0
+
+A single advancement previews ground and naval movement, then uses the resulting timestamped carrier intervals to advance air missions. Aircraft can hold at a regional boundary while their destination clock catches up. The preview and commit use the mission state and the shared resource inventories to guard against stale or duplicate progress. The journal records flight phases, recovery or interruption, and the host inventory debit. See [Air operations](AIR_OPERATIONS.md).

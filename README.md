@@ -56,3 +56,6 @@ The offline builder can also use an installed TypeScript compiler via the `TYPES
 ## Project guide
 
 See the [military editor guide](docs/MILITARY_DOMAIN.md), [map workflow](docs/MAP_SYSTEM.md), [architecture](docs/ARCHITECTURE.md), [data format](docs/DATA_MODEL.md), [terrain datasets](docs/TERRAIN_DATASETS.md), [terrain analytics](docs/TERRAIN_ANALYTICS.md), [historical corrections](docs/HISTORICAL_TERRAIN_CORRECTIONS.md), [ground mobility](docs/GROUND_MOBILITY.md), [movement execution](docs/MOVEMENT_EXECUTION.md), [infrastructure crossings](docs/INFRASTRUCTURE_CROSSINGS.md) [regional campaign clocks](docs/CAMPAIGN_CLOCKS.md), [resources and consumption](docs/RESOURCES.md), the [v0.6.2 report](docs/V0_6_2_REPORT.md) and the [v0.6.3 report](docs/V0_6_3_REPORT.md). Third-party notices are in `licenses/`.
+
+
+The [air operations guide](docs/AIR_OPERATIONS.md) covers mission planning, availability, range overlays and the campaign fuel workflow. See the [v0.7.0 integration report](docs/V0_7_0_REPORT.md) for validation and limitations.

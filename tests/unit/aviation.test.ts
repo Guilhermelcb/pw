@@ -1,16 +1,20 @@
 import 'fake-indexeddb/auto';
-import { describe, expect, it } from 'vitest';
-import { newScenario, parseScenario, type Scenario } from '../../packages/domain/model.js';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { newFeature, newLayer, newScenario, parseScenario, type Scenario } from '../../packages/domain/model.js';
 import { militaryRecordSchema, recordMetadata, type MilitaryRecord } from '../../packages/domain/military/schema.js';
 import { validateMilitary } from '../../packages/domain/military/operations.js';
-import { applyOffset, type Location } from '../../packages/domain/military/positions.js';
-import { metresBetween } from '../../packages/domain/movement/geometry.js';
+import { applyOffset, resolvePoses, type Location } from '../../packages/domain/military/positions.js';
+import { metresBetween, pointAt } from '../../packages/domain/movement/geometry.js';
 import { advanceFlight, flightContext, homeHost, initialFlight, planMission, recoveryToleranceMeters, type HostPositionAt } from '../../packages/domain/aviation/flight.js';
 import { fuelRate, hostEligibility, performance } from '../../packages/domain/aviation/characteristics.js';
 import { allocationConflicts, unitAvailability } from '../../packages/domain/aviation/availability.js';
 import { cancelMission, recallMission, resolveOutcome, reviseRecovery, saveMission, scheduleMission, setAirfieldCondition, validateMission,
   type MissionInput } from '../../packages/domain/aviation/admin.js';
 import { progressMissions } from '../../packages/domain/aviation/execution.js';
+import { geodesicCircle } from '../../packages/domain/aviation/overlays.js';
+import { fixtureProvider } from '../../packages/terrain-data/fixture.js';
+import { commitCampaignAdvance, previewCampaignAdvance } from '../../packages/domain/campaign/advance.js';
+import { createRegion } from '../../packages/domain/campaign/admin.js';
 import { campaignSandbox } from '../../packages/domain/campaign/sandbox.js';
 import { branchScenario } from '../../packages/domain/movement/history.js';
 import { LocalRepository } from '../../packages/persistence/repository.js';
@@ -344,4 +348,123 @@ describe('persistence and migration', () => {
     const plover = s.military.records.find((item) => item.id === 'plover-strip') as Extract<MilitaryRecord, { kind: 'installation' }>;
     expect(plover.capabilities[0].airfieldCondition).toBe('Closed');
   });
+});
+
+describe('shared campaign advancement and aviation fuel', () => {
+  const terrain = fixtureProvider(), env = { sources: [terrain] };
+  beforeAll(async () => { await terrain.ensure(terrain.manifest.bounds); });
+  const stock = (s: Scenario, id: string) => {
+    const host = s.military.records.find((item) => item.id === id);
+    return host && 'inventories' in host ? host.inventories.find((item) => item.resourceId === 'aviation-fuel')?.quantity : undefined;
+  };
+  const tracked = (quantity = 1400, reserve = 50) => {
+    const s = fixture();
+    const records = s.military.records.map((item) => item.kind === 'installation' && item.id === 'west-field' ? {
+      ...item, inventories: [{ resourceId: 'aviation-fuel', resource: 'Aviation fuel', unit: 'L', quantity, reserve }],
+    } : item);
+    return { ...s, military: { ...s.military, records } };
+  };
+  const schedule = (s: Scenario, fields: Partial<MissionInput> = {}) => {
+    const saved = planned(s, fields);
+    return scheduleMission(validateMission(saved.s, saved.mission.id).scenario, saved.mission.id);
+  };
+  const advance = async (s: Scenario, hour: number, regionIds = s.campaign.regions.map((item) => item.id)) => {
+    const preview = await previewCampaignAdvance(s, { regionIds, targetAt: at(hour) }, env);
+    return commitCampaignAdvance(s, preview, env);
+  };
+
+  it('starts a mission at the exact target and loads fuel once across partial advances and reloads', async () => {
+    const s = schedule(tracked());
+    const first = await advance(s, 1);
+    expect(first.scenario.aviation.missions[0]).toMatchObject({ status: 'Active', flight: { at: at(1), phase: 'Preparation' } });
+    expect(stock(first.scenario, 'west-field')).toBe(1400);
+    const partial = await advance(first.scenario, 1.4);
+    expect(partial.preview.airMissions[0].fuelLoad).toMatchObject({ before: 1400, after: 200, loaded: 1200 });
+    const final = await advance(parseScenario(JSON.parse(JSON.stringify(partial.scenario))), 3);
+    const direct = await advance(s, 3);
+    const done = final.scenario.aviation.missions[0], full = direct.scenario.aviation.missions[0];
+    expect(done.status).toBe('Completed');
+    expect(done.flight?.at).toBe(full.flight?.at);
+    expect(done.flight?.flownMeters).toBeCloseTo(full.flight!.flownMeters, 4);
+    expect(done.flight?.fuel?.allocations[0].remainingLitres).toBeCloseTo(full.flight!.fuel!.allocations[0].remainingLitres, 5);
+    expect(stock(final.scenario, 'west-field')).toBe(200);
+    expect(final.preview.airMissions[0].fuelLoad).toBeUndefined();
+    expect(direct.event.codes).toEqual(expect.arrayContaining(['Air mission launched', 'Air mission completed', 'Resource consumption']));
+  });
+
+  it('interrupts on onboard fuel exhaustion and retains the host reserve and the aircraft', async () => {
+    const s = schedule(tracked(100, 50));
+    const { scenario, preview, event } = await advance(s, 3);
+    const mission = scenario.aviation.missions[0];
+    expect(mission).toMatchObject({ status: 'Interrupted', outcome: { kind: 'Unresolved', message: 'Allocated aviation fuel exhausted.' } });
+    expect(stock(scenario, 'west-field')).toBe(50);
+    expect(mission.flight?.fuel?.allocations[0]).toMatchObject({ loadedLitres: 50, remainingLitres: 0 });
+    expect(preview.airMissions[0].litres).toBeCloseTo(50);
+    expect(mission.flight?.airborneSeconds).toBeCloseTo(900);
+    expect(scenario.military.records.find((item) => item.id === 'squadron')).toEqual(s.military.records.find((item) => item.id === 'squadron'));
+    expect(event.codes).toContain('Resource exhaustion');
+  });
+
+  it('holds a flight at an unsynchronized boundary and resumes once the receiving clock catches up', async () => {
+    const base = tracked(), layer = newLayer('Fictional sectors');
+    const feature = newFeature(layer.id, 'East flight sector', { type: 'Polygon', coordinates: [[[0.5, -1], [2, -1], [2, 1], [0.5, 1], [0.5, -1]]] });
+    const regional = createRegion({ ...base, layers: [layer, ...base.layers], features: [...base.features, feature] },
+      { name: 'Fictional east', boundaryFeatureId: feature.id });
+    const s = schedule(regional);
+    const [west, east] = s.campaign.regions.map((item) => item.id);
+    const held = await advance(s, 2, [west]);
+    const flight = held.scenario.aviation.missions[0].flight!;
+    expect(flight.pendingRegionId).toBe(east);
+    expect(flight.position[0]).toBeCloseTo(0.5, 6);
+    expect(held.event.codes).toContain('Regional transfer pending');
+    const clockAtBoundary = (Date.parse(flight.at) - t0) / 3_600_000;
+    const admitted = await advance(held.scenario, clockAtBoundary, [east]);
+    expect(admitted.scenario.aviation.missions[0].flight).toMatchObject({ regionId: east, flownMeters: flight.flownMeters });
+    expect(admitted.event.codes).toContain('Regional transfer');
+    const resumed = await advance(admitted.scenario, 2, [east]);
+    expect(resumed.scenario.aviation.missions[0].flight?.pendingRegionId).toBeUndefined();
+    expect(resumed.scenario.aviation.missions[0].flight!.flownMeters).toBeGreaterThan(flight.flownMeters);
+    expect(stock(resumed.scenario, 'west-field')).toBe(200);
+  });
+
+  it('uses the moving carrier’s committed timeline and commits air, naval and ground changes atomically', async () => {
+    const s = campaignSandbox(), request = { regionIds: s.campaign.regions.map((item) => item.id), targetAt: at(5) };
+    const p = await previewCampaignAdvance(s, request, env);
+    expect(p.subjects.some((item) => item.subjectId === 'kestrel-division' && item.travelledMeters > 0)).toBe(true);
+    const carrier = p.subjects.find((item) => item.subjectId === 'tern-force')!;
+    expect(carrier.travelledMeters).toBeGreaterThan(0);
+    const row = p.airMissions.find((item) => item.name.startsWith('Puffin patrol'))!;
+    const takeoff = row.events.find((item) => item.phase === 'Outbound')!;
+    const sailed = carrier.segments.map((item) => item.motion).find((item) => item && takeoff.at >= item.startAt && takeoff.at <= item.endAt)!;
+    const order = s.orders.find((item) => item.id === sailed.orderId)!;
+    const fraction = (Date.parse(takeoff.at) - Date.parse(sailed.startAt)) / (Date.parse(sailed.endAt) - Date.parse(sailed.startAt));
+    const expected = pointAt(order, sailed.from + (sailed.to - sailed.from) * fraction)!;
+    expect(metresBetween(takeoff.position, expected)).toBeLessThan(1);
+    expect(metresBetween(takeoff.position, resolvePoses(s.military.records).get('albatross')!.coordinates)).toBeGreaterThan(1000);
+    expect(row.fuelLoad?.loaded).toBe(2800);
+    const edit = { ...s, aviation: { ...s.aviation, revision: 'new-aviation-revision' } };
+    await expect(commitCampaignAdvance(edit, p, env)).rejects.toThrow(/changed after this preview/);
+    const result = await commitCampaignAdvance(s, p, env);
+    expect(result.scenario.military.records.find((item) => item.id === 'harrier-squadron')).toMatchObject({ position: { hostId: 'osprey-field' } });
+    const repo = new LocalRepository(crypto.randomUUID());
+    try {
+      await repo.save(s, null);
+      const updatedAt = new Date(Date.parse(s.updatedAt) + 1).toISOString();
+      await repo.save({ ...result.scenario, updatedAt }, s.updatedAt);
+      const saved = (await repo.get(s.id))!;
+      expect(saved.aviation).toEqual(result.scenario.aviation);
+      expect(stock(saved, 'albatross')).toBe(4700);
+      expect(saved.journal.at(-1)?.id).toBe(result.event.id);
+    } finally { await repo.delete(); }
+  });
+});
+
+
+it('keeps an aviation range overlay continuous across the Date Line', () => {
+  const center: Location = [179.7, 22];
+  const ring = geodesicCircle(center, 150000);
+  expect(ring[0]).toEqual(ring.at(-1));
+  expect(ring.some(([longitude]) => longitude > 180)).toBe(true);
+  expect(ring.every((p, i) => !i || Math.abs(p[0] - ring[i - 1][0]) < 1)).toBe(true);
+  for (const point of ring) expect(metresBetween(center, point)).toBeCloseTo(150000, 3);
 });

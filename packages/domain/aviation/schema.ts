@@ -42,6 +42,11 @@ export const flightStateSchema = z.object({
   aim: z.object({ position: coordinates, until: timestamp }).optional(),
   /** Flown path for display, with the current position last. */
   track: z.array(coordinates).default([]),
+  regionId: id.optional(),
+  pendingRegionId: id.optional(),
+  fuel: z.object({ sourceId: id, allocations: z.array(allocationSchema.extend({
+    loadedLitres: nonnegative, remainingLitres: nonnegative, litresPerHour: nonnegative,
+  }).refine((item) => item.remainingLitres <= item.loadedLitres + 1e-6, 'Remaining fuel exceeds the amount loaded.')).min(1) }).optional(),
 });
 export type FlightState = z.infer<typeof flightStateSchema>;
 
@@ -81,7 +86,15 @@ export const missionSchema = z.object({
 export type AirMission = z.infer<typeof missionSchema>;
 
 /** v7: air missions. Aviation organization, aircraft and airfields live in the military records. */
+export const carrierMotionSchema = z.object({
+  subjectId: id, orderId: id, orderRevision: id, startAt: timestamp, endAt: timestamp,
+  from: nonnegative, to: nonnegative, fromPosition: coordinates, toPosition: coordinates,
+  fromHeading: z.number().finite().optional(), toHeading: z.number().finite().optional(), followHeading: z.boolean().optional(),
+});
+export type CarrierMotion = z.infer<typeof carrierMotionSchema>;
+
 export const aviationSchema = z.object({
+  carrierMotion: z.array(carrierMotionSchema).optional(),
   missions: z.array(missionSchema).default([]),
   revision: id.default('aviation-initial'),
 }).superRefine((aviation, ctx) => {

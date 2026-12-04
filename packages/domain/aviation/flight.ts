@@ -1,3 +1,4 @@
+import { asEntity, resourceIds, resourceState } from '../resources/catalog.js';
 import type { Scenario } from '../model.js';
 import { applyOffset, geographicOffset, resolvePoses, type Location } from '../military/positions.js';
 import type { MilitaryRecord } from '../military/schema.js';
@@ -133,15 +134,36 @@ export function initialFlight(mission: AirMission, origin: Location): FlightStat
  * so a carrier's movement and its aircraft's flight stay consistent. Endurance is enforced; nothing is destroyed: a
  * flight that cannot recover is interrupted and left for administrative adjudication.
  */
+export type FlightLimits = {
+  regionAt: (point: Location) => string;
+  regionTime: (id: string) => number;
+  crossing: (from: Location, to: Location, regionId: string) => { at: number; regionId: string } | undefined;
+  load?: (at: string) => { fuel?: FlightState['fuel']; warning?: string; error?: string };
+};
+
 export function advanceFlight(s: FlightScenario, ctx: FlightContext, start: FlightState, until: number, hostAt: HostPositionAt,
-  homeHostOf: (unitId: string) => string | undefined): FlightStep {
+  homeHostOf: (unitId: string) => string | undefined, limits?: FlightLimits): FlightStep {
   const mission = ctx.mission, records = s.military.records, index = new Map(records.map((item) => [item.id, item]));
   let state: FlightState = { ...start, track: [...start.track] };
   let t = Date.parse(state.at);
+  let admitted = false;
+  if (limits) {
+    state.regionId ??= limits.regionAt(state.position);
+    if (state.pendingRegionId && limits.regionTime(state.pendingRegionId) >= t) {
+      state.regionId = state.pendingRegionId;
+      state.pendingRegionId = undefined;
+      admitted = true;
+    }
+  }
+  const windowEnd = () => Math.min(until, limits && state.regionId ? limits.regionTime(state.regionId) : Infinity);
+  const fuelSeconds = () => state.fuel ? Math.min(...state.fuel.allocations.map((row) =>
+    row.litresPerHour > 0 ? row.remainingLitres / row.litresPerHour * 3600 : Infinity)) : Infinity;
+  const exhaustion = (other: string) => fuelSeconds() <= 1e-6 ? 'Allocated aviation fuel exhausted.' : other;
   const events: FlightEvent[] = [], diagnostics: string[] = [];
   let status: AirMission['status'] = 'Active', outcome: MissionOutcome | undefined;
   let airborneTotal = 0;
   const note = (phase: FlightPhase, message: string) => events.push({ at: iso(t), phase, message, position: state.position, flownMeters: state.flownMeters });
+  if (admitted) note(state.phase, 'Flight entered a synchronized campaign region.');
   const enter = (phase: FlightPhase, message: string) => { state = { ...state, phase, phaseSeconds: 0, aim: undefined }; note(phase, message); };
   const interrupt = (message: string) => {
     status = 'Interrupted';
@@ -156,17 +178,33 @@ export function advanceFlight(s: FlightScenario, ctx: FlightContext, start: Flig
   };
   const fly = (target: Location, budget: number) => {
     const distance = metresBetween(state.position, target), reach = ctx.speed! * budget;
-    const moved = Math.min(distance, reach);
+    const boundary = limits && state.regionId ? limits.crossing(state.position, target, state.regionId) : undefined;
+    const moved = Math.min(distance, reach, boundary?.at ?? Infinity);
     const used = moved / ctx.speed!;
     state = { ...state, position: moved >= distance ? target : interpolate(state.position, target, moved / distance), flownMeters: state.flownMeters + moved };
-    return { used, arrived: moved >= distance - 1e-6 };
+    return { used, arrived: moved >= distance - 1e-6, nextRegion: boundary && moved >= boundary.at - 1e-6 ? boundary.regionId : undefined };
   };
-  /** Seconds available in this pass: the window and, while airborne, the endurance left. */
-  const budget = (airborne: boolean) => Math.min((until - t) / second,
-    airborne && ctx.enduranceSeconds !== undefined ? Math.max(0, ctx.enduranceSeconds - state.airborneSeconds) : Infinity);
-  const spend = (seconds: number, airborne: boolean) => {
-    t += seconds * second;
-    if (airborne) { state = { ...state, airborneSeconds: state.airborneSeconds + seconds }; airborneTotal += seconds; }
+  const budget = (inAir: boolean) => Math.min((windowEnd() - t) / second,
+    inAir ? Math.min(fuelSeconds(), ctx.enduranceSeconds === undefined ? Infinity : Math.max(0, ctx.enduranceSeconds - state.airborneSeconds)) : Infinity);
+  const spend = (duration: number, inAir: boolean) => {
+    t += duration * second;
+    if (!inAir) return;
+    airborneTotal += duration;
+    state = { ...state, airborneSeconds: state.airborneSeconds + duration,
+      fuel: state.fuel && { ...state.fuel, allocations: state.fuel.allocations.map((row) => ({
+        ...row, remainingLitres: Math.max(0, row.remainingLitres - row.litresPerHour * duration / 3600),
+      })) } };
+  };
+  const transfer = (region: string | undefined) => {
+    if (!region || !limits) return;
+    if (limits.regionTime(region) + 0.000001 >= t) {
+      state = { ...state, regionId: region, pendingRegionId: undefined };
+      note(state.phase, 'Flight entered a synchronized campaign region.');
+    } else {
+      state = { ...state, pendingRegionId: region };
+      diagnostics.push('Flight held at the regional boundary until the destination clock reaches its arrival time.');
+      note(state.phase, diagnostics.at(-1)!);
+    }
   };
   const usable = (hostId: string | undefined) => {
     if (!hostId) return 'No recovery host is set.';
@@ -179,9 +217,9 @@ export function advanceFlight(s: FlightScenario, ctx: FlightContext, start: Flig
     return undefined;
   };
   const reachable = (hostId: string) => {
-    if (ctx.enduranceSeconds === undefined) return true;
+    const available = Math.min(fuelSeconds(), (ctx.enduranceSeconds ?? Infinity) - state.airborneSeconds);
     const fix = hostAt(hostId, t)!;
-    return metresBetween(state.position, fix.position) / ctx.speed! <= ctx.enduranceSeconds - state.airborneSeconds + 1e-6;
+    return metresBetween(state.position, fix.position) / ctx.speed! <= available + 1e-6;
   };
   /** Choose the recovery host on entering the approach: the planned host, else the alternate. */
   const chooseRecovery = () => {
@@ -223,22 +261,24 @@ export function advanceFlight(s: FlightScenario, ctx: FlightContext, start: Flig
     }
     const left = budget(true);
     if (left <= 1e-9) {
-      if (t < until) interrupt('Endurance exhausted before recovery at ' + (index.get(hostId)?.name ?? hostId) + '.');
+      if (t < windowEnd()) interrupt(exhaustion('Endurance exhausted before recovery at ' + (index.get(hostId)?.name ?? hostId) + '.'));
       return false;
     }
     if (!state.aim || Date.parse(state.aim.until) <= t || metresBetween(state.position, state.aim.position) < 1e-3)
       state = { ...state, aim: { position: fix.position, until: iso(gridEnd(t)) } };
     const step = Math.min(left, (Date.parse(state.aim!.until) - t) / second);
-    const { used, arrived } = fly(state.aim!.position, step);
-    spend(arrived ? used : step, true);
+    const { used, arrived, nextRegion } = fly(state.aim!.position, step);
+    spend(arrived || nextRegion ? used : step, true);
+    transfer(nextRegion);
     record(state.position);
     if (arrived) state = { ...state, aim: undefined };
     return true;
   };
 
-  for (let guard = 0; guard < 20000 && t < until && status === 'Active'; guard++) {
+  let guard = 0;
+  for (; guard < 20000 && t < windowEnd() && status === 'Active' && !state.pendingRegionId; guard++) {
     if (state.phase === 'Preparation') {
-      const left = ctx.prepSeconds - state.phaseSeconds, use = Math.min(left, (until - t) / second);
+      const left = ctx.prepSeconds - state.phaseSeconds, use = Math.min(left, (windowEnd() - t) / second);
       t += use * second; state = { ...state, phaseSeconds: state.phaseSeconds + use };
       if (state.phaseSeconds < ctx.prepSeconds - 1e-9) break;
       const origin = index.get(mission.originId), fix = hostAt(mission.originId, t);
@@ -249,20 +289,25 @@ export function advanceFlight(s: FlightScenario, ctx: FlightContext, start: Flig
       continue;
     }
     if (state.phase === 'Launch') {
-      const left = ctx.launchSeconds - state.phaseSeconds, use = Math.min(left, (until - t) / second);
+      const left = ctx.launchSeconds - state.phaseSeconds, use = Math.min(left, (windowEnd() - t) / second);
       t += use * second; state = { ...state, phaseSeconds: state.phaseSeconds + use };
       const fix = hostAt(mission.originId, t);
       if (fix) state = { ...state, position: fix.position };
       if (state.phaseSeconds < ctx.launchSeconds - 1e-9) break;
-      state = { ...state, launchPosition: state.position, track: [state.position] };
+      const load = limits?.load?.(iso(t));
+      if (load?.error) { interrupt(load.error); break; }
+      if (load?.warning) diagnostics.push(load.warning);
+      state = { ...state, launchPosition: state.position, track: [state.position], fuel: load?.fuel ?? state.fuel,
+        regionId: limits?.regionAt(state.position) ?? state.regionId };
       enter('Outbound', 'Airborne; outbound flight begins.');
       continue;
     }
     if (state.phase === 'Outbound' && state.leg < mission.waypoints.length) {
       const left = budget(true);
-      if (left <= 1e-9) { if (t < until) interrupt('Endurance exhausted during the outbound flight.'); break; }
-      const { used, arrived } = fly(mission.waypoints[state.leg], left);
+      if (left <= 1e-9) { if (t < windowEnd()) interrupt(exhaustion('Endurance exhausted during the outbound flight.')); break; }
+      const { used, arrived, nextRegion } = fly(mission.waypoints[state.leg], left);
       spend(used, true);
+      transfer(nextRegion);
       record(state.position);
       if (arrived) state = { ...state, leg: state.leg + 1 };
       continue;
@@ -289,7 +334,7 @@ export function advanceFlight(s: FlightScenario, ctx: FlightContext, start: Flig
     if (state.phase === 'Return') { if (!approach('Return')) break; continue; }
     if (state.phase === 'Recovery') {
       const hostId = state.recoveryHostId!, total = ctx.recoverySeconds(hostId);
-      const use = Math.min(total - state.phaseSeconds, (until - t) / second);
+      const use = Math.min(total - state.phaseSeconds, (windowEnd() - t) / second);
       t += use * second; state = { ...state, phaseSeconds: state.phaseSeconds + use };
       const fix = hostAt(hostId, t);
       if (fix) state = { ...state, position: fix.position };
@@ -305,6 +350,7 @@ export function advanceFlight(s: FlightScenario, ctx: FlightContext, start: Flig
     }
     break;
   }
+  if (guard === 20000) interrupt('Flight simulation step limit reached. Review the mission before continuing.');
   state = { ...state, at: iso(Math.max(t, Date.parse(start.at))) };
   const rates = ctx.knots !== undefined ? ctx.group.perfs.map((perf) => fuelRate(perf, ctx.knots!)) : [];
   const litres = rates.length && rates.every((item) => item.litresPerHour !== undefined)
@@ -378,6 +424,12 @@ export function planMission(s: FlightScenario, mission: AirMission, hostAt: Host
         from: marks[i].position, to: next.position });
     }
   }
+  const departureHost = asEntity(index.get(mission.originId));
+  const stock = departureHost && resourceState(departureHost, resourceIds.aviationFuel, index, s.military.settings);
+  if (departureHost && stock?.quantity === undefined)
+    add('info', 'fuel-stock', 'Aviation fuel stock is unknown or untracked at ' + departureHost.name + '.');
+  if (stock?.quantity !== undefined && stock.unit === 'L' && step?.litres !== undefined && stock.quantity - stock.reserve < step.litres)
+    add('warning', 'fuel-stock', 'Departure stock above its reserve is below the estimated flight fuel. The mission may stop early.');
   const track = step?.state.track ?? [];
   const totalMeters = step?.state.flownMeters ?? 0;
   const launch = step?.state.launchPosition ?? origin?.position;

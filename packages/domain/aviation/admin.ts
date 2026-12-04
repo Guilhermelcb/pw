@@ -22,7 +22,7 @@ const bump = (mission: AirMission, patch: Partial<AirMission>): AirMission =>
 
 /** Replace missions and append one journal event. */
 export function withMissions(s: Scenario, missions: AirMission[], journal: JournalEvent[]): Scenario {
-  return { ...s, aviation: { missions, revision: uid() }, journal: [...s.journal, ...journal] };
+  return { ...s, aviation: { ...s.aviation, missions, revision: uid() }, journal: [...s.journal, ...journal] };
 }
 const replace = (s: Scenario, mission: AirMission) => s.aviation.missions.map((item) => item.id === mission.id ? mission : item);
 const change = (mission: AirMission, before?: AirMission): JournalEvent['changes'][number] => {

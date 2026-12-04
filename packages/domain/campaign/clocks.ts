@@ -3,8 +3,8 @@ import { physicalParent, resolvePoses, type Location } from '../military/positio
 import { isEntity, type MilitaryRecord } from '../military/schema.js';
 import { containsPoint } from '../terrain/overrides.js';
 import { routeGeodesicPieces } from '../terrain/route-spatial.js';
-import { EdgeIndex, unwrapPath } from '../terrain/spatial.js';
-import { metresBetween, pointAt, routeMetrics } from '../movement/geometry.js';
+import { EdgeIndex, geodesicPieces, unwrapPath, type RouteSegment } from '../terrain/spatial.js';
+import { interpolate, metresBetween, pointAt, routeMetrics } from '../movement/geometry.js';
 import type { MovementExecution } from '../movement/records.js';
 import type { MovementOrder } from '../movement/schema.js';
 import { defaultCampaign, defaultRegionId, type Campaign, type CampaignRegion, type SubjectClock } from './schema.js';
@@ -101,12 +101,22 @@ export const executionClock = (execution: Pick<MovementExecution, 'conditionCloc
  * intersected with the route's stored geodesic pieces, the same continuous tests used for terrain and crossings.
  */
 export function boundaryCrossing(s: RegionScenario, order: MovementOrder, from: number, to: number, regionId: string) {
+  return crossingAlong(s, routeGeodesicPieces(order).flat(), from, to, routeMetrics(order).metres, regionId, (distance) => pointAt(order, distance));
+}
+
+export function flightBoundary(s: RegionScenario, from: Location, to: Location, regionId: string) {
+  const distance = metresBetween(from, to);
+  return crossingAlong(s, geodesicPieces([{ from, end: to, distance, at: 0 }]), 0, distance, Infinity, regionId,
+    (at) => interpolate(from, to, Math.min(1, at / distance)));
+}
+
+function crossingAlong(s: RegionScenario, pieces: RouteSegment[], from: number, to: number, total: number,
+  regionId: string, positionAt: (distance: number) => Location | undefined) {
   const { edges, shapes } = regionShapes(s);
   if (!shapes.length || to <= from) return undefined;
-  const total = routeMetrics(order).metres;
   const cuts: number[] = [];
   let atStart = false;
-  for (const piece of routeGeodesicPieces(order).flat()) {
+  for (const piece of pieces) {
     if (piece.at + piece.distance < from || piece.at > to) continue;
     for (const hit of edges.intersections(piece)) {
       // v0.6.3: a boundary at the route's end is an arrival, not a transfer; one at the current position is decided below.
@@ -119,14 +129,14 @@ export function boundaryCrossing(s: RegionScenario, order: MovementOrder, from: 
   // another region transfers before it moves, instead of entering the other region unsynchronized.
   if (atStart) {
     const next = cuts[0] ?? to;
-    const probe = pointAt(order, Math.min(from + Math.max(0.005, Math.min(0.5, (next - from) / 2)), Math.max(to, from + 0.01)));
+    const probe = positionAt(Math.min(from + Math.max(0.005, Math.min(0.5, (next - from) / 2)), Math.max(to, from + 0.01)));
     const after = probe ? regionAt(s, probe) : undefined;
     if (after && after.id !== regionId) return { at: from, regionId: after.id };
   }
   for (let i = 0; i < cuts.length; i++) {
     if (i && cuts[i] - cuts[i - 1] < 0.01) continue;
     const next = cuts.find((value) => value > cuts[i] + 0.01) ?? Math.min(to, cuts[i] + 1);
-    const probe = pointAt(order, Math.min(cuts[i] + Math.max(0.005, Math.min(0.5, (next - cuts[i]) / 2)), Math.max(to, cuts[i] + 0.01)));
+    const probe = positionAt(Math.min(cuts[i] + Math.max(0.005, Math.min(0.5, (next - cuts[i]) / 2)), Math.max(to, cuts[i] + 0.01)));
     const after = probe ? regionAt(s, probe) : undefined;
     if (after && after.id !== regionId) return { at: cuts[i], regionId: after.id };
   }

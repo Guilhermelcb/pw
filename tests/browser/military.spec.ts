@@ -69,6 +69,7 @@ test('Fictional formation, ship and hosted squadron positions survive map edits 
 test('Migrates old geography and creates records through forms and a CSV preview', async ({ page }) => {
   test.setTimeout(60000);
   await page.goto('/');
+  await expect(page.getByText('Saved locally', { exact: true })).toBeVisible({ timeout: 15000 });
   const current = await exportScenario(page);
   delete current.military;
   current.schemaVersion = 1;
@@ -153,7 +154,8 @@ test('Creates an installation from geography and authors an aviation host and un
   await expect(dialog.getByText('Hosted by Harbor Echo', { exact: true })).toBeVisible();
   await dialog.getByRole('button', { name: 'Close military workspace', exact: true }).click();
   const portable = await exportScenario(page);
-  const installation = portable.military.records.find((record: {kind: string}) => record.kind === 'installation');
-  expect(portable.features.find((feature: { id: string }) => feature.id === installation.originFeatureId).name).toBe('Harbor Echo');
+  const installation = portable.military.records.find((record: { kind: string; name: string }) => record.kind === 'installation' && record.name === 'Harbor Echo');
+  expect(installation).toBeDefined();
+  expect(portable.features.find((feature: { id: string }) => feature.id === installation.originFeatureId)).toMatchObject({ name: 'Harbor Echo' });
   expect(installation.capabilities[0].aircraftCapacity).toBe(12);
 });

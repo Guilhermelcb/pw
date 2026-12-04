@@ -1,6 +1,6 @@
 import { commitCampaignAdvance, previewCampaignAdvance } from '../packages/domain/campaign/advance.js';
 import { scheduleDeparture } from '../packages/domain/campaign/admin.js';
-import { withSandboxRegions } from '../packages/domain/campaign/sandbox.js';
+import { campaignSandbox, withSandboxRegions } from '../packages/domain/campaign/sandbox.js';
 import { parseScenario, type Scenario } from '../packages/domain/model.js';
 import { refreshOrder } from '../packages/domain/movement/orders.js';
 import { terrainSandbox } from '../packages/domain/movement/terrain-sandbox.js';
@@ -16,8 +16,8 @@ const measure = async <T>(task: () => T | Promise<T>) => {
  * Fictional benchmark scenario: the Campaign clocks sandbox regions plus `copies` independent clones of the Kestrel
  * Division root, each with a copy of the Kestrel road march order scheduled at a staggered departure time.
  */
-export function campaignBenchmarkScenario(copies: number, resources = false) {
-  let s: Scenario = withSandboxRegions(resources ? withResourceExamples(terrainSandbox()) : terrainSandbox());
+export function campaignBenchmarkScenario(copies: number, resources = false, aviation = false) {
+  let s: Scenario = aviation ? campaignSandbox() : withSandboxRegions(resources ? withResourceExamples(terrainSandbox()) : terrainSandbox());
   const template = s.orders.find((item) => item.name.startsWith('Kestrel road march'))!;
   const root = s.military.records.find((item) => item.id === template.subjectId)!;
   const clones = Array.from({ length: copies }, (_, i) => (({ ...root, id: 'bench-formation-' + i, name: 'Fictional benchmark formation ' + (i + 1), templateId: 'demo-rifle-regiment',
@@ -33,10 +33,10 @@ export function campaignBenchmarkScenario(copies: number, resources = false) {
 }
 
 /** Times preview and commit of simultaneous advancement across every region for several formation counts. */
-export async function campaignBenchmark(sources: TerrainSource[], counts = [10, 50, 100], resources = false) {
+export async function campaignBenchmark(sources: TerrainSource[], counts = [10, 50, 100], resources = false, aviation = false) {
   const env = { sources }, rows = [];
   for (const copies of counts) {
-    const s = campaignBenchmarkScenario(copies, resources), regionIds = s.campaign.regions.map((item) => item.id);
+    const s = campaignBenchmarkScenario(copies, resources, aviation), regionIds = s.campaign.regions.map((item) => item.id);
     const preview = await measure(() => previewCampaignAdvance(s, { regionIds, durationSeconds: 6 * 3600 }, env));
     const commit = await measure(() => commitCampaignAdvance(s, preview.result, env));
     const next = commit.result.scenario;
@@ -44,6 +44,9 @@ export async function campaignBenchmark(sources: TerrainSource[], counts = [10, 
     rows.push({ formations: copies, moving: preview.result.subjects.filter((item) => item.travelledMeters > 0).length,
       departures: preview.result.subjects.reduce((sum, item) => sum + item.departures.length, 0),
       consumers: preview.result.resources.entries.filter((item) => item.used > 0).length,
+      airMissions: preview.result.airMissions.length,
+      aviationFuelLoads: preview.result.airMissions.filter((item) => item.fuelLoad && item.fuelLoad.loaded > 0).length,
+      receivedFuel: preview.result.airMissions.reduce((sum, item) => sum + (item.fuelLoad?.loaded ?? 0), 0),
       previewMs: preview.ms, commitMs: commit.ms, continuedPreviewMs: second.ms,
       perFormationMs: Math.round(preview.ms / copies * 100) / 100 });
   }

@@ -100,3 +100,30 @@ test('Airfield inspector shows availability and closes and reopens an airfield',
   const saved = await portable(page);
   expect(saved.journal.filter((item) => item.type === 'Airfield condition changed').length).toBeGreaterThanOrEqual(3);
 });
+
+test('Campaign preview commits aviation fuel and flight phases and restores them on reload', async ({ page }) => {
+  test.setTimeout(90000);
+  const pageErrors: string[] = [];
+  page.on('pageerror', (error) => pageErrors.push(error.message));
+  await openSandbox(page);
+  const before = await portable(page);
+  await page.getByRole('button', { name: 'Campaign clocks', exact: true }).click();
+  const panel = page.locator('.campaign-panel').filter({ hasText: 'Regional campaign clocks' });
+  await panel.getByLabel('Advance hours').fill('5');
+  await panel.getByRole('button', { name: 'Preview advancement', exact: true }).click();
+  const flights = page.getByRole('region', { name: 'Air mission progression' });
+  await expect(flights.getByText(/Puffin patrol from the moving carrier/)).toBeVisible();
+  await expect(flights.getByText(/Loaded 2800.0 L/)).toBeVisible();
+  await expect(flights.getByText(/Onboard fuel used/).first()).toBeVisible();
+  await panel.getByRole('button', { name: 'Confirm advancement', exact: true }).click();
+  await expect(panel.getByRole('status')).toHaveText('Advancement committed.');
+  await expect(page.getByText('Saved locally', { exact: true })).toBeVisible();
+  const saved = await portable(page);
+  const fuel = (scenario: Scenario) => scenario.military.records.find((record) => record.kind === 'ship' && record.id === 'albatross');
+  expect(fuel(before)).toMatchObject({ inventories: expect.arrayContaining([expect.objectContaining({ resourceId: 'aviation-fuel', quantity: 7500 })]) });
+  expect(fuel(saved)).toMatchObject({ inventories: expect.arrayContaining([expect.objectContaining({ resourceId: 'aviation-fuel', quantity: 4700 })]) });
+  expect(saved.journal.at(-1)?.codes).toEqual(expect.arrayContaining(['Air mission launched', 'Air mission completed', 'Resource consumption']));
+  await page.reload();
+  expect((await portable(page)).aviation).toEqual(saved.aviation);
+  expect(pageErrors).toEqual([]);
+});

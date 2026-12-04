@@ -127,7 +127,18 @@ export function CampaignPanel({ s, terrain, selected, setPreview, locate, fit, c
         <p className="hint">Final position {coords(item.toPosition)}{item.toHeading !== undefined && item.fromHeading !== item.toHeading ? ' · heading ' + Math.round(item.toHeading) + '°' : ''} · simulated to {clock(item.endAt)}</p>
         {!!item.segments.length && <button type="button" onClick={() => inspect(item)}>Show on map</button>}
       </div>)}
-      {!preview.subjects.length && <p>No formation has a movement order or scheduled departure in the selected regions. Only the clocks advance.</p>}
+      {!preview.subjects.length && !preview.airMissions.length && <p>No movement or aviation activity in the selected windows.</p>}
+      {!!preview.airMissions.length && <section aria-label="Air mission progression">
+        <h4>Air missions ({preview.airMissions.length})</h4>
+        {preview.airMissions.map((item) => <div key={item.missionId} className="subject-result">
+          <p><strong>{item.name}</strong> · {item.status}{item.phase ? ' · ' + item.phase : ''} · {km(item.flownMeters)} · {clock(item.endAt)}</p>
+          {item.fuelLoad && <p>Loaded {item.fuelLoad.loaded.toFixed(1)} L · departure stock {item.fuelLoad.before.toFixed(1)} → {item.fuelLoad.after.toFixed(1)} L</p>}
+          {item.litres !== undefined && item.airborneSeconds > 0 && <p>{item.fuelTracked ? 'Onboard fuel used' : 'Estimated flight fuel'} {item.litres.toFixed(1)} L</p>}
+          {item.events.map((event, i) => <p key={i} className="hint">{clock(event.at)} · {event.message}</p>)}
+          {item.diagnostics.map((entry) => <p key={entry} className="warning">{entry}</p>)}
+          {item.toPosition && <button type="button" onClick={() => locate(item.toPosition!)}>Locate flight</button>}
+        </div>)}
+      </section>}
       {!!preview.schedules.length && <details open><summary>Pending departures ({preview.schedules.length})</summary>
         {preview.schedules.map((item) => <p key={item.scheduleId}>{names.get(item.orderId)} · {item.message}</p>)}</details>}
       {!!preview.conditionChanges.length && <details open><summary>Condition changes ({preview.conditionChanges.length})</summary>

@@ -54,7 +54,7 @@ test('Advancement previews consumption and exhaustion; inventories are inspected
   await dialog.getByRole('button', { name: 'Tern Task Force Naval' }).click();
   const resources = dialog.locator('details.mil-section', { hasText: 'Replenish or correct' });
   await expect(resources.getByText(/Limiting: Skua · Ship fuel \(0\.0 h/)).toBeVisible();
-  await expect(resources.locator('tr', { hasText: 'Albatross' })).toContainText('600 t');
+  await expect(resources.getByRole('row', { name: /Albatross Ship fuel/ })).toContainText('600 t');
   await resources.getByLabel('Inventory to adjust').selectOption({ label: 'Skua · Ship fuel' });
   await resources.getByLabel('Resource reason').fill('Fictional replenishment at sea');
   await resources.getByRole('button', { name: 'Fill to capacity', exact: true }).click();

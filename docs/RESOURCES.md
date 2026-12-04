@@ -96,13 +96,6 @@ Movement and campaign previews list consumption per entity, shortages, the limit
 - **Lark Company** uses supplies while stationary.
 - **Puffin Flight** holds aviation fuel for later air operations.
 
-## For air operations
+## Aviation in v0.7.0
 
-Aviation fuel already exists in the catalog. Air missions can reuse the engine without changing it:
-
-- `ResourceActivity` is an open string. Add a `Flight` activity and rules with `perHour` or `perKm` against `aviation-fuel`.
-- `new ResourceTracker(records, settings, consumers)` gives `rates(context)`, `maxSeconds(rates)` and `maxMetres(rates, metresPerHour)` to cap a mission at its reserve, `charge(...)` to record use and `summary()` for previews.
-- `applyConsumption(records, summary, settings)` writes tracked use to the records. `consumptionChanges(summary)` produces the journal fields.
-- Hosted aircraft are already excluded from carrier movement and charged as stationary. A sortie should charge the aircraft that fly, from their own inventories, and the squadron or host should not be charged as well.
-- Campaign previews carry `resources` and include it in the outcome digest. `SubjectAdvance` carries `resources` and `activeSeconds`.
-- Schema version 7 is in use. A portable format change for air missions should move to version 8 with a documented migration.
+Aviation uses the shared aviation-fuel resource definition and host inventory. Loading at takeoff debits the host once. Subsequent advances spend the persisted onboard allocation according to the configured flight rate and elapsed airborne time. Unused fuel remains recorded for administrative accounting on recovery. See [Air operations](AIR_OPERATIONS.md).

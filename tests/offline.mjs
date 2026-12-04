@@ -31,3 +31,14 @@ test('Standalone bundle includes the verified detailed shoreline and its license
   assert.equal(provider.sample([103.76, 1.44]).values.surface, 'land');
   assert.match(html, /COPYING.LESSERv3/);
 });
+
+test('Standalone bundle previews the fictional campaign and persists aviation fuel in the proposed state', async () => {
+  const { campaignSandbox } = mod('campaign/sandbox');
+  const { previewCampaignAdvance } = mod('campaign/advance');
+  const s = campaignSandbox();
+  const preview = await previewCampaignAdvance(s, { regionIds: s.campaign.regions.map((item) => item.id), targetAt: '1941-12-08T05:00:00.000Z' }, { sources: [] });
+  const ferry = preview.next.aviation.missions.find((item) => item.name.startsWith('Harrier ferry'));
+  assert.equal(ferry.status, 'Completed');
+  assert.equal(ferry.flight.fuel.allocations[0].loadedLitres, 7200);
+  assert.equal(s.aviation.missions.find((item) => item.id === ferry.id).status, 'Scheduled');
+});

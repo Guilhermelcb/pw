@@ -24,7 +24,8 @@ export function withAviationDemo(input: Scenario): Scenario {
       minimumRunwayMeters: 450, carrierCapable: true, reconnaissanceRangeKm: 40, provisional: ['enduranceHours'],
       profiles: [{ label: 'Long-range search', radiusKm: 420, enduranceHours: 5.5, reserveMinutes: 30, cruisingKnots: 120, provisional: true,
         missionTypes: ['Search', 'Reconnaissance'], note: fictionalNote }] } };
-    if (item.id === 'albatross' && item.kind === 'ship') return { ...item, overrides: { ...item.overrides, launchPerHour: 20, recoveryPerHour: 15 } };
+    if (item.id === 'albatross' && item.kind === 'ship') return { ...item, overrides: { ...item.overrides, launchPerHour: 20, recoveryPerHour: 15 },
+      inventories: [...item.inventories, { resourceId: 'aviation-fuel', resource: 'Aviation fuel', unit: 'L', quantity: 7500, capacity: 9000 }] };
     if (item.id === 'puffin-flight' && item.kind === 'air')
       return { ...item, echelon: 'Flight', compositionComplete: true, aircraft: [{ templateId: 'demo-scout', present: 6, operational: 6, damaged: 0 }] };
     return item;
@@ -39,7 +40,7 @@ export function withAviationDemo(input: Scenario): Scenario {
       minimumRunwayMeters: 700, carrierCapable: false } }),
     record('command', 'kestrel-air-wing', 'Kestrel Air Wing', { parentId: 'kestrel-command', classification: 'Wing' }),
     record('installation', 'kite-field', 'Kite Field', { condition: 'Operational', position: at(124.15, 17.25), notes: 'Fictional airfield.',
-      capabilities: [airfield(1200)] }),
+      capabilities: [airfield(1200)], inventories: [{ resourceId: 'aviation-fuel', resource: 'Aviation fuel', unit: 'L', quantity: 20000, capacity: 25000 }] }),
     record('installation', 'osprey-field', 'Osprey Field', { condition: 'Operational', position: at(124.55, 16.78), notes: 'Fictional airfield.',
       capabilities: [airfield(1000, { aircraftCapacity: 12 })] }),
     record('installation', 'plover-strip', 'Plover Strip', { condition: 'Operational', position: at(124.95, 17.4), notes: 'Fictional forward strip.',

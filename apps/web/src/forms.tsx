@@ -37,7 +37,10 @@ export function download(name: string, data: unknown) {
   const a = document.createElement('a');
   a.href = url;
   a.download = name;
+  a.hidden = true;
+  document.body.append(a);
   a.click();
+  a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 export function Dialog({ screen, s, l, f, saveCamera, close, select, fit, warn }: Props) {

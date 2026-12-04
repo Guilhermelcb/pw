@@ -1,3 +1,6 @@
+import { advanceCampaignFlights } from './air.js';
+import type { MissionProgress } from '../aviation/execution.js';
+import type { CarrierMotion } from '../aviation/schema.js';
 import type { Scenario } from '../model.js';
 import { fingerprint } from '../hash.js';
 import { administrativeEvent, type EventKind, type JournalEvent } from '../military/journal.js';
@@ -25,7 +28,7 @@ export type SubjectAdvance = {
   subjectId: string; name: string; fromRegionId: string; regionId: string; startAt: string; endAt: string;
   campaignSeconds: number; movingSeconds: number; waitingSeconds: number; travelledMeters: number;
   fromPosition: Location; toPosition: Location; fromHeading?: number; toHeading?: number;
-  segments: { orderId: string; from: number; to: number; blocked?: boolean }[];
+  segments: { orderId: string; from: number; to: number; blocked?: boolean; motion?: CarrierMotion }[];
   departures: { scheduleId: string; orderId: string; at: string }[];
   arrivals: { orderId: string; at: string }[];
   transfers: { toRegionId: string; at: string; status: 'Completed' | 'Pending' | 'Override' }[];
@@ -57,7 +60,7 @@ export function regionTargets(campaign: Campaign, request: AdvanceRequest) {
 
 /** Fingerprint of everything an advancement depends on. A different value makes a stored preview stale. */
 export function campaignGuard(s: Scenario, env: AssessmentEnvironment) {
-  return fingerprint([s.id, s.campaign, s.orders.map((item) => [item.id, item.revision]), s.executions.map((item) => [item.id, item.revision]),
+  return fingerprint([s.id, s.campaign, s.aviation, s.orders.map((item) => [item.id, item.revision]), s.executions.map((item) => [item.id, item.revision]),
     s.military.records.map((item) => [item.id, 'revision' in item ? item.revision : '']), s.assessments.map((item) => item.id),
     s.infrastructureConditions.map((item) => [item.id, item.revision]), s.features.map((item) => [item.id, item.updatedAt]),
     s.mobility, s.movementModes ?? null, s.terrain.datasets.map((item) => [item.id, item.revision, item.enabled]),
@@ -111,14 +114,15 @@ export async function previewCampaignAdvance(scenario: Scenario, request: Advanc
   });
   campaign = { ...campaign, regions, revision: uid() };
   const changes = conditionChanges(scenario, request, targets, env);
-  const next = { ...w, campaign, campaignDate: defaultRegion(campaign).at };
+  const flight = advanceCampaignFlights(scenario, { ...w, campaign, campaignDate: defaultRegion(campaign).at }, results);
+  const next = flight.scenario;
   return {
     request, guard: campaignGuard(scenario, env),
     regions: scenario.campaign.regions.map((region) => ({ id: region.id, name: region.name, color: region.color, from: region.at,
       to: targets.has(region.id) ? iso(targets.get(region.id)!) : region.at, advancing: targets.has(region.id) })),
     subjects: results, schedules: scheduleNotes, conditionChanges: changes,
-    pendingTransfers: campaign.transfers, resources,
-    digest: outcomeDigest(next, results, resources),
+    pendingTransfers: campaign.transfers, resources, airMissions: flight.results,
+    digest: outcomeDigest(next, results, resources, flight.results),
     next,
   };
 }
@@ -217,10 +221,17 @@ async function simulate(w: Working, subjectId: string, options: SimulateOptions)
     result.movingSeconds += preview.movingSeconds; result.waitingSeconds += preview.waitingSeconds; result.travelledMeters += preview.travelledMeters;
     result.activeSeconds += preview.consumedSeconds;
     result.resources = mergeSummaries([result.resources, preview.resources]);
-    if (preview.travelledMeters > 0 || preview.consumedSeconds > 0)
-      result.segments.push({ orderId: order.id, from: preview.fromDistance, to: preview.toDistance, blocked: !!preview.blocked && !reached });
     const stepStart = t;
     t += preview.consumedSeconds * seconds;
+    if (preview.travelledMeters > 0 || preview.consumedSeconds > 0) {
+      const { fromDistance, toDistance, fromPosition, toPosition, fromHeading, toHeading } = preview;
+      result.segments.push({ orderId: order.id, from: fromDistance, to: toDistance, blocked: !!preview.blocked && !reached,
+        motion: {
+          subjectId, orderId: order.id, orderRevision: order.revision, startAt: iso(stepStart), endAt: iso(t),
+          from: fromDistance, to: toDistance, fromPosition, toPosition, fromHeading, toHeading, followHeading: execution.headingPolicy === 'Follow route',
+        },
+      });
+    }
     if (preview.arrived) { result.arrivals.push({ orderId: order.id, at: iso(t) }); continue; }
     if (reached && crossing) {
       const destination = crossing.regionId, available = options.override ? limit : options.limit(destination);
@@ -341,14 +352,16 @@ function conditionChanges(s: Scenario, request: AdvanceRequest, targets: Map<str
 }
 
 /** A stable digest of the proposed outcome, independent of generated identifiers and wall-clock times. */
-function outcomeDigest(next: Scenario, results: SubjectAdvance[], resources: ResourceSummary = emptySummary()) {
+function outcomeDigest(next: Scenario, results: SubjectAdvance[], resources: ResourceSummary = emptySummary(), air: MissionProgress[] = []) {
   const round = (value: number) => Math.round(value * 1e6) / 1e6;
   return fingerprint([next.campaign.regions.map((item) => [item.id, item.at]),
     results.map((item) => [item.subjectId, item.regionId, item.endAt, round(item.travelledMeters), item.toPosition.map(round), item.blocked ?? '',
       item.transfers.map((transfer) => [transfer.toRegionId, transfer.at, transfer.status]), item.departures.map((departure) => [departure.orderId, departure.at])]),
     next.campaign.transfers.map((item) => [item.subjectId, item.toRegionId, item.arrivalAt]),
     next.campaign.schedules.map((item) => [item.id, item.status, item.diagnostic ?? '']),
-    resources.entries.map((item) => [item.entityId, item.resourceId, round(item.used)]), resources.limit?.message ?? '']);
+    resources.entries.map((item) => [item.entityId, item.resourceId, round(item.used)]), resources.limit?.message ?? '',
+    air.map((item) => [item.missionId, item.status, item.phase, item.endAt, round(item.flownMeters), item.toPosition, item.fuelLoad, item.diagnostics]),
+    next.aviation.missions.map((item) => [item.id, item.status, item.flight, item.outcome]), next.aviation.carrierMotion]);
 }
 
 /** One journal event describing a committed advancement, with codes for each kind of change it contains. */
@@ -368,12 +381,33 @@ export function advancementEvent(before: Scenario, preview: CampaignPreview, rea
       movement: { after: { travelledMeters: item.travelledMeters, movingSeconds: item.movingSeconds, waitingSeconds: item.waitingSeconds, campaignSeconds: item.campaignSeconds,
         departures: item.departures, arrivals: item.arrivals, transfers: item.transfers, blocked: item.blocked } } } });
   }
+  for (const item of preview.airMissions) {
+    if (item.events.some((entry) => entry.phase === 'Outbound')) codes.add('Air mission launched');
+    if (item.status === 'Completed') codes.add('Air mission completed');
+    if (item.status === 'Interrupted') codes.add('Air mission interrupted');
+    if (item.airborneSeconds > 0 || item.fromPhase !== item.phase) codes.add('Air mission advanced');
+    if (item.fuelLoad?.loaded) codes.add('Resource consumption');
+    if (item.diagnostics.some((text) => /fuel.+exhausted/i.test(text))) codes.add('Resource exhaustion');
+    if (item.events.some((event) => event.message.includes('synchronized campaign region'))) codes.add('Regional transfer');
+    if (item.events.some((event) => event.message.includes('held at the regional boundary'))) codes.add('Regional transfer pending');
+    const previous = before.aviation.missions.find((mission) => mission.id === item.missionId);
+    const next = preview.next.aviation.missions.find((mission) => mission.id === item.missionId);
+    changes.push({ recordId: item.missionId, name: item.name, fields: {
+      status: { before: previous?.status, after: item.status }, flight: { before: previous?.flight, after: next?.flight },
+      outcome: { before: previous?.outcome, after: next?.outcome }, phaseEvents: { after: item.events },
+      airborneFuelBurned: { after: item.litres }, rehosted: { after: item.rehosted },
+    } });
+    if (item.fuelLoad) changes.push({ recordId: item.fuelLoad.hostId, name: 'Aviation fuel loaded', fields: {
+      aviationFuel: { before: item.fuelLoad.before, after: item.fuelLoad.after },
+      transfer: { after: { missionId: item.missionId, litres: item.fuelLoad.loaded, at: item.fuelLoad.at } },
+    } });
+  }
   if (preview.resources?.entries.some((item) => item.used > 0)) codes.add('Resource consumption');
   if (preview.resources?.limit || preview.resources?.shortages.length) codes.add('Resource exhaustion');
   changes.push(...consumptionChanges(preview.resources ?? emptySummary()));
   const advanced = preview.regions.filter((item) => item.advancing);
   const summary = 'Campaign advanced · ' + advanced.map((item) => item.name + ' to ' + item.to.slice(0, 16).replace('T', ' ')).join(', ') +
-    ' · ' + preview.subjects.filter((item) => item.travelledMeters > 0).length + ' formations moved';
+    ' · ' + preview.subjects.filter((item) => item.travelledMeters > 0).length + ' formations moved' + (preview.airMissions.length ? ' · ' + preview.airMissions.length + ' air missions processed' : '');
   return administrativeEvent({ scenarioId: before.id, campaignDate: preview.next.campaignDate }, 'Campaign advanced', summary, changes, reason, [...codes]);
 }
 
@@ -409,7 +443,7 @@ export async function previewTransferOverride(scenario: Scenario, transferId: st
   return { request: { regionIds: [], override: transferId } as AdvanceRequest & { override: string }, guard: campaignGuard(scenario, env),
     regions: scenario.campaign.regions.map((region) => ({ id: region.id, name: region.name, color: region.color, from: region.at, to: region.at, advancing: false })),
     subjects: result ? [result] : [], schedules: scheduleNotes, conditionChanges: [], pendingTransfers: next.campaign.transfers,
-    resources: result?.resources ?? emptySummary(),
+    resources: result?.resources ?? emptySummary(), airMissions: [] as MissionProgress[],
     digest: outcomeDigest(next, result ? [result] : []), next, reason: reason.trim() };
 }
 
