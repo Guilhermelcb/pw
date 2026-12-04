@@ -261,3 +261,43 @@ test('Luzon layers register with source metadata and analysis can be toggled ind
   await expect(page.getByText('Luzon modern coast and inland water · Disabled · Coarse reference', { exact: true })).toBeVisible();
   await expect(page.getByLabel('Analytical layer', { exact: true })).toHaveValue('Dataset coverage');
 });
+
+test('A discovered bridge can be registered, destroyed, repaired and reloaded with the same ID', async ({ page }) => {
+  test.setTimeout(90000);
+  await sandbox(page);
+  await page.getByRole('button', { name: /^Fictional Kestrel roads \d+$/ }).click();
+  await page.getByRole('button', { name: 'Show inspector', exact: true }).click();
+  await page.getByRole('button', { name: /^Kestrel Meadow Road$/ }).click();
+  await page.getByRole('button', { name: 'Fit feature', exact: true }).click();
+  await page.getByRole('button', { name: 'Close inspector', exact: true }).click();
+  await page.getByText('Infrastructure crossings', { exact: true }).click();
+  await expect(async () => {
+    await page.getByRole('button', { name: 'Discover crossings in map view', exact: true }).click({ timeout: 1500 });
+    await expect(page.getByRole('button', { name: /^Kestrel Meadow Road road bridge · Inferred/ })).toBeVisible({ timeout: 1500 });
+  }).toPass({ timeout: 12000 });
+  await page.getByRole('button', { name: /^Kestrel Meadow Road road bridge · Inferred/ }).click();
+  const details = page.getByRole('region', { name: 'Crossing details' });
+  await details.getByRole('button', { name: 'Register crossing', exact: true }).click();
+  await details.getByText(/^Campaign condition \(/).click();
+  await details.getByLabel('New condition').selectOption('Destroyed');
+  await details.getByLabel('Condition reason').fill('Fictional bridge damage');
+  await details.getByRole('button', { name: 'Record campaign condition', exact: true }).click();
+  await expect(details.getByText('bridge · Destroyed · Inferred', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Kestrel Valley Road road bridge · .*Operational|^Kestrel Road Bridge · .*Operational/ })).toBeVisible();
+
+  await details.getByLabel('New condition').selectOption('Operational');
+  await details.getByLabel('Condition effective from time (UTC)').fill('18:00');
+  await details.getByLabel('Condition reason').fill('Fictional repair');
+  await details.getByRole('button', { name: 'Record campaign condition', exact: true }).click();
+  await expect(page.getByText('Saved locally', { exact: true })).toBeVisible();
+  const saved = await portable(page);
+  const bridge = saved.features.find((item) => item.name === 'Kestrel Meadow Road road bridge')!;
+  const matching = (scenario: Scenario) => scenario.infrastructureConditions.filter((item) => item.featureId === bridge.id);
+  expect(matching(saved).map((item) => item.condition)).toEqual(['Destroyed', 'Operational']);
+  expect(saved.journal.filter((item) => item.type === 'Crossing registered').map((item) => item.changes[0].recordId)).toContain(bridge.id);
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Fictional Terrain & Movement sandbox', exact: true })).toBeVisible();
+  const reloaded = await portable(page);
+  expect(reloaded.features.find((item) => item.id === bridge.id)).toEqual(bridge);
+  expect(matching(reloaded)).toEqual(matching(saved));
+});

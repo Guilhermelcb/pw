@@ -1,5 +1,5 @@
 import type { EdgeIndex } from '../domain/terrain/spatial.js';
-import type { VectorHydrology } from './vector.js';
+import type { VectorHydrology, VectorRiverArea } from './vector.js';
 import type { Location } from '../domain/military/positions.js';
 import { longitude } from '../domain/military/positions.js';
 import { datasetManifestSchema, type DatasetManifest, type DatasetSample, type DataAvailability } from '../domain/terrain/schema.js';
@@ -18,6 +18,7 @@ export interface TerrainSource {
   readonly manifest: DatasetManifest;
   readonly boundaries?: EdgeIndex<unknown>;
   readonly rivers?: EdgeIndex<VectorHydrology>;
+  readonly riverAreas?: EdgeIndex<VectorRiverArea>;
   covers(point: Location): boolean;
   sample(point: Location): DatasetSample | undefined;
   prepare?(bounds: Bounds): Promise<void>;

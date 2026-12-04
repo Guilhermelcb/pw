@@ -170,6 +170,10 @@ export function OrderInspector({ s, plan, locate, openSubject, terrain, setPrevi
       }}><option>Current position</option><option>Planned departure</option></select></label>
       <label>Requested departure (UTC)<input type="datetime-local" value={order.requestedDeparture?.slice(0, 16) ?? ''} onChange={(e) =>
         modify({ requestedDeparture: e.target.value ? new Date(e.target.value + 'Z').toISOString() : undefined })} /></label>
+      {plan.modes.find((item) => item.id === order.legs.at(-1)?.mode)?.infrastructure === 'Railways' && <label>Railway arrival
+        <select value={order.railArrival ?? 'Disembark'} onChange={(e) => modify({ railArrival: e.target.value as MovementOrder['railArrival'] })}>
+          <option>Disembark</option><option>Remain aboard</option>
+        </select></label>}
       <label>Alternative or sequence label<input value={order.alternative ?? ''} onChange={(e) => modify({ alternative: e.target.value })} /></label>
       <label>Order notes<textarea value={order.notes ?? ''} onChange={(e) => modify({ notes: e.target.value })} /></label>
       <div className="actions">
@@ -192,7 +196,7 @@ export function OrderInspector({ s, plan, locate, openSubject, terrain, setPrevi
       </details>
       {plan.hover?.name && <p className="route-snap">Snap · {plan.hover.name} · {plan.hover.kind}{plan.hover.source && ' · ' + plan.hover.source}</p>}
       {plan.placement && <p>Click a location for the selected waypoint.</p>}
-    </> : <>{order.requestedDeparture && <p>Requested departure {order.requestedDeparture}</p>}
+    </> : <>{order.railArrival === 'Remain aboard' && <p>Remain aboard on railway arrival</p>}{order.requestedDeparture && <p>Requested departure {order.requestedDeparture}</p>}
       {order.alternative && <p>{order.alternative}</p>}{order.notes && <p>{order.notes}</p>}</>}
     <details open><summary>Waypoints ({order.waypoints.length})</summary>
       {order.waypoints.map((point, i) => <button className="entry" type="button" key={point.id} onClick={() => showPoint(point.id, point.coordinates)}>
@@ -210,6 +214,12 @@ export function OrderInspector({ s, plan, locate, openSubject, terrain, setPrevi
         </label>)}
         <label>Waypoint label<input value={selectedPoint.label ?? ''} onChange={(e) => changePoints(order.waypoints.map((point) =>
           point.id === pointId ? { ...point, label: e.target.value } : point))} /></label>
+        {subject?.domain === 'ground' && origin?.id !== pointId && <label>Explicit crossing<select value={selectedPoint.crossingId ?? ''} onChange={(e) => {
+          const feature = s.features.find((item) => item.id === e.target.value);
+          const coordinates = feature?.geometry.type === 'Point' ? [feature.geometry.coordinates[0], feature.geometry.coordinates[1]] as Location : selectedPoint.coordinates;
+          changePoints(order.waypoints.map((point) => point.id === pointId ? { ...point, coordinates, crossingId: feature?.id } : point));
+        }}><option value="">None</option>{s.features.filter((item) => item.geometry.type === 'Point' && item.properties.crossing).map((item) =>
+          <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>}
         <label>Transition or waypoint notes<textarea value={selectedPoint.transition ?? ''} onChange={(e) => changePoints(order.waypoints.map((point) =>
           point.id === pointId ? { ...point, transition: e.target.value } : point))} /></label>
         <div className="actions">

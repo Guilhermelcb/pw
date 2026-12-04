@@ -85,3 +85,13 @@ Documented and fictional vector land intersections block naval execution in the 
 The route sampler reads cells in batches of up to 256 locations. Each load retains its tile until all points in the group have been read. The LRU can evict it afterward. Distinct states include outside coverage, unloaded, loading, unavailable, corrupt, unsupported and nodata. Missing bands are listed independently. Dataset retry can flag an earlier incomplete result for review when missing data becomes available. Registered region bounds are visible with the Dataset coverage overlay.
 
 Assessment dependencies include the conditions currently effective near the route. The display reports the evaluation time and the next applicable boundary separately. A later time with the same effective inputs preserves readiness. Execution previews stop at a boundary that falls within the step and prompt reassessment from the last committed distance.
+
+### Shoreline decisions and crossing spans
+
+Continuous vector intersections divide routes into bounded surface spans. A nonzero interval of documented land blocks naval movement. Detailed modern vector land blocks by default and carries its modern source label, including on traced sea lanes. Under **Review land intersections**, detailed modern land requires a scoped review. Generalized land findings also require review. Mixed edge samples create uncertainty. Missing geographical coverage remains explicit. Tangential and collinear coastline contact is distinguished from an interior land span. A shared edge between land polygons still represents land.
+
+Historical channel and campaign water corrections take precedence when they define the relevant surface property. An administrator can approve an individual detailed modern land finding in **Route terrain analysis**. The exception binds the signed-off reason, actor and time to the route, subject, span, source and dataset revision. Change the geometry or source and reassess the span. Navigable channels require supporting water geometry, such as a documented historical water correction. A centerline can describe a planned navigable river while the surface check still evaluates the continuous route.
+
+The vector provider indexes shoreline edges and preserves holes and multipart geometry. Findings depend on source resolution, geodesic subdivision and finite tolerances. The bundled GSHHG build validates its regional polygon topology before packaging. Imported source quality remains part of the manifest and administrative review.
+
+See [Infrastructure crossings](INFRASTRUCTURE_CROSSINGS.md) for effective river associations and [Terrain datasets](TERRAIN_DATASETS.md) for the regional shoreline build.

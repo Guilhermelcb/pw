@@ -5,6 +5,7 @@ import type { Location } from '../military/positions.js';
 import { fixtureManifest } from '../../terrain-data/fixture.js';
 import { correctionKey } from '../terrain/overrides.js';
 import type { MobilityProfile } from '../mobility/schema.js';
+import { discoverCrossings } from './crossings.js';
 import { captureTrace, editWaypoints, newOrder, saveOrder } from './orders.js';
 import { getComponent, infrastructureIndex } from './infrastructure.js';
 import type { InfrastructureReference, MovementOrder, Waypoint } from './schema.js';
@@ -40,6 +41,7 @@ export function demonstrationProfiles(): MobilityProfile[] {
 export function terrainSandbox() {
   const s = newScenario('Fictional Terrain & Movement sandbox');
   const roads = newLayer('Fictional Kestrel roads', 'Roads', '#d8bb8b');
+  const crossingLayer = newLayer('Fictional crossing register', 'Crossings', '#63cdbf');
   const rail = newLayer('Fictional Kestrel railways', 'Railways', '#caa7d2');
   const rivers = newLayer('Fictional Kestrel rivers', 'Rivers', '#78b6d9');
   const historical = newLayer('Fictional historical terrain corrections', 'Terrain corrections', '#b98a5e');
@@ -52,12 +54,17 @@ export function terrainSandbox() {
   const box = (w: number, so: number, e: number, n: number): Location[] => [[w, so], [e, so], [e, n], [w, n], [w, so]];
   const correction = (layer: string, name: string, rings: Location[][], fields: Record<string, unknown>) =>
     newFeature(layer, name, { type: 'Polygon', coordinates: rings }, { [correctionKey]: { evidence: 'Fictional', source: 'Fictional demonstration', priority: 0, enabled: true, ...fields } });
-  const road = line(roads.id, 'Kestrel Valley Road', [[124.02, 17.02], [124.2, 17.04], [124.45, 17.06], [124.6, 17.08]], { classification: 'Primary', condition: 'Operational' });
+  const road = line(roads.id, 'Kestrel Valley Road', [[124.02, 17.02], [124.2, 17.04], [124.45, 17.06], [124.6, 17.08]], { classification: 'Primary', condition: 'Operational', bridgeId: 'kestrel-road-bridge' });
   const spurRoad = line(roads.id, 'Copper Spur Road', [[124.25, 16.72], [124.3, 16.75]], { classification: 'Track', condition: 'Operational' });
-  const railway = line(rail.id, 'Kestrel Railway', [[124.3, 16.75], [124.45, 16.85], [124.62, 16.92]], { classification: 'Metre gauge', condition: 'Operational' });
+  const railway = line(rail.id, 'Kestrel Railway', [[124.3, 16.75], [124.45, 16.85], [124.62, 16.92]], { classification: 'Metre gauge', condition: 'Operational', bridgeId: 'kestrel-rail-bridge' });
   const north = line(rail.id, 'Kestrel North Spur', [[124.62, 16.92], [124.66, 17.2]], { classification: 'Metre gauge', condition: 'Operational' });
   const river = line(rivers.id, 'Kestrel River', [[124.45, 16.5], [124.45, 16.85], [124.45, 17.06], [124.45, 17.7]], { classification: 'Major river' });
-  const features: Feature[] = [road, spurRoad, railway, north, river,
+  const parallel = line(roads.id, 'Kestrel Mill Road', [[124.42, 17.061], [124.49, 17.061]], { classification: 'Secondary', condition: 'Operational' });
+  const bypass = line(roads.id, 'Kestrel Orchard Road', [[124.42, 17.059], [124.49, 17.059]], { classification: 'Secondary', condition: 'Operational' });
+  const meadow = line(roads.id, 'Kestrel Meadow Road', [[124.42, 17.057], [124.49, 17.057]], { classification: 'Secondary', condition: 'Operational' });
+  const fordRoad = line(roads.id, 'Kestrel Ford Track', [[124.42, 17.11], [124.49, 17.11]], { classification: 'Track', condition: 'Operational' });
+  const features: Feature[] = [road, spurRoad, railway, north, river, parallel, bypass, meadow, fordRoad,
+    point(crossingLayer.id, 'Kestrel documented ford', [124.45, 17.11], { crossing: 'ford', transportIds: [fordRoad.id], condition: 'Operational' }),
     point(roads.id, 'Kestrel Road Bridge', [124.45, 17.06], { crossing: 'bridge', bridgeId: 'kestrel-road-bridge', condition: 'Operational' }),
     point(rail.id, 'Kestrel Rail Bridge', [124.45, 16.85], { crossing: 'bridge', bridgeId: 'kestrel-rail-bridge', condition: 'Operational' }),
     correction(historical.id, 'Fictional 1941 forest over modern farmland', [box(124.15, 16.85, 124.3, 16.98)],
@@ -68,11 +75,22 @@ export function terrainSandbox() {
       { terrain: { landCover: { swamp: 0.7, forest: 0.3 }, wetness: 0.8 }, notes: 'Fictional historical wetland.' }),
     correction(historical.id, 'Fictional 1941 shoreline', [box(125.3, 17.6, 125.45, 17.75)],
       { terrain: { surface: 'sea', landFraction: 0 }, notes: 'Fictional historical coastline before later reclamation.' }),
+    correction(historical.id, 'Fictional Oyster Island', [box(125.708, 17.518, 125.712, 17.522)],
+      { terrain: { surface: 'land', landFraction: 1 }, notes: 'Fictional small island for the draft bank crossing.' }),
+    correction(historical.id, 'Fictional navigable Oyster Channel', [box(125.704, 17.5205, 125.715, 17.5215)],
+      { terrain: { surface: 'sea', landFraction: 0 }, priority: 1, notes: 'Fictional historical channel through the general shoreline.' }),
     correction(campaign.id, 'Fictional Kestrel flood', [box(124.4, 17.1, 124.5, 17.2)],
       { terrain: { wetness: 0.9, surface: 'mixed' }, effectiveFrom: '1941-12-20T00:00:00.000Z', notes: 'Fictional campaign flood effective 20 December 1941.' }),
   ];
-  s.layers = [roads, rail, rivers, historical, campaign, ...s.layers];
+  s.layers = [roads, rail, rivers, crossingLayer, historical, campaign, ...s.layers];
   s.features = features;
+  const crossingCandidates = discoverCrossings(s, [], s.campaignDate);
+  const orchardBridge = crossingCandidates.find((item) => item.binding.transportId === bypass.id)!;
+  const millBridge = crossingCandidates.find((item) => item.binding.transportId === parallel.id)!;
+  features.push(...[orchardBridge, millBridge].map((item) => ({
+    ...point(crossingLayer.id, item.name, item.point, { crossing: 'bridge', condition: 'Operational',
+      crossingRecord: { discovery: 'Inferred', sourceId: item.binding.source, bindings: [item.binding] } }), id: item.id,
+  })));
   s.camera = { center: [124.6, 17.1], zoom: 8.5 };
   s.description = 'Fictional terrain, corrections, military records and demonstration movement values for testing terrain analysis and movement execution.';
   const record = (kind: RecordKind, id: string, name: string, fields: object = {}) => ({ ...recordMetadata('create'), kind, id, name, factionId: 'kestrel', ...fields });
@@ -90,8 +108,10 @@ export function terrainSandbox() {
     record('ground', 'ash-regiment', 'Ash Regiment', { parentId: 'kestrel-division', echelon: 'Regiment', templateId: 'demo-rifle-regiment', position: attached('kestrel-division', 1500, -800), strength: { basis: 'Direct', present: 2200 } }),
     record('ground', 'brass-motor', 'Brass Motor Regiment', { parentId: 'kestrel-division', echelon: 'Regiment', mobilityProfileId: 'demo-motorized', position: attached('kestrel-division', -1200, 900), strength: { basis: 'Direct', present: 1800 } }),
     record('ground', 'fern-regiment', 'Fern Regiment', { parentId: 'kestrel-division', echelon: 'Regiment', templateId: 'demo-rifle-regiment', position: at(124.1, 17.3), strength: { basis: 'Direct', present: 2000 } }),
-    record('ground', 'heron-division', 'Heron Division', { parentId: 'kestrel-command', echelon: 'Division', mobilityProfileId: 'demo-foot', position: at(124.12, 16.9), strength: { basis: 'Aggregate', present: 12000, coverage: 'Complete', authority: 'Reported' } }),
+    record('ground', 'heron-division', 'Heron Division', { parentId: 'kestrel-command', echelon: 'Division', mobilityProfileId: 'demo-heron', position: at(124.12, 16.9), strength: { basis: 'Aggregate', present: 12000, coverage: 'Complete', authority: 'Reported' } }),
     record('ground', 'copper-brigade', 'Copper Motor Brigade', { parentId: 'kestrel-command', echelon: 'Brigade', mobilityProfileId: 'demo-motorized', position: at(124.25, 16.72), strength: { basis: 'Aggregate', present: 3500 } }),
+    record('ground', 'lark-company', 'Lark Company', { parentId: 'kestrel-command', echelon: 'Company',
+      mobilityProfileId: 'demo-foot', position: at(124.3, 16.75) }),
     record('naval', 'tern-force', 'Tern Task Force', { parentId: 'kestrel-command', echelon: 'Task force', heading: 0, position: at(125.6, 17.0) }),
     record('ship', 'albatross', 'Albatross', { parentId: 'tern-force', templateId: 'demo-carrier-class', position: local('tern-force', 0, 0) }),
     record('ship', 'skua', 'Skua', { parentId: 'tern-force', templateId: 'demo-escort-class', position: local('tern-force', 1500, 800) }),
@@ -100,10 +120,19 @@ export function terrainSandbox() {
     record('ship', 'gannet', 'Gannet', { parentId: 'kestrel-command', templateId: 'demo-escort-class', heading: 20, position: at(125.65, 16.6) }),
   ];
   const time = '1941-12-01T00:00:00.000Z';
+  const bridgeChange = (id: string, featureId: string, condition: string, effectiveFrom: string, reason: string) => ({
+    id, featureId, condition, effectiveFrom, reason, actor: 'Local administrator', createdAt: stamp, updatedAt: stamp,
+    revision: id, enabled: true, priority: 0,
+  });
+  const profiles = demonstrationProfiles();
   const scenario = parseScenario({ ...s, military: { records, capacityPolicy: 'Warn' },
     terrain: { datasets: [fixtureManifest] },
-    mobility: { profiles: demonstrationProfiles(), rules: { policy: 'Warning', samplingMeters: 500, revision: 'demo-1' } },
-    infrastructureConditions: [{ id: 'north-spur-closure', featureId: north.id, condition: 'Closed', effectiveFrom: time, reason: 'Fictional campaign closure of the north spur.',
+    mobility: { profiles: [...profiles, { ...profiles[0], id: 'demo-heron', name: 'Demonstration Heron infantry', riverCrossing: 'Unknown' }], rules: { policy: 'Warning', samplingMeters: 500, revision: 'demo-1' } },
+    infrastructureConditions: [
+      bridgeChange('orchard-destruction', orchardBridge.id, 'Destroyed', time, 'Fictional campaign damage to Orchard Road bridge.'),
+      bridgeChange('mill-destruction', millBridge.id, 'Destroyed', '1941-12-08T10:00:00.000Z', 'Fictional timed loss of the Mill Road bridge.'),
+      bridgeChange('mill-repair', millBridge.id, 'Operational', '1941-12-08T18:00:00.000Z', 'Fictional repair to the same Mill Road crossing.'),
+      { id: 'north-spur-closure', featureId: north.id, condition: 'Closed', effectiveFrom: time, reason: 'Fictional campaign closure of the north spur.',
       actor: 'Local administrator', createdAt: stamp, updatedAt: stamp, revision: 'closure-1', priority: 0, enabled: true }] });
   const index = infrastructureIndex(scenario.features, scenario.layers);
   const ref = (feature: Feature, segment: number, fraction: number): InfrastructureReference => {
@@ -133,7 +162,18 @@ export function terrainSandbox() {
   orders.push(plan('copper-brigade', 'Copper north spur alternative (closed)', (start) => [{ ...start, infrastructure: ref(spurRoad, 0, 0) },
     snapped(spurRoad, 0, 1, [124.3, 16.75]), snapped(railway, 1, 1, [124.62, 16.92]), snapped(north, 0, 1, [124.66, 17.2])], ['road', 'railway', 'railway'], false));
   orders[spurIndex] = { ...orders[spurIndex], alternative: 'Alternative B' };
+  const firstRail = plan('lark-company', 'Lark railway leg 1', (start) => [{ ...start, infrastructure: ref(railway, 0, 0) },
+    snapped(railway, 0, 1, [124.45, 16.85])], ['railway']);
+  orders.push({ ...firstRail, railArrival: 'Remain aboard' });
+  const larkConnection = plan('lark-company', 'Lark railway leg 2', (start) => [
+    { ...start, ...snapped(railway, 0, 1, [124.45, 16.85]), id: start.id }, snapped(railway, 1, 1, [124.62, 16.92])], ['railway'], false);
+  orders.push({ ...larkConnection, origin: { type: 'Planned departure', coordinates: [124.45, 16.85] } });
+  orders.push(plan('tern-force', 'Oyster Island land-intersection example', (start) => [start, free([125.68, 17.52]), free([125.74, 17.52])],
+    ['open-water'], false));
+  orders.push(plan('tern-force', 'Oyster Channel historical correction example', (start) => [start, free([125.68, 17.521]), free([125.74, 17.521])],
+    ['open-water'], false));
   const event = describeTransaction({ records: [], capacityPolicy: 'Warn' }, scenario.military, {
     scenarioId: scenario.id, campaignDate: scenario.campaignDate, type: 'Create', summary: 'Create fictional Terrain & Movement sandbox' });
-  return { ...scenario, orders, journal: event ? [event] : [] };
+  return { ...scenario, orders, infrastructureConditions: [...scenario.infrastructureConditions].sort((a, b) => a.id.localeCompare(b.id)),
+    journal: event ? [event] : [] };
 }

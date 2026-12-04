@@ -1,3 +1,4 @@
+import { assertExecutionConsistency } from './movement/reservations.js';
 import { z } from 'zod';
 import { militarySchema } from './military/schema.js';
 import { validateMilitary } from './military/operations.js';
@@ -47,6 +48,7 @@ export const kinds = [
   'Roads',
   'Railways',
   'Rivers',
+  'Crossings',
   'Sea lanes',
   'Resources',
   'Regions',
@@ -103,6 +105,7 @@ export const layerSchema = z
     opacity: z.number().min(0).max(1),
     color,
     editable: z.boolean(),
+    referenceOnly: z.boolean().optional(),
     minZoom: z.number().min(0).max(22),
     maxZoom: z.number().min(0).max(22),
     source: z.string(),
@@ -162,9 +165,9 @@ export const scenarioSchema = z
       ctx.addIssue({ code: 'custom', message: 'Duplicate or foreign movement order.' });
     if (s.movementModes && new Set(s.movementModes.map((mode) => mode.id)).size !== s.movementModes.length)
       ctx.addIssue({ code: 'custom', message: 'Duplicate movement mode ID.' });
-    const orderIds = new Set(s.orders.map((order) => order.id));
+    const orderSubjects = new Map(s.orders.map((order) => [order.id, order.subjectId]));
     if (new Set(s.executions.map((item) => item.id)).size !== s.executions.length ||
-      s.executions.some((item) => item.scenarioId !== s.id || !orderIds.has(item.orderId)))
+      s.executions.some((item) => item.scenarioId !== s.id || orderSubjects.get(item.orderId) !== item.subjectId))
       ctx.addIssue({ code: 'custom', message: 'Duplicate execution or execution without its movement order.' });
     const open = s.executions.filter((item) => item.status === 'Active' || item.status === 'Paused');
     if (new Set(open.map((item) => item.orderId)).size !== open.length)
@@ -252,6 +255,7 @@ export function parseScenario(raw: unknown): Scenario {
   const scenario = scenarioSchema.parse(raw);
   scenario.military.records = scenario.military.records.map(normalizeFuel);
   validateMilitary(scenario.military);
+  assertExecutionConsistency(scenario.military, scenario.executions);
   if (new Set(scenario.journal.map((event) => event.id)).size !== scenario.journal.length) throw Error('Duplicate administrative event ID.');
   scenario.military.records.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
   return scenario;

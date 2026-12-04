@@ -18,7 +18,11 @@ const overlap = (a: Bounds, b: Bounds) => a[0] <= b[2] && a[2] >= b[0] && a[1] <
 type Entry<T> = { bbox: Bounds; value: T };
 type Tree<T> = { bbox: Bounds; entries: Entry<T>[] } | { bbox: Bounds; children: Tree<T>[] };
 function build<T>(entries: Entry<T>[]): Tree<T> {
-  const bbox = boxOf(entries.flatMap(({ bbox: [w, s, e, n] }): Location[] => [[w, s], [e, n]]));
+  const bbox: Bounds = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const { bbox: [west, south, east, north] } of entries) {
+    bbox[0] = Math.min(bbox[0], west); bbox[1] = Math.min(bbox[1], south);
+    bbox[2] = Math.max(bbox[2], east); bbox[3] = Math.max(bbox[3], north);
+  }
   if (entries.length <= 24) return { bbox, entries };
   const axis = bbox[2] - bbox[0] > bbox[3] - bbox[1] ? 0 : 1;
   entries.sort((a, b) => a.bbox[axis] + a.bbox[axis + 2] - b.bbox[axis] - b.bbox[axis + 2]);
@@ -46,7 +50,7 @@ export class SpatialIndex<T> {
   }
 }
 
-export type Edge<T> = { a: Location; b: Location; value: T };
+export type Edge<T> = { a: Location; b: Location; value: T; previous?: Location; next?: Location };
 export class EdgeIndex<T> {
   private tree: SpatialIndex<Edge<T>>;
   constructor(paths: { points: readonly number[][]; value: T }[]) {
@@ -55,20 +59,30 @@ export class EdgeIndex<T> {
       const line = unwrapPath(points);
       for (let i = 1; i < line.length; i++) {
         const a = line[i - 1], b = line[i];
-        if (a[0] !== b[0] || a[1] !== b[1]) entries.push({ bbox: boxOf([a, b]), value: { a, b, value } });
+        if (a[0] !== b[0] || a[1] !== b[1]) entries.push({ bbox: boxOf([a, b]), value: { a, b, value, previous: line[i - 2], next: line[i + 1] } });
       }
     }
     this.tree = new SpatialIndex(entries);
   }
+  touches([x, y]: Location, tolerance = 1e-8) {
+    const latitudeScale = Math.max(0.01, Math.cos(y * Math.PI / 180));
+    const dx = tolerance / latitudeScale;
+    return this.tree.query([x - dx, y - tolerance, x + dx, y + tolerance]).some(({ a, b }) => {
+      const ax = longitude(a[0] - x) * latitudeScale, ay = a[1] - y;
+      const vx = longitude(b[0] - a[0]) * latitudeScale, vy = b[1] - a[1];
+      const fraction = Math.max(0, Math.min(1, -(ax * vx + ay * vy) / (vx * vx + vy * vy)));
+      return Math.hypot(ax + fraction * vx, ay + fraction * vy) <= tolerance;
+    });
+  }
   intersections(segment: RouteSegment) {
     const { from, end, at, distance } = segment;
-    const hits: { at: number; value: T }[] = [];
+    const hits: { at: number; value: T; edge: [Location, Location]; previous?: Location; next?: Location }[] = [];
     // A short geodesic bows slightly beyond its endpoint box.
     const center = interpolate(from, end, 0.5);
     const [w, s, e, n] = boxOf(unwrapPath([from, center, end]));
-    for (const { a, b, value } of this.tree.query([w - 0.00008, s - 0.00008, e + 0.00008, n + 0.00008])) {
+    for (const { a, b, value, previous, next } of this.tree.query([w - 0.00008, s - 0.00008, e + 0.00008, n + 0.00008])) {
       const t = crossingFraction(from, end, a, b);
-      if (t !== undefined) hits.push({ at: at + distance * t, value });
+      if (t !== undefined) hits.push({ at: at + distance * t, value, edge: [a, b], previous, next });
     }
     return hits;
   }

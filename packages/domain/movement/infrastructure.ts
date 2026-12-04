@@ -38,7 +38,7 @@ function indexInfrastructure(features: Feature[], layers: Layer[]) {
   const longSegments: Segment[] = [], segments: Segment[] = [];
   for (const feature of features) {
     const layer = layerMap.get(feature.layerId), geometry = feature.geometry;
-    if (!layer || feature.properties.referenceOnly === true) continue;
+    if (!layer || layer.referenceOnly || feature.properties.referenceOnly === true || feature.properties.excludeFromSimulation === true) continue;
     const point = geometry.type === 'Point';
     const category = point && (feature.properties.junction === true || ['Roads', 'Railways', 'Rivers', 'Sea lanes'].includes(layer.kind))
       ? 'Junctions' : layer.kind;

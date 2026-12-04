@@ -40,6 +40,7 @@ export function MobilityEditor({ mobility, saved }: { mobility: Mobility; saved:
       {number('Road speed (m/h)', draft.roadMetersPerHour, (value) => patch({ roadMetersPerHour: value }))}
       {number('Maximum slope (°)', draft.maxSlopeDegrees, (value) => patch({ maxSlopeDegrees: value }))}
       {number('Duty fraction', draft.dutyCycle, (value) => patch({ dutyCycle: value }))}
+      {number('Maximum individual crossing load (t)', draft.crossingLoadTonnes, (value) => patch({ crossingLoadTonnes: value }))}
       <label>River crossing policy<select aria-label="River crossing policy" value={draft.riverCrossing} onChange={(event) =>
         patch({ riverCrossing: event.target.value as MobilityProfile['riverCrossing'] })}>
         <option>Unknown</option><option>Bridge or documented crossing</option><option>Allowed</option>

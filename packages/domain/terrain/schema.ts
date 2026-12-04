@@ -46,6 +46,7 @@ export const datasetManifestSchema = z.object({
   tileCells: z.number().int().positive().optional(),
   url: z.string().optional(),
   vectorRole: z.enum(['surface', 'hydrography']).optional(),
+  detailedCoastline: z.boolean().optional(),
   enabled: z.boolean().optional(),
   assetSha256: z.string().regex(/^[a-f0-9]{64}$/).optional(),
   tileSha256: z.record(z.string().regex(/^[a-f0-9]{64}$/)).optional(),

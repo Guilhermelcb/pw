@@ -1,3 +1,4 @@
+import { discoverCrossingsInView, type Structure } from '../../../packages/domain/movement/crossings.js';
 import { latestAssessment } from '../../../packages/domain/movement/execution.js';
 import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -34,6 +35,7 @@ import { OrderInspector, OrderWorkspace, RouteLayers } from './movement/panels.j
 import { drawObstacles, drawProgress, type PreviewDisplay } from './movement/map.js';
 import { useTerrainEnvironment } from './terrain/environment.js';
 import { ConditionPanel, CorrectionForm, TerrainInspector, TerrainPanel, conditionLayer } from './terrain/panels.js';
+import { CrossingsPanel, crossingMapLayer, drawCrossings } from './terrain/crossings.js';
 import { drawTerrainGrid, terrainCoverage, terrainGrid, type TerrainMode } from './terrain/map.js';
 import { overrideIndex, overrideLayers } from '../../../packages/domain/terrain/overrides.js';
 import { Icon } from './icons.js';
@@ -134,6 +136,19 @@ function Editor({ s }: { s: Scenario }) {
   const terrain = useTerrainEnvironment(s);
   const [terrainMode, setTerrainMode] = useState<TerrainMode>('Off'), [probing, setProbing] = useState(false),
     [probe, setProbe] = useState<Position>(), [preview, setPreview] = useState<PreviewDisplay>(), [view, setView] = useState(0);
+  const [crossingBounds, setCrossingBounds] = useState<[number, number, number, number]>();
+  const [structures, setStructures] = useState<Structure[]>([]), [crossingStatus, setCrossingStatus] = useState(''),
+    [crossingBusy, setCrossingBusy] = useState(false), [selectedCrossing, setSelectedCrossing] = useState('');
+  const refreshCrossings = () => {
+    const m = map.current;
+    if (!m || m.getZoom() < 8) { setCrossingStatus('Zoom to a region to discover crossings.'); return; }
+    const b = m.getBounds();
+    setCrossingBounds([wrap(b.getWest()), Math.max(-85, b.getSouth()), wrap(b.getEast()), Math.min(85, b.getNorth())]);
+  };
+  const inspectCrossing = (item: Structure) => {
+    setSelectedCrossing(item.id);
+    map.current?.easeTo({ center: item.point, zoom: Math.max(9, map.current.getZoom()) });
+  };
   const terrainOverrides = useMemo(() => overrideIndex(s.features, s.layers), [s.features, s.layers]);
   const representationOptions = useMemo(() => ({
     zoom, profile: perspective ? { ...zoomProfile, perspective } : zoomProfile, overrides, isolate,
@@ -213,6 +228,10 @@ function Editor({ s }: { s: Scenario }) {
     if (mode === 'select') {
       if (vertex) return;
       if (plan.handleClick(e)) return;
+      if (map.current.getLayer(crossingMapLayer)) {
+        const id = map.current.queryRenderedFeatures(e.point, { layers: [crossingMapLayer] })[0]?.properties.crossingId;
+        if (id) { setSelectedCrossing(String(id)); setLeft(true); return; }
+      }
       const hit = map.current
         .queryRenderedFeatures(e.point)
         .find((v) => (v.layer.id.startsWith('military:') && v.properties.militaryId) ||
@@ -326,6 +345,22 @@ function Editor({ s }: { s: Scenario }) {
     if (styleReady.current && map.current)
       applyReferenceVisibility(map.current, activeBasemap, prefs, showLand);
   }, [ready, activeBasemap, prefs, showLand]);
+  useEffect(() => {
+    if (!crossingBounds || !terrain.ready) return;
+    const controller = new AbortController();
+    setCrossingBusy(true);
+    void terrain.ensure(crossingBounds).then(() => discoverCrossingsInView(s, terrain.env.sources, s.campaignDate, crossingBounds, controller.signal))
+      .then((items) => {
+        if (controller.signal.aborted) return;
+        setStructures(items); setCrossingStatus(new Set(items.map((item) => item.id)).size + ' crossings in the selected region.');
+      })
+      .catch((failure) => { if (!controller.signal.aborted) setCrossingStatus(message(failure)); })
+      .finally(() => { if (!controller.signal.aborted) setCrossingBusy(false); });
+    return () => controller.abort();
+  }, [crossingBounds, s.features, s.layers, s.mobility, s.infrastructureConditions, s.campaignDate, terrain.env, terrain.ready]);
+  useEffect(() => {
+    if (styleReady.current && map.current) drawCrossings(map.current, s, structures);
+  }, [ready, s.layers, s.features, s.infrastructureConditions, s.campaignDate, structures]);
   useEffect(() => {
     const m = map.current;
     if (!styleReady.current || !m) return;
@@ -500,9 +535,11 @@ function Editor({ s }: { s: Scenario }) {
                 select={chooseLayer} toggle={(layer) => editLayer(layer.id, { visible: !layer.visible })} /></div>
             )}
             <RouteLayers s={s} plan={plan} />
-            <TerrainPanel terrain={terrain} mode={terrainMode} setMode={setTerrainMode} probing={probing}
+            <TerrainPanel s={s} terrain={terrain} mode={terrainMode} setMode={setTerrainMode} probing={probing}
               fitBounds={([w, s, e, n]) => map.current?.fitBounds([w, Math.max(-85, s), e < w ? e + 360 : e, Math.min(85, n)], { padding: 45 })}
               setProbing={(on) => { setProbing(on); if (on) { choose('select'); setRight(true); } }} />
+            <CrossingsPanel s={s} structures={structures} selected={structures.find((item) => item.id === selectedCrossing)}
+              select={inspectCrossing} discover={refreshCrossings} busy={crossingBusy} status={crossingStatus} />
             <ReferenceControls prefs={prefs} update={updateReference} active={activeBasemap} notice={basemapNotice}
               terrainNotice={terrainNotice} showLand={showLand} setLand={setLand}
               retry={() => setBasemapAttempt((attempt) => attempt + 1)} />
@@ -528,6 +565,9 @@ function Editor({ s }: { s: Scenario }) {
                   {tool('settings', 'Layer settings', () => setScreen('layers'))}
                 </div>
                 {rasterDetails && <p>{rasterDetails}</p>}
+                {['Roads', 'Railways', 'Rivers', 'Sea lanes', 'Crossings'].includes(l.kind) && <label>
+                  <input type="checkbox" checked={!!l.referenceOnly} onChange={(event) => editLayer(l.id, { referenceOnly: event.target.checked })} /> Reference only
+                </label>}
                 <label className="range">
                   Opacity <span>{Math.round(layerOpacity * 100)}%</span>
                   <input
@@ -558,7 +598,7 @@ function Editor({ s }: { s: Scenario }) {
             )}
             <div className="sidefoot">
               <span>Scenario editor</span>
-              <small>v0.6.0</small>
+              <small>v0.6.1</small>
             </div>
           </aside>
         )}

@@ -23,6 +23,7 @@ export const mobilityProfileSchema = z.object({
   impassableFractionLimit: z.number().min(0).max(1).default(0.5),
   slopeModifiers: z.array(z.object({ maxDegrees: z.number().min(0).max(90), modifier })).default([]),
   maxSlopeDegrees: z.number().min(0).max(90).optional(),
+  crossingLoadTonnes: z.number().finite().positive().optional(),
   riverCrossing: z.enum(['Bridge or documented crossing', 'Allowed', 'Unknown']).default('Unknown'),
   railway: z.object({ eligible: z.boolean().default(false), metersPerHour: speed.optional(),
     loadingSeconds: speed.optional(), unloadingSeconds: speed.optional() }).default({}),
@@ -45,6 +46,9 @@ export const movementRulesSchema = z.object({
   maxSamplesPerRoute: z.number().int().min(10).max(100000).default(4000),
   groundFormationPolicy: z.enum(['Slowest physical mover']).default('Slowest physical mover'),
   navalHeadingPolicy: z.enum(['Follow route', 'Keep heading']).default('Follow route'),
+  crossingMatchMetres: z.number().finite().min(1).max(150).optional(),
+  inferredRiverWidthMetres: z.number().finite().min(1).max(1000).optional(),
+  detailedCoastTreatment: z.enum(['Block', 'Review']).optional(),
   navalLandBlocking: z.enum(['Fine evidence only', 'Never']).default('Fine evidence only'),
   revision: id.default('initial'),
 });

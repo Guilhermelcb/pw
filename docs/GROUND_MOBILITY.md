@@ -73,3 +73,11 @@ Naval routes are checked for land. Fine analytical land, or a documented correct
 ## Editing profiles
 
 In **Movement orders**, open **Mobility profiles and movement rules** and choose a profile in the structured editor. It exposes ground and rail speeds, rail eligibility and delays, crossing policy, slope modifiers, terrain modifiers, duty fraction, and road classification and condition factors. The preview uses the entered terrain class and slope. The advanced JSON editor remains available for the complete configuration.
+
+## River crossings and retained rail transportation
+
+Road and railway movement uses operational inferred bridges by default at applicable river intersections. The scenario can document a bridge, ford, ferry, causeway, tunnel or explicitly absent crossing. If configured, a mover's maximum individual crossing load and profile must satisfy the selected crossing's restriction. Damage-specific delays, profile permissions and load limits apply when present.
+
+Free movement uses the formation's river-crossing rules. A waypoint can explicitly select a compatible registered crossing at that position. A profile requiring a documented crossing blocks an unverified ford attempt. A profile with unknown crossing rules surfaces a scoped review.
+
+Railway loading and unloading apply at route endpoints as well as mode changes. A formation retained aboard continues at the same railway component when the endpoint and physical cohort match. See [Movement execution](MOVEMENT_EXECUTION.md) and [Infrastructure crossings](INFRASTRUCTURE_CROSSINGS.md).

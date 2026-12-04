@@ -7,7 +7,7 @@ import { fingerprint } from '../../../../packages/domain/hash.js';
 import { RasterTileProvider, RegionalVectorProvider, VectorSurfaceProvider, type Bounds, type TerrainSource } from '../../../../packages/terrain-data/provider.js';
 
 type Collection = ConstructorParameters<typeof VectorSurfaceProvider>[1];
-declare global { interface Window { atlasLand?: Collection; atlasLakes?: Collection } }
+declare global { interface Window { atlasLand?: Collection; atlasLakes?: Collection; atlasTerrainAssets?: Record<string, string> } }
 
 /** Coarse global land and lakes from the bundled Natural Earth data (public domain). Used only as a last fallback. */
 export const naturalEarthManifest: DatasetManifest = {
@@ -32,7 +32,10 @@ const coarseProvider = () => coarse ??= Promise.all([geography('land'), geograph
 
 const providers = new Map<string, TerrainSource>();
 const cacheLimit = 12;
+export const bundledTerrainAsset = (url: string) => url.startsWith('/') ? window.atlasTerrainAssets?.[url] : undefined;
 const loader = async (url: string) => {
+  const bundled = bundledTerrainAsset(url);
+  if (bundled !== undefined) return new TextEncoder().encode(bundled).buffer as ArrayBuffer;
   const response = await fetch(url);
   if (response.status === 404) return undefined;
   if (!response.ok) throw Error('HTTP ' + response.status);

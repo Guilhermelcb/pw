@@ -15,8 +15,8 @@ import { commitAdvance, executionEnvironment, previewAdvance, startExecution } f
 
 const rect = (w: number, s: number, e: number, n: number): Location[] => [[w, s], [e, s], [e, n], [w, n], [w, s]];
 const collection = (...geometries: { type: string; coordinates: unknown }[]) => ({ features: geometries.map((geometry) => ({ geometry })) });
-const surface = (evidence: DatasetManifest['evidence'], land: ReturnType<typeof collection>, lakes?: ReturnType<typeof collection>) =>
-  new VectorSurfaceProvider({ id: 'review-surface', name: 'Surface fixture', revision: 'v1', kind: 'vector', evidence,
+const surface = (evidence: DatasetManifest['evidence'], land: ReturnType<typeof collection>, lakes?: ReturnType<typeof collection>, detailedCoastline?: boolean) =>
+  new VectorSurfaceProvider({ id: 'review-surface', name: 'Surface fixture', revision: 'v1', kind: 'vector', evidence, detailedCoastline,
     bounds: [-180, -90, 180, 90], provides: ['surface', 'landFraction'], resolutionMeters: 30, sources: [], limitations: [] }, land, lakes);
 const polygon = (rings: number[][][]) => ({ type: 'Polygon', coordinates: rings });
 function route(start: Location, end: Location, naval = true) {
@@ -82,7 +82,13 @@ test('Narrow water polygons flag land routes and a closed documented crossing re
   for (const crossing of crossings) {
     const feature = newFeature(layer.id, crossing, { type: 'Point', coordinates: [124.1371, 17] },
       { crossing, condition: 'Destroyed', confidence: 'Documented' });
-    const assessment = assessRoute({ ...s, layers: [layer], features: [feature] }, order, { sources: [source] });
+    const context = { ...s, layers: [layer], features: [feature] };
+    const incidental = assessRoute(context, order, { sources: [source] });
+    expect(incidental.summary.crossings).toHaveLength(0);
+    const explicit = editWaypoints(order, [order.waypoints[0], { id: 'crossing', coordinates: [124.1371, 17], crossingId: feature.id },
+      order.waypoints.at(-1)!], 'off-road');
+    const assessment = assessRoute(context, explicit, { sources: [source] });
+    expect(assessment.summary.crossings).toEqual([expect.objectContaining({ structureId: feature.id, crossing, status: 'Impassable' })]);
     expect(assessment.diagnostics.find((row) => row.code === 'ground-water')?.message).toContain('closed or destroyed');
   }
 });

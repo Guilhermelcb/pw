@@ -25,7 +25,7 @@ export const defaultModes: MovementMode[] = [
 ];
 export const waypointSchema = z.object({
   id, coordinates, label: z.string().optional(), notes: z.string().optional(), infrastructure: referenceSchema.optional(),
-  installationId: id.optional(), transition: z.string().optional(),
+  installationId: id.optional(), crossingId: id.optional(), transition: z.string().optional(),
 });
 export const legSchema = z.object({
   id, from: id, to: id, mode: id, vertices: z.array(coordinates).min(2).optional(),
@@ -45,7 +45,7 @@ export const orderSchema = z.object({
   plannedFrom: coordinates,
   waypoints: z.array(waypointSchema), legs: z.array(legSchema),
   snapshot: z.object({ signature: z.string(), participantIds: z.array(id), modes: z.string() }).optional(),
-  requestedDeparture: timestamp.optional(), alternative: z.string().optional(),
+  requestedDeparture: timestamp.optional(), railArrival: z.enum(['Disembark', 'Remain aboard']).optional(), alternative: z.string().optional(),
   notes: z.string().optional(),
   /** Legacy (schema v4) generic note. Retained for review; it never authorizes a warning. */
   acknowledgement: z.string().trim().optional(),

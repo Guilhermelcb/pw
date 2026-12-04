@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import type { Scenario } from '../../../../packages/domain/model.js';
 import type { Location } from '../../../../packages/domain/military/positions.js';
-import { executionEnvironment, executionFor, executionReview, latestAssessment, orderReadiness, previewAdvance, type ExecutionPreview } from '../../../../packages/domain/movement/execution.js';
+import { assumptionTargets, executionEnvironment, executionFor, executionReview, latestAssessment, orderReadiness, previewAdvance, type ExecutionPreview } from '../../../../packages/domain/movement/execution.js';
 import { pointAt, routeMetrics } from '../../../../packages/domain/movement/geometry.js';
 import { openExecution } from '../../../../packages/domain/movement/orders.js';
 import type { Assumption } from '../../../../packages/domain/movement/records.js';
@@ -9,7 +9,7 @@ import type { MovementOrder } from '../../../../packages/domain/movement/schema.
 import { describeSubject } from '../../../../packages/domain/movement/subjects.js';
 import { KNOT_METRES_PER_HOUR } from '../../../../packages/domain/mobility/schema.js';
 import { terrainLabel } from '../../../../packages/domain/terrain/taxonomy.js';
-import { approveMovementAssumption, assessOrder, beginExecution, cancelMovement, confirmAdvance, pauseMovement, reconcileMovement, resumeMovement } from '../store.js';
+import { approveCoastException, approveMovementAssumption, assessOrder, beginExecution, cancelMovement, confirmAdvance, pauseMovement, reconcileMovement, resumeMovement } from '../store.js';
 import type { TerrainEnvironment } from '../terrain/environment.js';
 import type { PreviewDisplay } from './map.js';
 
@@ -36,7 +36,7 @@ export function MovementAnalysis({ s, order, terrain, locate, setPreview }: {
     { ...terrain.env, requestedKnots: knots ? Number(knots) : undefined }, s.campaignDate), [terrain.env, knots, execution, s.campaignDate]);
   const readiness = useMemo(() => orderReadiness(s, order, env), [s, order, env]);
   const history = s.executions.filter((item) => item.orderId === order.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-  const [showAll, setShowAll] = useState(false);
+  const [showAll, setShowAll] = useState(false), [exceptionScope, setExceptionScope] = useState(''), [exceptionReason, setExceptionReason] = useState('');
   const attempt = async (action: () => unknown) => {
     setError(''); setBusy(true);
     try { await action(); } catch (failure) { setError(explain(failure)); } finally { setBusy(false); }
@@ -57,6 +57,23 @@ export function MovementAnalysis({ s, order, terrain, locate, setPreview }: {
       {naval && <label>Requested speed (kn)<input type="number" min="0" step="0.1" value={knots} onChange={(e) => setKnots(e.target.value)} /></label>}
       <button disabled={busy || !terrain.ready} onClick={assess}>{assessment ? 'Reassess route' : 'Assess route'}</button>
       {!terrain.ready && <p className="hint">Loading analytical terrain…</p>}
+      {assessment && readiness.terrain === 'Current' && !openExecution(execution?.status ?? '') &&
+        assessment.diagnostics.some((item) => item.code === 'naval-detailed-land' && item.fingerprint) && <details>
+          <summary>Approve shoreline exception</summary>
+          <label>Shoreline span<select value={exceptionScope} onChange={(event) => setExceptionScope(event.target.value)}>
+            <option value="">Select a modern land finding</option>
+            {assessment.diagnostics.filter((item) => item.code === 'naval-detailed-land' && item.fingerprint).map((item) =>
+              <option key={item.fingerprint} value={item.fingerprint}>{km(item.from!)}–{km(item.to!)} · {item.featureId}</option>)}
+          </select></label>
+          <label>Shoreline exception reason<textarea value={exceptionReason} onChange={(event) => setExceptionReason(event.target.value)} /></label>
+          <button disabled={!exceptionScope || !exceptionReason.trim() || busy} onClick={() => {
+            void attempt(async () => {
+              approveCoastException(order.id, exceptionScope, exceptionReason);
+              setExceptionReason(''); setExceptionScope('');
+              await assessOrder(order.id, env);
+            });
+          }}>Record shoreline exception</button>
+        </details>}
       {assessment && <AssessmentView s={s} order={order} assessment={assessment} naval={naval} locate={locate} showAll={showAll} setShowAll={setShowAll} />}
     </details>
     <details open className="execution-panel"><summary>Execution</summary>
@@ -97,7 +114,7 @@ function AssessmentView({ s, order, assessment, naval, locate, showAll, setShowA
         {item.name} · {item.status} · {item.reason}</button>)}</details>}
     {!!assessment.transitions.length && <details><summary>Mode transitions ({assessment.transitions.length})</summary>
       {assessment.transitions.map((item, i) => <button type="button" className="entry" key={i} onClick={() => at(item.at)}>
-        {item.fromMode} → {item.toMode} · {item.status === 'Unknown' ? 'Unknown duration' : hours(item.seconds)}{item.reasons.length ? ' · ' + item.reasons.join(' ') : ''}</button>)}</details>}
+        {item.action ?? item.fromMode + ' → ' + item.toMode} · {item.status === 'Unknown' ? 'Unknown duration' : hours(item.seconds)}{item.reasons.length ? ' · ' + item.reasons.join(' ') : ''}</button>)}</details>}
     <details><summary>Route intervals ({assessment.intervals.length})</summary>
       {intervals.map((item, i) => <button type="button" className={'entry' + (item.status === 'Impassable' ? ' error' : '')} key={i} onClick={() => at((item.from + item.to) / 2)}>
         {km(item.from)}–{km(item.to)} · {item.mode} · {item.terrain.dominant ? terrainLabel(item.terrain.dominant) : item.terrain.surface ?? 'Unknown'} · {item.status}
@@ -150,6 +167,8 @@ function ExecutionControls({ s, order, executionId, env, naval, setPreview }: {
   const [h, setH] = useState('1'), [m, setM] = useState('0'), [preview, keep] = useState<ExecutionPreview>();
   const [reason, setReason] = useState(''), [error, setError] = useState('');
   const [kind, setKind] = useState<Assumption['kind']>('Provisional speed for unknown intervals'), [value, setValue] = useState('');
+  const [scope, setScope] = useState('');
+  const targets = assumptionTargets(latestAssessment(s, order.id), kind, execution.distanceMeters);
   const [action, setAction] = useState<'accept' | 'restore' | 'terminate' | 'replan'>('restore');
   const review = useMemo(() => executionReview(s, execution, env), [s, execution, env]);
   const total = routeMetrics(order).metres;
@@ -162,6 +181,7 @@ function ExecutionControls({ s, order, executionId, env, naval, setPreview }: {
     <p className="metric">{execution.status} · {km(execution.distanceMeters)} of {km(total)}</p>
     <p>Elapsed {hours(execution.elapsedSeconds)} · moving {hours(execution.movingSeconds)} · waiting {hours(execution.waitingSeconds)}
       {execution.transition ? ' · transition, ' + hours(execution.transition.remainingSeconds) + ' remaining' : ''}</p>
+    {execution.railState && <p>Rail transportation · {execution.railState.phase}</p>}
     <progress max={total || 1} value={execution.distanceMeters} aria-label="Route progress" />
     {!!execution.assumptions.length && <details><summary>Approved assumptions ({execution.assumptions.length})</summary>
       {execution.assumptions.map((item, i) => <p key={i}>{item.kind}{item.metersPerHour ? ' · ' + speed(item.metersPerHour, naval) : ''} · {item.reason}</p>)}</details>}
@@ -199,13 +219,17 @@ function ExecutionControls({ s, order, executionId, env, naval, setPreview }: {
       </div>
     </div>}
     <details><summary>Approve assumption</summary>
-      <label>Assumption kind<select aria-label="Assumption kind" value={kind} onChange={(e) => setKind(e.target.value as Assumption['kind'])}>
+      <label>Assumption kind<select aria-label="Assumption kind" value={kind} onChange={(e) => { setKind(e.target.value as Assumption['kind']); setScope(''); }}>
         {assumptionKinds.map((item) => <option key={item}>{item}</option>)}</select></label>
       {kind !== 'Accept rule warnings' && <label>Assumed speed ({naval ? 'kn' : 'km/h'})<input type="number" min="0" step="any" value={value} onChange={(e) => setValue(e.target.value)} /></label>}
+      <label>Affected condition<select value={scope} onChange={(e) => setScope(e.target.value)}>
+        <option value="">{kind === 'Accept rule warnings' ? 'Select a warning' : 'All current unknown intervals'}</option>
+        {targets.map((target) => <option key={target.id} value={target.id}>{target.label}</option>)}
+      </select></label>
       <label>Assumption justification<input value={reason} onChange={(e) => setReason(e.target.value)} /></label>
       <button onClick={() => attempt(() => {
-        approveMovementAssumption(execution.id, { kind, reason, metersPerHour: kind === 'Accept rule warnings' ? undefined : Number(value) * (naval ? KNOT_METRES_PER_HOUR : 1000) });
-        setReason(''); setValue(''); show();
+        approveMovementAssumption(execution.id, { kind, reason, scopes: scope ? [scope] : undefined, metersPerHour: kind === 'Accept rule warnings' ? undefined : Number(value) * (naval ? KNOT_METRES_PER_HOUR : 1000) });
+        setReason(''); setValue(''); setScope(''); show();
       })}>Approve assumption</button>
     </details>
     <div className="actions">

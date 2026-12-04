@@ -60,8 +60,13 @@ function load(id,parent=''){
 }
 load('apps/web/src/main');`;
 const tag=js=>'<script>'+js.replace(/<\/script/gi,'<\\/script')+'</script>';
-const data='window.atlasLand='+fs.readFileSync(dest+'/geography/land.json','utf8')+';window.atlasLakes='+fs.readFileSync(dest+'/geography/lakes.json','utf8')+';';
-const notices=fs.readdirSync(base+'/licenses').filter(name=>name.endsWith('.txt')).map(name=>name+'\n'+fs.readFileSync(base+'/licenses/'+name,'utf8')).join('\n\n');
+const region='/terrain/singapore-johor-gshhg/';
+const bundledTerrain=Object.fromEntries(['manifest.json','data.geojson'].map(name=>[region+name,fs.readFileSync(dest+region+name,'utf8')]));
+const data='window.atlasLand='+fs.readFileSync(dest+'/geography/land.json','utf8')+';window.atlasLakes='+fs.readFileSync(dest+'/geography/lakes.json','utf8')+
+ ';window.atlasTerrainAssets='+JSON.stringify(bundledTerrain)+';';
+const noticeFiles=[...fs.readdirSync(base+'/licenses').filter(name=>name.endsWith('.txt')).map(name=>base+'/licenses/'+name),
+ ...['LICENSE.TXT','COPYINGv3','COPYING.LESSERv3'].map(name=>dest+region+name)];
+const notices=noticeFiles.map(file=>path.basename(file)+'\n'+fs.readFileSync(file,'utf8')).join('\n\n');
 fs.cpSync(base+'/licenses',dest+'/licenses',{recursive:true});
 const inline=fs.readFileSync(base+'/apps/web/index.html','utf8')
  .replace('</body>',()=>'<script type="text/plain" id="licenses">'+notices.replace(/<\/script/gi,'<\\/script')+'</script></body>')

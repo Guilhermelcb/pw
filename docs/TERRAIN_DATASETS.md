@@ -73,7 +73,7 @@ Produce PAAT tiles and a manifest with the same fields, publish them on an HTTP 
 | Laguna de Bay water | JRC Global Surface Water v1.5 occurrence and seasonality source tiles | Modern observation occurrence and seasonal and permanent pixel shares at 0.005°. Source EC JRC/Google. Cite Pekel et al. (2016), DOI 10.1038/nature20584. [Data and use terms](https://global-surface-water.appspot.com/download) |
 | Luzon rivers, optional local package | HydroRIVERS v1, Australasia partition | Regional river centerlines with upstream drainage area, stream order and estimated mean discharge where supplied. The published HydroSHEDS v1 licence governs redistribution. [HydroRIVERS](https://www.hydrosheds.org/products/hydrorivers), [Technical documentation and licence](https://data.hydrosheds.org/file/technical-documentation/HydroSHEDS_TechDoc_v1_4.pdf) |
 
-The Luzon vectors are more detailed than the bundled Natural Earth fallback and still have cartographic generalization. GSHHG is a candidate for future detailed charts and uses LGPL according to NOAA. HydroLAKES is available under CC BY 4.0 and would provide more lake geometry with a larger source archive. The current pilot integrates Natural Earth lakes and verifies HydroRIVERS separately. [NOAA GSHHG](https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html), [HydroLAKES](https://www.hydrosheds.org/products/hydrolakes)
+The Luzon vectors are more detailed than the bundled Natural Earth fallback and still have cartographic generalization. The detailed Singapore–Johor GSHHG clip is described below. HydroLAKES is available under CC BY 4.0 and would provide more lake geometry with a larger source archive. The current pilot integrates Natural Earth lakes and verifies HydroRIVERS separately. [NOAA GSHHG](https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html), [HydroLAKES](https://www.hydrosheds.org/products/hydrolakes)
 
 Modern water observations remain provisional for the campaign. Seasonal and permanent shares describe observation categories in the source product. Occurrence is an average of valid source percentages. Intermittency, canopy height, canopy density and floodplain metrics remain unknown unless an appropriate source or historical correction supplies them. WorldCover's vegetation classes retain their source meaning.
 
@@ -101,3 +101,22 @@ python3 tools/terrain/region.py verify apps/web/public/terrain/local/luzon-hydro
 Complete scenarios preserve manifest IDs, revisions, asset locations, coverage and checksums. Serve separate regional asset packages under those paths or register explicit HTTPS URLs. The HTTP build's `terrain/local` directory is for local data and the standalone HTML uses its fictional fixture and coarse fallback. A future shared backend can serve immutable revisioned assets over HTTP and keep scenario-level manifest assignments in authenticated storage.
 
 See the [binary format and validation procedure](PAAT_FORMAT.md).
+
+### Singapore–Johor detailed shoreline
+
+Register **Singapore–Johor detailed GSHHG coastline** in Analytical terrain. The distributed marine and land surface clip uses GSHHG 2.3.7 full-resolution shoreline geometry at longitude 103.45–104.15° E and latitude 1.10–1.65° N. It is available from the static build and the standalone HTML. The manifest identifies its modern evidence and indicative 200 m resolution. Vertex spacing and positional quality vary with the original mapping. The Johor Strait and Pulau Ubin are included in the automated geographic checks.
+
+Paul Wessel and Walter H. F. Smith assembled GSHHG from the World Vector Shoreline and other sources. The clip is distributed under LGPL-3.0-or-later with the source notice and GNU license texts alongside the asset. NOAA and the authors describe five detail levels. The source archive contains worldwide data. The regional generator clips full-resolution levels L1–L4, rebuilds the land and lake hierarchy, checks validity and overlap, and records the SHA-256 of the clipped GeoJSON. Package boundaries and raw sources are independent of the visual basemap. [GSHHG release and checksums](https://github.com/GenericMappingTools/gshhg-gmt/releases/tag/2.3.7), [NOAA coastline documentation](https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html), [GSHHG authors](https://www.soest.hawaii.edu/pwessel/gshhg/)
+
+```sh
+mkdir -p .terrain-cache/gshhg
+curl -fL https://github.com/GenericMappingTools/gshhg-gmt/releases/download/2.3.7/gshhg-shp-2.3.7.zip \
+  -o .terrain-cache/gshhg/gshhg-shp-2.3.7.zip
+python3 -m pip install shapely pyshp
+python3 tools/terrain/gshhg.py .terrain-cache/gshhg/gshhg-shp-2.3.7.zip apps/web/public/terrain/singapore-johor-gshhg
+pnpm exec vitest run tests/unit/movement-v061.test.ts
+```
+
+The pinned archive SHA-256 is `8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41`. The downloadable archive stays in the ignored terrain cache. The release includes one detailed real coastline footprint. The existing Luzon and Laguna products retain their original resolution and evidence categories.
+
+OpenStreetMap's processed coastline is a possible source for future releases. Its full split land archive is substantially larger and carries ODbL-derived data requirements. A project-owner historical coastline can also register as documented analytical evidence. [OpenStreetMap land polygons](https://osmdata.openstreetmap.de/data/land-polygons.html)

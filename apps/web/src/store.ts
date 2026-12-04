@@ -1,6 +1,8 @@
+import { crossingMetadata, type Binding, type Structure } from '../../../packages/domain/movement/crossings.js';
+import { assertExecutionConsistency } from '../../../packages/domain/movement/reservations.js';
 import { createStore } from 'zustand/vanilla';
 import { History } from '../../../packages/domain/history.js';
-import { featureSchema, layerSchema, now, parseScenario, type Feature, type Layer, type Scenario } from '../../../packages/domain/model.js';
+import { featureSchema, layerSchema, newFeature, newLayer, now, parseScenario, type Feature, type Layer, type Scenario } from '../../../packages/domain/model.js';
 import { sandbox } from '../../../packages/domain/sandbox.js';
 import { checkTopology } from '../../../packages/domain/gis.js';
 import { validateMilitary } from '../../../packages/domain/military/operations.js';
@@ -18,7 +20,7 @@ import { approveAssumption, cancelExecution, commitAdvance, pauseExecution, reco
 import { openExecution } from '../../../packages/domain/movement/orders.js';
 import { mobilitySchema, type Mobility } from '../../../packages/domain/mobility/schema.js';
 import { datasetManifestSchema, type DatasetManifest } from '../../../packages/domain/terrain/schema.js';
-import { infrastructureConditionSchema, type InfrastructureCondition } from '../../../packages/domain/movement/characteristics.js';
+import { infrastructureConditionSchema, interpretInfrastructure, type CrossingType, type InfrastructureCondition } from '../../../packages/domain/movement/characteristics.js';
 import type { Assumption, MovementExecution } from '../../../packages/domain/movement/records.js';
 import type { JournalEvent } from '../../../packages/domain/military/journal.js';
 export const repo = new LocalRepository(),
@@ -129,8 +131,10 @@ export function changeMilitary(military: Military, context?: { type?: EventKind;
 }
 
 function commit(s: Scenario, next: Scenario) {
+  if (s.military.records !== next.military.records || s.executions !== next.executions)
+    assertExecutionConsistency(next.military, next.executions);
   history.record(s);
-  const events = correctionEvents(s, next);
+  const events = [...correctionEvents(s, next), ...crossingEvents(s, next)];
   persist(events.length ? { ...next, journal: [...next.journal, ...events] } : next);
 }
 const current = () => {
@@ -149,8 +153,67 @@ function executionEvents(before: Scenario, after: Scenario, type: 'Undo' | 'Redo
   });
 }
 
+function crossingEvents(before: Scenario, after: Scenario, type?: 'Undo' | 'Redo') {
+  if (before.features === after.features) return [];
+  const registered = (s: Scenario) => new Map(s.features.filter((item) => item.properties.crossingRecord).map((item) => [item.id, item]));
+  const old = registered(before), next = registered(after);
+  return [...new Set([...old.keys(), ...next.keys()])].flatMap((id) => {
+    const a = old.get(id), b = next.get(id);
+    if (a === b || JSON.stringify(a) === JSON.stringify(b)) return [];
+    const action = type ?? (a ? 'Crossing modified' : 'Crossing registered');
+    return [administrativeEvent({ scenarioId: after.id, campaignDate: after.campaignDate }, action,
+      action + ' · ' + (b ?? a)!.name, [{ recordId: id, name: (b ?? a)!.name, fields: { crossing: { before: a, after: b } } }])];
+  });
+}
+
+export function registerCrossing(structure: Structure, edits?: {
+  crossing: CrossingType; reason: string; delaySeconds?: number; permittedProfiles?: string[]; shared?: Binding[];
+  maximumLoadTonnes?: number; waterSpanMetres?: number; damagedMaximumLoadTonnes?: number; damagedDelaySeconds?: number; damagedPermittedProfiles?: string[];
+}) {
+  const s = current(), existing = s.features.find((item) => item.id === structure.id);
+  if (existing && !edits) return existing;
+  if (edits && !edits.reason.trim()) throw Error('Record a reason for the crossing classification.');
+  const createdLayer = !existing && !s.layers.some((item) => item.kind === 'Crossings') ? newLayer('Operational crossings', 'Crossings', '#63cdbf') : undefined;
+  const layerId = existing?.layerId ?? s.layers.find((item) => item.kind === 'Crossings')?.id ?? createdLayer!.id;
+  const old = crossingMetadata.safeParse(existing?.properties.crossingRecord);
+  const bindings = [...(old.success ? old.data.bindings : []), structure.binding, ...(edits?.shared ?? [])];
+  const unique = new Map(bindings.map((binding) => [JSON.stringify([binding.transportId, binding.part, binding.waterId, binding.ordinal]), binding]));
+  const record = crossingMetadata.parse({ ...(old.success ? old.data : {}),
+    discovery: edits ? 'Documented' : structure.classification, bindings: [...unique.values()], sourceId: structure.binding.source,
+    ...(edits ? { delaySeconds: edits.delaySeconds, permittedProfiles: edits.permittedProfiles, maximumLoadTonnes: edits.maximumLoadTonnes, waterSpanMetres: edits.waterSpanMetres,
+      damagedMaximumLoadTonnes: edits.damagedMaximumLoadTonnes, damagedDelaySeconds: edits.damagedDelaySeconds,
+      damagedPermittedProfiles: edits.damagedPermittedProfiles } : {}) });
+  const source = structure.feature && interpretInfrastructure(structure.feature);
+  const base = existing ?? newFeature(layerId, structure.name, { type: 'Point', coordinates: structure.point },
+    { condition: source?.conditionText ?? 'Operational' });
+  if (base.geometry.type !== 'Point') throw Error('Use a point feature to register and manage a crossing.');
+  const properties = { ...base.properties, crossing: edits?.crossing ?? base.properties.crossing ?? source?.crossing ?? 'bridge', crossingRecord: record,
+    ...(edits ? { crossingNote: edits.reason } : {}) };
+  if (JSON.stringify(base.properties) === JSON.stringify(properties)) return base;
+  const feature = featureSchema.parse({ ...base, id: structure.id, properties, updatedAt: now() });
+  const features = existing ? s.features.map((item) => item.id === feature.id ? feature : item) : [...s.features, feature];
+  commit(s, { ...s, features, layers: createdLayer ? [...s.layers, createdLayer] : s.layers, updatedAt: nextStamp(s) });
+  return feature;
+}
+
+export function approveCoastException(orderId: string, scope: string, reason: string) {
+  const s = current(), order = s.orders.find((item) => item.id === orderId), assessment = s.assessments.find((item) => item.orderId === orderId);
+  if (!order || !assessment || assessment.orderRevision !== order.revision || !reason.trim())
+    throw Error('Reassess the current order and record a reason for the exception.');
+  if (s.executions.some((item) => item.orderId === orderId && openExecution(item.status)))
+    throw Error('Resolve the current execution before editing the order’s shoreline exceptions.');
+  const diagnostic = assessment.diagnostics.find((item) => item.code === 'naval-detailed-land' && item.fingerprint === scope && item.severity === 'error');
+  if (!diagnostic) throw Error('The requested exception does not match a detailed modern shoreline finding.');
+  const acknowledgement = { id: crypto.randomUUID(), code: diagnostic.code, target: { featureId: diagnostic.featureId,
+    legId: diagnostic.legId, entityId: order.subjectId }, fingerprint: scope, actor: 'Local administrator', reason: reason.trim(), at: now() };
+  const updated = { ...order, updatedAt: now(), revision: crypto.randomUUID(), acknowledgements: [...order.acknowledgements, acknowledgement] };
+  const event = administrativeEvent({ scenarioId: s.id, campaignDate: s.campaignDate }, 'Acknowledgement recorded',
+    'Shoreline exception · ' + order.name, [{ recordId: order.id, name: order.name, fields: { exception: { after: acknowledgement } } }], acknowledgement.reason);
+  commit(s, { ...s, orders: s.orders.map((item) => item.id === orderId ? updated : item), journal: [...s.journal, event], updatedAt: nextStamp(s) });
+}
+
 // Single-record edits keep unrelated geometries shared by the renderer and history.
-export function editLayer(id: string, patch: Partial<Pick<Layer, 'opacity' | 'visible'>>) {
+export function editLayer(id: string, patch: Partial<Pick<Layer, 'opacity' | 'visible' | 'referenceOnly'>>) {
   const s = state.getState().scenario;
   if (!s) return;
   const layers = s.layers.map((layer) => layer.id === id ? layerSchema.parse({ ...layer, ...patch }) : layer);
@@ -185,7 +248,7 @@ export function travel(direction: 'undo' | 'redo') {
     const events = [...new Set([...old.keys(), ...next.keys()])].flatMap((id) => old.get(id) === next.get(id)
       ? [] : [orderEvent(s, old.get(id), next.get(id), type)]);
     if (event) events.push(event);
-    events.push(...executionEvents(s, prev, type), ...correctionEvents(s, prev, type));
+    events.push(...executionEvents(s, prev, type), ...correctionEvents(s, prev, type), ...crossingEvents(s, prev, type), ...conditionHistory(s, prev, type));
     persist({ ...prev, journal: events.length ? [...s.journal, ...events] : s.journal, updatedAt: nextStamp(s) });
   }
 }
@@ -273,6 +336,16 @@ export function updateMobility(input: unknown) {
   const event = administrativeEvent({ scenarioId: s.id, campaignDate: s.campaignDate }, 'Mobility profile modified', 'Mobility profiles and movement rules',
     [{ recordId: s.id, name: 'Mobility', fields: { mobility: { before: s.mobility, after: mobility } } }]);
   commit(s, { ...s, mobility, journal: [...s.journal, event], updatedAt: nextStamp(s) });
+}
+function conditionHistory(before: Scenario, after: Scenario, type: 'Undo' | 'Redo') {
+  const old = new Map(before.infrastructureConditions.map((item) => [item.id, item]));
+  const next = new Map(after.infrastructureConditions.map((item) => [item.id, item]));
+  return [...new Set([...old.keys(), ...next.keys()])].flatMap((id) => {
+    const a = old.get(id), b = next.get(id);
+    if (a === b) return [];
+    return [administrativeEvent({ scenarioId: after.id, campaignDate: after.campaignDate }, type,
+      type + ' · infrastructure condition', [{ recordId: id, name: (b ?? a)!.condition, fields: { condition: { before: a, after: b } } }])];
+  });
 }
 export function saveInfrastructureCondition(input: Omit<InfrastructureCondition, 'id' | 'createdAt' | 'updatedAt' | 'revision' | 'actor'> & { id?: string }) {
   const s = current(), time = now();
