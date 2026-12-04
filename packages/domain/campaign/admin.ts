@@ -73,7 +73,7 @@ export function removeRegion(s: Scenario, id: string, reason?: string) {
 export function reassignRegions(before: Pick<Scenario, 'features' | 'campaign' | 'military'>, after: Pick<Scenario, 'features' | 'military'>, campaign: Campaign): Campaign {
   let changed = false;
   const next = { features: after.features, campaign };
-  let subjects = campaign.subjects.map((row) => {
+  const subjects = campaign.subjects.map((row) => {
     if (transferFor(campaign, row.subjectId)) return row;
     const region = regionAt(next, row.position);
     if (region.id === row.regionId || nearBoundary(next, row.regionId, row.position)) return row;
