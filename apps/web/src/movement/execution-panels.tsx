@@ -3,7 +3,7 @@ import type { Scenario } from '../../../../packages/domain/model.js';
 import type { Location } from '../../../../packages/domain/military/positions.js';
 import { assumptionTargets, executionEnvironment, executionFor, executionReview, latestAssessment, orderReadiness, previewAdvance, type ExecutionPreview } from '../../../../packages/domain/movement/execution.js';
 import { pointAt, routeMetrics } from '../../../../packages/domain/movement/geometry.js';
-import { openExecution } from '../../../../packages/domain/movement/orders.js';
+import { openExecution, reviewState } from '../../../../packages/domain/movement/orders.js';
 import type { Assumption } from '../../../../packages/domain/movement/records.js';
 import type { MovementOrder } from '../../../../packages/domain/movement/schema.js';
 import { describeSubject } from '../../../../packages/domain/movement/subjects.js';
@@ -12,6 +12,8 @@ import { terrainLabel } from '../../../../packages/domain/terrain/taxonomy.js';
 import { approveCoastException, approveMovementAssumption, assessOrder, beginExecution, cancelMovement, confirmAdvance, pauseMovement, reconcileMovement, resumeMovement } from '../store.js';
 import type { TerrainEnvironment } from '../terrain/environment.js';
 import type { PreviewDisplay } from './map.js';
+import { subjectTime } from '../../../../packages/domain/campaign/clocks.js';
+import { ScheduleControls } from '../campaign/panel.js';
 
 const explain = (failure: unknown) => failure instanceof Error ? failure.message : String(failure);
 const km = (metres: number) => (metres / 1000).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' km';
@@ -32,8 +34,9 @@ export function MovementAnalysis({ s, order, terrain, locate, setPreview }: {
   const [error, setError] = useState(''), [busy, setBusy] = useState(false),
     [knots, setKnots] = useState(assessment?.speed.requestedKnots?.toString() ?? '');
   const naval = describeSubject(s.military.records, order.subjectId)?.domain === 'naval';
+  const subjectAt = subjectTime(s, order.subjectId);
   const env = useMemo(() => executionEnvironment(execution && openExecution(execution.status) ? execution : undefined,
-    { ...terrain.env, requestedKnots: knots ? Number(knots) : undefined }, s.campaignDate), [terrain.env, knots, execution, s.campaignDate]);
+    { ...terrain.env, requestedKnots: knots ? Number(knots) : undefined }, subjectAt), [terrain.env, knots, execution, subjectAt]);
   const readiness = useMemo(() => orderReadiness(s, order, env), [s, order, env]);
   const history = s.executions.filter((item) => item.orderId === order.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const [showAll, setShowAll] = useState(false), [exceptionScope, setExceptionScope] = useState(''), [exceptionReason, setExceptionReason] = useState('');
@@ -79,7 +82,10 @@ export function MovementAnalysis({ s, order, terrain, locate, setPreview }: {
     <details open className="execution-panel"><summary>Execution</summary>
       {execution && openExecution(execution.status)
         ? <ExecutionControls s={s} order={order} executionId={execution.id} env={env} naval={naval} setPreview={setPreview} />
-        : <StartControls s={s} order={order} env={env} eligible={readiness.eligible} naval={naval} />}
+        : <>
+          <StartControls s={s} order={order} env={env} eligible={readiness.eligible} naval={naval} />
+          {reviewState(s, order) === 'Ready' && <ScheduleControls s={s} orderId={order.id} subjectId={order.subjectId} />}
+        </>}
       {!!history.length && <details><summary>Execution history ({history.length})</summary>
         {history.map((item) => <p key={item.id}>{item.status} · {km(item.distanceMeters)} · {hours(item.elapsedSeconds)} · started {item.createdAt.slice(0, 16).replace('T', ' ')}</p>)}
       </details>}
@@ -155,7 +161,7 @@ function StartControls({ s, order, env, eligible, naval }: {
         setError('');
       } catch (failure) { setError(explain(failure)); }
     }}>Start execution</button>
-    <p className="hint">Starting does not move anything. Advance time explicitly; resources and the campaign date never change.</p>
+    <p className="hint">Starting does not move anything. Advance this execution explicitly, or schedule a departure and advance its region's campaign clock. Resources never change.</p>
     {error && <p className="error" role="alert">{error}</p>}
   </div>;
 }

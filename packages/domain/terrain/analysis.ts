@@ -4,7 +4,7 @@ import { pointAt, routeMetrics } from '../movement/geometry.js';
 import { infrastructureIndex, getComponent } from '../movement/infrastructure.js';
 import { effectiveInfrastructure } from '../movement/characteristics.js';
 import { crossingsOnRoute, crossingState } from '../movement/crossings.js';
-import { railEntry, railTrace } from '../movement/rail-state.js';
+import { railConnected, railEntry, railTrace } from '../movement/rail-state.js';
 import { modesFor } from '../movement/orders.js';
 import type { MovementOrder } from '../movement/schema.js';
 import { describeSubject, type MovementSubject } from '../movement/subjects.js';
@@ -239,6 +239,9 @@ export function assessRoute(scenario: AssessmentScenario, order: MovementOrder, 
     }
     for (const [j, leg] of route.legs.entries()) for (const hit of plan.legs[j].rivers) {
       if (routeCrossings.some((candidate) => Math.abs(candidate.at - hit.at) < 2 && (candidate.structure.binding.waterId === hit.id || !modes.get(leg.leg.mode)?.infrastructure))) continue;
+      // Imported hydrography duplicating an authored river at an associated crossing is the same river.
+      if (!hit.feature && routeCrossings.some((candidate) => candidate.structure.waterFeature &&
+        Math.abs(candidate.at - hit.at) <= Math.max(25, (rules.inferredRiverWidthMetres ?? 250) / 2))) continue;
       if (hit.feature && !effectiveInfrastructure(scenario, hit.feature, at).available) continue;
       const where = pointAt(order, hit.at)!;
       if (overridesAt(overrides, where, at).some((item) =>
@@ -258,7 +261,11 @@ export function assessRoute(scenario: AssessmentScenario, order: MovementOrder, 
   const initialRail = first && modes.get(first.leg.mode)?.infrastructure === 'Railways';
   const finalRail = final && modes.get(final.leg.mode)?.infrastructure === 'Railways';
   const entry = railEntry(scenario, order), initialTrace = first && railTrace(first.leg);
-  const continued = initialRail && entry && !entry.changedParticipants && initialTrace?.featureId === entry.featureId && initialTrace?.component === entry.component;
+  // Rail transportation continues on the same or a connected railway component at the committed position.
+  const connected = !!(initialRail && entry && !entry.changedParticipants && initialTrace && order.waypoints[0] &&
+    railConnected(index.components, entry, initialTrace, order.waypoints[0].coordinates));
+  const phase = entry?.phase ?? 'Aboard';
+  const continued = connected && phase === 'Aboard';
   const transition = (distance: number, from: { id: string; mode: string }, to: { id: string; mode: string }) => {
     const previous = modes.get(from.mode)?.infrastructure ?? (from.mode === 'rail:aboard' ? 'Railways' : undefined);
     const next = modes.get(to.mode)?.infrastructure;
@@ -269,8 +276,18 @@ export function assessRoute(scenario: AssessmentScenario, order: MovementOrder, 
       seconds: delay.seconds, status: delay.status, reasons: delay.reasons, action });
     for (const reason of delay.reasons) warn('transition', reason, { legId: to.id, from: distance, to: distance });
   };
-  if (first && entry && !continued) transition(0, { id: 'rail:entry', mode: 'rail:aboard' }, { id: 'rail:initial-unload', mode: initialRail ? 'rail:station' : first.leg.mode });
-  if (initialRail && !continued) transition(0, { id: 'rail:departure', mode: 'rail:station' }, { ...first.leg, id: 'rail:initial-load' });
+  const resumeLoading = connected && phase === 'Loading';
+  if (first && entry && !continued && !resumeLoading) {
+    transition(0, { id: 'rail:entry', mode: 'rail:aboard' }, { id: 'rail:initial-unload', mode: initialRail ? 'rail:station' : first.leg.mode });
+    // An interrupted unloading only needs the time it had left.
+    const last = transitions.at(-1)!;
+    if (phase === 'Unloading' && entry.remainingSeconds !== undefined && last.status === 'Passable') last.seconds = Math.min(last.seconds, entry.remainingSeconds);
+  }
+  if (initialRail && !continued) {
+    transition(0, { id: 'rail:departure', mode: 'rail:station' }, { ...first.leg, id: 'rail:initial-load' });
+    const last = transitions.at(-1)!;
+    if (resumeLoading && entry?.remainingSeconds !== undefined && last.status === 'Passable') last.seconds = Math.min(last.seconds, entry.remainingSeconds);
+  }
   for (let i = 1; i < legs.length; i++) {
     const before = legs[i - 1], after = legs[i];
     const sameRail = modes.get(before.leg.mode)?.infrastructure === 'Railways' && modes.get(after.leg.mode)?.infrastructure === 'Railways';

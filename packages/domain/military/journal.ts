@@ -7,7 +7,9 @@ export const eventKinds = ['Create', 'Modify', 'Delete', 'Administrative reassig
   'Order created', 'Route modified', 'Transportation mode changed', 'Route validated', 'Order prepared', 'Order cancelled', 'Order deleted', 'Route imported',
   'Route assessed', 'Terrain correction created', 'Terrain correction modified', 'Terrain correction deleted', 'Campaign condition changed', 'Crossing registered', 'Crossing modified',
   'Mobility profile modified', 'Movement rules modified', 'Execution started', 'Execution advanced', 'Execution paused', 'Execution resumed',
-  'Execution completed', 'Execution cancelled', 'Execution reconciled', 'Assumption approved', 'Acknowledgement recorded'] as const;
+  'Execution completed', 'Execution cancelled', 'Execution reconciled', 'Assumption approved', 'Acknowledgement recorded',
+  'Region created', 'Region modified', 'Region removed', 'Campaign advanced', 'Departure scheduled', 'Departure modified',
+  'Regional transfer', 'Regional transfer pending', 'Synchronization override'] as const;
 export const journalEvent = z.object({
   version: z.literal(1), id: z.string().min(1), scenarioId: z.string().min(1), transactionId: z.string().min(1),
   actor: z.string(), recordedAt: z.string().datetime(), campaignDate: z.string().datetime(),

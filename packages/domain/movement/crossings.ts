@@ -155,6 +155,33 @@ function toSegments(points: Location[]) {
     return result;
   });
 }
+/**
+ * The beginning of another component of the same kind that shares this endpoint (within 0.5 m), oriented away from it
+ * and cut to `metres`. The straightest continuation is chosen where several components meet.
+ */
+function connectedStub(index: GeometryIndex, transport: Transport, end: Location, inner: Location | undefined, metres: number) {
+  if (!end || !inner) return undefined;
+  const pad = 0.00002;
+  let best: { feature: Feature; points: Location[]; score: number; key: string } | undefined;
+  for (const other of index.transports.query([end[0] - pad, end[1] - pad, end[0] + pad, end[1] + pad])) {
+    if (other === transport || other.kind !== transport.kind || other.points.length < 2) continue;
+    const first = metresBetween(other.points[0], end) <= 0.5, last = metresBetween(other.points.at(-1)!, end) <= 0.5;
+    if (!first && !last) continue;
+    const ordered = first ? other.points : [...other.points].reverse();
+    const points: Location[] = [end];
+    let travelled = 0;
+    for (let i = 1; i < ordered.length && travelled < metres; i++) {
+      const step = metresBetween(ordered[i - 1], ordered[i]);
+      if (travelled + step >= metres) { points.push(interpolate(ordered[i - 1], ordered[i], (metres - travelled) / step)); travelled = metres; }
+      else { points.push(ordered[i]); travelled += step; }
+    }
+    if (points.length < 2) continue;
+    const incoming = geographicOffset(inner, end), outgoing = geographicOffset(end, points[1]);
+    const score = (incoming.east * outgoing.east + incoming.north * outgoing.north) / ((incoming.distance * outgoing.distance) || 1);
+    if (!best || score > best.score) best = { feature: other.feature, points, score, key: JSON.stringify([other.feature.id, other.part]) };
+  }
+  return best;
+}
 function riverHits(source: TerrainSource) { return source.rivers; }
 function polygonEdges(source: TerrainSource) {
   // Vector sources expose authored river-area outlines independently of shoreline polygons.
@@ -169,16 +196,33 @@ function rawCrossings(index: GeometryIndex, transport: Transport, sources: reado
   if (!components) { components = new Map(); cache.set(transport.feature.geometry, components); }
   const componentKey = JSON.stringify([transport.feature.id, transport.feature.name, transport.part, transport.kind]);
   const datasets = sources.flatMap((source) => [riverHits(source), polygonEdges(source)].filter((item) => item !== undefined));
-  const key = datasets;
+  // Connected components of the same kind extend the tested line, so a river met where two features join is found.
+  const stub = maxWidth + 50;
+  const before = connectedStub(index, transport, transport.points[0], transport.points[1], stub);
+  const after = connectedStub(index, transport, transport.points.at(-1)!, transport.points.at(-2)!, stub);
+  const key = [...datasets, before?.feature.geometry ?? index, after?.feature.geometry ?? index];
   const prior = components.get(componentKey);
   if (prior && prior.width === maxWidth && prior.key.length === key.length && prior.key.every((item, i) => item === key[i])) return prior.values;
-  const segments = toSegments(transport.points), sections = geodesicPieces(segments);
+  const ownSegments = toSegments(transport.points), ownLength = ownSegments.reduce((sum, item) => sum + item.distance, 0);
+  const prefix = before ? [...before.points].reverse().slice(0, -1) : [];
+  const offset = prefix.length ? toSegments([...prefix, transport.points[0]]).reduce((sum, item) => sum + item.distance, 0) : 0;
+  const line = [...prefix, ...transport.points, ...(after ? after.points.slice(1) : [])];
+  const segments = toSegments(line), sections = geodesicPieces(segments);
   const total = sections.at(-1);
   if (!total) return [];
   const length = total.at + total.distance;
+  // Each hit belongs to exactly one component. A hit at a shared endpoint belongs to the lower-keyed of the two components.
+  const own = JSON.stringify([transport.feature.id, transport.part]);
+  const owned = (at: number) => {
+    const station = at - offset;
+    if (station < -0.01 || station > ownLength + 0.01) return false;
+    if (station <= 0.01) return !before || own < before.key;
+    if (station >= ownLength - 0.01) return !!after && own < after.key;
+    return true;
+  };
   const along = (at: number) => {
     const section = segments.find((item) => item.distance > 0 && item.at + item.distance >= at);
-    return section ? interpolate(section.from, section.end, (at - section.at) / section.distance) : transport.points.at(-1)!;
+    return section ? interpolate(section.from, section.end, (at - section.at) / section.distance) : line.at(-1)!;
   };
   const signedSide = (point: Location, [a, b]: [Location, Location]) => {
     const dx = longitude(b[0] - a[0]), dy = b[1] - a[1];
@@ -224,13 +268,22 @@ function rawCrossings(index: GeometryIndex, transport: Transport, sources: reado
   }
   const latest = new Map<string, number>(), counts = new Map<string, number>();
   const values: Structure[] = [];
-  for (const { at, water, width } of hits.sort((a, b) => a.at - b.at)) {
+  const kept: { at: number; water: Water }[] = [];
+  const authored = (water: Water) => !!water.feature;
+  const duplicateDistance = Math.max(25, maxWidth / 2);
+  // Authored hydrography takes precedence over an imported river at the same place; imported duplicates are dropped.
+  const ordered = hits.sort((a, b) => a.at - b.at || Number(authored(b.water)) - Number(authored(a.water)));
+  for (const { at, water, width } of ordered) {
     if (at - (latest.get(water.id) ?? -Infinity) <= 0.25) continue;
     if (width !== undefined && hits.some((hit) => hit.width === undefined && hit.water.id === water.id && Math.abs(hit.at - at) <= width / 2)) continue;
+    if (!authored(water) && hits.some((hit) => authored(hit.water) && Math.abs(hit.at - at) <= duplicateDistance)) continue;
+    if (!authored(water) && kept.some((hit) => !authored(hit.water) && hit.water.source !== water.source && Math.abs(hit.at - at) <= duplicateDistance)) continue;
+    kept.push({ at, water });
     latest.set(water.id, at);
+    if (!owned(at)) continue;
     const ordinal = counts.get(water.id) ?? 0;
     counts.set(water.id, ordinal + 1);
-    const binding = { transportId: transport.feature.id, part: transport.part, waterId: water.id, ordinal, station: at, source: water.source };
+    const binding = { transportId: transport.feature.id, part: transport.part, waterId: water.id, ordinal, station: Math.max(0, at - offset), source: water.source };
     const identity = [binding.transportId, binding.part, binding.waterId, binding.ordinal];
     values.push({ id: 'crossing-' + fingerprint(identity) + '-' + fingerprint([...identity].reverse()), point: along(at), binding,
       name: transport.feature.name + (transport.kind === 'Railways' ? ' railway bridge' : ' road bridge'), waterName: water.name,

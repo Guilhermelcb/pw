@@ -6,7 +6,7 @@ import type { MovementOrder } from '../domain/movement/schema.js';
 import type { JournalEvent } from '../domain/military/journal.js';
 import type { MovementExecution, RouteAssessment } from '../domain/movement/records.js';
 import type { InfrastructureCondition } from '../domain/movement/characteristics.js';
-type Granular = 'military' | 'journal' | 'orders' | 'executions' | 'assessments' | 'infrastructureConditions' | 'mobility' | 'terrain';
+type Granular = 'military' | 'journal' | 'orders' | 'executions' | 'assessments' | 'infrastructureConditions' | 'mobility' | 'terrain' | 'campaign';
 type Geography = Omit<Scenario, Granular>;
 type ExecutionRow = { scenarioId: string; id: string; orderId: string; status: string; execution: MovementExecution };
 type AssessmentRow = { scenarioId: string; id: string; orderId: string; assessment: RouteAssessment };
@@ -15,7 +15,7 @@ type MilitaryRow = { scenarioId: string; id: string; kind: MilitaryRecord['kind'
 type OrderRow = { scenarioId: string; id: string; order: MovementOrder };
 type JournalRow = { scenarioId: string; id: string; ordinal: number; event: JournalEvent };
 type Revision = { id: string; timestamp: string; capacityPolicy: Military['capacityPolicy']; settings?: Military['settings']; movementModes?: Scenario['movementModes'];
-  mobility?: Scenario['mobility']; terrain?: Scenario['terrain'] };
+  mobility?: Scenario['mobility']; terrain?: Scenario['terrain']; campaign?: Scenario['campaign'] };
 export interface ScenarioRepository {
   list(): Promise<Scenario[]>;
   get(id: string): Promise<Scenario | undefined>;
@@ -53,7 +53,7 @@ export class LocalRepository extends Dexie implements ScenarioRepository {
   private hydrate(geography: Geography, revision: Revision | undefined, rows: MilitaryRow[], events: JournalRow[], orders: OrderRow[],
     extra: { executions?: ExecutionRow[]; assessments?: AssessmentRow[]; conditions?: ConditionRow[] } = {}) {
     if (!revision) return parseScenario(geography);
-    return parseScenario({ ...geography, schemaVersion: 5, updatedAt: revision.timestamp, movementModes: revision.movementModes, orders: orders.map((row) => row.order), military: {
+    return parseScenario({ ...geography, schemaVersion: revision.campaign ? 6 : 5, campaign: revision.campaign, updatedAt: revision.timestamp, movementModes: revision.movementModes, orders: orders.map((row) => row.order), military: {
       records: rows.map((row) => row.record), capacityPolicy: revision.capacityPolicy, settings: revision.settings,
     }, journal: events.sort((a, b) => a.ordinal - b.ordinal).map((entry) => entry.event),
     mobility: revision.mobility, terrain: revision.terrain,
@@ -113,7 +113,7 @@ export class LocalRepository extends Dexie implements ScenarioRepository {
   }
   async save(value: Scenario, expected: string | null, previous?: Scenario) {
     const prior = previous?.id === value.id && previous.updatedAt === expected ? previous : undefined;
-    const { military, journal, orders, movementModes, executions, assessments, infrastructureConditions, mobility, terrain, ...geo } = prior ? value : parseScenario(value);
+    const { military, journal, orders, movementModes, executions, assessments, infrastructureConditions, mobility, terrain, campaign, ...geo } = prior ? value : parseScenario(value);
     if (prior && (prior.military.records !== military.records || prior.executions !== executions))
       assertExecutionConsistency(military, executions);
     await this.transaction('rw', this.allTables, async () => {
@@ -166,7 +166,8 @@ export class LocalRepository extends Dexie implements ScenarioRepository {
         if (append.length) await this.journal.bulkAdd(append);
       }
       if (this.failNextWrite) { this.failNextWrite = false; throw Error('Simulated write failure'); }
-      await this.revisions.put({ id: geo.id, timestamp: geo.updatedAt, capacityPolicy: military.capacityPolicy, settings: military.settings, movementModes, mobility, terrain });
+      // Regional clocks, schedules, simulation clocks and transfers are written with the revision in the same transaction.
+      await this.revisions.put({ id: geo.id, timestamp: geo.updatedAt, capacityPolicy: military.capacityPolicy, settings: military.settings, movementModes, mobility, terrain, campaign });
     });
   }
   /** Test hook: abort the next save transaction after its row writes, to verify rollback. */

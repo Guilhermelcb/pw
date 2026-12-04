@@ -94,10 +94,11 @@ test('A version 4 database upgrades without losing data and v4 documents migrate
   const repo = new LocalRepository(name);
   try {
     const migrated = (await repo.get(String(old.id)))!;
-    expect(migrated).toMatchObject({ schemaVersion: 5, executions: [], assessments: [], infrastructureConditions: [], terrain: { datasets: [] } });
+    expect(migrated).toMatchObject({ schemaVersion: 6, executions: [], assessments: [], infrastructureConditions: [], terrain: { datasets: [] } });
     expect(migrated.mobility.profiles).toEqual([]);
-    expect(parseScenario({ ...old }).schemaVersion).toBe(5);
-    expect(() => parseScenario({ ...old, schemaVersion: 6 })).toThrow();
+    expect(migrated.campaign.regions).toMatchObject([{ isDefault: true, at: migrated.campaignDate }]);
+    expect(parseScenario({ ...old }).schemaVersion).toBe(6);
+    expect(() => parseScenario({ ...old, schemaVersion: 7 })).toThrow();
   } finally { await repo.delete(); }
 });
 
