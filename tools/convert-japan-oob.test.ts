@@ -42,6 +42,7 @@ test('convert the captured Japan OOB into portable scenario and military imports
   scenario.campaign.regions[0].id = 'japan-oob-campaign-wide';
   scenario.campaign.regions[0].revision = 'japan-oob-source-region';
   scenario.campaign.revision = 'japan-oob-source-snapshot';
+  scenario.aviation.revision = 'japan-oob-aviation-snapshot';
   for (const clock of scenario.campaign.subjects) clock.regionId = scenario.campaign.regions[0].id;
   const checked = parseScenario(scenario);
   const counts = Object.fromEntries([...new Set(checked.military.records.map((row) => row.kind))]
@@ -73,6 +74,7 @@ test('convert the captured Japan OOB into portable scenario and military imports
     'japan-1941-12-08.military.json': checked.military.records, 'review.json': review })) {
     await writeFile(new URL(name, directory), JSON.stringify(value, null, 2) + '\n');
   }
+  await writeFile(new URL('../apps/web/public/scenarios/japan-1941-12-08.scenario.json', import.meta.url), JSON.stringify(checked, null, 2) + '\n');
   const index = new Map(checked.military.records.map((record) => [record.id, record]));
   const unresolved = checked.military.records.filter((record) => {
     const pending = record.additional.pendingEntity as { kind?: string } | undefined;
