@@ -111,5 +111,6 @@ test('Japan 1941 accepts dense counter selection and preserves a disposable scen
   expect(imported.id).not.toBe(scenario.id);
   expect(imported.provenance.type).toBe('Imported');
   expect(imported.military.records).toEqual(scenario.military.records);
-  console.log(JSON.stringify({ japanBrowserMs: { openingMs, hierarchyMs, zoomAndMapMs, stackSelectMs, reopenMs, exportMs, importMs } }));
+  const heapMiB = await page.evaluate(() => Math.round(((performance as Performance & { memory?: { usedJSHeapSize: number } }).memory?.usedJSHeapSize ?? 0) / 1048576));
+  console.log(JSON.stringify({ japanBrowserMs: { openingMs, hierarchyMs, zoomAndMapMs, stackSelectMs, reopenMs, exportMs, importMs }, heapMiB }));
 });

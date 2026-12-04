@@ -60,3 +60,62 @@ The 1944 handbook's road figures describe level roads and short hourly rests. It
 3. Verify physical links inferred from source layout, and resolve the 124th Regiment loan and provisional base aliases. Prioritize exact coordinates and runway evidence for bases used in planned flights.
 4. Confirm aviation readiness and the applicability of each ground profile. Present aircraft, vehicles, armament and animals are source quantities. No operational aircraft counts or resource stocks are assumed from them.
 5. Approve game-specific movement and supply rates only after deciding which historical evidence and operating conditions apply. Authoritative railway use also requires route, infrastructure and unit eligibility evidence.
+
+## Acceptance tests on the actual scenario
+
+`tests/unit/japan-acceptance.test.ts` parses the committed scenario and runs domain operations on in-memory copies. It never writes the source file and checks that every record's source rows are unchanged after each destructive step. It covers loading and validation, hierarchy browsing, hosted aviation, physical detachment and reattachment with clock continuity, ground movement preparation, air mission preparation, split versus combined regional advancement, resource inspection, repository save and reopen, branching, export and import.
+
+`tests/browser/japan-acceptance.spec.ts` opens the built-in scenario at `/japan1941`, duplicates it and works only in the copy. It covers hierarchy search, locating a unit, dense counter selection through the stack list, campaign advancement, undo and redo, reload from IndexedDB, export and reimport.
+
+## Missing data that blocks valid operational execution
+
+The tests record these gaps rather than filling them:
+
+- **No geographical features.** The scenario has no road, railway or sea-lane layers. Road and railway legs therefore fail with `trace-required`, and railway movement cannot be executed until railway lines are digitized. Off-road and open-water legs can be prepared.
+- **No mobility profile assignments.** No ground unit references a mobility profile, so a scheduled march departs and then waits for an administrator to approve a provisional speed. The eight provisional profiles stay unassigned until the owner approves them.
+- **No terrain coverage for the theatre.** Land cover is unknown outside the bundled pilot areas, so every interval needs an approved provisional speed even with a profile.
+- **Aircraft cruise speed.** Twenty of the 22 templates have no sourced cruise speed. A mission fails validation until the administrator enters a mission speed. Runway requirements and operational aircraft counts remain unknown and are reported as warnings.
+- **No resource inventories.** No record holds fuel, supplies or aviation fuel. Advancement consumes nothing, and the resource panel shows no rows rather than inventing stocks.
+
+## Benchmarks
+
+Measured on an Apple M5 with Node 24.22.3 and Chromium from Playwright 1.52. Values are single runs and vary by about 20%.
+
+| Operation (Node, 832 records) | Time |
+| --- | ---: |
+| Parse and validate the 2.9 MB scenario | 20 ms |
+| Military validation | 1.3 ms |
+| Resolve all positions | 0.2 ms |
+| Administrative hierarchy for all roots | 0.3 ms |
+| Map representation, strategic zoom 4 (286 counters) | 1.2 ms |
+| Map representation, detailed zoom 10 with individual detail (747 counters) | 0.8 ms |
+| Stack grouping (largest stack: 18) | 0.3 ms |
+| Record edit with journal entry | 2.2 ms |
+| Route assessment, 80 km | 4.8 ms |
+| Air mission plan and validation | 2.2 ms |
+| IndexedDB first save / edit save / reopen | 154 / 2 / 20 ms |
+| Export / import | 5 / 19 ms |
+| Peak process RSS | 347 MiB |
+
+Six-hour advancement of all regions, after departures and approved benchmark-only speeds:
+
+| Active formations | Departure step (2 h) | Preview (6 h) | Commit |
+| ---: | ---: | ---: | ---: |
+| 0 | 16 ms | 13 ms | 11 ms |
+| 10 | 27 ms | 20 ms | 19 ms |
+| 50 | 113 ms | 47 ms | 46 ms |
+| 100 | 320 ms | 80 ms | 80 ms |
+
+The same machine ran the fictional campaign benchmark at 330–370 ms for a 100-formation preview with fixture terrain. The Japan scenario is not slower per formation. Its cost is dominated by the route sampling that fixture terrain adds in the fictional case.
+
+| Browser step (Chromium) | Time |
+| --- | ---: |
+| Open `/japan1941` and save locally | 770–940 ms |
+| Find a record in the hierarchy | 45–55 ms |
+| Locate, animate to zoom 6 and resolve a stack click | about 1,050 ms, mostly the map animation |
+| Select a unit from an 18-counter stack | about 40 ms |
+| Reload from IndexedDB | 170–380 ms |
+| Export / reimport | 100–330 / 470–540 ms |
+| JavaScript heap after the run | 180–190 MiB |
+
+No bottleneck justified an optimization. Reproduce with `pnpm exec vitest run tools/benchmark-japan.test.ts` and the Japan browser test.
