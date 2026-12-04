@@ -65,4 +65,14 @@ An administrator can override a pending transfer with a recorded reason. **Previ
 
 Regional clocks are part of schema version 6. See [Data model](DATA_MODEL.md#version-6-regional-campaign-clocks). Export, import, branching and undo or redo carry them like any other scenario state.
 
-Out of scope: pathfinding, combat, fuel and supply consumption, air missions, multiplayer, permissions and real-time simulation.
+Advances consume fuel and supplies as described in [Resources and consumption](RESOURCES.md). Schema version 7 adds no clock fields.
+
+### v0.6.3 corrections
+
+- A route that ends exactly on a region boundary arrives without a transfer. A formation standing on a boundary transfers at its current time when its route continues into the other region.
+- Reaching the simulation step limit (64 steps per subject by default) is reported as an explicit diagnostic.
+- Editing a region boundary reassesses which region governs each subject. A subject without a clock row keeps its former time in its new region. A subject within 1 m of a boundary keeps its region.
+- A departure scheduled exactly at the advancement target starts at that time with no movement.
+- When an independent formation is attached to a root whose clock is behind, the root takes the later time and the gap is not simulated. Detached units keep the root's time.
+
+Out of scope: pathfinding, combat, air missions, multiplayer, permissions and real-time simulation.
