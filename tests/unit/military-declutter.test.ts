@@ -38,3 +38,14 @@ test('Negative projected Date Line positions, invalid projections and cyclic ref
   separated(placed.values(), 52, 48);
   expect(() => spreadMarkers([], 0)).toThrow();
 });
+test('A crowded theater keeps displayed markers close to their anchors', () => {
+  const markers = Array.from({ length: 700 }, (_, i) => ({ id: 'unit-' + i, x: 500 + (i % 5), y: 300 + (i % 7) }));
+  const placed = spreadMarkers(markers, 124, 72, 1);
+  expect(placed.size).toBeGreaterThan(0);
+  expect(placed.size).toBeLessThan(markers.length);
+  for (const [id, point] of placed) {
+    const anchor = markers.find((marker) => marker.id === id)!;
+    expect(Math.hypot(point.x - anchor.x, point.y - anchor.y)).toBeLessThanOrEqual(124.001);
+  }
+  separated(placed.values(), 124, 72);
+});

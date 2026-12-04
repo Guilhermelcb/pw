@@ -1,7 +1,7 @@
 export interface ScreenMarker { id: string; x: number; y: number; parentId?: string }
 
 /** Display-only placement in CSS pixels. Stored positions and simulation distances stay intact. */
-export function spreadMarkers(markers: ScreenMarker[], width = 52, height = 48) {
+export function spreadMarkers(markers: ScreenMarker[], width = 52, height = 48, maxRings = markers.length) {
   if (!(width > 0 && height > 0 && Number.isFinite(width) && Number.isFinite(height)))
     throw Error('Symbol spacing must be finite and positive.');
   const byId = new Map(markers.map((marker) => [marker.id, marker]));
@@ -31,7 +31,7 @@ export function spreadMarkers(markers: ScreenMarker[], width = 52, height = 48) 
     if (!free(point.x, point.y)) {
       // Expanding rings keep crowded siblings around their common anchor, with a bounded search.
       let found = false;
-      for (let ring = 1; !found && ring <= markers.length; ring++) {
+      for (let ring = 1; !found && ring <= maxRings; ring++) {
         const slots = Math.max(8, Math.ceil(2 * Math.PI * ring));
         for (let slot = 0; slot < slots; slot++) {
           const angle = 2 * Math.PI * slot / slots - Math.PI / 2;
@@ -40,7 +40,7 @@ export function spreadMarkers(markers: ScreenMarker[], width = 52, height = 48) 
           if (free(x, y)) { point = { ...marker, x, y }; found = true; break; }
         }
       }
-      if (!found) throw Error('Could not allocate a display position.');
+      if (!found) continue;
     }
     const cell = key(Math.floor(point.x / width), Math.floor(point.y / height));
     cells.set(cell, [...cells.get(cell) ?? [], point]);

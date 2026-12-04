@@ -137,15 +137,28 @@ export function renderMilitary(map: GLMap, records: MilitaryRecord[], selected: 
       return { id: marker.id, x: point.x, y: point.y,
         parentId: physicalParent(marker.record) ?? ('parentId' in marker.record ? marker.record.parentId : undefined) };
     });
-    const placed = spreadMarkers(screen, prefs.labels || prefs.indicators ? 124 : 52, prefs.labels || prefs.indicators ? 72 : 52);
+    // Cap displacement: at world scale there is not enough screen space for every unit.
+    const maxRings = map.getZoom() < 5 ? 1 : 3;
+    const placed = spreadMarkers(screen, prefs.labels || prefs.indicators ? 124 : 52, prefs.labels || prefs.indicators ? 72 : 52, maxRings);
     const originalById = new Map(screen.map((point) => [point.id, point]));
-    markers = new Map(visible.map((marker) => {
+    const kept = visible.filter((marker) => placed.has(marker.id));
+    markers = new Map(kept.map((marker) => {
       const point = placed.get(marker.id), original = originalById.get(marker.id);
       if (!point || !original || (point.x === original.x && point.y === original.y))
         return [marker.id, { ...marker, coordinates: anchors.get(marker.id)! }];
       const location = map.unproject([point.x, point.y]);
       return [marker.id, { ...marker, coordinates: [location.lng, location.lat] as [number, number] }];
     }));
+    for (const marker of visible) if (!placed.has(marker.id) && markers.size) {
+      const point = originalById.get(marker.id)!;
+      let nearest: Marker | undefined, distance = Infinity;
+      for (const candidate of kept) {
+        const anchor = originalById.get(candidate.id)!;
+        const d = Math.hypot(anchor.x - point.x, anchor.y - point.y);
+        if (d < distance) { distance = d; nearest = markers.get(candidate.id); }
+      }
+      if (nearest) nearest.represented += 1 + marker.represented;
+    }
   }
   const byId = organizationIndex(records).byId;
   const detailed = options.zoom >= 10;
@@ -210,9 +223,11 @@ export function renderMilitary(map: GLMap, records: MilitaryRecord[], selected: 
       return { id: '0:' + marker.id, x: point.x, y: point.y };
     });
     const point = spreadMarkers([...points, { id: '1:selected', x: actual.x, y: actual.y }],
-      prefs.labels || prefs.indicators ? 124 : 52, prefs.labels || prefs.indicators ? 72 : 52).get('1:selected')!;
-    const location = map.unproject([point.x, point.y]);
-    choice = { ...choice, coordinates: [location.lng, location.lat] };
+      prefs.labels || prefs.indicators ? 124 : 52, prefs.labels || prefs.indicators ? 72 : 52, map.getZoom() < 5 ? 1 : 3).get('1:selected');
+    if (point) {
+      const location = map.unproject([point.x, point.y]);
+      choice = { ...choice, coordinates: [location.lng, location.lat] };
+    }
   }
   const highlight = empty(), selectedImages = new Set<string>();
   if (choice) highlight.features.push(feature(choice, true, selectedImages, 0));
