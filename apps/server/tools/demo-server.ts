@@ -12,7 +12,7 @@ import { CampaignRepository } from '../src/repository.js';
 import { migrate } from '../src/db.js';
 import { serverTerrain } from '../src/terrain.js';
 import { buildServer } from '../src/app.js';
-import { administer } from '../src/play.js';
+import { administer, type PlayOperation } from '../src/play.js';
 import { demoAccounts, multiplayerScenario, multiplayerSetup } from '../../../packages/shared-campaign/demo.js';
 import { testDatabase } from '../tests/database.js';
 
@@ -50,7 +50,7 @@ let multiplayer: string | undefined;
 if (tokenOf.size) {
   const scenario = multiplayerScenario();
   const created = await repository.create(demoAccounts.umpire, scenario, 'restricted');
-  await administer(repository, demoAccounts.umpire, created.id, multiplayerSetup(scenario));
+  await administer(repository, demoAccounts.umpire, created.id, multiplayerSetup(scenario) as unknown as PlayOperation[]);
   multiplayer = created.id;
 }
 const app = buildServer({ db, environment: serverTerrain(new URL('../../web/public/', import.meta.url).pathname), pollIntervalMs: 500,
