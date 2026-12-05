@@ -40,3 +40,16 @@ These defaults were chosen without explicit project-owner guidance. Each is reve
 - **Batches of dependent orders are refused.** Two orders in a batch that share a formation must be reviewed separately. Rationale: it keeps the preview equal to the commit.
 - **Reversal skips participation records.** Undoing an approval restores the scenario records but leaves the order's audit trail. An administrator records the outcome on the order.
 - **Membership events use the existing journal kinds.** Rationale: the portable `EventKind` enum stays unchanged.
+
+## Reference catalog and research import (v0.9.1)
+
+These defaults were chosen without explicit project-owner guidance. Each is reversible.
+
+- **Catalogs are stored in the browser, not in PostgreSQL.** They live in a separate IndexedDB database (`pacific-atlas-catalogs`) and are exported and imported as `pacific-atlas-catalog` JSON. Shared campaigns receive only the selected entries through `catalog.apply`. Rationale: the catalog is reference data reused across campaigns; a server table can be added when several administrators need to edit one catalog.
+- **The portable scenario format is unchanged.** Template links live in `additional.catalog`. No migration was needed.
+- **Matching uses the catalog ID only.** Name, alias or inventory overlaps are reported as ambiguous and block commit until decided.
+- **Upgrade is the default strategy.** Unknown is filled and an Estimate is replaced by a Reported value; anything else is a conflict decided per value.
+- **Applying never touches campaign state.** Only templates change. Differing non-provisional scenario values are kept unless the administrator chooses to replace them.
+- **Mobility categories and resources are reference-only.** They have inventories and research briefs but are not yet applied to scenario profiles or resource definitions.
+- **`authorizedEquipment` is recorded but not applied** to ground templates, because equipment allocation is campaign state.
+- **The joint acceptance test applies the provisional Japan gameplay package to every faction** of a disposable copy, and adds three labeled test regions and one labeled naval test fixture, because the joint scenario has no Allied gameplay values or regional clocks yet.

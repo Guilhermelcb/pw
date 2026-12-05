@@ -33,6 +33,7 @@ export type Operation =
   | { kind: 'military.bulk'; request: BulkRequest & { basis: Record<string, string> } }
   | { kind: 'gameplay.apply'; package: unknown; resetState: boolean; reason?: string }
   | { kind: 'gameplay.remove'; resetState: boolean; reason?: string }
+  | { kind: 'catalog.apply'; catalog: unknown; entryIds?: string[]; recordIds?: string[]; links?: Record<string, string>; replaceScenarioValues?: boolean; reason?: string }
   | { kind: 'feature.delete'; featureId: string; expected: string }
   | { kind: 'features.import'; layerId: string; collection: unknown; nameField?: string }
   | { kind: 'layer.save'; layer: Layer; expected: string | null }
@@ -45,6 +46,9 @@ export type Operation =
   | { kind: 'execution.resume'; executionId: string; expected: string }
   | { kind: 'air.cancel'; missionId: string; expected: string; reason?: string }
   | { kind: 'air.recall'; missionId: string; expected: string; reason: string }
+  | { kind: 'air.recovery'; missionId: string; expected: string; recoveryId: string; alternateRecoveryId?: string; reason: string }
+  | { kind: 'air.outcome'; missionId: string; expected: string; reason: string; hostId?: string;
+    action: 'Returned to unit' | 'Unit rehosted' | 'Aircraft written off' | 'Recovered administratively' }
   | { kind: 'airfield.condition'; installationId: string; expected: string; condition: 'Operational' | 'Damaged' | 'Closed'; note?: string; reason: string }
   | { kind: 'resource.replenish'; entityId: string; resourceId: string; mode: 'set' | 'add' | 'fill'; quantity?: number; reason: string; expected: string };
 export type ChangeSummary = { revision: number; actor: string; summary: string; at: string; revertedBy?: number; reversible: boolean };

@@ -1,0 +1,2901 @@
+{
+  "format": "pacific-atlas-research-inventory",
+  "formatVersion": 1,
+  "entityType": "installation",
+  "generatedFrom": {
+    "scenarioId": "japan-oob-1941-12-08",
+    "scenarioName": "Japan OOB — December 8, 1941 (source draft)",
+    "campaignDate": "1941-12-08T00:00:00.000Z",
+    "records": 2202,
+    "fingerprint": "2tw8-hnytc"
+  },
+  "requestedCharacteristics": [
+    "aircraftCapacity",
+    "runwayMeters",
+    "runwayWidthMeters",
+    "runwaySurface",
+    "berths",
+    "storageTonnes"
+  ],
+  "items": [
+    {
+      "inventoryId": "inv:installation:british-commonwealth:alor-setar-airbase",
+      "suggestedCatalogId": "installation:alor-setar",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Alor Setar airbase",
+      "aliases": [
+        "Alor Star"
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:airbase:commonwealth-1941%3A0%3Arow%3A2%3Aalor%20setar"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          100.36014,
+          6.12104
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:british-commonwealth:auckland-airbase",
+      "suggestedCatalogId": "installation:auckland",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Auckland airbase",
+      "aliases": [
+        "Whenupai, North Is."
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:airbase:commonwealth-1941%3A0%3Arow%3A2%3Aauckland"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          174.76349,
+          -36.84853
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:british-commonwealth:brisbane-airbase",
+      "suggestedCatalogId": "installation:brisbane",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Brisbane airbase",
+      "aliases": [
+        "Archefield, Queensland"
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:airbase:commonwealth-1941%3A0%3Arow%3A2%3Abrisbane"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          153.02809,
+          -27.46794
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:british-commonwealth:bullsbrook-airbase",
+      "suggestedCatalogId": "installation:bullsbrook",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Bullsbrook airbase",
+      "aliases": [
+        "Pearce, West Australia"
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:airbase:commonwealth-1941%3A0%3Arow%3A2%3Abullsbrook"
+      ],
+      "usage": {
+        "records": 2,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          115.9999,
+          -31.66905
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:british-commonwealth:canberra-airbase",
+      "suggestedCatalogId": "installation:canberra",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Canberra airbase",
+      "aliases": [
+        "Canberra"
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:airbase:commonwealth-1941%3A0%3Arow%3A2%3Acanberra"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          149.12807,
+          -35.28346
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:british-commonwealth:christchurch-airbase",
+      "suggestedCatalogId": "installation:christchurch",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Christchurch airbase",
+      "aliases": [
+        "Harewood, South Is."
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:airbase:commonwealth-1941%3A0%3Arow%3A2%3Achristchurch"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          172.63333,
+          -43.53333
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:british-commonwealth:darwin-airbase",
+      "suggestedCatalogId": "installation:darwin",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Darwin airbase",
+      "aliases": [
+        "Darwin",
+        "Darwin/Ambon",
+        "Darwin/Timor"
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:airbase:commonwealth-1941%3A0%3Arow%3A2%3Adarwin"
+      ],
+      "usage": {
+        "records": 3,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          130.84185,
+          -12.46113
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "Representative base for a multi-base unit",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:british-commonwealth:hong-kong-airbase",
+      "suggestedCatalogId": "installation:hong-kong",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Hong Kong airbase",
+      "aliases": [
+        "Hong Kong"
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:airbase:commonwealth-1941%3A0%3Arow%3A2%3Ahong%20kong"
+      ],
+      "usage": {
+        "records": 2,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          114.17469,
+          22.27832
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:british-commonwealth:kota-bharu-airbase",
+      "suggestedCatalogId": "installation:kota-bharu",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Kota Bharu airbase",
+      "aliases": [
+        "Kota Bharu"
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:airbase:commonwealth-1941%3A0%3Arow%3A2%3Akota%20bharu"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          102.24333,
+          6.12361
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:british-commonwealth:kuala-lumpur-airbase",
+      "suggestedCatalogId": "installation:kuala-lumpur",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Kuala Lumpur airbase",
+      "aliases": [
+        "Kuala Lumpur",
+        "Kuala Lumpur, Ipoh, etc."
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:airbase:commonwealth-1941%3A0%3Arow%3A2%3Akuala%20lumpur"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          101.68653,
+          3.1412
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "Unresolved",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:british-commonwealth:kuantan-airbase",
+      "suggestedCatalogId": "installation:kuantan",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Kuantan airbase",
+      "aliases": [
+        "Mingaladon/Kuantan"
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:airbase:commonwealth-1941%3A0%3Arow%3A2%3Akuantan"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          103.326,
+          3.8077
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "Representative base for a multi-base unit",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:british-commonwealth:laverton-airbase",
+      "suggestedCatalogId": "installation:laverton",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Laverton airbase",
+      "aliases": [
+        "Leverton",
+        "Leverton/Richmond"
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:airbase:commonwealth-1941%3A0%3Arow%3A2%3Alaverton"
+      ],
+      "usage": {
+        "records": 2,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          144.76979,
+          -37.86201
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:british-commonwealth:nadi-airbase",
+      "suggestedCatalogId": "installation:nadi",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Nadi airbase",
+      "aliases": [
+        "Nandi, Fiji"
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:airbase:commonwealth-1941%3A0%3Arow%3A2%3Anadi"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          177.41617,
+          -17.80309
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:british-commonwealth:nelson-airbase",
+      "suggestedCatalogId": "installation:nelson",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Nelson airbase",
+      "aliases": [
+        "Nelson, South Is."
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:airbase:commonwealth-1941%3A0%3Arow%3A2%3Anelson"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          173.28404,
+          -41.27078
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:british-commonwealth:port-moresby-airbase",
+      "suggestedCatalogId": "installation:port-moresby",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Port Moresby airbase",
+      "aliases": [
+        "Port Moresby"
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:airbase:commonwealth-1941%3A0%3Arow%3A2%3Aport%20moresby"
+      ],
+      "usage": {
+        "records": 2,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          147.15089,
+          -9.47723
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:british-commonwealth:richmond-airbase",
+      "suggestedCatalogId": "installation:richmond",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Richmond airbase",
+      "aliases": [
+        "Richmond"
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:airbase:commonwealth-1941%3A0%3Arow%3A2%3Arichmond"
+      ],
+      "usage": {
+        "records": 2,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          150.75142,
+          -33.59956
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:british-commonwealth:singapore-airbase",
+      "suggestedCatalogId": "installation:singapore",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Singapore airbase",
+      "aliases": [
+        "Singapore",
+        "Singapore/Gong Kedah",
+        "Singapore/Kota Bharu",
+        "Singapore/Kuantan"
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:airbase:commonwealth-1941%3A0%3Arow%3A2%3Asingapore"
+      ],
+      "usage": {
+        "records": 9,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          103.85007,
+          1.28967
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "Unresolved",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:british-commonwealth:sungai-petani-airbase",
+      "suggestedCatalogId": "installation:sungai-petani",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Sungai Petani airbase",
+      "aliases": [
+        "Sungai Petani"
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:airbase:commonwealth-1941%3A0%3Arow%3A2%3Asungai%20petani"
+      ],
+      "usage": {
+        "records": 2,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          100.48772,
+          5.647
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:british-commonwealth:suva-airbase",
+      "suggestedCatalogId": "installation:suva",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Suva airbase",
+      "aliases": [
+        "Luthala Bay, Fiji"
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:airbase:commonwealth-1941%3A0%3Arow%3A2%3Asuva"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          178.42531,
+          -18.13683
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:british-commonwealth:yangon-airbase",
+      "suggestedCatalogId": "installation:yangon",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Yangon airbase",
+      "aliases": [
+        "Mingaladon"
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:airbase:commonwealth-1941%3A0%3Arow%3A2%3Ayangon"
+      ],
+      "usage": {
+        "records": 2,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          96.15611,
+          16.80528
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:category:airfield",
+      "suggestedCatalogId": "installation:category:airfield",
+      "entityType": "installation",
+      "scope": "Category",
+      "name": "Airfield",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth",
+        "Empire of Japan",
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 81,
+        "examples": [
+          "Alor Setar airbase",
+          "Auckland airbase",
+          "Brisbane airbase",
+          "Bullsbrook airbase",
+          "Canberra airbase",
+          "Christchurch airbase"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {}
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:bailuoji-hakuraki-airbase",
+      "suggestedCatalogId": "installation:bailuoji-hakuraki",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Bailuoji (Hakuraki) airbase",
+      "aliases": [
+        "Hakuraki",
+        "Pee Luo Ji"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Abailuoji-hakuraki"
+      ],
+      "usage": {
+        "records": 2,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          113.214361,
+          29.57525
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "approximate historical airfield area",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:chaozhou-pingtung-airbase",
+      "suggestedCatalogId": "installation:chaozhou-pingtung",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Chaozhou, Pingtung airbase",
+      "aliases": [
+        "Chauchou"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Achaozhou%2C%20pingtung"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          120.54067,
+          22.54987
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "town reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:chofu-airbase",
+      "suggestedCatalogId": "installation:chofu",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Chofu airbase",
+      "aliases": [
+        "Chofu"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Ach%C5%8Dfu"
+      ],
+      "usage": {
+        "records": 2,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          139.528056,
+          35.671667
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "Verified historical site",
+        "exactSiteVerified": true
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:cua-can-phu-quoc-airbase",
+      "suggestedCatalogId": "installation:cua-can-phu-quoc",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Cua Can, Phu Quoc airbase",
+      "aliases": [
+        "Kukang"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Acua%20can%2C%20phu%20quoc"
+      ],
+      "usage": {
+        "records": 2,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          103.95,
+          10.3
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "regional reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:dunhua-airbase",
+      "suggestedCatalogId": "installation:dunhua",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Dunhua airbase",
+      "aliases": [
+        "Tun-hua"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Adunhua"
+      ],
+      "usage": {
+        "records": 2,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          128.220018,
+          43.350492
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:duong-dong-phu-quoc-airbase",
+      "suggestedCatalogId": "installation:duong-dong-phu-quoc",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Duong Dong, Phu Quoc airbase",
+      "aliases": [
+        "Zando",
+        "Zondo"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Aduong%20dong%2C%20phu%20quoc"
+      ],
+      "usage": {
+        "records": 2,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          103.95929,
+          10.21716
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "town reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:fukuoka-airbase",
+      "suggestedCatalogId": "installation:fukuoka",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Fukuoka airbase",
+      "aliases": [
+        "Kongetsu"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Afukuoka"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          130.408068,
+          33.596961
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:gifu-kagamigahara-airbase",
+      "suggestedCatalogId": "installation:gifu-kagamigahara",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Gifu (Kagamigahara) airbase",
+      "aliases": [
+        "Gifu"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Agifu"
+      ],
+      "usage": {
+        "records": 4,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          136.869722,
+          35.394167
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "Verified historical site",
+        "exactSiteVerified": true
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:gongzhuling-kungchuling-airbase",
+      "suggestedCatalogId": "installation:gongzhuling-kungchuling",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Gongzhuling (Kungchuling) airbase",
+      "aliases": [
+        "Kun-chung-lin"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Agongzhuling"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          124.786111,
+          43.524167
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "Verified historical site",
+        "exactSiteVerified": true
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:guangzhou-airbase",
+      "suggestedCatalogId": "installation:guangzhou",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Guangzhou airbase",
+      "aliases": [
+        "Canton"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Aguangzhou"
+      ],
+      "usage": {
+        "records": 2,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          113.261785,
+          23.124723
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:hailang-airfield-area-mudanjiang-airbase",
+      "suggestedCatalogId": "installation:hailang-airfield-area-mudanjiang",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Hailang airfield area, Mudanjiang airbase",
+      "aliases": [
+        "Hai-lang",
+        "Teng-shan-tzu"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Ahailang%20airfield%20area%2C%20mudanjiang"
+      ],
+      "usage": {
+        "records": 3,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          129.588066,
+          44.576963
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "regional reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:hailar-airbase",
+      "suggestedCatalogId": "installation:hailar",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Hailar airbase",
+      "aliases": [
+        "Hailar"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Ahailar"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          119.700022,
+          49.19998
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:hamamatsu-airbase",
+      "suggestedCatalogId": "installation:hamamatsu",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Hamamatsu airbase",
+      "aliases": [
+        "Hamamatsu"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Ahamamatsu"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          137.732719,
+          34.718073
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:hengchun-airbase",
+      "suggestedCatalogId": "installation:hengchun",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Hengchun airbase",
+      "aliases": [
+        "Hengchun"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Ahengchun"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          120.74389,
+          22.00417
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:ho-chi-minh-city-airbase",
+      "suggestedCatalogId": "installation:ho-chi-minh-city",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Ho Chi Minh City airbase",
+      "aliases": [
+        "Saigon"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Aho%20chi%20minh%20city"
+      ],
+      "usage": {
+        "records": 3,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          106.62965,
+          10.82302
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference, exact field unknown",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:ho-chi-minh-city-airbase",
+      "suggestedCatalogId": "installation:ho-chi-minh-city",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Ho Chi Minh City airbase",
+      "aliases": [
+        "Saigon"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Aho%20chi%20minh%20city"
+      ],
+      "usage": {
+        "records": 3,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          106.702985,
+          10.762125
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:hoeryong-north-hamgyong-airbase",
+      "suggestedCatalogId": "installation:hoeryong-north-hamgyong",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Hoeryong, North Hamgyong airbase",
+      "aliases": [
+        "Hui-ryong"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Ahoeryong%2C%20north%20hamgyong"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          129.74601,
+          42.44113
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "town reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:jiadong-pingtung-airbase",
+      "suggestedCatalogId": "installation:jiadong-pingtung",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Jiadong, Pingtung airbase",
+      "aliases": [
+        "Chiatung"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Ajiadong%2C%20pingtung"
+      ],
+      "usage": {
+        "records": 3,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          120.54944,
+          22.41778
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "town reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:jiamusi-airbase",
+      "suggestedCatalogId": "installation:jiamusi",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Jiamusi airbase",
+      "aliases": [
+        "Chia-mu-ssu"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Ajiamusi"
+      ],
+      "usage": {
+        "records": 4,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          130.348072,
+          46.831967
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:kakogawa-airbase",
+      "suggestedCatalogId": "installation:kakogawa",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Kakogawa airbase",
+      "aliases": [
+        "Kakogama",
+        "Kakogawa"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Akakogawa"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          134.86954,
+          34.75064
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "town reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:kampong-trach-airbase",
+      "suggestedCatalogId": "installation:kampong-trach",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Kampong Trach airbase",
+      "aliases": [
+        "Kampong Trach",
+        "Konpong Trach"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Akampong%20trach"
+      ],
+      "usage": {
+        "records": 5,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          104.46753,
+          10.55847
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "town reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:kashiwa-airbase",
+      "suggestedCatalogId": "installation:kashiwa",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Kashiwa airbase",
+      "aliases": [
+        "Kashiwa"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Akashiwa"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          139.97732,
+          35.86224
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:kisarazu-airbase",
+      "suggestedCatalogId": "installation:kisarazu",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Kisarazu airbase",
+      "aliases": [
+        "Kisarazu"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Akisarazu"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          139.93254,
+          35.38329
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "Unresolved",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:kompong-chhnang-airbase",
+      "suggestedCatalogId": "installation:kompong-chhnang",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Kompong Chhnang airbase",
+      "aliases": [
+        "Konpong Chanang"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Akompong%20chhnang"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          104.666624,
+          12.250478
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:koror-airbase",
+      "suggestedCatalogId": "installation:koror",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Koror airbase",
+      "aliases": [
+        "Palau"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Akoror"
+      ],
+      "usage": {
+        "records": 3,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          134.47326,
+          7.33978
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "Regional reference, exact field unknown",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:krakor-pursat-airbase",
+      "suggestedCatalogId": "installation:krakor-pursat",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Krakor, Pursat airbase",
+      "aliases": [
+        "Krakor"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Akrakor%2C%20pursat"
+      ],
+      "usage": {
+        "records": 3,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          104.15,
+          12.5333
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "Modern airfield reference; wartime footprint unverified",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:kure-airbase",
+      "suggestedCatalogId": "installation:kure",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Kure airbase",
+      "aliases": [
+        "Kure"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Akure"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          132.56658,
+          34.23222
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "Unresolved",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:langang-ningan-heilongjiang-airbase",
+      "suggestedCatalogId": "installation:langang-ningan-heilongjiang",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Langang, Ningan, Heilongjiang airbase",
+      "aliases": [
+        "Lan-kang"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Alangang%2C%20ningan%2C%20heilongjiang"
+      ],
+      "usage": {
+        "records": 3,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          129.4074,
+          44.2628
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "town reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:marshall-islands-kwajalein-reference-airbase",
+      "suggestedCatalogId": "installation:marshall-islands-kwajalein-reference",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Marshall Islands (Kwajalein reference) airbase",
+      "aliases": [
+        "Marshal Islands"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Amarshall%20islands%20(kwajalein%20reference)"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          167.7374,
+          8.7279
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "Regional reference, exact field unknown",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:nanchang-airbase",
+      "suggestedCatalogId": "installation:nanchang",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Nanchang airbase",
+      "aliases": [
+        "Nanchang"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Ananchang"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          115.87805,
+          28.681938
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:nanjing-airbase",
+      "suggestedCatalogId": "installation:nanjing",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Nanjing airbase",
+      "aliases": [
+        "Nanking"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Ananjing"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          118.778029,
+          32.051965
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:ominato-mutsu-airbase",
+      "suggestedCatalogId": "installation:ominato-mutsu",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Ominato, Mutsu airbase",
+      "aliases": [
+        "Ominato"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Aominato%2C%20mutsu"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          141.15528,
+          41.27306
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "town reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:phnom-penh-airbase",
+      "suggestedCatalogId": "installation:phnom-penh",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Phnom Penh airbase",
+      "aliases": [
+        "Phom Penh"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Aphnom%20penh"
+      ],
+      "usage": {
+        "records": 6,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          104.914689,
+          11.551976
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:pingtung-airbase",
+      "suggestedCatalogId": "installation:pingtung",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Pingtung airbase",
+      "aliases": [
+        "Heito",
+        "Pingtung"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Apingtung"
+      ],
+      "usage": {
+        "records": 6,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          120.481679,
+          22.681702
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:qiqihar-airbase",
+      "suggestedCatalogId": "installation:qiqihar",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Qiqihar airbase",
+      "aliases": [
+        "Chichihar"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Aqiqihar"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          123.988046,
+          47.346923
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:saiki-airbase",
+      "suggestedCatalogId": "installation:saiki",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Saiki airbase",
+      "aliases": [
+        "Saeki"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Asaiki"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          131.9,
+          32.95
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "Unresolved",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:sanya-airbase",
+      "suggestedCatalogId": "installation:sanya",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Sanya airbase",
+      "aliases": [
+        "San'a"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Asanya"
+      ],
+      "usage": {
+        "records": 2,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          109.504032,
+          18.259104
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:sasebo-airbase",
+      "suggestedCatalogId": "installation:sasebo",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Sasebo airbase",
+      "aliases": [
+        "Sasebo"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Asasebo"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          129.72502,
+          33.16834
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "Unresolved",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:shenyeng-airbase",
+      "suggestedCatalogId": "installation:shenyeng",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Shenyeng airbase",
+      "aliases": [
+        "Mukden"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Ashenyeng"
+      ],
+      "usage": {
+        "records": 7,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          123.448028,
+          41.806925
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:siem-reap-airbase",
+      "suggestedCatalogId": "installation:siem-reap",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Siem Reap airbase",
+      "aliases": [
+        "Siem Reap"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Asiem%20reap"
+      ],
+      "usage": {
+        "records": 2,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          103.850033,
+          13.366638
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:suihua-airbase",
+      "suggestedCatalogId": "installation:suihua",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Suihua airbase",
+      "aliases": [
+        "Sui-hua"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Asuihua"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          126.979991,
+          46.630421
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:taichung-airbase",
+      "suggestedCatalogId": "installation:taichung",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Taichung airbase",
+      "aliases": [
+        "Taichung"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Ataichung"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          120.681667,
+          24.152078
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:taipei-airbase",
+      "suggestedCatalogId": "installation:taipei",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Taipei airbase",
+      "aliases": [
+        "Taiwan"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Ataipei"
+      ],
+      "usage": {
+        "records": 3,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          121.568333,
+          25.035833
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:taiwan-tainan-reference-airbase",
+      "suggestedCatalogId": "installation:taiwan-tainan-reference",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Taiwan (Tainan reference) airbase",
+      "aliases": [
+        "Formosa"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Ataiwan%20(tainan%20reference)"
+      ],
+      "usage": {
+        "records": 9,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          120.20507,
+          22.99259
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "Regional reference, exact field unknown",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:taiyuan-airbase",
+      "suggestedCatalogId": "installation:taiyuan",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Taiyuan airbase",
+      "aliases": [
+        "Taiyan",
+        "Taiyuan"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Ataiyuan"
+      ],
+      "usage": {
+        "records": 3,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          112.543112,
+          37.876958
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "town reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:tateyama-airbase",
+      "suggestedCatalogId": "installation:tateyama",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Tateyama airbase",
+      "aliases": [
+        "Tateyama"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Atateyama"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          139.86667,
+          34.98333
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "Unresolved",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:usa-airbase",
+      "suggestedCatalogId": "installation:usa",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Usa airbase",
+      "aliases": [
+        "Usa"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Ausa"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          131.33675,
+          33.43946
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "Unresolved",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:wenchun-mudanjiang-airbase",
+      "suggestedCatalogId": "installation:wenchun-mudanjiang",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Wenchun, Mudanjiang airbase",
+      "aliases": [
+        "Wenchung"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Awenchun%2C%20mudanjiang"
+      ],
+      "usage": {
+        "records": 2,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          129.48696,
+          44.43013
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Documented",
+        "coordinatePrecision": "town reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:weno-airbase",
+      "suggestedCatalogId": "installation:weno",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Weno airbase",
+      "aliases": [
+        "Truk"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Aweno"
+      ],
+      "usage": {
+        "records": 2,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          151.84135,
+          7.44648
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "Regional reference, exact field unknown",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:wuhan-airbase",
+      "suggestedCatalogId": "installation:wuhan",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Wuhan airbase",
+      "aliases": [
+        "Hankow"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Awuhan"
+      ],
+      "usage": {
+        "records": 4,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          114.268071,
+          30.581977
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "city",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:yokaichi-higashiomi-airbase",
+      "suggestedCatalogId": "installation:yokaichi-higashiomi",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Yokaichi, Higashiomi airbase",
+      "aliases": [
+        "Yohkaichi"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Ayokaichi%2C%20higashiomi"
+      ],
+      "usage": {
+        "records": 0,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          136.19768,
+          35.11626
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "town reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:empire-of-japan:yokosuka-airbase",
+      "suggestedCatalogId": "installation:yokosuka",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Yokosuka airbase",
+      "aliases": [
+        "Yokosuka"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:airbase:japan-oob-1941%3A922527601%3Arow%3A2%3Ayokosuka"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          139.66722,
+          35.28361
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "Unresolved",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:netherlands:bandung-airbase",
+      "suggestedCatalogId": "installation:bandung",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Bandung airbase",
+      "aliases": [
+        "Bandung",
+        "Bandung/Ambon"
+      ],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [
+        "dutch-1941:airbase:dutch-1941%3A1790158163%3Arow%3A2%3Abandung"
+      ],
+      "usage": {
+        "records": 3,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          107.60694,
+          -6.92222
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:netherlands:jakarta-airbase",
+      "suggestedCatalogId": "installation:jakarta",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Jakarta airbase",
+      "aliases": [
+        "Batavia (Jakarta)"
+      ],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [
+        "dutch-1941:airbase:dutch-1941%3A1790158163%3Arow%3A2%3Ajakarta"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          106.84513,
+          -6.21462
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:netherlands:madiun-airbase",
+      "suggestedCatalogId": "installation:madiun",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Madiun airbase",
+      "aliases": [
+        "Madiun"
+      ],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [
+        "dutch-1941:airbase:dutch-1941%3A1790158163%3Arow%3A2%3Amadiun"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          111.5239,
+          -7.6298
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "Unresolved",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:netherlands:malang-airbase",
+      "suggestedCatalogId": "installation:malang",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Malang airbase",
+      "aliases": [
+        "Malang"
+      ],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [
+        "dutch-1941:airbase:dutch-1941%3A1790158163%3Arow%3A2%3Amalang"
+      ],
+      "usage": {
+        "records": 2,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          112.6304,
+          -7.9797
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "Unresolved",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:netherlands:samarinda-airbase",
+      "suggestedCatalogId": "installation:samarinda",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Samarinda airbase",
+      "aliases": [
+        "Samarinda",
+        "Singkawang/Samarinda"
+      ],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [
+        "dutch-1941:airbase:dutch-1941%3A1790158163%3Arow%3A2%3Asamarinda"
+      ],
+      "usage": {
+        "records": 2,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          117.14583,
+          -0.49167
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:netherlands:singapore-airbase",
+      "suggestedCatalogId": "installation:singapore",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Singapore airbase",
+      "aliases": [
+        "Singapore"
+      ],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [
+        "dutch-1941:airbase:dutch-1941%3A1790158163%3Arow%3A2%3Asingapore"
+      ],
+      "usage": {
+        "records": 4,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          103.85007,
+          1.28967
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "Unresolved",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:netherlands:singkawang-airbase",
+      "suggestedCatalogId": "installation:singkawang",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Singkawang airbase",
+      "aliases": [
+        "Singkawang"
+      ],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [
+        "dutch-1941:airbase:dutch-1941%3A1790158163%3Arow%3A2%3Asingkawang"
+      ],
+      "usage": {
+        "records": 1,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          108.98463,
+          0.90925
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:netherlands:subang-airbase",
+      "suggestedCatalogId": "installation:subang",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Subang airbase",
+      "aliases": [
+        "Kalidjati (Subang)"
+      ],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [
+        "dutch-1941:airbase:dutch-1941%3A1790158163%3Arow%3A2%3Asubang"
+      ],
+      "usage": {
+        "records": 4,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          107.75667,
+          -6.57
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    },
+    {
+      "inventoryId": "inv:installation:netherlands:yogyakarta-airbase",
+      "suggestedCatalogId": "installation:yogyakarta",
+      "entityType": "installation",
+      "scope": "Site",
+      "name": "Yogyakarta airbase",
+      "aliases": [
+        "Jogjakarta"
+      ],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [
+        "dutch-1941:airbase:dutch-1941%3A1790158163%3Arow%3A2%3Ayogyakarta"
+      ],
+      "usage": {
+        "records": 2,
+        "quantityUnit": "hosted units",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "coordinates": [
+          110.36472,
+          -7.80139
+        ],
+        "categories": [
+          "Airfield"
+        ],
+        "historicalExistence": "Inferred",
+        "coordinatePrecision": "City reference point",
+        "exactSiteVerified": false
+      }
+    }
+  ]
+}

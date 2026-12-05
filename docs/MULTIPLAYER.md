@@ -82,7 +82,11 @@ Players can submit ground and naval movement, air missions, interruption or canc
 - **Feedback:** both checks return only facts about the player's own order, with hidden names removed from the messages.
 - **Submission:** `POST /player` with `submission.save`, `submission.withdraw` or `record.edit`. The response carries only the new revision. The filtered change arrives through synchronization.
 
-Statuses: Draft, Submitted, Under review, Revision requested, Approved, Rejected, Scheduled, Executing, Completed and Cancelled.
+Statuses: Draft, Submitted, Under review, Revision requested, Approved, Rejected, Scheduled, Executing, Completed, Cancelled and Reversed.
+
+- **Reversed** (v0.9.1): an administrator reversed the change that carried out the approval, so the order or mission it created no longer exists, or the approved inventory or organization change was undone. The status is appended to the history (earlier revisions and history are never changed) and the player is notified. The review card explains the state; the administrator may approve again, request a revision or reject.
+- **Derived status:** a linked submission's status follows its operation in both directions. An interrupted mission shows as Executing (interrupted), a resumed one as Executing, and a submission whose operation was reversed returns to Reversed even after it showed Completed.
+- **Withdrawal** is refused (`409 not_withdrawable`) once the submission has created an operation; the player asks for a cancellation instead. A withdrawn submission no longer follows any operation.
 
 - **Immutable revisions:** each revision of an order is stored with who made it, whether as a player or an administrator, and both real and campaign time. The repository refuses any commit that changes or removes an earlier revision.
 - **Revise and withdraw:** the participation settings list the statuses in which players may revise or withdraw.

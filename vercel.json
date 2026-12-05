@@ -1,6 +1,27 @@
 {
   "rewrites": [
-    { "source": "/japan1941", "destination": "/index.html" },
-    { "source": "/japan1941-playable", "destination": "/index.html" }
+    {
+      "source": "/api/v1/:path*",
+      "destination": "https://pacific-atlas-api.onrender.com/api/v1/:path*"
+    },
+    {
+      "source": "/japan1941",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/japan1941-playable",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/v1/:path*",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "0"
+        }
+      ]
+    }
   ]
 }

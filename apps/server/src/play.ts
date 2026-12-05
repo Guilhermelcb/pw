@@ -23,7 +23,7 @@ import {
   settingsOf, settingsSchema, submissionSchema, type Actor, type Audience, type MemberRole, type Notification, type OrderPayload,
   type PlayState, type Submission, type SubmissionStatus,
 } from '../../../packages/shared-campaign/play.js';
-import { campaignView, hiddenNames, scrub } from '../../../packages/shared-campaign/view.js';
+import { campaignView, scrubber } from '../../../packages/shared-campaign/view.js';
 import { finalizeChange, OperationError } from './operations.js';
 
 export type CampaignState = { scenario: Scenario; play: PlayState };
@@ -313,7 +313,8 @@ export function runPlayerOperation(state: CampaignState, op: PlayerOperation, ac
       const before = play.submissions.find((item) => item.id === op.id && item.playerId === actor.id);
       if (!before) throw unavailable();
       if (before.revision !== op.expected) throw stale();
-      if (!settings.withdrawWhen.includes(before.status)) throw new OperationError(409, 'not_withdrawable', 'This order can no longer be withdrawn. Submit a cancellation request instead.');
+      if (!settings.withdrawWhen.includes(before.status) || before.linked.orderId || before.linked.missionId)
+        throw new OperationError(409, 'not_withdrawable', 'This order can no longer be withdrawn. Submit a cancellation request instead.');
       const latest = before.revisions.at(-1)!.number;
       const submission = { ...before, status: 'Cancelled' as const, updatedAt: time, revision: uid(),
         history: [...before.history, { action: 'Withdrawn', status: 'Cancelled' as const, by: actor, at: time, campaignAt: s.campaignDate, note: op.reason, revision: latest }] };
@@ -457,8 +458,8 @@ async function reviewSubmission(state: CampaignState, op: ReviewOperation, conte
   if (!before) throw unavailable();
   if (before.revision !== op.expected) throw stale();
   const allowed: Record<typeof op.action, SubmissionStatus[]> = {
-    'Under review': ['Submitted'], 'Revision requested': ['Submitted', 'Under review'], Approved: ['Submitted', 'Under review'],
-    Rejected: ['Submitted', 'Under review', 'Revision requested'],
+    'Under review': ['Submitted'], 'Revision requested': ['Submitted', 'Under review', 'Reversed'], Approved: ['Submitted', 'Under review', 'Reversed'],
+    Rejected: ['Submitted', 'Under review', 'Revision requested', 'Reversed'],
   };
   if (!allowed[op.action].includes(before.status)) throw new OperationError(409, 'invalid_transition', 'This order is ' + before.status.toLowerCase() + ' and cannot be marked ' + op.action.toLowerCase() + '.');
   if ((op.action === 'Revision requested' || op.action === 'Rejected') && !op.response) throw Error('Explain the decision to the player.');
@@ -481,8 +482,15 @@ async function reviewSubmission(state: CampaignState, op: ReviewOperation, conte
     const member = play.members.find((item) => item.id === before.playerId);
     if (!member || member.role !== 'player') throw forbidden('The submitting player no longer holds a player role in this campaign.');
     const rights = accessFor(scenario, play, viewerOf(play, member.id, member.role));
-    const subjects = orderSubjects(scenario, play, payload);
-    checkOrderAccess(state, payload, rights, subjects);
+    let subjects: string[];
+    try {
+      subjects = orderSubjects(scenario, play, payload);
+      checkOrderAccess(state, payload, rights, subjects);
+    } catch (error) {
+      if (error instanceof OperationError) throw new OperationError(409, 'player_lacks_authority', 'The submitting player no longer sees or commands every record ' +
+        'this order uses, or a record no longer exists. Reject the order or request a revision.');
+      throw error;
+    }
     const result = await approve(state, submission, payload, context, op.acknowledgement);
     scenario = result.scenario;
     submission = { ...submission, linked: result.linked, subjectIds: subjects };
@@ -627,42 +635,88 @@ function applyRecordPatch(record: MilitaryRecord, patch: z.infer<typeof effectSc
 // ---------------------------------------------------------------------------------------------------------------
 // Status of approved orders follows their authoritative records.
 
-/** Update approved submissions from the movement and air records they produced, and notify their players. */
+/** Status of an approved submission derived from the authoritative records it produced, or undefined if it has none. */
+function operationStatus(s: Scenario, item: Submission): { status: SubmissionStatus; detail?: string } | undefined {
+  const { orderId, scheduleId, missionId } = item.linked;
+  if (orderId) {
+    const executions = s.executions.filter((entry) => entry.orderId === orderId);
+    const execution = executions.find((entry) => entry.status !== 'Cancelled') ?? executions.at(-1);
+    const schedule = s.campaign.schedules.find((entry) => entry.id === scheduleId);
+    if (!s.orders.some((entry) => entry.id === orderId) || (!execution && !schedule))
+      return { status: 'Reversed', detail: 'The approved movement order no longer exists.' };
+    if (execution?.status === 'Completed') return { status: 'Completed' };
+    if (execution && openExecution(execution.status)) return { status: 'Executing', detail: execution.status === 'Paused' ? 'paused' : undefined };
+    if (execution?.status === 'Cancelled' || schedule?.status === 'Cancelled') return { status: 'Cancelled' };
+    return { status: schedule?.status === 'Started' ? 'Executing' : 'Scheduled' };
+  }
+  if (missionId) {
+    const mission = s.aviation.missions.find((entry) => entry.id === missionId);
+    if (!mission) return { status: 'Reversed', detail: 'The approved air mission no longer exists.' };
+    switch (mission.status) {
+      case 'Active': return { status: 'Executing' };
+      case 'Interrupted': return { status: 'Executing', detail: 'interrupted' };
+      case 'Completed': return { status: 'Completed' };
+      case 'Cancelled': return { status: 'Cancelled' };
+      case 'Scheduled': return { status: 'Scheduled' };
+      default: return { status: 'Approved', detail: 'The air mission is no longer scheduled.' };
+    }
+  }
+}
+
+/** Statuses that follow the authoritative operation. Rejected and withdrawn submissions are final. */
+const following = new Set<SubmissionStatus>(['Approved', 'Scheduled', 'Executing', 'Completed', 'Cancelled', 'Reversed']);
+
+/**
+ * Update approved submissions from the movement and air records they produced, and notify their players. The status is
+ * derived in both directions: reversing an advancement returns a submission to Scheduled, and reversing the approval
+ * itself, which removes the order or mission, marks it Reversed. History is only ever appended.
+ */
 export function syncSubmissions(state: CampaignState): CampaignState {
   const { scenario: s } = state;
   let play = state.play;
   let changed = false;
   const submissions = play.submissions.map((item) => {
-    if (!['Scheduled', 'Executing', 'Approved'].includes(item.status)) return item;
-    let status: SubmissionStatus = item.status;
-    let detail = '';
-    if (item.linked.orderId) {
-      const execution = s.executions.find((entry) => entry.orderId === item.linked.orderId && entry.status !== 'Cancelled')
-        ?? s.executions.find((entry) => entry.orderId === item.linked.orderId);
-      const schedule = s.campaign.schedules.find((entry) => entry.id === item.linked.scheduleId);
-      if (execution?.status === 'Completed') status = 'Completed';
-      else if (execution?.status === 'Cancelled' || schedule?.status === 'Cancelled') status = 'Cancelled';
-      else if (execution && openExecution(execution.status)) { status = 'Executing'; detail = execution.status === 'Paused' ? 'paused' : ''; }
-    }
-    if (item.linked.missionId) {
-      const mission = s.aviation.missions.find((entry) => entry.id === item.linked.missionId);
-      if (mission?.status === 'Active') status = 'Executing';
-      else if (mission?.status === 'Completed') status = 'Completed';
-      else if (mission?.status === 'Cancelled') status = 'Cancelled';
-      else if (mission?.status === 'Interrupted') { status = 'Executing'; detail = 'interrupted'; }
-    }
-    if (status === item.status) return item;
+    if (!following.has(item.status) || item.history.at(-1)?.action === 'Withdrawn') return item;
+    const derived = operationStatus(s, item);
+    if (!derived) return item;
+    const { status, detail } = derived;
+    // A reversal already recorded is not repeated; the administrator resolves it.
+    if (status === item.status || (status === 'Reversed' && item.status === 'Reversed')) return item;
     changed = true;
     const time = now();
     const next = { ...item, status, updatedAt: time, revision: uid(), history: [...item.history, { action: status, status, at: time, campaignAt: s.campaignDate,
       revision: item.revisions.at(-1)!.number, note: detail || undefined }] };
     const kind: Notification['kind'] = status === 'Completed' ? (item.kind === 'air-mission' ? 'Air mission update' : 'Movement completed')
-      : status === 'Cancelled' ? 'Operational interruption' : item.kind === 'air-mission' ? 'Air mission update' : 'Departure scheduled';
-    play = notify(play, { kind, text: label(next).replace(/^./, (c) => c.toUpperCase()) + ' is ' + status.toLowerCase() + '.',
-      audience: [{ type: 'player', id: item.playerId }], submissionId: item.id, recordIds: item.subjectIds, campaignAt: s.campaignDate });
+      : status === 'Cancelled' || status === 'Reversed' ? 'Operational interruption' : item.kind === 'air-mission' ? 'Air mission update' : 'Departure scheduled';
+    play = notify(play, { kind, text: label(next).replace(/^./, (c) => c.toUpperCase()) + ' is ' + status.toLowerCase() + '.' +
+      (status === 'Reversed' ? ' The umpires reversed the approved operation and will decide how to proceed.' : ''),
+    audience: [{ type: 'player', id: item.playerId }], submissionId: item.id, recordIds: item.subjectIds, campaignAt: s.campaignDate });
     return next;
   });
   return changed ? { scenario: s, play: { ...play, submissions } } : state;
+}
+
+/**
+ * Submissions whose approval an administrative reversal undid. Orders and missions are detected by syncSubmissions;
+ * organization, replenishment and cancellation requests take effect at approval and leave no record, so the reversed
+ * change itself identifies them.
+ */
+export function reverseApprovals(state: CampaignState, reverted: { revision: number; rows: { collection: string; value: unknown }[] }, reason: string): CampaignState {
+  let play = state.play;
+  const time = now();
+  const ids = new Set(reverted.rows.filter((row) => row.collection === 'play.submissions' && row.value).map((row) => (row.value as Submission).id));
+  const submissions = play.submissions.map((item) => {
+    if (!ids.has(item.id) || item.linked.orderId || item.linked.missionId || item.status !== 'Completed') return item;
+    const approval = (reverted.rows.find((row) => row.collection === 'play.submissions' && (row.value as Submission | null)?.id === item.id)?.value as Submission);
+    if (!approval.history.some((entry) => entry.action === 'Approved')) return item;
+    const next: Submission = { ...item, status: 'Reversed', updatedAt: time, revision: uid(), history: [...item.history, { action: 'Reversed', status: 'Reversed',
+      at: time, campaignAt: state.scenario.campaignDate, revision: item.revisions.at(-1)!.number, note: 'Revision ' + reverted.revision + ' was reversed: ' + reason }] };
+    play = notify(play, { kind: 'Operational interruption', text: label(next).replace(/^./, (c) => c.toUpperCase()) +
+      ' is reversed. The umpires reversed its approved effect and will decide how to proceed.', audience: [{ type: 'player', id: item.playerId }],
+    submissionId: item.id, recordIds: item.subjectIds, campaignAt: state.scenario.campaignDate });
+    return next;
+  });
+  return syncSubmissions({ scenario: state.scenario, play: { ...play, submissions } });
 }
 
 /** Notifications from an advancement. Players learn only about records they control; administrators get the whole result. */
@@ -703,20 +757,32 @@ export function advancementNotices(state: CampaignState, preview: CampaignPrevie
 // Feasibility checks for players. They read the authoritative state but return only information about the player's
 // own order, with names of hidden records removed from messages.
 
+/** Errors thrown while checking a player's order are computed from the authoritative state: scrub them too. */
+async function scrubbed<T>(clean: (text: string) => string, run: () => Promise<T>): Promise<T> {
+  try { return await run(); }
+  catch (error) { throw error instanceof Error && !(error instanceof OperationError) ? Error(clean(error.message)) : error; }
+}
+function scrubbedSync<T>(clean: (text: string) => string, run: () => T): T {
+  try { return run(); }
+  catch (error) { throw error instanceof Error && !(error instanceof OperationError) ? Error(clean(error.message)) : error; }
+}
+
 export async function movementFeasibility(state: CampaignState, viewer: Viewer, payload: Extract<OrderPayload, { kind: 'ground-movement' | 'naval-movement' }>,
   environment: Environment) {
   const rights = access(state, viewer);
   checkOrderAccess(state, payload, rights, [payload.movement.subjectId]);
   const s = state.scenario;
-  const names = hiddenNames(s, campaignView(s, state.play, viewer).scenario);
-  const order = movementOrder(s, payload.movement, uid());
-  const issues = validateOrder(s, order).filter((issue) => issue.severity !== 'info');
-  const assessment = await assessRouteStreamed(s, order, { ...await environment(s), requestedKnots: payload.movement.requestedKnots });
+  const clean = scrubber(s, campaignView(s, state.play, viewer).scenario);
+  const { issues, assessment } = await scrubbed(clean, async () => {
+    const order = movementOrder(s, payload.movement, uid());
+    const issues = validateOrder(s, order).filter((issue) => issue.severity !== 'info');
+    return { order, issues, assessment: await assessRouteStreamed(s, order, { ...await environment(s), requestedKnots: payload.movement.requestedKnots }) };
+  });
   const { totalMeters, unknownMeters, impassableMeters, feasibility, movingSeconds, transitionSeconds } = assessment.summary;
   return { feasibility, totalMeters, unknownMeters, impassableMeters, movingSeconds, transitionSeconds,
     earliestDeparture: subjectTime(s, payload.movement.subjectId),
     messages: [...issues.map((issue) => issue.severity + ': ' + issue.message),
-      ...assessment.diagnostics.filter((item) => item.severity !== 'info').map((item) => item.severity + ': ' + item.message)].map((message) => scrub(message, names)) };
+      ...assessment.diagnostics.filter((item) => item.severity !== 'info').map((item) => item.severity + ': ' + item.message)].map(clean) };
 }
 
 export function airFeasibility(state: CampaignState, viewer: Viewer, payload: Extract<OrderPayload, { kind: 'air-mission' }>) {
@@ -724,12 +790,14 @@ export function airFeasibility(state: CampaignState, viewer: Viewer, payload: Ex
   const subjects = [...new Set(payload.mission.allocations.map((item) => item.unitId))];
   checkOrderAccess(state, payload, rights, subjects);
   const s = state.scenario;
-  const names = hiddenNames(s, campaignView(s, state.play, viewer).scenario);
-  const saved = saveMission(s, payload.mission);
-  const mission = missionSchema.parse(saved.mission);
-  const review = reviewMission(saved.scenario, mission);
+  const clean = scrubber(s, campaignView(s, state.play, viewer).scenario);
+  const { mission, review } = scrubbedSync(clean, () => {
+    const saved = saveMission(s, payload.mission);
+    const mission = missionSchema.parse(saved.mission);
+    return { mission, review: reviewMission(saved.scenario, mission) };
+  });
   return { feasible: !review.errors.length, departureAt: mission.departureAt, endAt: review.plan.endAt,
-    errors: review.errors.map((message) => scrub(message, names)), warnings: review.warnings.map((message) => scrub(message, names)) };
+    errors: review.errors.map(clean), warnings: review.warnings.map(clean) };
 }
 
 export { adjudicationKinds, audienceSchema, confidenceLevels, contactKinds, disclosureSchema, isAdministrator };

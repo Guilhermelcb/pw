@@ -25,7 +25,7 @@ function executor(connection: Executor): Sql {
 }
 
 export function openDatabase(connectionString: string, max = 10): Database {
-  const pool = new pg.Pool({ connectionString, max, connectionTimeoutMillis: 5_000 });
+  const pool = new pg.Pool({ connectionString, max, connectionTimeoutMillis: 15_000 });
   // Idle connection failures are surfaced as unavailable connections to subsequent queries.
   pool.on('error', () => {});
   return {

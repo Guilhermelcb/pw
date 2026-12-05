@@ -9,8 +9,7 @@ RUN pnpm install --frozen-lockfile && pnpm --dir apps/server build
 FROM node:24-slim
 WORKDIR /app
 ENV NODE_ENV=production ATLAS_HOST=0.0.0.0 PORT=8787 ATLAS_ASSET_DIR=/app/apps/web/public
-COPY --from=build /app/node_modules ./node_modules
-COPY --from=build /app/apps/server/node_modules ./apps/server/node_modules
+# dist/index.js bundles every dependency (including pg), so the runtime image needs no node_modules.
 COPY --from=build /app/apps/server/package.json ./apps/server/package.json
 COPY --from=build /app/apps/server/dist ./apps/server/dist
 COPY --from=build /app/apps/server/migrations ./apps/server/migrations

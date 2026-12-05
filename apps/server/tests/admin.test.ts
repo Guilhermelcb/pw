@@ -51,6 +51,24 @@ afterEach(async () => {
 });
 
 describe('shared administration', () => {
+  it('applies reference catalog entries through the server and journals them', async () => {
+    const { id } = await campaign();
+    const added = await op(id, { kind: 'military.save', expected: null, record: { ...recordMetadata('create'), id: 'fictional-type', kind: 'aircraft-type',
+      name: 'Fictional type', specs: { enduranceHours: 3, provisional: ['enduranceHours'] } } });
+    expect(added.status).toBe(200);
+    const value = (v: unknown, unit: string) => ({ value: v, unit, status: 'Reported', observationIds: [], version: 1 });
+    const catalog = { format: 'pacific-atlas-catalog', formatVersion: 1, id: 'fictional-catalog', name: 'Fictional catalog', version: 1,
+      updatedAt: '2026-12-05T00:00:00.000Z', entries: [{ id: 'aircraft:fictional-type', entityType: 'aircraft', name: 'Fictional type',
+        values: { enduranceHours: value(5, 'h'), payloadKg: value(100, 'kg') }, createdVersion: 1, updatedVersion: 1 }] };
+    const applied = await op(id, { kind: 'catalog.apply', catalog, links: { 'fictional-type': 'aircraft:fictional-type' }, reason: 'Fictional catalog test' });
+    expect(applied.status).toBe(200);
+    const after = (await load(id)).military.records.find((item) => item.id === 'fictional-type') as Extract<MilitaryRecord, { kind: 'aircraft-type' }>;
+    expect(after.specs).toMatchObject({ enduranceHours: 5, payloadKg: 100 });
+    expect(after.specs.provisional).toBeUndefined();
+    expect((after.additional.catalog as { entryId: string }).entryId).toBe('aircraft:fictional-type');
+    expect((await op(id, { kind: 'catalog.apply', catalog: { format: 'wrong' } })).status).toBe(422);
+  });
+
   it('applies a previewed bulk edit to an organizational branch atomically and rejects a stale basis', async () => {
     const { id, scenario } = await campaign();
     const selection = { ids: [], branches: [{ rootId: 'alpha', relation: 'Organizational', perspective: 'Administrative', includeRoot: true }] };

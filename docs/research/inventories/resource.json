@@ -1,0 +1,152 @@
+{
+  "format": "pacific-atlas-research-inventory",
+  "formatVersion": 1,
+  "entityType": "resource",
+  "generatedFrom": {
+    "scenarioId": "japan-oob-1941-12-08",
+    "scenarioName": "Japan OOB — December 8, 1941 (source draft)",
+    "campaignDate": "1941-12-08T00:00:00.000Z",
+    "records": 2202,
+    "fingerprint": "2tw8-hnytc"
+  },
+  "requestedCharacteristics": [
+    "perCapitaKgPerDay",
+    "perAnimalKgPerDay",
+    "densityKgPerLitre",
+    "formationTonnesPerDay"
+  ],
+  "items": [
+    {
+      "inventoryId": "inv:resource:aviation-fuel",
+      "suggestedCatalogId": "resource:aviation-fuel",
+      "entityType": "resource",
+      "scope": "Resource",
+      "name": "Aviation fuel",
+      "aliases": [],
+      "factions": [],
+      "scenarioRecordIds": [
+        "aviation-fuel"
+      ],
+      "usage": {
+        "records": 0,
+        "examples": []
+      },
+      "populated": {
+        "unit": "L",
+        "category": "Aviation fuel"
+      },
+      "provisional": [],
+      "context": {
+        "consumptionRules": 0,
+        "holders": 0,
+        "builtIn": true
+      }
+    },
+    {
+      "inventoryId": "inv:resource:forage",
+      "suggestedCatalogId": "resource:forage",
+      "entityType": "resource",
+      "scope": "Resource",
+      "name": "Forage (transport animals)",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 499,
+        "examples": [
+          "4th Recon Regiment",
+          "HQ",
+          "Chinhae Fortress Artillery",
+          "Rashin Fortress Artillery",
+          "Eiko Fortress Artillery",
+          "Yosu Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "note": "No forage resource is defined yet; transport animals are recorded on formations."
+      }
+    },
+    {
+      "inventoryId": "inv:resource:general-supplies",
+      "suggestedCatalogId": "resource:general-supplies",
+      "entityType": "resource",
+      "scope": "Resource",
+      "name": "General supplies",
+      "aliases": [],
+      "factions": [],
+      "scenarioRecordIds": [
+        "general-supplies"
+      ],
+      "usage": {
+        "records": 0,
+        "examples": []
+      },
+      "populated": {
+        "unit": "t",
+        "category": "Supplies"
+      },
+      "provisional": [],
+      "context": {
+        "consumptionRules": 0,
+        "holders": 0,
+        "builtIn": true
+      }
+    },
+    {
+      "inventoryId": "inv:resource:ground-fuel",
+      "suggestedCatalogId": "resource:ground-fuel",
+      "entityType": "resource",
+      "scope": "Resource",
+      "name": "Ground fuel",
+      "aliases": [],
+      "factions": [],
+      "scenarioRecordIds": [
+        "ground-fuel"
+      ],
+      "usage": {
+        "records": 0,
+        "examples": []
+      },
+      "populated": {
+        "unit": "L",
+        "category": "Ground fuel"
+      },
+      "provisional": [],
+      "context": {
+        "consumptionRules": 0,
+        "holders": 0,
+        "builtIn": true
+      }
+    },
+    {
+      "inventoryId": "inv:resource:ship-fuel",
+      "suggestedCatalogId": "resource:ship-fuel",
+      "entityType": "resource",
+      "scope": "Resource",
+      "name": "Ship fuel",
+      "aliases": [],
+      "factions": [],
+      "scenarioRecordIds": [
+        "ship-fuel"
+      ],
+      "usage": {
+        "records": 0,
+        "examples": []
+      },
+      "populated": {
+        "unit": "t",
+        "category": "Naval fuel"
+      },
+      "provisional": [],
+      "context": {
+        "consumptionRules": 0,
+        "holders": 0,
+        "builtIn": true
+      }
+    }
+  ]
+}

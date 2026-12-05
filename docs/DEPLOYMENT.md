@@ -66,11 +66,14 @@ browser ──▶ https://<frontend>.vercel.app            static frontend
 - Writes carry `Origin: https://<frontend>`, which the server checks.
 - No `atlas-shared-api` meta element is needed.
 
-Add the rewrite with the backend's public origin and commit `vercel.json`:
+Add the rewrite with the backend's public origin and commit `vercel.json`. The tool also adds `x-vercel-enable-rewrite-caching: 0` for `/api/v1/*`: Vercel caches external rewrites when the upstream allows it (the default for projects created since April 2026), and although every API response already carries `Cache-Control: no-store`, a per-player response must never be served from the CDN.
+
 
 ```bash
 node tools/deploy/vercel-api-rewrite.mjs https://pacific-atlas-api.onrender.com
 ```
+
+**Request size through the rewrite.** Importing a scenario sends it in one request: 5.2 MB for the playable copy and 5.9 MB for the joint roster. Vercel documents request-body limits for its functions but not for external rewrites, and this has **not** been verified. If an import through the frontend fails with `413`, import the scenario once from a terminal straight to the backend: create the campaign with `curl --fail -H 'origin: https://<frontend>' -H 'content-type: application/json' --cookie "__Host-pa_session=<value>" --data @body.json https://<backend>/api/v1/campaigns`, where `body.json` is `{"scenario": <scenario file>, "visibility": "restricted"}`. A `__Host-` cookie is valid for any HTTPS host, so the same session value works.
 
 A custom domain works the same way: put the frontend on `atlas.example.org` and either keep the rewrite or serve the API at `api.atlas.example.org` (same site) with the meta element pointing at it.
 
@@ -86,11 +89,17 @@ Remaining steps. These need the project owner's Render, Vercel and Discord accou
 2. In Render, create a Blueprint from the repository. Confirm that both resources use the **Free** plan, then enter `ATLAS_FRONTEND_URL`, `ATLAS_DISCORD_REDIRECT_URI`, `ATLAS_DISCORD_CLIENT_ID` and `ATLAS_DISCORD_CLIENT_SECRET` when prompted. `autoDeploy` is off; deploy manually.
 3. When `GET https://<backend>/health` returns `{"status":"ok"}`, run `node tools/deploy/vercel-api-rewrite.mjs https://<backend>`, commit `vercel.json` and redeploy the frontend.
 4. Open `https://<frontend>/?mode=shared`, sign in with Discord in two browsers, import the playable scenario and follow the multiplayer acceptance checklist below.
+5. Optionally, measure the hosted service with the load test and the production validation, from a computer whose IP address you have temporarily added to the database's access control (see below).
+
+**Capacity (v0.9.1 measurement).** The production image was run in Docker with Render's free-instance limits (0.1 CPU, 512 MB, `--max-old-space-size=192`) and PostgreSQL 17 in 256 MB, then loaded with `apps/server/tools/load-test.mjs`: 40 signed-in clients on the restricted 2,202-record joint campaign (owner, 3 administrators, 30 players across 4 factions with record grants, 6 observers), all holding event streams. Nothing failed, but at 0.1 CPU an administrator edit took about 30 s to commit and up to a minute to reach every client, and a burst of 30 player orders took up to four minutes to clear. At 0.5 CPU (Render's paid Starter size) the same edit took about 6 s; at 1 CPU about 1 s. Memory peaked at 230–280 MiB in every case, so 512 MB is enough. Full figures are in [the v0.9.1 deployment report](V0_9_1_DEPLOYMENT_REPORT.md).
+
+The free instance is therefore suitable for setting up campaigns, rehearsals and small groups (a few clients), not for a 40-player session on the joint roster. Choosing a larger instance is the project owner's decision; the image and Blueprint need no change other than `plan:`.
 
 **Free-tier limits and what they mean here.**
 
 - The web service has 512 MB of memory and a fraction of a CPU, and spins down after 15 minutes without requests. The first request after that takes about a minute. An open SSE stream is inbound traffic, but whether it keeps the instance awake has not been verified.
-- With the playable 5 MB campaign, the server process peaked at about 607 MiB without a heap cap and 380–420 MiB with `--max-old-space-size=160` to `192` (local measurement on macOS; Linux usually reports less). The Blueprint sets 192.
+- With the playable 5 MB campaign, the server process peaked at about 607 MiB without a heap cap and 380–420 MiB with `--max-old-space-size=160` to `192` (local measurement on macOS). In a Linux container with the 192 MiB heap cap, the joint campaign under 40 clients peaked at 230–280 MiB (v0.9.1). The Blueprint sets 192.
+- Open event streams are checked every 15 seconds (session expiry) and woken at once by every commit, reversal and sign-out on the process. Forty idle streams cost about 0.02 CPU.
 - The filesystem is ephemeral. The server keeps no authoritative data on disk: campaigns, sessions and history live in PostgreSQL. Only the static geographical assets in the image are read from disk. Advancement previews live in memory for five minutes and are lost on restart; the administrator previews again.
 - **Free databases expire 30 days after creation** and have no backups. Export campaigns and run `pg_dump` before the expiry date, then restore into a new database (or a paid one) as below.
 
@@ -126,24 +135,39 @@ Each campaign can also be exported as a portable scenario file (**Export portabl
 curl --fail --cookie "__Host-pa_session=<value from your browser>" https://<frontend>/api/v1/campaigns/<id>/export -o campaign.scenario.json
 ```
 
-`apps/server/tools/validate-production.mjs` runs this round trip (dump, restore into a new database, start the server on it and compare the export) against a real PostgreSQL server.
+`apps/server/tools/validate-production.mjs` runs this round trip (dump, restore into a new database, start the server on it and compare the export) against a real PostgreSQL server. Since v0.9.1 it also adds a player with a faction and a record grant, has the player submit an order that an administrator approves, and checks that memberships, the membership journal, sessions, the change history, the participation records and the player's filtered view are identical after the restore.
 
 ## Multiplayer acceptance on a hosted deployment
 
-Not performed: no hosting or Discord credentials were available. With them, check in two browsers signed in as different Discord accounts:
+Not performed yet: no hosting or Discord credentials were available. Everything below except Discord itself has been exercised locally against the production image and PostgreSQL (see the v0.9.1 report). With the accounts in place, use at least three Discord accounts in separate browser profiles (owner, a second administrator, a player) and, ideally, a fourth as a player of the opposing faction:
 
-1. Sign-in, campaign creation from the playable scenario, granting the second account administrator access.
-2. A record edit in one browser appears in the other within a few seconds; a stale edit from the other is rejected.
-3. Bulk edit and reversal from **Administration**; the second browser follows both.
-4. Plan and schedule an air mission, advance the regional clocks, and check that fuel at the host decreases and the mission completes in both browsers.
-5. Put one browser offline, advance, reconnect, and check that it catches up.
-6. Restart the service from the Render dashboard and check that both browsers reconnect with no lost revisions.
-7. Read memory, CPU and response times from the Render metrics page, and the cold-start time after 15 idle minutes.
+1. **Sign-in and sign-out.** Sign in with Discord; reload and check that the session persists; sign out and check that the shared workspace asks for sign-in again and any open stream closes.
+2. **Campaign and roles.** The owner imports the playable scenario as a restricted campaign, makes the second account an administrator, and adds the others as players of opposing factions with command or record grants, plus an observer.
+3. **Restricted views.** Each player sees only their own and allowed records; an enemy record's ID opened directly gives the same "unavailable" answer as a made-up ID.
+4. **Live synchronization.** An edit in one browser appears in the others within a few seconds; a stale edit from another administrator is rejected.
+5. **Orders.** A player plots and submits a ground movement and an air mission; the second administrator approves them from the review queue; the owner advances the regional clocks; each player sees only their own results and notifications.
+6. **Permission change and revocation.** Remove a grant from a connected player (their view resets without the hidden records), then remove the player from the campaign (their workspace closes the campaign).
+7. **Bulk update.** Bulk-edit all divisions from **Administration** and reverse it; every browser follows both.
+8. **Interrupted connectivity.** Put one browser offline, make changes, reconnect, and check that it catches up.
+9. **Restart.** Restart the service from the Render dashboard; check that every browser reconnects with no lost revisions and that history, memberships and orders are intact.
+10. **Streaming through the rewrite.** In the browser's network panel, check that `/api/v1/campaigns/<id>/events` stays open as `text/event-stream` and that changes arrive without waiting for the 15-second heartbeat.
+11. **Measurements.** Read memory, CPU and response times from the Render metrics page, the cold-start time after 15 idle minutes, and run the load test below.
+12. **Backup.** Run the `pg_dump` command above against the External Database URL and restore it into a local database with `pg_restore`.
+
+### Measuring a hosted deployment
+
+`apps/server/tools/load-test.mjs` runs the 40-client exercise against any running server. It inserts fictional users and sessions into the server's database (no Discord), creates a campaign named `Load test <time>`, and deletes the sessions at the end. Point it at the frontend origin to measure through the Vercel rewrite:
+
+```bash
+ATLAS_LOAD_API=https://<frontend> ATLAS_LOAD_ORIGIN=https://<frontend> ATLAS_LOAD_DATABASE_URL="<External Database URL>" node apps/server/tools/load-test.mjs
+```
+
+It reports import, concurrent snapshot loads, stream set-up, concurrent edits, player order submission and batch review, bulk edit and reversal, advancement, a reconnection storm with `Last-Event-ID`, idle cost and revocation, each with request-to-delivery times at the clients. Delete the test campaign afterwards if you do not need it. For a local container, `ATLAS_LOAD_CONTAINER=<name>` also samples its memory and CPU.
 
 ## Other hosts
 
 - **Railway, Fly.io, a VPS.** Build `apps/server/Dockerfile` from the repository root, provide `DATABASE_URL` and the variables above, and route `/api/v1` from the frontend origin to it. The image runs migrations on start.
-- **Without Docker.** `pnpm install`, `pnpm --dir apps/server build`, `pnpm --dir apps/server migrate`, then `node apps/server/dist/index.js` with the environment set.
+- **Without Docker.** `pnpm install`, `pnpm --dir apps/server build`, `pnpm --dir apps/server migrate`, then `node apps/server/dist/index.js` with the environment set. The build bundles every dependency, `pg` included, so `dist/index.js` with `migrations/` and the geographical assets is all a host needs. The image is about 340 MB, most of it the Node.js base image.
 - **Streams.** Server-Sent Events need a proxy that does not buffer `text/event-stream`. One process accepts up to 96 concurrent streams.
 
 No hosted service has been provisioned. Choosing a paid plan is a project-owner decision.

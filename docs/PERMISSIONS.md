@@ -42,7 +42,7 @@ Records the player controls with `view` are fully visible. For every other recor
 
 The categories are unit identity, position, formation composition, personnel strength, equipment, resource inventories, readiness, movement orders, air missions and installations. Campaign-wide settings cover infrastructure conditions, regional clocks, administrative events and geography; map layers can also be hidden with a `layer` rule. A record whose identity is hidden is not sent at all. Map layer toggles in the interface are display preferences and never change what the server sends.
 
-The server builds the restricted view from the authoritative state:
+The server builds the restricted view from the authoritative state. Since v0.9.1 every section is rebuilt from an **allowlist** of fields: a field added to the data model is not sent to players until it is listed in `packages/shared-campaign/view.ts`.
 
 - Hidden fields are removed and replaced by empty defaults.
 - References to hidden records (parents, operational and command links, hosts, installations on routes, mission bases, transfer subjects, schedule and execution participants) are removed or replaced by `undisclosed`.
@@ -50,8 +50,14 @@ The server builds the restricted view from the authoritative state:
 - Movement orders, executions, schedules, assessments, air missions and carrier motion appear only for records whose movement or air category is visible.
 - The journal is included only when administrative events are visible, without actors or field values.
 - Revision markers and `updatedAt` are normalized, so hidden activity leaves no timestamp.
+- Orders, executions, assessments and missions keep only references to visible records and features. Diagnostics, crossings, intervals and the limiting record that mention hidden records are dropped; dependency hashes and signatures become `restricted`.
+- Administrators appear as "Campaign administration" in acknowledgements, assumptions, submission history and journal events. Administrators' reasons and adjudication text are never sent.
+- Journal events are included only if every change they record concerns a record in the view, so a grant or edit on a hidden record leaves no trace.
+- Infrastructure conditions are sent only for features on visible layers, as "Reported condition".
+- Templates (equipment, aircraft types and capabilities) are sent only when a visible record refers to them, when they belong to no faction, or when they belong to one of the viewer's factions.
+- Free text that players can see (order notes, schedule text, notifications, outcomes and diagnostics) is scrubbed of the names, short names and IDs of hidden records, layers and features.
 
-Search, hierarchy counts, map stacks and status-bar totals all work on this view, so they cannot reveal hidden records. Free-text diagnostics from feasibility checks are scrubbed of hidden record names. A request for a hidden record returns the same `404 unavailable` as a record that does not exist.
+Search, hierarchy counts, map stacks and status-bar totals all work on this view, so they cannot reveal hidden records. Free-text diagnostics from feasibility checks, including unexpected errors thrown by the engine, are scrubbed of hidden record names. A request for a hidden record returns the same `404 unavailable`, with the same body, as a record that does not exist. This is tested for every player request that takes a record ID (`apps/server/tests/play.test.ts`).
 
 ## Intelligence
 
@@ -65,6 +71,10 @@ Intelligence contacts are written by administrators. Each holds a reported posit
 ## Orders
 
 Players propose orders. They never change the authoritative campaign. See the [order lifecycle](MULTIPLAYER.md#player-orders-and-review).
+
+If a player loses control of a record after submitting, an administrator's approval is refused with `409 player_lacks_authority`, and the player's further submissions and checks for that record are refused. The submission keeps its history; the administrator may reject it or request a revision.
+
+When the player loses sight of the records an operation concerns, their submission shows only the history entries the player made, and progress of the operation is no longer sent.
 
 ## Live sessions and revocation
 

@@ -203,9 +203,24 @@ async function simulate(w: Working, subjectId: string, options: SimulateOptions)
     const assessment = latestAssessment(w, order.id);
     const stale = !assessment || assessmentState(w, order, assessment, stepEnv, execution.distanceMeters).state !== 'Current';
     if (review.some((item) => item.kind !== 'dependencies')) { result.blocked = 'Requires review: ' + review.map((item) => item.message).join(' '); break; }
+    // v0.9.1: a formation stopped by a dated condition (a destroyed bridge, a closed road) waits for the next condition
+    // change on its remaining route inside this advancement, then continues. Several shorter advancements already did
+    // this, because each one reassesses the route at its start.
+    const waitFor = (from: number, distance: number) => {
+      const boundary = nextEffectiveBoundary(w, order, iso(from), stepEnv.sources, distance);
+      const until = boundary ? Date.parse(boundary) : undefined;
+      if (until === undefined || until >= limit) return false;
+      result.conditions.push({ at: boundary!, orderId: order.id, message: 'Waited for a condition change on the remaining route.' });
+      t = until;
+      return true;
+    };
     if (review.length || stale) {
       const adopted = await adoptAssessment(w, execution, stepEnv);
-      if ('error' in adopted) { result.blocked = adopted.error; break; }
+      if ('error' in adopted) {
+        if (waitFor(t, execution.distanceMeters)) continue;
+        result.blocked = adopted.error;
+        break;
+      }
       execution = adopted.execution;
       result.conditions.push({ at: iso(t), orderId: order.id, message: 'Effective conditions changed; the remaining route was reassessed (' + adopted.assessment.summary.feasibility + ').' });
     }
@@ -252,6 +267,7 @@ async function simulate(w: Working, subjectId: string, options: SimulateOptions)
         if (boundary) result.conditions.push({ at: boundary, orderId: order.id, message: 'Condition boundary on the remaining route.' });
         continue;
       }
+      if (waitFor(t, preview.toDistance)) continue;
       result.blocked = preview.blocked;
       break;
     }
