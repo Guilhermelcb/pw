@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { beforeAll, describe, expect, test } from 'vitest';
+import { afterAll, beforeAll, describe, expect, test } from 'vitest';
+import { applyBulk, previewBulk } from '../../packages/domain/military/bulk.js';
 import { parseScenario, type Scenario } from '../../packages/domain/model.js';
 import { resolvePoses, type Location } from '../../packages/domain/military/positions.js';
 import { describeSubject } from '../../packages/domain/movement/subjects.js';
@@ -28,8 +29,18 @@ const root = new URL('../../', import.meta.url);
 const json = (path: string) => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
 let s: Scenario;
 let env: AssessmentEnvironment;
-beforeAll(() => {
-  s = parseScenario(json('scenarios/japan-oob/japan-1941-12-08.playable.scenario.json'));
+/** Timings of the operational steps, printed after the suite (see docs/V0_8_1_REPORT.md). */
+const timings: Record<string, number> = {};
+async function timed<T>(name: string, run: () => T | Promise<T>): Promise<T> {
+  const start = performance.now();
+  const result = await run();
+  timings[name] = Math.round(performance.now() - start);
+  return result;
+}
+afterAll(() => console.log(JSON.stringify({ playableTimingsMs: timings })));
+beforeAll(async () => {
+  const text = readFileSync(new URL('scenarios/japan-oob/japan-1941-12-08.playable.scenario.json', root), 'utf8');
+  s = await timed('parseAndValidateScenario', () => parseScenario(JSON.parse(text)));
   env = { at: s.campaignDate, sources: [new VectorSurfaceProvider(naturalEarthManifest, json('apps/web/public/geography/land.json'), json('apps/web/public/geography/lakes.json'))] };
 });
 
@@ -93,7 +104,7 @@ describe('playable Japan 1941 operations', () => {
     expect(errors).toEqual([]);
     order = saveOrder(s, next, 'Ready');
     s = { ...s, orders: [...s.orders, order] };
-    const assessment = await assessRouteStreamed(s, order, env);
+    const assessment = await timed('routeAssessment', () => assessRouteStreamed(s, order, env));
     expect(assessment.summary.totalMeters).toBeGreaterThan(0);
     // Each diagnostic says what is wrong and what to do about it.
     for (const item of assessment.diagnostics) expect(item.message.length).toBeGreaterThan(20);
@@ -111,11 +122,11 @@ describe('playable Japan 1941 operations', () => {
       reason: 'Provisional gameplay value for unknown land cover.' });
     s = { ...s, executions: approved.executions };
     const region = s.campaign.regions.map((item) => item.id);
-    const preview = await previewCampaignAdvance(s, { regionIds: region, durationSeconds: 24 * 3600 }, env);
+    const preview = await timed('advancePreview24hWithMarch', () => previewCampaignAdvance(s, { regionIds: region, durationSeconds: 24 * 3600 }, env));
     const subject = preview.subjects.find((item) => item.subjectId === subjectId)!;
     expect(subject.travelledMeters).toBeGreaterThan(5_000);
     expect(preview.resources.entries.some((item) => item.resourceId === 'general-supplies' && item.used > 0)).toBe(true);
-    s = (await commitCampaignAdvance(s, preview, env)).scenario;
+    s = (await timed('advanceCommit24hWithMarch', () => commitCampaignAdvance(s, preview, env))).scenario;
     const execution = s.executions.find((item) => item.orderId === order.id)!;
     expect(execution.distanceMeters).toBeGreaterThan(5_000);
   }, 30_000);
@@ -130,14 +141,14 @@ describe('playable Japan 1941 operations', () => {
     const input = { name: 'Playable patrol', type: 'Patrol' as const, originId: hostId, recoveryId: hostId, departureAt: new Date(Date.parse(subjectTime(s, hostId)) + 2 * 3600_000).toISOString(),
       waypoints: [[host[0] + 0.8, host[1]] as Location], allocations: [{ unitId: air.id, templateId: row.templateId, quantity: 4 }], timeOnStationMinutes: 30 };
     const saved = saveMission(s, input);
-    const validated = validateMission(saved.scenario, saved.mission.id);
+    const validated = await timed('missionValidation', () => validateMission(saved.scenario, saved.mission.id));
     expect(validated.review.errors).toEqual([]);
     expect(validated.review.warnings.join(' ')).toMatch(/provisional/);
     const scheduled = scheduleMission(validated.scenario, saved.mission.id);
     const fuelBefore = resourceState(scheduled.military.records.find((item) => item.id === hostId) as never, 'aviation-fuel',
       entityIndex(scheduled.military.records), scheduled.military.settings)!.quantity!;
     const regions = scheduled.campaign.regions.map((item) => item.id);
-    const preview = await previewCampaignAdvance(scheduled, { regionIds: regions, durationSeconds: 12 * 3600 }, env);
+    const preview = await timed('advancePreview12hWithMission', () => previewCampaignAdvance(scheduled, { regionIds: regions, durationSeconds: 12 * 3600 }, env));
     const advanced = (await commitCampaignAdvance(scheduled, preview, env)).scenario;
     const mission = advanced.aviation.missions.find((item) => item.id === saved.mission.id)!;
     expect(mission.status).toBe('Completed');
@@ -151,5 +162,15 @@ describe('playable Japan 1941 operations', () => {
     expect(supplies.quantity).toBeLessThan(900);
     const refilled = adjustInventory(advanced.military, division.id, 'general-supplies', { mode: 'fill' });
     expect(resourceState(refilled.records.find((item) => item.id === division.id) as never, 'general-supplies', entityIndex(refilled.records), undefined)?.quantity).toBe(900);
+  }, 30_000);
+
+  test('bulk edits every ground unit within interactive time', async () => {
+    const request = { selection: { ids: [], filter: { kinds: ['ground'] }, branches: [] },
+      change: { inventories: [{ resourceId: 'general-supplies', mode: 'fill' as const }] }, reason: 'Benchmark' };
+    const preview = await timed('bulkPreview618Ground', () => previewBulk(s.military, request, s.mobility.profiles.map((item) => item.id)));
+    expect(preview.affected).toBeGreaterThan(600);
+    const { scenario } = await timed('bulkApply618Ground', () => applyBulk(s, { ...request, basis: preview.basis }));
+    await timed('validateAfterBulk', () => parseScenario(JSON.parse(JSON.stringify(scenario))));
+    expect(timings.bulkPreview618Ground).toBeLessThan(5000);
   }, 30_000);
 });

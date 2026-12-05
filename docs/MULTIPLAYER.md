@@ -1,4 +1,4 @@
-# Shared campaigns (v0.8.0)
+# Shared campaigns (v0.8.0, administration in v0.8.1)
 
 Pacific Atlas runs in two modes from the same frontend and the same domain engine.
 
@@ -17,6 +17,32 @@ browser (React, MapLibre)  ──HTTPS JSON──▶  Fastify (apps/server)  ─
 - `packages/shared-campaign` holds the wire protocol and the row mapping shared by the client and the server. `splitScenario` turns a portable scenario into metadata plus one row per record in each collection (features, military records, orders, executions, missions, clocks, transfers, schedules and more). `joinScenario` reverses it. `applySharedChange` applies a change to a client copy and keeps untouched collections referentially stable, so the map only refreshes the sources that changed.
 - `apps/server/src/repository.ts` stores rows in `pa_campaign_rows`. A commit locks the campaign row, loads the current state, runs the operation, validates the complete result with `parseScenario` and the topology checks, writes only the changed rows, increments the campaign revision and appends the change to `pa_campaign_changes`. Everything happens in one transaction. No snapshot is stored per edit.
 - The portable scenario format and its schema version are unchanged. User properties, source IDs and historical evidence are preserved row by row. An export is a normal `.scenario.json` file that local mode imports.
+
+## Administration (v0.8.1)
+
+Every administrative tool in the shared workspace is a server operation in `operations.ts` that calls the same domain function local mode uses, checks the revision it was based on, and commits through the repository like any edit:
+
+| Area | Operations |
+| --- | --- |
+| Military records | `military.save`, `military.delete`, `military.attach`, `military.detach`, `military.reposition`, `military.assign` |
+| Bulk editing | `military.bulk` (selection, change and the preview's record revisions) |
+| Gameplay configuration | `gameplay.apply`, `gameplay.remove` |
+| Geography | `feature.save`, `feature.delete`, `features.import` (GeoJSON), `layer.save`, `layer.delete`, `dataset.save`, `dataset.remove` |
+| Movement | `order.save`, `order.assess`, `order.schedule`, `departure.modify`, `execution.start`, `execution.pause`, `execution.resume`, `execution.cancel`, `execution.assume`, `mobility.save` |
+| Regional clocks | `region.save`, `region.delete`, advancement preview and confirm |
+| Air operations | `air.save`, `air.cancel`, `air.recall`, `air.recovery`, `air.outcome`, `airfield.condition` |
+| Resources and infrastructure | `resource.adjust`, `resource.replenish`, `condition.save` (damage and repair) |
+
+The **Administration** tab holds bulk editing, the gameplay package, layer management with GeoJSON import, and the change history. Record actions (reposition on the map, detach, replenish, delete, add to the bulk selection) sit under the record inspector; movement and air controls sit in their panels.
+
+### Server-side reversal
+
+Undo in a shared campaign is not a client snapshot. Each committed change stores its **inverse**: the previous value of every row it changed (journal rows excepted) and of every scenario-level field it changed, plus the list of keys it touched (migration `0002_change_reversal.sql`).
+
+- `POST /campaigns/:id/revert {revision, reason}` applies the inverse to the current rows, validates the result, appends an `Undo` journal event naming the reversed revision and the reason, and commits it as a new revision. The reversed change is marked `reverted_by`.
+- It is refused with `409 conflicting-change` when any later change touched the same records or fields; the message names those revisions, which must be reversed first. A change can be reversed once; reversing the reversal re-applies it.
+- `GET /campaigns/:id/history` lists recent changes with actor, summary, time and whether they can still be reversed.
+- Changes committed before v0.8.1 have no inverse and are reported as not reversible.
 
 ## Concurrency
 
@@ -45,6 +71,7 @@ Large terrain packages stay out of campaign state. A scenario references them th
 ## Limits and known gaps
 
 - The in-memory preview cache holds at most 48 previews per process. With several server processes, an administrator must confirm on the process that created the preview. A single process is expected for about 40 players.
-- Each commit reloads and revalidates the whole campaign. That costs about 80 ms on the 832-record Japan campaign, which is adequate for administrative edit rates. It is the first thing to optimize if edit rates grow.
+- Each commit reloads and revalidates the whole campaign: about 150–250 ms on the playable 5 MB Japan campaign against PostgreSQL (one full validation per commit since v0.8.1). Commits on one campaign are serialized, so four administrators editing at once wait for each other (about 0.9 s at the median). This is adequate for administrative edit rates; keeping the validated campaign in memory between commits is the next optimization if rates grow.
+- Snapshot loads reuse the serialized scenario of the latest revision (up to four campaigns per process); membership is still checked on every request.
 - PostGIS is not required yet. Geometry is validated by the shared domain code.
 - No paid infrastructure is provisioned. See [deployment](DEPLOYMENT.md).

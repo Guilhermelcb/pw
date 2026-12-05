@@ -6,6 +6,7 @@ import { validateMilitary } from './operations.js';
 import { isEntity, isManaged, militaryRecordSchema, recordId, recordMetadata, resourceProfile, statuses,
   type Military, type MilitaryRecord } from './schema.js';
 import { resourceDefinition, unitFactor } from '../resources/definitions.js';
+import { entityIndex, resourceState } from '../resources/catalog.js';
 
 /**
  * Bulk administrative editing. A request names a selection (explicit records, a filter and organizational or physical
@@ -113,8 +114,16 @@ export function resolveSelection(military: Military, selection: BulkSelection): 
   return result;
 }
 
+const indexes = new WeakMap<MilitaryRecord[], ReturnType<typeof entityIndex>>();
+const indexFor = (records: MilitaryRecord[]) => {
+  let index = indexes.get(records);
+  if (!index) indexes.set(records, index = entityIndex(records));
+  return index;
+};
+
 function inventoryRows(military: Military, record: Extract<MilitaryRecord, { inventories: unknown }>, edits: NonNullable<BulkChange['inventories']>) {
   let inventories = record.inventories;
+  const index = indexFor(military.records);
   for (const edit of edits) {
     const definition = resourceDefinition(edit.resourceId, military.settings);
     if (!definition) throw Error('Unknown resource: ' + edit.resourceId + '. Define it in the military settings first.');
@@ -122,17 +131,20 @@ function inventoryRows(military: Military, record: Extract<MilitaryRecord, { inv
     const row = inventories[at] ?? { resource: definition.name, resourceId: definition.id, unit: definition.unit };
     const factor = unitFactor(definition, row.unit) ?? 1;
     const capacity = edit.capacity !== undefined ? edit.capacity / factor : row.capacity;
+    // Without an entity-level capacity, the template's resource profile supplies it (as in single-entity replenishment).
+    const inherited = resourceState(record as never, edit.resourceId, index, military.settings)?.capacity;
+    const limit = capacity ?? (inherited !== undefined ? inherited / factor : undefined);
     let quantity = row.quantity;
     if (edit.mode === 'unknown') quantity = undefined;
     else if (edit.mode === 'fill') {
-      if (capacity === undefined) throw Error(record.name + ': the capacity of ' + definition.name + ' is unknown. Enter a capacity or a quantity.');
-      quantity = capacity;
+      if (limit === undefined) throw Error(record.name + ': the capacity of ' + definition.name + ' is unknown. Enter a capacity or a quantity.');
+      quantity = limit;
     } else if (edit.quantity !== undefined) {
       if (edit.mode === 'add' && row.quantity === undefined) throw Error(record.name + ': the current ' + definition.name + ' quantity is unknown. Set a quantity instead of adding.');
       quantity = (edit.mode === 'add' ? row.quantity! : 0) + edit.quantity / factor;
     }
-    if (quantity !== undefined && capacity !== undefined && quantity > capacity + 1e-9 && !row.capacityException)
-      throw Error(record.name + ': ' + definition.name + ' would exceed its capacity of ' + capacity + ' ' + row.unit + '.');
+    if (quantity !== undefined && limit !== undefined && quantity > limit + 1e-9 && !row.capacityException)
+      throw Error(record.name + ': ' + definition.name + ' would exceed its capacity of ' + limit + ' ' + row.unit + '.');
     const next = { ...row, quantity, capacity, reserve: edit.reserve !== undefined ? edit.reserve / factor : row.reserve };
     inventories = at < 0 ? [...inventories, next] : inventories.map((item, i) => i === at ? next : item);
   }

@@ -170,6 +170,7 @@ export interface MutationContext extends CampaignSummary {
 const adminOnly = (role: CampaignRole) => administrativeRoles.has(role);
 
 export class CampaignRepository {
+  /** Serialized scenario of the latest revision per campaign, for snapshot loads. Bounded to a few campaigns. */
   constructor(private readonly db: Database) {}
 
   async list(userId: string): Promise<CampaignSummary[]> {

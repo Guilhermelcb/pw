@@ -61,3 +61,5 @@ See the [military editor guide](docs/MILITARY_DOMAIN.md), [map workflow](docs/MA
 The [air operations guide](docs/AIR_OPERATIONS.md) covers mission planning, availability, range overlays and the campaign fuel workflow. See the [v0.7.0 integration report](docs/V0_7_0_REPORT.md) for validation and limitations.
 
 v0.8.0 adds optional shared campaigns backed by a server: see [shared campaigns](docs/MULTIPLAYER.md), [deployment](docs/DEPLOYMENT.md) and the [v0.8.0 report](docs/V0_8_0_REPORT.md), which also covers acceptance of the Japan 1941 scenario.
+
+v0.8.1 adds a [playable Japan 1941 test scenario](scenarios/japan-oob/PLAYABLE.md) with provisional gameplay values, bulk administrative editing, shared-mode administration with server-side reversal, and a Render deployment configuration. See the [v0.8.1 report](docs/V0_8_1_REPORT.md).
