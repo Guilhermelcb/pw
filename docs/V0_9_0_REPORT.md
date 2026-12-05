@@ -1,6 +1,6 @@
 # v0.9.0 report: player participation, permissions, intelligence and order approval
 
-Branch `claude/project-thread-mpzvca`, from v0.8.0 (`492a233`), with the completed v0.8.1 (`claude/v0.8.1-admin-deploy`, `28bd4e2`) merged before final validation. Nothing is pushed or deployed.
+Branch `claude/project-thread-mpzvca`, from v0.8.0 (`492a233`), with the completed v0.8.1 (`claude/v0.8.1-admin-deploy`, `28bd4e2`) merged before final validation. Main at `7a47708` (the joint December 1941 roster, PR #10) was merged afterwards and everything was revalidated. Nothing is deployed.
 
 ## Delivered
 
@@ -45,29 +45,29 @@ Branch `claude/project-thread-mpzvca`, from v0.8.0 (`492a233`), with the complet
 
 ## Validation
 
-All checks ran locally on 5 December 2026 on an Apple M5 with Node 24, against the merged branch.
+All checks ran locally on 5 December 2026 on an Apple M5 with Node 24, against the branch with v0.8.1 and main merged.
 
 | Check | Result |
 | --- | --- |
 | `pnpm typecheck` (web) and `pnpm --dir apps/server typecheck` | Pass |
 | `pnpm lint` | Pass (four unused-variable errors found on the first run, then fixed) |
-| `pnpm test` (unit) | 203 passed |
+| `pnpm test` (unit) | 203 passed (gameplay tests now count from the source roster, which grew from 832 to 2,202 records) |
 | `pnpm test:server` | 28 passed |
 | `pnpm test:e2e` (browser) | 35 passed |
 | `pnpm test:shared` (two-administrator and four-player demonstrations) | 3 passed |
 | `pnpm build`, `pnpm build:offline` (standalone `Pacific-Atlas.html`), `pnpm test:offline` | Pass, 19 offline tests |
 | `pnpm --dir apps/server benchmark` | Both benchmarks pass |
 
-**Benchmarks** (embedded PGlite, so database figures are conservative):
+**Benchmarks** (embedded PGlite, so database figures are conservative), on the 2,202-record joint December 1941 campaign:
 
-| 40 clients on the 832-record Japan campaign | Unrestricted testing (4 admins, 36 observers) | Restricted (4 admins, 36 players on 36 different commands) |
+| 40 clients | Unrestricted testing (4 admins, 36 observers) | Restricted (4 admins, 36 players on 36 different commands) |
 | --- | --- | --- |
-| Concurrent snapshot loads, p50 / p95 | 495 / 847 ms | 510 / 848 ms (player views 470–526 KiB) |
-| Edit, p50 / p95 | 591 / 899 ms (4 concurrent admins) | 620 / 887 ms (sequential) |
-| Request to delivery at all 40 clients, p50 / p95 | 586 / 766 ms | 621 / 887 ms |
-| Player export | | 17 ms |
+| Concurrent snapshot loads, p50 / p95 | 1,292 / 2,514 ms | 801 / 1,296 ms (player views 729–803 KiB) |
+| Edit, p50 / p95 | 1,323 / 2,123 ms (4 concurrent admins; 345 ms uncontended) | 950 / 1,138 ms (sequential) |
+| Request to delivery at all 40 clients, p50 / p95 | 1,287 / 1,905 ms | 951 / 1,139 ms |
+| Player export | | 22 ms |
 
-Compared with v0.8.0 (306 ms delivery), delivery is slower because every non-administrator now gets a view built for them. Row hashes are cached by identity, which took the first per-viewer implementation from about 2 s down to these figures.
+Before main was merged, on the 832-record Army roster, delivery was 586 / 766 ms unrestricted and 621 / 887 ms restricted, against 306 ms for v0.8.0. Delivery is slower than v0.8.0 because every non-administrator now gets a view built for them; row hashes are cached by identity, which took the first per-viewer implementation from about 2 s down to these figures. The roster's growth to 2,202 records scales every figure roughly in proportion.
 
 ## Limitations
 
@@ -75,6 +75,7 @@ Compared with v0.8.0 (306 ms delivery), delivery is slower because every non-adm
 - Information already sent to a player cannot be recalled. Revocation and permission changes stop future disclosure only.
 - Each restricted view is rebuilt per member after a commit. The benchmark below measures 36 observers. A larger campaign or many more players would need a view cache shared by members with identical access.
 - Reversing a change does not rewrite participation records: undoing an approval leaves the order marked Approved until an administrator updates it.
+- The provisional gameplay package covers the 22 Army aviation types. The 52 Navy and Allied aircraft types added with the joint roster have no package values yet.
 - Players use the existing route planner without automatic pathfinding. Routes start from the formation's position at approval.
 - The player form for organization requests changes only operational attachment. Administrative parents and command links can be requested through the API, but the form does not offer them.
 - Discord notifications are not implemented. Notifications are kept in the campaign (the latest 600).
@@ -95,4 +96,4 @@ See [decisions](DECISIONS.md#player-participation-v090). The main ones:
 
 ## Hosted CI
 
-Not run. Nothing has been pushed, as the project instructions require. The v0.8.1 workflow (`.github/workflows/ci.yml`) will run on the first push of this branch.
+Not run yet. The v0.8.1 workflow (`.github/workflows/ci.yml`) runs when the branch is pushed.
