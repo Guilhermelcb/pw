@@ -312,7 +312,7 @@ export function IntelligencePanel({ snapshot, accept, locate, setPicker, selecte
 // ---------------------------------------------------------------------------------------------------------------
 
 type Filters = { player: string; faction: string; command: string; formation: string; kind: string; status: string; region: string; from: string; to: string };
-const openStatuses = new Set(['Submitted', 'Under review', 'Revision requested']);
+const openStatuses = new Set(['Submitted', 'Under review', 'Revision requested', 'Reversed']);
 
 function departure(payload: OrderPayload) {
   if (payload.kind === 'ground-movement' || payload.kind === 'naval-movement') return payload.movement.departureAt;
@@ -401,6 +401,8 @@ export function ReviewQueue({ snapshot, accept, showRoute }: { snapshot: SharedS
             setSelected(item.id === selected ? '' : item.id);
             showRoute(item.id === selected ? undefined : payloadRoute(payload));
           }}>
+            {item.status === 'Reversed' && <p className="hint">An administrative reversal removed the approved operation. Approve again to recreate it,
+              request a revision, or reject the order to close it. {item.history.at(-1)?.note}</p>}
             <p>From {item.playerName} · factions {item.factionIds.map((id) => byId.get(id)?.name ?? id).join(', ') || 'none'}</p>
             <OrderDetails s={s} payload={payload} />
             <label>Response to the player<textarea value={response} onChange={(event) => setResponse(event.target.value)} /></label>

@@ -13,7 +13,7 @@ import { clock } from '../campaign/panel.js';
 import { message } from '../forms.js';
 import { sharedAPI, type AirCheck, type MovementCheck, type PlayerOperation } from './client.js';
 
-export const statusClass = (status: string) => status === 'Rejected' || status === 'Cancelled' ? 'error'
+export const statusClass = (status: string) => status === 'Rejected' || status === 'Cancelled' || status === 'Reversed' ? 'error'
   : status === 'Revision requested' ? 'hint' : '';
 
 /** Converts a route drawn with the existing movement planner into an order proposal. The server rebuilds and checks it. */

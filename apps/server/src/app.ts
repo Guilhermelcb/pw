@@ -18,7 +18,7 @@ import { registerAuth } from './auth.js';
 import type { Database } from './db.js';
 import { finalizeChange, OperationError, operationSchema, runOperation } from './operations.js';
 import { actorLabel, advancementNotices, airFeasibility, movementFeasibility, playerOperationSchema, playOperationKinds, playOperationSchema,
-  previewBatch, reviewOperationSchema, runPlayerOperation, runPlayOperation, syncSubmissions, viewerOf, type CampaignState } from './play.js';
+  previewBatch, reverseApprovals, reviewOperationSchema, runPlayerOperation, runPlayOperation, syncSubmissions, viewerOf, type CampaignState } from './play.js';
 import { CampaignRepository, type Membership, type MutationContext } from './repository.js';
 import { administrativeEvent } from '../../../packages/domain/military/journal.js';
 import { checkDatasets } from './terrain.js';
@@ -325,10 +325,11 @@ export function buildServer(options: ServerOptions) {
     api.post('/campaigns/:id/revert', async (request) => {
       const identity = await user(request), id = idOf(request.params);
       const input = z.object({ revision, reason: z.string().trim().min(1).max(2000) }).strict().parse(request.body);
-      const change = await serialized(id, () => repository.revert(identity.id, id, input.revision, (before, proposed, summary) => {
-        const event = administrativeEvent({ scenarioId: before.id, campaignDate: before.campaignDate }, 'Undo',
+      const change = await serialized(id, () => repository.revert(identity.id, id, input.revision, (before, proposed, summary, reverted) => {
+        const event = administrativeEvent({ scenarioId: before.scenario.id, campaignDate: before.scenario.campaignDate }, 'Undo',
           ('Reversed revision ' + input.revision + ' · ' + summary).slice(0, 500), [], input.reason);
-        return finalizeChange(before, { ...proposed, journal: [...before.journal, event] }, actorLabel(identity));
+        const scenario = finalizeChange(before.scenario, { ...proposed, journal: [...before.scenario.journal, event] }, actorLabel(identity));
+        return reverseApprovals({ scenario, play: before.play }, reverted, input.reason);
       }));
       notify(id);
       return change;

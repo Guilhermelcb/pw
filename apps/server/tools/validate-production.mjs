@@ -102,9 +102,23 @@ try {
     if (typeof x !== 'object' || typeof y !== 'object' || !x || !y) return [path];
     return [...new Set([...Object.keys(x), ...Object.keys(y)])].flatMap((key) => differences(x[key], y[key], path + '.' + key)).slice(0, 5);
   };
-  // Membership changes are journalled (v0.9.0), so compare with the first administrator's view after the grant.
+  // Membership changes are journalled (v0.9.0). The grant must be exactly one revision that adds exactly one membership
+  // event and leaves every other part of the imported scenario unchanged; the second administrator must then receive
+  // the same scenario as the first.
   const reference = (await a('/campaigns/' + id)).body;
   check(reference.revision === created.body.revision + 1, 'the membership grant is one journalled revision');
+  const imported = created.body.scenario, granted = reference.scenario;
+  check(granted.journal.length === imported.journal.length + 1, 'the membership grant adds one journal event');
+  check(!differences(imported.journal, granted.journal.slice(0, imported.journal.length)).length, 'earlier journal events are unchanged');
+  const grantEvent = granted.journal.at(-1);
+  const grantChange = grantEvent?.changes?.[0];
+  check(grantEvent?.changes?.length === 1 && grantChange.recordId === 'member:40000000000000002' && grantChange.fields?.role?.after === 'admin'
+    && grantChange.fields?.role?.before === undefined && /^Campaign membership · /.test(grantEvent.summary),
+  'the journal event records the administrator grant: ' + JSON.stringify(grantEvent).slice(0, 300));
+  const unrelated = (scenario) => { const { journal: _journal, updatedAt: _updatedAt, ...rest } = scenario; return rest; };
+  const changed = differences(unrelated(imported), unrelated(granted));
+  check(!changed.length, 'unrelated scenario data is unchanged by the grant: ' + changed.join(', '));
+  check(reference.play.members.some((item) => item.id === '40000000000000002' && item.role === 'admin'), 'the grant appears in the membership roster');
   const diff = differences(loaded.body.scenario, reference.scenario);
   check(!diff.length, 'round trip of the imported scenario: ' + diff.join(', '));
 

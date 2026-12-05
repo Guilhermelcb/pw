@@ -298,6 +298,111 @@ describe('Player participation and restricted read models', () => {
     expect((await snapshot(corvidGround)).play.submissions.map((item: Submission) => item.playerId)).toEqual([corvidGround.id, corvidGround.id]);
   });
 
+  it('marks an approved order Reversed when its approval is reversed, and lets an administrator resolve it', async () => {
+    const saved = await player(kestrelGround, { kind: 'submission.save', payload: movement('fern-regiment', 'Fern advance', [124.17, 17.33]), submit: true, expected: null });
+    let mine = (await snapshot(umpire)).play.submissions.find((item) => item.id === saved.body.submissionId)!;
+    const approval = await admin({ kind: 'submission.review', id: mine.id, expected: mine.revision, action: 'Approved' });
+    expect(approval.status, JSON.stringify(approval.body)).toBe(200);
+    mine = (await snapshot(umpire)).play.submissions.find((item) => item.id === mine.id)!;
+    expect(mine.status).toBe('Scheduled');
+    const history = mine.history.length;
+    const reverted = await call(umpire, 'POST', base() + '/revert', { revision: approval.body.revision, reason: 'Approved by mistake' });
+    expect(reverted.status, JSON.stringify(reverted.body)).toBe(200);
+    const s = await snapshot(umpire);
+    expect(s.scenario.orders.some((item) => item.id === mine.linked.orderId)).toBe(false);
+    const reversed = s.play.submissions.find((item) => item.id === mine.id)!;
+    // The submission no longer claims an approved operation; earlier history and revisions are unchanged.
+    expect(reversed.status).toBe('Reversed');
+    expect(reversed.history.slice(0, history)).toEqual(mine.history);
+    expect(reversed.revisions).toEqual(mine.revisions);
+    const notice = (await snapshot(kestrelGround)).play.notifications.at(-1)!;
+    expect(notice).toMatchObject({ kind: 'Operational interruption' });
+    expect(notice.text).toMatch(/reversed/);
+    // The player cannot withdraw an order that still claims an operation; the administrator approves it again.
+    const again = await admin({ kind: 'submission.review', id: reversed.id, expected: reversed.revision, action: 'Approved', response: 'Approved again.' });
+    expect(again.status, JSON.stringify(again.body)).toBe(200);
+    const final = (await snapshot(umpire)).play.submissions.find((item) => item.id === mine.id)!;
+    expect(final.status).toBe('Scheduled');
+    expect(final.linked.orderId).not.toBe(mine.linked.orderId);
+    expect((await player(kestrelGround, { kind: 'submission.withdraw', id: final.id, expected: final.revision })).status).toBe(409);
+  });
+
+  it('marks an applied replenishment Reversed when its approval is reversed', async () => {
+    const saved = await player(kestrelGround, { kind: 'submission.save', submit: true, expected: null, payload: { kind: 'replenishment',
+      replenishment: { entityId: 'fern-regiment', resourceId: 'general-supplies', quantity: 5, reason: 'Resupply' } } });
+    expect(saved.status, JSON.stringify(saved.body)).toBe(200);
+    const mine = (await snapshot(umpire)).play.submissions.find((item) => item.id === saved.body.submissionId)!;
+    const approval = await admin({ kind: 'submission.review', id: mine.id, expected: mine.revision, action: 'Approved' });
+    expect(approval.status, JSON.stringify(approval.body)).toBe(200);
+    expect((await snapshot(umpire)).play.submissions.find((item) => item.id === mine.id)!.status).toBe('Completed');
+    expect((await call(umpire, 'POST', base() + '/revert', { revision: approval.body.revision, reason: 'Supplies were never sent' })).status).toBe(200);
+    const after = await snapshot(umpire);
+    const fern = after.scenario.military.records.find((item) => item.id === 'fern-regiment') as { inventories: { quantity?: number }[] };
+    expect(fern.inventories[0].quantity).toBe(30);
+    const reversed = after.play.submissions.find((item) => item.id === mine.id)!;
+    expect(reversed).toMatchObject({ status: 'Reversed' });
+    expect(reversed.history.at(-1)!.note).toMatch(/Supplies were never sent/);
+    expect((await admin({ kind: 'submission.review', id: reversed.id, expected: reversed.revision, action: 'Rejected', response: 'Not available.' })).status).toBe(200);
+  });
+
+  it('explains to administrators that a submitting player lost authority before approval', async () => {
+    const saved = await player(kestrelGround, { kind: 'submission.save', payload: movement('fern-regiment', 'Fern advance', [124.17, 17.33]), submit: true, expected: null });
+    const grant = (await snapshot(umpire)).play.grants.find((item) => item.userId === kestrelGround.id)!;
+    expect((await admin({ kind: 'grant.remove', id: grant.id })).status).toBe(200);
+    const mine = (await snapshot(umpire)).play.submissions.find((item) => item.id === saved.body.submissionId)!;
+    const refused = await admin({ kind: 'submission.review', id: mine.id, expected: mine.revision, action: 'Approved' });
+    expect(refused.status).toBe(409);
+    expect(refused.body.code).toBe('player_lacks_authority');
+    expect((await admin({ kind: 'submission.review', id: mine.id, expected: mine.revision, action: 'Rejected', response: 'Command reassigned.' })).status).toBe(200);
+    // The player can no longer act on the formation either, through any endpoint.
+    expect((await player(kestrelGround, { kind: 'submission.save', payload: movement('fern-regiment', 'Again', [124.17, 17.33]), submit: true, expected: null })).status).toBe(403);
+    expect((await call(kestrelGround, 'POST', base() + '/player/assess', { payload: movement('fern-regiment', 'Again', [124.17, 17.33]) })).status).toBe(403);
+  });
+
+  it('answers probes of hidden records exactly as probes of records that do not exist', async () => {
+    const corvidSubmission = await player(corvidGround, { kind: 'submission.save', payload: movement('corvid-1-div', 'Corvid advance', [124.38, 17.0]), submit: false, expected: null });
+    const strip = (response: { status: number; body: unknown }) => ({ status: response.status, body: response.body });
+    const at = '1941-12-08T04:00:00.000Z';
+    const probes: [string, (target: string) => Promise<{ status: number; body: unknown }>][] = [
+      ['movement subject', (target) => player(kestrelGround, { kind: 'submission.save', payload: movement('fern-regiment', 'Probe', [124.17, 17.33]).kind === 'ground-movement'
+        ? { kind: 'ground-movement', movement: { subjectId: target, name: 'Probe', waypoints: [[124.2, 17.0], [124.3, 17.1]], modes: ['off-road'], departureAt: at } } : undefined,
+      submit: true, expected: null })],
+      ['air origin', (target) => player(kestrelAir, { kind: 'submission.save', submit: true, expected: null, payload: { kind: 'air-mission', mission: { name: 'Probe',
+        type: 'Reconnaissance', allocations: [{ unitId: 'merlin-squadron', templateId: 'demo-patrol-boat', quantity: 1 }], originId: target, recoveryId: 'kite-field',
+        departureAt: at, waypoints: [[124.4, 17.0]] } } })],
+      ['air recovery', (target) => player(kestrelAir, { kind: 'submission.save', submit: true, expected: null, payload: { kind: 'air-mission', mission: { name: 'Probe',
+        type: 'Reconnaissance', allocations: [{ unitId: 'merlin-squadron', templateId: 'demo-patrol-boat', quantity: 1 }], originId: 'kite-field', recoveryId: target,
+        departureAt: at, waypoints: [[124.4, 17.0]] } } })],
+      ['air unit', (target) => player(kestrelAir, { kind: 'submission.save', submit: true, expected: null, payload: { kind: 'air-mission', mission: { name: 'Probe',
+        type: 'Reconnaissance', allocations: [{ unitId: target, templateId: 'demo-scout', quantity: 1 }], originId: 'kite-field', recoveryId: 'kite-field',
+        departureAt: at, waypoints: [[124.4, 17.0]] } } })],
+      ['organization parent', (target) => player(kestrelGround, { kind: 'submission.save', submit: true, expected: null, payload: { kind: 'organization',
+        organization: { recordId: 'fern-regiment', parentId: target, reason: 'Probe' } } })],
+      ['replenishment', (target) => player(kestrelGround, { kind: 'submission.save', submit: true, expected: null, payload: { kind: 'replenishment',
+        replenishment: { entityId: target, resourceId: 'general-supplies', quantity: 1, reason: 'Probe' } } })],
+      ['record edit', (target) => player(kestrelGround, { kind: 'record.edit', recordId: target, expected: 'x', patch: { shortName: 'Probe' } })],
+      ['feasibility', (target) => call(kestrelGround, 'POST', base() + '/player/assess', { payload: { kind: 'ground-movement',
+        movement: { subjectId: target, name: 'Probe', waypoints: [[124.2, 17.0], [124.3, 17.1]], modes: ['off-road'], departureAt: at } } })],
+      ['air check', (target) => call(kestrelAir, 'POST', base() + '/player/air-check', { payload: { kind: 'air-mission', mission: { name: 'Probe',
+        type: 'Reconnaissance', allocations: [{ unitId: 'merlin-squadron', templateId: 'demo-patrol-boat', quantity: 1 }], originId: target, recoveryId: 'kite-field',
+        departureAt: at, waypoints: [[124.4, 17.0]] } } })],
+    ];
+    const hidden: Record<string, string> = { 'movement subject': 'corvid-1-div', 'air origin': 'rook-field', 'air recovery': 'rook-field', 'air unit': 'corvid-strike',
+      'organization parent': 'corvid-command', replenishment: 'corvid-guard', 'record edit': 'lark-company', feasibility: 'corvid-flotilla', 'air check': 'rook-field' };
+    for (const [name, probe] of probes) {
+      const existing = strip(await probe(hidden[name]));
+      const missing = strip(await probe('zz-no-such-record'));
+      expect(existing, name).toEqual(missing);
+      expect(existing.status, name).toBe(404);
+    }
+    // Another player's submission is indistinguishable from a missing one.
+    const cancel = (targetId: string) => player(kestrelGround, { kind: 'submission.save', submit: true, expected: null, payload: { kind: 'cancellation',
+      cancellation: { target: 'submission', targetId, reason: 'Probe' } } });
+    expect(strip(await cancel(corvidSubmission.body.submissionId!))).toEqual(strip(await cancel('zz-no-such-submission')));
+    const withdraw = (id: string) => player(kestrelGround, { kind: 'submission.withdraw', id, expected: 'x' });
+    expect(strip(await withdraw(corvidSubmission.body.submissionId!))).toEqual(strip(await withdraw('zz-no-such-submission')));
+  });
+
   it('records manual adjudication with authoritative results and different disclosures per faction', async () => {
     const admins = await snapshot(umpire);
     const revisionOf = (id: string) => admins.scenario.military.records.find((item) => item.id === id)!.revision;
