@@ -757,15 +757,27 @@ export function advancementNotices(state: CampaignState, preview: CampaignPrevie
 // Feasibility checks for players. They read the authoritative state but return only information about the player's
 // own order, with names of hidden records removed from messages.
 
+/** Errors thrown while checking a player's order are computed from the authoritative state: scrub them too. */
+async function scrubbed<T>(clean: (text: string) => string, run: () => Promise<T>): Promise<T> {
+  try { return await run(); }
+  catch (error) { throw error instanceof Error && !(error instanceof OperationError) ? Error(clean(error.message)) : error; }
+}
+function scrubbedSync<T>(clean: (text: string) => string, run: () => T): T {
+  try { return run(); }
+  catch (error) { throw error instanceof Error && !(error instanceof OperationError) ? Error(clean(error.message)) : error; }
+}
+
 export async function movementFeasibility(state: CampaignState, viewer: Viewer, payload: Extract<OrderPayload, { kind: 'ground-movement' | 'naval-movement' }>,
   environment: Environment) {
   const rights = access(state, viewer);
   checkOrderAccess(state, payload, rights, [payload.movement.subjectId]);
   const s = state.scenario;
   const clean = scrubber(s, campaignView(s, state.play, viewer).scenario);
-  const order = movementOrder(s, payload.movement, uid());
-  const issues = validateOrder(s, order).filter((issue) => issue.severity !== 'info');
-  const assessment = await assessRouteStreamed(s, order, { ...await environment(s), requestedKnots: payload.movement.requestedKnots });
+  const { issues, assessment } = await scrubbed(clean, async () => {
+    const order = movementOrder(s, payload.movement, uid());
+    const issues = validateOrder(s, order).filter((issue) => issue.severity !== 'info');
+    return { order, issues, assessment: await assessRouteStreamed(s, order, { ...await environment(s), requestedKnots: payload.movement.requestedKnots }) };
+  });
   const { totalMeters, unknownMeters, impassableMeters, feasibility, movingSeconds, transitionSeconds } = assessment.summary;
   return { feasibility, totalMeters, unknownMeters, impassableMeters, movingSeconds, transitionSeconds,
     earliestDeparture: subjectTime(s, payload.movement.subjectId),
@@ -779,9 +791,11 @@ export function airFeasibility(state: CampaignState, viewer: Viewer, payload: Ex
   checkOrderAccess(state, payload, rights, subjects);
   const s = state.scenario;
   const clean = scrubber(s, campaignView(s, state.play, viewer).scenario);
-  const saved = saveMission(s, payload.mission);
-  const mission = missionSchema.parse(saved.mission);
-  const review = reviewMission(saved.scenario, mission);
+  const { mission, review } = scrubbedSync(clean, () => {
+    const saved = saveMission(s, payload.mission);
+    const mission = missionSchema.parse(saved.mission);
+    return { mission, review: reviewMission(saved.scenario, mission) };
+  });
   return { feasible: !review.errors.length, departureAt: mission.departureAt, endAt: review.plan.endAt,
     errors: review.errors.map(clean), warnings: review.warnings.map(clean) };
 }

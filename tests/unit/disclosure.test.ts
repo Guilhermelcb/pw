@@ -30,8 +30,10 @@ function adversarialCampaign(): { scenario: Scenario; play: PlayState } {
     customValues: { codeword: 'OBSIDIAN-CUSTOM' }, position: { mode: 'independent', coordinates: canary.coordinates },
     strength: { basis: 'Direct', authorized: 987654, present: 987654 },
     inventories: [{ resource: 'General supplies', resourceId: 'general-supplies', unit: 't', quantity: canary.quantity, source: 'OBSIDIAN-INVENTORY' }] });
+  // An aircraft type only the enemy operates would reveal its order of battle.
+  const hiddenType = record({ kind: 'aircraft-type', id: 'zz-canary-type', name: 'Obsidian Kite', factionId: 'corvid', specs: { maximumKnots: 987654 } });
   const hiddenAir = record({ kind: 'air', id: 'zz-canary-air', name: 'Obsidian Night Squadron', factionId: 'corvid', parentId: 'corvid-command',
-    position: { mode: 'independent', coordinates: canary.coordinates }, aircraft: [{ templateId: 'demo-scout', present: 9, operational: 9 }] });
+    position: { mode: 'independent', coordinates: canary.coordinates }, aircraft: [{ templateId: hiddenType.id, present: 9, operational: 9 }] });
   // An own air unit under the ground commander's branch, so the commander sees an air mission that also uses hidden aircraft.
   const ownAir = record({ kind: 'air', id: 'heron-flight', name: 'Heron Liaison Flight', factionId: 'kestrel', parentId: 'kestrel-army',
     position: { mode: 'independent', coordinates: [124.3, 16.8] }, aircraft: [{ templateId: 'demo-scout', present: 2, operational: 2 }] });
@@ -70,13 +72,13 @@ function adversarialCampaign(): { scenario: Scenario; play: PlayState } {
   };
   const mission = {
     id: 'own-mission', name: 'Liaison sortie', type: 'Reconnaissance', status: 'Active', departureAt: at, waypoints: [[124.4, 16.9]],
-    allocations: [{ unitId: ownAir.id, templateId: 'demo-scout', quantity: 1 }, { unitId: 'zz-canary-air', templateId: 'demo-scout', quantity: 9 }],
+    allocations: [{ unitId: ownAir.id, templateId: 'demo-scout', quantity: 1 }, { unitId: 'zz-canary-air', templateId: 'zz-canary-type', quantity: 9 }],
     originId: 'rook-field', recoveryId: 'rook-field', diagnostics: ['Escorted by Obsidian Night Squadron'],
     outcome: { kind: 'Unresolved', hostId: 'rook-field', at, message: 'Recovered beside zz-canary-air' },
     flight: { phase: 'Outbound', at, position: [124.4, 16.9], leg: 0, phaseSeconds: 0, flownMeters: 0, airborneSeconds: 0, track: [],
       recoveryHostId: 'rook-field', fuel: { sourceId: 'rook-field', allocations: [
         { unitId: ownAir.id, templateId: 'demo-scout', quantity: 1, loadedLitres: 100, remainingLitres: 90, litresPerHour: 10 },
-        { unitId: 'zz-canary-air', templateId: 'demo-scout', quantity: 9, loadedLitres: 987654, remainingLitres: 987654, litresPerHour: 10 }] } },
+        { unitId: 'zz-canary-air', templateId: 'zz-canary-type', quantity: 9, loadedLitres: 987654, remainingLitres: 987654, litresPerHour: 10 }] } },
     createdAt: at, updatedAt: at, revision: 'r',
   };
   const hiddenLayer = { ...base.layers.find((item) => item.kind === 'Custom')!, id: 'zz-canary-layer', name: 'Obsidian Minefields' };
@@ -93,7 +95,7 @@ function adversarialCampaign(): { scenario: Scenario; play: PlayState } {
     ...base,
     layers: [...base.layers, hiddenLayer],
     features: [...base.features, hiddenFeature],
-    military: { ...base.military, records: [...base.military.records, hidden, hiddenAir, ownAir, transport, passenger] },
+    military: { ...base.military, records: [...base.military.records, hidden, hiddenType, hiddenAir, ownAir, transport, passenger] },
     orders: [...base.orders.filter((item) => item.id !== order.id), ownOrder, hiddenOrder],
     assessments: [assessment],
     executions: [execution],
@@ -208,6 +210,14 @@ describe('restricted read models under adversarial content', () => {
     expect(submission.linked).toEqual({});
     expect(submission.status).toBe('Approved');
     expect(after.scenario.orders.some((item) => item.id === 'own-order')).toBe(false);
+  });
+
+  it('sends unaffiliated templates, the viewer’s own faction’s templates and those its records use, not the enemy’s', () => {
+    const ids = new Set(view.scenario.military.records.map((item) => item.id));
+    expect(ids.has('zz-canary-type')).toBe(false);
+    expect(ids.has('demo-scout')).toBe(true);
+    for (const record of view.scenario.military.records) for (const item of (record as { aircraft?: { templateId: string }[] }).aircraft ?? [])
+      expect(ids.has(item.templateId)).toBe(true);
   });
 
   it('leaves no reference to a record the viewer does not receive', () => {

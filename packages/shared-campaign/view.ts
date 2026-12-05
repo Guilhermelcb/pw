@@ -1,6 +1,6 @@
 import type { Scenario } from '../domain/model.js';
 import { physicalParent, resolvePoses } from '../domain/military/positions.js';
-import { isEntity, isManaged, type MilitaryRecord } from '../domain/military/schema.js';
+import { isEntity, isManaged, isTemplate, type MilitaryRecord } from '../domain/military/schema.js';
 import { accessFor, isAdministrator, referenceKinds, type Access, type Viewer } from './access.js';
 import { emptyPlay, type InformationCategory, type PlayState } from './play.js';
 
@@ -38,7 +38,9 @@ export function campaignView(scenario: Scenario, play: PlayState, viewer: Viewer
   // Unrestricted testing campaigns show every scenario record; player participation records stay personal.
   if (options.unrestricted) return { scenario, play: restrictPlay(play, access, new Set(records.map((record) => record.id)), (text) => text), access };
   const byId = new Map(records.map((record) => [record.id, record]));
-  const included = new Set(records.filter((record) => referenceKinds.has(record.kind) || access.sees(record, 'identity')).map((record) => record.id));
+  // Templates are added after the forces, from what the viewer may see (below).
+  const included = new Set(records.filter((record) => !isTemplate(record) && (referenceKinds.has(record.kind) || access.sees(record, 'identity')))
+    .map((record) => record.id));
   const visiblePosition = (id: string | undefined) => !!id && included.has(id) && access.sees(byId.get(id)!, 'position');
   const poses = resolvePoses(records);
   const shown = (id: string | undefined) => (id && included.has(id) ? id : undefined);
@@ -89,6 +91,29 @@ export function campaignView(scenario: Scenario, play: PlayState, viewer: Viewer
   }
 
   const militaryRecords = records.filter((record) => included.has(record.id)).map(redact);
+  // Reference templates (ship classes, aircraft types, equipment, formation and capability templates) of other factions
+  // would reveal their order of battle. A viewer receives unaffiliated templates, those of their own factions and those
+  // the records they receive refer to.
+  const wanted = new Set<string>();
+  const refer = (value: unknown) => {
+    if (!value || typeof value !== 'object') return;
+    const item = value as { templateId?: unknown; supportedAircraftTypeIds?: unknown; equipment?: unknown; reportedEquipment?: unknown; aircraft?: unknown;
+      capabilities?: unknown; capability?: unknown };
+    if (typeof item.templateId === 'string') wanted.add(item.templateId);
+    if (Array.isArray(item.supportedAircraftTypeIds)) for (const id of item.supportedAircraftTypeIds) if (typeof id === 'string') wanted.add(id);
+    for (const list of [item.equipment, item.reportedEquipment, item.aircraft, item.capabilities]) if (Array.isArray(list)) list.forEach(refer);
+    refer(item.capability);
+  };
+  militaryRecords.forEach(refer);
+  for (const mission of scenario.aviation.missions) for (const item of mission.allocations)
+    if (included.has(item.unitId) && access.sees(byId.get(item.unitId)!, 'airMissions')) wanted.add(item.templateId);
+  const templates = records.filter(isTemplate);
+  for (const template of templates) if (!template.factionId || viewer.factionIds.includes(template.factionId)) wanted.add(template.id);
+  for (let size = -1; size !== wanted.size;) {
+    size = wanted.size;
+    for (const template of templates) if (wanted.has(template.id)) refer(template);
+  }
+  for (const template of templates) if (wanted.has(template.id)) { included.add(template.id); militaryRecords.push(template); }
   const layers = scenario.layers.filter((layer) => access.layer(layer.id));
   const shownLayers = new Set(layers.map((layer) => layer.id));
   const features = scenario.features.filter((feature) => shownLayers.has(feature.layerId));
@@ -263,7 +288,8 @@ export function hiddenNames(scenario: Scenario, view: Visible) {
   const layers = new Set(view.layers.map((layer) => layer.id));
   const features = new Set(view.features.map((feature) => feature.id));
   const terms = [
-    ...scenario.military.records.filter((record) => !records.has(record.id)).flatMap((record) => [record.name, record.shortName ?? '', record.id]),
+    // Template names (aircraft types, ship classes) are generic words in many messages and are not scrubbed.
+    ...scenario.military.records.filter((record) => !records.has(record.id) && !isTemplate(record)).flatMap((record) => [record.name, record.shortName ?? '', record.id]),
     ...scenario.layers.filter((layer) => !layers.has(layer.id)).flatMap((layer) => [layer.name, layer.id]),
     ...scenario.features.filter((feature) => !features.has(feature.id)).flatMap((feature) => [feature.name, feature.id]),
   ].filter((term) => term.trim().length >= 3);
