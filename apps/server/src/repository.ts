@@ -145,7 +145,28 @@ function validatedScenario(raw: unknown): Scenario {
 }
 
 export class CampaignRepository {
+  /** Serialized scenario of the latest revision per campaign, for snapshot loads. Bounded to a few campaigns. */
+  private readonly snapshots = new Map<string, { revision: number; json: string }>();
   constructor(private readonly db: Database) {}
+
+  /**
+   * The snapshot as JSON text. Membership and visibility are checked on every call; the scenario text is rebuilt
+   * only when the revision changed, so many clients opening one campaign do not each rebuild a multi-megabyte document.
+   */
+  async snapshotJSON(userId: string, id: string): Promise<string | undefined> {
+    return this.db.transaction(async (sql) => {
+      const row = await campaignRow(sql, userId, id);
+      if (!row) return undefined;
+      let cached = this.snapshots.get(id);
+      if (cached?.revision !== row.revision) {
+        cached = { revision: row.revision, json: JSON.stringify(joinScenario(row.metadata, await rowsFor(sql, id))) };
+        this.snapshots.delete(id);
+        this.snapshots.set(id, cached);
+        if (this.snapshots.size > 4) this.snapshots.delete(this.snapshots.keys().next().value!);
+      }
+      return JSON.stringify(summary(row)).slice(0, -1) + ',"scenario":' + cached.json + '}';
+    }, 'repeatable read');
+  }
 
   async list(userId: string): Promise<CampaignSummary[]> {
     const rows = await this.db.query<CampaignRow>(`SELECT ${campaignFields} FROM pa_campaigns c

@@ -116,7 +116,11 @@ export function buildServer(options: ServerOptions) {
       const snapshot = await repository.create(identity.id, scenario, input.visibility);
       return reply.code(201).send(snapshot);
     });
-    api.get('/campaigns/:id', async (request) => (await load(request)).snapshot);
+    api.get('/campaigns/:id', async (request, reply) => {
+      const json = await repository.snapshotJSON((await user(request)).id, idOf(request.params));
+      if (!json) throw notFound();
+      return reply.type('application/json; charset=utf-8').send(json);
+    });
     api.get('/campaigns/:id/export', async (request, reply) => {
       const { snapshot } = await load(request);
       reply.header('Content-Disposition', 'attachment; filename="campaign-' + snapshot.id + '.scenario.json"');
