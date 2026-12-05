@@ -328,6 +328,11 @@ function SharedMap({ snapshot, accept, connection, showLobby, preview, previewOf
             {editable && layer?.editable && <FeatureEditor key={feature.id} feature={feature} save={async (next, expected) => {
               await submit({ kind: 'feature.save', feature: next, expected });
             }} />}
+            {editable && layer?.editable && <button type="button" className="danger" onClick={async () => {
+              if (!window.confirm('Delete ' + feature.name + '? You can reverse this in the change history.')) return;
+              try { await submit({ kind: 'feature.delete', featureId: feature.id, expected: feature.updatedAt }); selectFeature(''); }
+              catch (failure) { window.alert(failure instanceof Error ? failure.message : String(failure)); }
+            }}>Delete feature</button>}
             {conditionLayer(layer) && <ConditionPanel key={feature.id} s={s} feature={feature} readOnly={!editable}
               persist={async (condition, expected) => { await submit({ kind: 'condition.save', condition, expected }); }} />}
           </section>}

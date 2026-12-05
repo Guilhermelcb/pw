@@ -46,6 +46,9 @@ export type Operation =
   | { kind: 'execution.resume'; executionId: string; expected: string }
   | { kind: 'air.cancel'; missionId: string; expected: string; reason?: string }
   | { kind: 'air.recall'; missionId: string; expected: string; reason: string }
+  | { kind: 'air.recovery'; missionId: string; expected: string; recoveryId: string; alternateRecoveryId?: string; reason: string }
+  | { kind: 'air.outcome'; missionId: string; expected: string; reason: string; hostId?: string;
+    action: 'Returned to unit' | 'Unit rehosted' | 'Aircraft written off' | 'Recovered administratively' }
   | { kind: 'airfield.condition'; installationId: string; expected: string; condition: 'Operational' | 'Damaged' | 'Closed'; note?: string; reason: string }
   | { kind: 'resource.replenish'; entityId: string; resourceId: string; mode: 'set' | 'add' | 'fill'; quantity?: number; reason: string; expected: string };
 export type ChangeSummary = { revision: number; actor: string; summary: string; at: string; revertedBy?: number; reversible: boolean };
