@@ -86,7 +86,8 @@ function matches(rule: Assignment, record: MilitaryRecord) {
 
 function withoutTag(record: MilitaryRecord, resetState: boolean): MilitaryRecord {
   const tag = tagOf(record);
-  const { gameplay: _, ...additional } = record.additional;
+  const additional = { ...record.additional };
+  delete additional.gameplay;
   const next = { ...record, additional } as Record<string, unknown> & MilitaryRecord;
   if (tag?.templateId) next.templateId = undefined;
   if (record.kind === 'installation')
@@ -205,7 +206,8 @@ export function applyGameplayPackage(s: Scenario, input: unknown, options: { res
       if (changed.length) set.operational = changed;
     }
     if (!Object.keys(set).length) return record;
-    const { gameplayRetained: _, ...additional } = record.additional;
+    const additional = { ...record.additional };
+    delete additional.gameplayRetained;
     return militaryRecordSchema.parse({ ...next, additional: { ...additional, ...tag(set) }, ...recordMetadata('edit', record),
       lastAction: record.lastAction, position: record.position });
   });

@@ -14,6 +14,9 @@ import type { JournalEvent } from '../../../../packages/domain/military/journal.
 import { FormationPanel, type MilitaryCommit } from './formation-panel.js';
 import { ResourcePanel } from './resource-panel.js';
 import { AggregatePanel, JournalPanel, MultiPanel, OrganizationSettings } from './organization-panels.js';
+import { BulkEditPanel } from './bulk-panel.js';
+import { GameplayPanel, type GameplayActions } from './gameplay-panel.js';
+import { resolveBulk } from '../../../../packages/domain/military/bulk.js';
 
 const pageSize = 60;
 const panes = {
@@ -21,6 +24,7 @@ const panes = {
   Installations: ['installation'],
   Templates: templateKinds,
   'Factions and commands': ['faction', 'alliance', 'diplomacy', 'command'],
+  'Bulk edit': [],
   'Import military data': [],
   'Organization settings': [],
   'Event journal': [],
@@ -73,8 +77,8 @@ export function MilitaryCounterList({ records, ids, selected, select }: {
   </section>;
 }
 
-export function MilitaryInspector({ record, records, location, open, locate, reposition, select }: {
-  record: MilitaryRecord; records: MilitaryRecord[]; location?: Location;
+export function MilitaryInspector({ record, records, location, open, locate, reposition, select, lineage }: {
+  record: MilitaryRecord; records: MilitaryRecord[]; location?: Location; lineage?: boolean;
   open?: () => void; locate: () => void; reposition?: () => void; select: (id: string) => void;
 }) {
   const index = useMemo(() => new Map(records.map((item) => [item.id, item])), [records]);
@@ -90,7 +94,12 @@ export function MilitaryInspector({ record, records, location, open, locate, rep
   const evidence = record.additional.locationReview as { precision?: unknown; verifiedHistoricalPosition?: unknown } | undefined;
   const airbase = record.additional.airbase as { coordinatePrecision?: unknown } | undefined;
   const precision = airbase?.coordinatePrecision ?? evidence?.precision;
+  const chain = lineage ? ancestry(record.id, records, 'Administrative') : [];
   return <section className="mil-inspector">
+    {chain.length > 1 && <nav aria-label="Organization breadcrumb" className="breadcrumb">
+      {chain.map((item) => <button type="button" key={item.id} aria-current={item.id === record.id ? 'true' : undefined}
+        onClick={() => select(item.id)}>{item.name}</button>)}
+    </nav>}
     <span className="eyebrow">{recordLabels[record.kind]}</span>
     <h2>{record.name}</h2>
     {'designation' in record && record.designation && <p>{record.designation}</p>}
@@ -142,8 +151,8 @@ export function MilitaryInspector({ record, records, location, open, locate, rep
   </section>;
 }
 
-export function MilitaryWorkspace({ military, journal, initialSelected, initialEdit, center, commit, locate, reposition, fitPhysical, planMovement, close, download }: {
-  military: Military; journal: JournalEvent[]; initialSelected?: string; initialEdit?: Edit; center: Location; commit: MilitaryCommit;
+export function MilitaryWorkspace({ military, journal, profiles = [], gameplay, initialSelected, initialEdit, center, commit, locate, reposition, fitPhysical, planMovement, close, download }: {
+  military: Military; journal: JournalEvent[]; profiles?: { id: string; name: string }[]; gameplay?: GameplayActions; initialSelected?: string; initialEdit?: Edit; center: Location; commit: MilitaryCommit;
   locate: (id: string) => void; reposition: (id: string) => void; fitPhysical: (id: string) => void; planMovement: (id: string) => void;
   close: () => void; download: (name: string, data: unknown) => void;
 }) {
@@ -160,6 +169,7 @@ export function MilitaryWorkspace({ military, journal, initialSelected, initialE
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set(
     initialSelected ? ancestry(initialSelected, military.records, 'Administrative').slice(0, -1).map((item) => item.id) : []));
   const [batch, setBatch] = useState<Set<string>>(() => new Set());
+  const [bulkIds, setBulkIds] = useState<string[]>([]);
   const [detached, setDetached] = useState(false);
   const [copyMode, setCopyMode] = useState<'record' | 'structure' | 'all'>('record');
   const [page, setPage] = useState(0);
@@ -201,11 +211,16 @@ export function MilitaryWorkspace({ military, journal, initialSelected, initialE
       <div className="modalhead"><h2>Military workspace</h2><button type="button" onClick={close} aria-label="Close military workspace">×</button></div>
       <nav aria-label="Military sections" className="mil-tabs">{(Object.keys(panes) as Pane[]).map((tab) =>
         <button type="button" key={tab} aria-pressed={pane === tab} onClick={() => {
+          if (tab === 'Bulk edit') setBulkIds([...batch]);
           setPane(tab); setKind(panes[tab][0] ?? 'ground'); setPage(0); setTypeFilter(''); setFaction(''); setUnassigned(false); setDetached(false); setBatch(new Set()); select('');
         }}>{tab}</button>)}</nav>
-      {pane === 'Import military data' ? <MilitaryImport military={military} commit={(next) => commit(next, { type: 'Bulk import' })} />
+      {pane === 'Bulk edit' ? <BulkEditPanel key={bulkIds.join(':')} military={military} profiles={profiles} initialIds={bulkIds} apply={(request) => {
+        const result = resolveBulk(military, request, profiles.map((item) => item.id));
+        commit(result.next, { summary: result.summary, reason: request.reason });
+      }} />
+        : pane === 'Import military data' ? <MilitaryImport military={military} commit={(next) => commit(next, { type: 'Bulk import' })} />
         : pane === 'Event journal' ? <JournalPanel journal={journal} military={military} />
-        : pane === 'Organization settings' ? <OrganizationSettings military={military} commit={commit} />
+        : pane === 'Organization settings' ? <>{gameplay && <GameplayPanel {...gameplay} />}<OrganizationSettings military={military} commit={commit} /></>
         : <div className="mil-columns">
         <section className="mil-list">
           <label>Search records <input type="search" value={query} onChange={(event) => { setQuery(event.target.value); setPage(0); }} /></label>
@@ -258,6 +273,8 @@ export function MilitaryWorkspace({ military, journal, initialSelected, initialE
             <span>{activePage + 1} / {lastPage + 1}</span><button type="button" disabled={activePage === lastPage} onClick={() => setPage(activePage + 1)}>Next</button></div>}
         </section>
         <section className="mil-detail">
+          {!!batch.size && !edit && <button type="button" onClick={() => { setBulkIds([...batch]); setBatch(new Set()); select(''); setPane('Bulk edit'); }}>
+            Bulk edit {batch.size} checked records</button>}
           {!!batch.size && !edit && <MultiPanel key={[...batch].join(':')} military={military} ids={[...batch]} center={center}
             commit={commit} applied={(id) => { setBatch(new Set()); if (id) select(id); }} />}
           {edit ? <RecordForm key={(edit.original?.id ?? 'new') + ':' + edit.kind} kind={edit.kind}

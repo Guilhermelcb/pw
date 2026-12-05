@@ -234,9 +234,12 @@ export function previewBulk(military: Military, input: BulkRequest, profiles?: I
   return { rows, affected: patches.size, skipped: rows.length - patches.size, warnings, basis, next };
 }
 
-/** Apply a previewed request to a scenario as one journalled transaction. */
-export function applyBulk(scenario: Scenario, input: BulkRequest, actor?: string): { scenario: Scenario; preview: BulkPreview } {
-  const preview = previewBulk(scenario.military, input, scenario.mobility.profiles.map((item) => item.id));
+/**
+ * Validate a previewed request against the current records: the result is the next military state and the journal
+ * summary. Used by local mode (which journals through its own commit) and by applyBulk.
+ */
+export function resolveBulk(military: Military, input: BulkRequest, profiles?: Iterable<string>) {
+  const preview = previewBulk(military, input, profiles);
   if (!preview.affected) throw Error('No selected record would change.');
   if (input.basis) {
     const stale = Object.entries(preview.basis).filter(([id, revision]) => input.basis![id] !== revision);
@@ -244,8 +247,14 @@ export function applyBulk(scenario: Scenario, input: BulkRequest, actor?: string
     if (stale.length || missing.length) throw new BulkConflict((stale.length + missing.length) +
       ' affected records changed after the preview. Review the bulk edit again before applying it.');
   }
+  return { preview, next: preview.next, summary: 'Bulk edit · ' + preview.affected + ' records · ' + describeChange(input.change) };
+}
+
+/** Apply a previewed request to a scenario as one journalled transaction. */
+export function applyBulk(scenario: Scenario, input: BulkRequest, actor?: string): { scenario: Scenario; preview: BulkPreview } {
+  const { preview, summary } = resolveBulk(scenario.military, input, scenario.mobility.profiles.map((item) => item.id));
   const event = describeTransaction(scenario.military, preview.next, { scenarioId: scenario.id, campaignDate: scenario.campaignDate,
-    reason: input.reason, summary: 'Bulk edit · ' + preview.affected + ' records · ' + describeChange(input.change) });
+    reason: input.reason, summary });
   if (event && actor) event.actor = actor;
   return { preview, scenario: { ...scenario, military: preview.next, journal: event ? [...scenario.journal, event] : scenario.journal } };
 }

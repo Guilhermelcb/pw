@@ -4,7 +4,7 @@ import { createStore } from 'zustand/vanilla';
 import { History } from '../../../packages/domain/history.js';
 import { featureSchema, layerSchema, newFeature, newLayer, now, parseScenario, type Feature, type Layer, type Scenario } from '../../../packages/domain/model.js';
 import { sandbox } from '../../../packages/domain/sandbox.js';
-import { japanScenario, japanScenarioId } from './builtin-scenarios.js';
+import { japanScenario, japanScenarioId, playableJapanId, playableJapanScenario } from './builtin-scenarios.js';
 import { checkTopology } from '../../../packages/domain/gis.js';
 import { validateMilitary } from '../../../packages/domain/military/operations.js';
 import type { Military } from '../../../packages/domain/military/schema.js';
@@ -93,8 +93,9 @@ async function activate(s: Scenario, fresh: boolean) {
   savedScenario = fresh ? undefined : s;
   state.setState({ scenario: s, status: 'clean', error: '', undo: false, redo: false });
   localStorage.setItem('atlas.last', s.id);
-  if (location.protocol !== 'file:' && (s.id === japanScenarioId || location.pathname.replace(/\/$/, '') === '/japan1941')) {
-    const path = s.id === japanScenarioId ? '/japan1941' : '/';
+  const routes: Record<string, string> = { [japanScenarioId]: '/japan1941', [playableJapanId]: '/japan1941-playable' };
+  if (location.protocol !== 'file:' && (routes[s.id] || Object.values(routes).includes(location.pathname.replace(/\/$/, '')))) {
+    const path = routes[s.id] ?? '/';
     window.history.replaceState(null, '', path + location.search + location.hash);
   }
   if (fresh) {
@@ -125,9 +126,11 @@ export async function openBuiltIn(id: string, create: () => Scenario | Promise<S
 }
 export const list = () => repo.list();
 export async function boot() {
-  if (location.pathname.replace(/\/$/, '') === '/japan1941') {
-    const saved = await repo.get(japanScenarioId);
-    await activate(saved ?? await japanScenario(), !saved);
+  const route = location.pathname.replace(/\/$/, '');
+  if (route === '/japan1941' || route === '/japan1941-playable') {
+    const [id, create] = route === '/japan1941' ? [japanScenarioId, japanScenario] : [playableJapanId, playableJapanScenario];
+    const saved = await repo.get(id);
+    await activate(saved ?? await create(), !saved);
     return;
   }
   const active = localStorage.getItem('atlas.last');
@@ -159,6 +162,16 @@ export function changeMilitary(military: Military, context?: { type?: EventKind;
   const event = describeTransaction(s.military, military, { scenarioId: s.id, campaignDate: s.campaignDate, ...context });
   if (!event) return;
   commit(s, { ...s, military: { ...military, records }, journal: [...s.journal, event], updatedAt: nextStamp(s) });
+}
+
+/** Apply a domain operation that returns a complete scenario (gameplay configuration). One undo step. */
+export function changeScenario(edit: (s: Scenario) => Scenario) {
+  const s = state.getState().scenario;
+  if (!s) return;
+  const next = edit(s);
+  if (next === s) return;
+  validateMilitary(next.military);
+  commit(s, parseScenario({ ...next, updatedAt: nextStamp(s) }));
 }
 
 function commit(s: Scenario, next: Scenario) {

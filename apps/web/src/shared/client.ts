@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Feature, Scenario } from '../../../../packages/domain/model.js';
+import type { Feature, Layer, Scenario } from '../../../../packages/domain/model.js';
+import type { BulkRequest } from '../../../../packages/domain/military/bulk.js';
 import type { AdvanceRequest } from '../../../../packages/domain/campaign/advance.js';
 import type { AirMission } from '../../../../packages/domain/aviation/schema.js';
 import type { MissionInput } from '../../../../packages/domain/aviation/admin.js';
@@ -20,7 +21,32 @@ export type Operation =
   | { kind: 'condition.save'; condition: Omit<InfrastructureCondition, 'id' | 'createdAt' | 'updatedAt' | 'revision' | 'actor'> & { id?: string };
     expected: string | null }
   | { kind: 'order.schedule'; orderId: string; departureAt: string; expected: string; reason?: string }
-  | { kind: 'order.assess'; orderId: string; expected: string; requestedKnots?: number };
+  | { kind: 'order.assess'; orderId: string; expected: string; requestedKnots?: number }
+  // v0.8.1 shared administration (validated by the server's operation schema).
+  | { kind: 'military.delete'; recordId: string; expected: string; replacementId?: string; reason?: string }
+  | { kind: 'military.attach'; recordId: string; destinationId: string; frame?: 'geographic' | 'formation-local'; expected: string }
+  | { kind: 'military.detach'; recordId: string; expected: string }
+  | { kind: 'military.reposition'; recordId: string; coordinates: [number, number]; expected: string }
+  | { kind: 'military.assign'; ids: string[]; assignment: 'Administrative' | 'Operational' | 'Command'; destinationId: string | null;
+    expected: Record<string, string>; reason?: string }
+  | { kind: 'military.bulk'; request: BulkRequest & { basis: Record<string, string> } }
+  | { kind: 'gameplay.apply'; package: unknown; resetState: boolean; reason?: string }
+  | { kind: 'gameplay.remove'; resetState: boolean; reason?: string }
+  | { kind: 'feature.delete'; featureId: string; expected: string }
+  | { kind: 'features.import'; layerId: string; collection: unknown; nameField?: string }
+  | { kind: 'layer.save'; layer: Layer; expected: string | null }
+  | { kind: 'layer.delete'; layerId: string; expected: string }
+  | { kind: 'region.save'; region: { id?: string; name: string; color?: string; boundaryFeatureId: string }; expected: string | null; reason?: string }
+  | { kind: 'region.delete'; regionId: string; expected: string; reason?: string }
+  | { kind: 'departure.modify'; scheduleId: string; status?: 'Scheduled' | 'Paused' | 'Cancelled'; departureAt?: string; expected: string; reason?: string }
+  | { kind: 'execution.start'; orderId: string; expected: string }
+  | { kind: 'execution.pause' | 'execution.cancel'; executionId: string; expected: string; reason?: string }
+  | { kind: 'execution.resume'; executionId: string; expected: string }
+  | { kind: 'air.cancel'; missionId: string; expected: string; reason?: string }
+  | { kind: 'air.recall'; missionId: string; expected: string; reason: string }
+  | { kind: 'airfield.condition'; installationId: string; expected: string; condition: 'Operational' | 'Damaged' | 'Closed'; note?: string; reason: string }
+  | { kind: 'resource.replenish'; entityId: string; resourceId: string; mode: 'set' | 'add' | 'fill'; quantity?: number; reason: string; expected: string };
+export type ChangeSummary = { revision: number; actor: string; summary: string; at: string; revertedBy?: number; reversible: boolean };
 
 export function changedMission(change: SharedChange) {
   const mission = change.rows.find((row) => row.collection === 'aviation.missions' && row.value !== null)?.value;
@@ -67,6 +93,8 @@ export const sharedAPI = {
   operation: (id: string, operation: Operation) => request<SharedChange>(campaignPath(id) + '/operations', 'POST', operation),
   preview: (id: string, advance: AdvanceRequest) => request<SharedAdvancePreview>(campaignPath(id) + '/advance/preview', 'POST', advance),
   confirm: (id: string, previewId: string) => request<SharedChange>(campaignPath(id) + '/advance/confirm', 'POST', { previewId }),
+  revert: (id: string, revision: number, reason: string) => request<SharedChange>(campaignPath(id) + '/revert', 'POST', { revision, reason }),
+  history: (id: string, signal?: AbortSignal) => request<{ changes: ChangeSummary[] }>(campaignPath(id) + '/history', 'GET', undefined, signal),
   member: (id: string, userId: string, role: CampaignRole) => request<void>(campaignPath(id) + '/members/' + encodeURIComponent(userId), 'PUT', { role }),
 };
 

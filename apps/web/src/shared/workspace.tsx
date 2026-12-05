@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Fix } from '../diagnostic.js';
 import type { Map as GLMap, MapMouseEvent } from 'maplibre-gl';
 import { featureSchema, type Feature, type Scenario } from '../../../../packages/domain/model.js';
 import { wrap } from '../../../../packages/domain/gis.js';
@@ -14,7 +15,6 @@ import { renderScenario } from '../scenario-renderer.js';
 import { defaultMilitaryMapPrefs, renderMilitary } from '../military/map.js';
 import { MilitaryInspector } from '../military/workspace.js';
 import { RecordForm } from '../military/record-form.js';
-import { recordLabels } from '../military/fields.js';
 import { ResourcePanel } from '../military/resource-panel.js';
 import { useRoutePlanner } from '../movement/planner.js';
 import { OrderInspector } from '../movement/panels.js';
@@ -29,10 +29,12 @@ import { conditionLayer, ConditionPanel } from '../terrain/panels.js';
 import { download, message } from '../forms.js';
 import { changedMission, SharedError, sharedAPI, useSharedCampaign, type Operation } from './client.js';
 import { SharedAdvancement } from './advancement.js';
+import { SharedAdministration, SharedExecutionControls, SharedMissionControls, SharedRecordActions } from './admin.js';
+import { MilitaryFinder } from '../military/finder.js';
+import { RecordList } from '../record-list.js';
 
-const panels = ['Military records', 'Geographical features', 'Movement orders', 'Air operations', 'Regional clocks'] as const;
+const panels = ['Military records', 'Geographical features', 'Movement orders', 'Air operations', 'Regional clocks', 'Administration'] as const;
 type Panel = typeof panels[number];
-const pageSize = 35;
 const labelsKey = 'atlas.shared.labels';
 
 export function SharedWorkspace({ id, showLobby }: { id: string; showLobby: () => void }) {
@@ -63,6 +65,7 @@ function SharedMap({ snapshot, accept, connection, showLobby }: {
   const [ringsId, setRingsId] = useState('');
   const [edit, setEdit] = useState<MilitaryRecord>();
   const [stack, setStack] = useState<string[]>([]);
+  const [checked, setChecked] = useState<string[]>([]);
   const [labels, setLabels] = useState(() => {
     try { return localStorage.getItem(labelsKey) === 'true'; } catch { return false; }
   });
@@ -205,7 +208,7 @@ function SharedMap({ snapshot, accept, connection, showLobby }: {
         <div className="attribution">Natural Earth</div>
       </section>
       <aside className="right shared-panel" aria-label="Campaign inspector">
-        <nav className="shared-views" aria-label="Shared campaign views">{panels.map(listTab)}</nav>
+        <nav className="shared-views" aria-label="Shared campaign views">{panels.filter((name) => editable || name !== 'Administration').map(listTab)}</nav>
         <label className="check shared-labels"><input type="checkbox" checked={labels} onChange={(event) => {
           setLabels(event.target.checked);
           try { localStorage.setItem(labelsKey, String(event.target.checked)); } catch { /* Optional display preference. */ }
@@ -217,12 +220,9 @@ function SharedMap({ snapshot, accept, connection, showLobby }: {
               {records.find((candidate) => candidate.id === item)?.name ?? item}
             </button>)}
           </section>}
-          <section>
-            <RecordList ariaLabel="Search military records" items={records} selected={recordId} select={inspectRecord}
-              describe={(item) => recordLabels[item.kind]} />
-          </section>
+          <MilitaryFinder records={records} selected={recordId} select={inspectRecord} />
           {record && <>
-            <MilitaryInspector record={record} records={records} location={position} select={inspectRecord}
+            <MilitaryInspector record={record} records={records} location={position} select={inspectRecord} lineage
               locate={() => { if (position) locate(position); }} open={editable ? () => setEdit(record) : undefined} />
             {edit?.id === record.id && <section aria-label="Edit military record">
               <RecordForm key={edit.revision} kind={edit.kind} original={edit} records={records}
@@ -232,6 +232,13 @@ function SharedMap({ snapshot, accept, connection, showLobby }: {
                   setEdit(undefined);
                 }} cancel={() => setEdit(undefined)} />
             </section>}
+            {editable && <>
+              <label className="check"><input type="checkbox" checked={checked.includes(record.id)} onChange={(event) =>
+                setChecked(event.target.checked ? [...checked, record.id] : checked.filter((item) => item !== record.id))} /> Include in bulk selection ({checked.length})</label>
+              <SharedRecordActions key={'actions:' + record.id} s={s} record={record} submit={submit} pick={(handler) => {
+                picker.current = (point) => { picker.current = undefined; handler(point); };
+              }} />
+            </>}
             <AviationSummary key={record.id} s={s} record={record} rings={ringsId === record.id}
               setRings={(on) => setRingsId(on ? record.id : '')}
               openMission={(mission) => { selectMission(mission); setPanelAndPlot('Air operations'); }}
@@ -274,11 +281,14 @@ function SharedMap({ snapshot, accept, connection, showLobby }: {
             schedule={async (departureAt, reason, expected) => {
               await submit({ kind: 'order.schedule', orderId: orders.current!.id, departureAt, expected, reason });
             }} />}
+          {editable && orders.current && !orders.draft && <SharedExecutionControls key={'exec:' + orders.current.id} s={s} orderId={orders.current.id} submit={submit} />}
         </>}
         {panel === 'Air operations' && <AirOperationsPanel s={s} selected={missionId} select={selectMission} setDraftPoints={setDraftAir}
           setPlotting={(handler) => { picker.current = handler; }} locate={locate} close={() => setPanelAndPlot('Military records')} shared={{
             save: editable ? async (mission, expected, action) => changedMission(await submit({ kind: 'air.save', mission, action, expected })) : undefined,
           }} />}
+        {panel === 'Air operations' && editable && missionId && <SharedMissionControls key={'air:' + missionId} s={s} missionId={missionId} submit={submit} />}
+        {panel === 'Administration' && editable && <SharedAdministration id={id} s={s} revision={snapshot.revision} submit={submit} accept={accept} checked={checked} />}
         {panel === 'Regional clocks' && <SharedAdvancement snapshot={snapshot} accept={accept} canEdit={connection === 'Live' && editable} />}
         {editable && <section><ManageAccess id={id} /></section>}
       </aside>
@@ -290,27 +300,6 @@ function SharedMap({ snapshot, accept, connection, showLobby }: {
       <span className="flex" />
       <span>{clock(s.campaignDate)}</span>
     </div>
-  </>;
-}
-
-function RecordList<T extends { id: string; name: string }>({ ariaLabel, items, selected, select, describe }: {
-  ariaLabel: string; items: T[]; selected: string; select: (id: string) => void; describe?: (item: T) => string;
-}) {
-  const [query, setQuery] = useState('');
-  const [page, setPage] = useState(0);
-  const matching = useMemo(() => items.filter((item) => item.name.toLowerCase().includes(query.trim().toLowerCase())), [items, query]);
-  return <>
-    <label>{ariaLabel}<input type="search" value={query} onChange={(event) => { setQuery(event.target.value); setPage(0); }} /></label>
-    <div className="shared-list">
-      {matching.slice(page * pageSize, (page + 1) * pageSize).map((item) => <button type="button" className="entry" key={item.id}
-        aria-pressed={item.id === selected} onClick={() => select(item.id)}>{item.name}{describe && <small>{describe(item)}</small>}</button>)}
-      {!matching.length && <p>No matching records.</p>}
-    </div>
-    {matching.length > pageSize && <div className="actions">
-      <button type="button" onClick={() => setPage(page - 1)} disabled={!page}>Previous</button>
-      <p>{page * pageSize + 1}–{Math.min((page + 1) * pageSize, matching.length)} of {matching.length}</p>
-      <button type="button" onClick={() => setPage(page + 1)} disabled={(page + 1) * pageSize >= matching.length}>Next</button>
-    </div>}
   </>;
 }
 
@@ -386,7 +375,7 @@ function SharedAssessment({ scenario, order, assess }: {
     {previous && <>
       <p><strong>{previous.summary.feasibility}</strong>{previous.orderRevision !== order.revision ? ' · route was edited after this assessment' : ''}</p>
       <p>{(previous.summary.totalMeters / 1000).toFixed(1)} km assessed · {(previous.summary.unknownMeters / 1000).toFixed(1)} km unknown · {(previous.summary.impassableMeters / 1000).toFixed(1)} km impassable</p>
-      {previous.diagnostics.map((detail, index) => <p key={index} className={detail.severity === 'error' ? 'error' : 'hint'}>{detail.message}</p>)}
+      {previous.diagnostics.map((detail, index) => <p key={index} className={detail.severity === 'error' ? 'error' : 'hint'}>{detail.message}<Fix code={detail.code} /></p>)}
     </>}
     {error && <p className="error" role="alert">{error}</p>}
   </section>;

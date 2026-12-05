@@ -1,4 +1,5 @@
 import { discoverCrossingsInView, type Structure } from '../../../packages/domain/movement/crossings.js';
+import { MilitaryFinder } from './military/finder.js';
 import { latestAssessment } from '../../../packages/domain/movement/execution.js';
 import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -20,7 +21,8 @@ import { useVertexHandles, vertexHandleLimit } from './vertex-handles.js';
 import { applyReferenceVisibility, elevationId, fetchBasemap, referenceKey, referencePreferences,
   type BasemapMode, type ReferencePreferences } from './basemap.js';
 import { ReferenceControls } from './reference-controls.js';
-import { boot, change, changeMilitary, editLayer, retrySave, state, travel } from './store.js';
+import { boot, change, changeMilitary, changeScenario, editLayer, retrySave, state, travel } from './store.js';
+import { applyGameplayPackage, gameplaySummary, removeGameplayPackage } from '../../../packages/domain/military/gameplay.js';
 import { Dialog, download, message, type Screen } from './forms.js';
 import { MilitaryCounterList, MilitaryInspector, MilitaryWorkspace } from './military/workspace.js';
 import { ResourcePanel } from './military/resource-panel.js';
@@ -588,6 +590,10 @@ function Editor({ s, openShared }: { s: Scenario; openShared?: () => void }) {
               terrainNotice={terrainNotice} showLand={showLand} setLand={setLand}
               retry={() => setBasemapAttempt((attempt) => attempt + 1)} />
             {!!s.military.records.length && <details className="reference-controls">
+              <summary>Find military unit</summary>
+              <MilitaryFinder records={s.military.records} selected={militaryId} select={(id) => { selectMilitary(id); locateMilitary(id); }} />
+            </details>}
+            {!!s.military.records.length && <details className="reference-controls">
               <summary>Military layers</summary>
               {militaryGroups.map((group) => <label key={group}><input type="checkbox" checked={militaryPrefs[group]}
                 onChange={(event) => setMilitaryPrefs({ ...militaryPrefs, [group]: event.target.checked })} /> {groupLabel[group]}</label>)}
@@ -733,7 +739,7 @@ function Editor({ s, openShared }: { s: Scenario; openShared?: () => void }) {
                 records={s.military.records} ids={militaryHits} selected={militaryId} select={selectMilitary} />}
               <MilitaryInspector record={militaryRecord} records={s.military.records}
               location={locations.get(militaryId)} open={() => openMilitary(militaryRecord)}
-              locate={() => locateMilitary(militaryId)} reposition={() => beginPlacement(militaryId)} select={selectMilitary} />
+              locate={() => locateMilitary(militaryId)} reposition={() => beginPlacement(militaryId)} select={selectMilitary} lineage />
               <AviationSummary key={militaryId} s={s} record={militaryRecord} rings={ringsFor === militaryId} setRings={(on) => { setRingsFor(on ? militaryId : undefined); if (on) setShowAir(true); }}
                 openMission={(id) => { setAirMission(id); setAirOpen(true); }} />
               {isEntity(militaryRecord) && <section><ResourcePanel key={militaryId} military={s.military} id={militaryId} commit={changeMilitary} /></section>}
@@ -859,6 +865,9 @@ function Editor({ s, openShared }: { s: Scenario; openShared?: () => void }) {
       )}
       {plan.workspace && <OrderWorkspace s={s} plan={plan} />}
       {militaryOpen && <MilitaryWorkspace military={s.military} journal={s.journal} initialSelected={militaryId} initialEdit={militaryEdit}
+        profiles={s.mobility.profiles} gameplay={{ summary: gameplaySummary(s),
+          apply: (input, options) => changeScenario((current) => applyGameplayPackage(current, input, options)),
+          remove: (options) => changeScenario((current) => removeGameplayPackage(current, options)) }}
         center={militaryCenter} commit={changeMilitary} close={() => setMilitaryOpen(false)} download={download}
         locate={locateMilitary} reposition={beginPlacement} fitPhysical={fitMilitary} planMovement={planMilitary} />}
     </main>
