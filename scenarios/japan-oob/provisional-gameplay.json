@@ -1,0 +1,134 @@
+{
+  "id": "japan-1941-provisional",
+  "name": "Japan 1941 provisional gameplay values",
+  "version": "1",
+  "status": "Provisional",
+  "description": "Game-testing values for movement, air and resource workflows. They are round numbers chosen for playability, were not researched and are not historical claims. Replace this package with reviewed values without rebuilding the scenario.",
+  "movementRules": { "policy": "Warning" },
+  "mobilityProfiles": [
+    {
+      "id": "foot", "name": "Foot formation",
+      "offRoadMetersPerHour": 2500, "roadMetersPerHour": 4000, "provisionalMetersPerHour": 2000, "minimumMetersPerHour": 500,
+      "roadClassModifiers": { "Major Highway": 1, "Secondary Highway": 1, "Road": 0.95, "Track": 0.85, "Unknown": 0.9 },
+      "roadConditionModifiers": { "Damaged": 0.6, "Unknown": 0.9 },
+      "terrainModifiers": { "open-ground": 1, "grassland": 1, "agricultural": 0.9, "scrub": 0.8, "plantation": 0.8, "forest": 0.6, "dense-forest": 0.35,
+        "wetland": 0.4, "swamp": 0.25, "mangrove": 0.15, "urban": 0.8, "bare": 1, "sand": 0.6, "rocky": 0.5, "snow-ice": 0.4,
+        "inland-water": null, "coastal-water": null, "open-sea": null },
+      "slopeModifiers": [{ "maxDegrees": 5, "modifier": 1 }, { "maxDegrees": 15, "modifier": 0.7 }, { "maxDegrees": 30, "modifier": 0.4 }],
+      "maxSlopeDegrees": 35, "riverCrossing": "Bridge or documented crossing",
+      "railway": { "eligible": true, "metersPerHour": 25000, "loadingSeconds": 21600, "unloadingSeconds": 14400 },
+      "transitionSeconds": 1800, "dutyCycle": 0.4,
+      "notes": "Provisional gameplay value. Infantry marching with animal-drawn support."
+    },
+    {
+      "id": "artillery", "name": "Animal-drawn artillery",
+      "offRoadMetersPerHour": 2000, "roadMetersPerHour": 3500, "provisionalMetersPerHour": 1500, "minimumMetersPerHour": 400,
+      "roadClassModifiers": { "Major Highway": 1, "Secondary Highway": 1, "Road": 0.9, "Track": 0.7, "Unknown": 0.85 },
+      "roadConditionModifiers": { "Damaged": 0.5, "Unknown": 0.85 },
+      "terrainModifiers": { "open-ground": 1, "grassland": 0.9, "agricultural": 0.8, "scrub": 0.6, "plantation": 0.6, "forest": 0.4, "dense-forest": 0.15,
+        "wetland": 0.2, "swamp": null, "mangrove": null, "urban": 0.8, "bare": 1, "sand": 0.4, "rocky": 0.3, "snow-ice": 0.3,
+        "inland-water": null, "coastal-water": null, "open-sea": null },
+      "slopeModifiers": [{ "maxDegrees": 5, "modifier": 1 }, { "maxDegrees": 12, "modifier": 0.6 }, { "maxDegrees": 20, "modifier": 0.3 }],
+      "maxSlopeDegrees": 25, "riverCrossing": "Bridge or documented crossing", "crossingLoadTonnes": 4,
+      "railway": { "eligible": true, "metersPerHour": 25000, "loadingSeconds": 28800, "unloadingSeconds": 21600 },
+      "transitionSeconds": 3600, "dutyCycle": 0.4,
+      "notes": "Provisional gameplay value."
+    },
+    {
+      "id": "mechanized", "name": "Mechanized and armored",
+      "offRoadMetersPerHour": 8000, "roadMetersPerHour": 18000, "provisionalMetersPerHour": 5000, "minimumMetersPerHour": 1000,
+      "roadClassModifiers": { "Major Highway": 1, "Secondary Highway": 0.9, "Road": 0.8, "Track": 0.5, "Unknown": 0.7 },
+      "roadConditionModifiers": { "Damaged": 0.4, "Unknown": 0.8 },
+      "terrainModifiers": { "open-ground": 1, "grassland": 0.9, "agricultural": 0.7, "scrub": 0.6, "plantation": 0.4, "forest": 0.3, "dense-forest": null,
+        "wetland": 0.15, "swamp": null, "mangrove": null, "urban": 0.6, "bare": 1, "sand": 0.5, "rocky": 0.3, "snow-ice": 0.3,
+        "inland-water": null, "coastal-water": null, "open-sea": null },
+      "slopeModifiers": [{ "maxDegrees": 5, "modifier": 1 }, { "maxDegrees": 15, "modifier": 0.5 }, { "maxDegrees": 25, "modifier": 0.2 }],
+      "maxSlopeDegrees": 30, "riverCrossing": "Bridge or documented crossing", "crossingLoadTonnes": 15,
+      "railway": { "eligible": true, "metersPerHour": 25000, "loadingSeconds": 21600, "unloadingSeconds": 14400 },
+      "transitionSeconds": 1800, "dutyCycle": 0.5,
+      "notes": "Provisional gameplay value."
+    }
+  ],
+  "groundTemplates": [
+    { "id": "division", "name": "Infantry division", "echelon": "Division", "mobilityProfileId": "foot", "resourceProfile": {
+      "capacities": [{ "resourceId": "general-supplies", "capacity": 900, "reserve": 150 }, { "resourceId": "ground-fuel", "capacity": 60000, "reserve": 6000 }],
+      "rules": [
+        { "resourceId": "general-supplies", "activity": "Stationary", "perHour": 3 },
+        { "resourceId": "general-supplies", "activity": "Moving", "perHour": 4.5 },
+        { "resourceId": "ground-fuel", "activity": "Moving", "perKm": 120 }] } },
+    { "id": "brigade", "name": "Independent brigade or group", "echelon": "Brigade", "mobilityProfileId": "foot", "resourceProfile": {
+      "capacities": [{ "resourceId": "general-supplies", "capacity": 300, "reserve": 50 }, { "resourceId": "ground-fuel", "capacity": 20000, "reserve": 2000 }],
+      "rules": [
+        { "resourceId": "general-supplies", "activity": "Stationary", "perHour": 1 },
+        { "resourceId": "general-supplies", "activity": "Moving", "perHour": 1.5 },
+        { "resourceId": "ground-fuel", "activity": "Moving", "perKm": 40 }] } },
+    { "id": "regiment", "name": "Infantry regiment or battalion", "echelon": "Regiment", "mobilityProfileId": "foot", "resourceProfile": {
+      "capacities": [{ "resourceId": "general-supplies", "capacity": 150, "reserve": 25 }, { "resourceId": "ground-fuel", "capacity": 5000, "reserve": 500 }],
+      "rules": [
+        { "resourceId": "general-supplies", "activity": "Stationary", "perHour": 0.5 },
+        { "resourceId": "general-supplies", "activity": "Moving", "perHour": 0.8 },
+        { "resourceId": "ground-fuel", "activity": "Moving", "perKm": 10 }] } },
+    { "id": "artillery", "name": "Artillery or anti-aircraft unit", "mobilityProfileId": "artillery", "resourceProfile": {
+      "capacities": [{ "resourceId": "general-supplies", "capacity": 200, "reserve": 30 }, { "resourceId": "ground-fuel", "capacity": 8000, "reserve": 800 }],
+      "rules": [
+        { "resourceId": "general-supplies", "activity": "Stationary", "perHour": 0.6 },
+        { "resourceId": "general-supplies", "activity": "Moving", "perHour": 1 },
+        { "resourceId": "ground-fuel", "activity": "Moving", "perKm": 15 }] } },
+    { "id": "mechanized", "name": "Armored or mechanized unit", "mobilityProfileId": "mechanized", "resourceProfile": {
+      "capacities": [{ "resourceId": "general-supplies", "capacity": 120, "reserve": 20 }, { "resourceId": "ground-fuel", "capacity": 40000, "reserve": 4000 }],
+      "rules": [
+        { "resourceId": "general-supplies", "activity": "Stationary", "perHour": 0.4 },
+        { "resourceId": "general-supplies", "activity": "Moving", "perHour": 0.6 },
+        { "resourceId": "ground-fuel", "activity": "Stationary", "perHour": 5 },
+        { "resourceId": "ground-fuel", "activity": "Moving", "perKm": 150 }] } },
+    { "id": "support", "name": "Engineer or support unit", "mobilityProfileId": "foot", "resourceProfile": {
+      "capacities": [{ "resourceId": "general-supplies", "capacity": 80, "reserve": 10 }, { "resourceId": "ground-fuel", "capacity": 6000, "reserve": 600 }],
+      "rules": [
+        { "resourceId": "general-supplies", "activity": "Stationary", "perHour": 0.3 },
+        { "resourceId": "general-supplies", "activity": "Moving", "perHour": 0.5 },
+        { "resourceId": "ground-fuel", "activity": "Moving", "perKm": 12 }] } }
+  ],
+  "airfieldTemplates": [
+    { "id": "field", "name": "Army airfield", "runwayMeters": 1200, "runwaySurface": "Unpaved (provisional)", "aircraftCapacity": 60,
+      "launchPerHour": 24, "recoveryPerHour": 20 }
+  ],
+  "aircraft": {
+    "default": { "minimumRunwayMeters": 600 },
+    "types": [
+      { "match": "Ki-27", "cruisingKnots": 190, "maximumKnots": 250, "combatRadiusKm": 300, "ferryKm": 1100, "enduranceHours": 3.5, "fuelCapacityLitres": 330, "litresPerHour": 90, "payloadKg": 100, "minimumRunwayMeters": 500 },
+      { "match": "Ki-43", "cruisingKnots": 200, "maximumKnots": 270, "combatRadiusKm": 500, "ferryKm": 2000, "enduranceHours": 5, "fuelCapacityLitres": 560, "litresPerHour": 110, "payloadKg": 250, "minimumRunwayMeters": 600 },
+      { "match": "Ki-15", "cruisingKnots": 170, "maximumKnots": 260, "combatRadiusKm": 700, "reconnaissanceRangeKm": 1400, "ferryKm": 2300, "enduranceHours": 6, "fuelCapacityLitres": 700, "litresPerHour": 110, "minimumRunwayMeters": 600 },
+      { "match": "Ki-46", "cruisingKnots": 220, "maximumKnots": 320, "combatRadiusKm": 1000, "reconnaissanceRangeKm": 2000, "ferryKm": 2400, "enduranceHours": 6, "fuelCapacityLitres": 1100, "litresPerHour": 180, "minimumRunwayMeters": 800 },
+      { "match": "Ki-36", "cruisingKnots": 130, "maximumKnots": 190, "combatRadiusKm": 350, "reconnaissanceRangeKm": 700, "ferryKm": 1200, "enduranceHours": 4.5, "fuelCapacityLitres": 400, "litresPerHour": 85, "payloadKg": 150, "minimumRunwayMeters": 400 },
+      { "match": "Ki-51", "cruisingKnots": 150, "maximumKnots": 230, "combatRadiusKm": 400, "ferryKm": 1000, "enduranceHours": 4, "fuelCapacityLitres": 460, "litresPerHour": 110, "payloadKg": 200, "minimumRunwayMeters": 400 },
+      { "match": "Ki-30", "cruisingKnots": 160, "maximumKnots": 230, "combatRadiusKm": 500, "ferryKm": 1700, "enduranceHours": 4.5, "fuelCapacityLitres": 600, "litresPerHour": 130, "payloadKg": 400, "minimumRunwayMeters": 600 },
+      { "match": "Ki-32", "cruisingKnots": 160, "maximumKnots": 230, "combatRadiusKm": 500, "ferryKm": 1900, "enduranceHours": 5, "fuelCapacityLitres": 700, "litresPerHour": 140, "payloadKg": 450, "minimumRunwayMeters": 600 },
+      { "match": "Ki-48", "cruisingKnots": 190, "maximumKnots": 260, "combatRadiusKm": 600, "ferryKm": 2400, "enduranceHours": 5.5, "fuelCapacityLitres": 1300, "litresPerHour": 230, "payloadKg": 400, "minimumRunwayMeters": 800 },
+      { "match": "Ki-21", "cruisingKnots": 200, "maximumKnots": 260, "combatRadiusKm": 900, "ferryKm": 2700, "enduranceHours": 7, "fuelCapacityLitres": 2600, "litresPerHour": 360, "payloadKg": 1000, "minimumRunwayMeters": 1000 },
+      { "match": "Ki-49", "cruisingKnots": 200, "maximumKnots": 270, "combatRadiusKm": 900, "ferryKm": 2900, "enduranceHours": 7, "fuelCapacityLitres": 2800, "litresPerHour": 380, "payloadKg": 1000, "minimumRunwayMeters": 1100 },
+      { "match": "Ki-57", "cruisingKnots": 170, "maximumKnots": 250, "ferryKm": 2900, "combatRadiusKm": 1200, "enduranceHours": 8, "fuelCapacityLitres": 2500, "litresPerHour": 300, "payloadKg": 1200, "minimumRunwayMeters": 900 },
+      { "match": "MC-21", "cruisingKnots": 170, "maximumKnots": 250, "ferryKm": 2900, "combatRadiusKm": 1200, "enduranceHours": 8, "fuelCapacityLitres": 2500, "litresPerHour": 300, "payloadKg": 1000, "minimumRunwayMeters": 900 },
+      { "match": "Ki-59", "cruisingKnots": 130, "maximumKnots": 190, "ferryKm": 1200, "combatRadiusKm": 500, "enduranceHours": 5, "fuelCapacityLitres": 650, "litresPerHour": 120, "payloadKg": 500, "minimumRunwayMeters": 500 },
+      { "match": "Ki-55", "cruisingKnots": 130, "maximumKnots": 190, "ferryKm": 1000, "combatRadiusKm": 350, "enduranceHours": 4, "fuelCapacityLitres": 400, "litresPerHour": 85, "minimumRunwayMeters": 400 },
+      { "match": "Ki-9", "cruisingKnots": 80, "maximumKnots": 130, "ferryKm": 600, "combatRadiusKm": 200, "enduranceHours": 3, "fuelCapacityLitres": 150, "litresPerHour": 40, "minimumRunwayMeters": 300 }
+    ]
+  },
+  "assignments": [
+    { "match": { "kinds": ["ground"], "roles": ["Armor"] }, "groundTemplateId": "mechanized",
+      "inventories": [{ "resourceId": "general-supplies", "quantity": 120 }, { "resourceId": "ground-fuel", "quantity": 40000 }] },
+    { "match": { "kinds": ["ground"], "roles": ["Artillery", "Anti-aircraft"] }, "groundTemplateId": "artillery",
+      "inventories": [{ "resourceId": "general-supplies", "quantity": 200 }, { "resourceId": "ground-fuel", "quantity": 8000 }] },
+    { "match": { "kinds": ["ground"], "roles": ["Engineer"] }, "groundTemplateId": "support",
+      "inventories": [{ "resourceId": "general-supplies", "quantity": 80 }, { "resourceId": "ground-fuel", "quantity": 6000 }] },
+    { "match": { "kinds": ["ground"], "echelons": ["Division"] }, "groundTemplateId": "division",
+      "inventories": [{ "resourceId": "general-supplies", "quantity": 900 }, { "resourceId": "ground-fuel", "quantity": 60000 }] },
+    { "match": { "kinds": ["ground"], "echelons": ["Brigade", "Group"] }, "groundTemplateId": "brigade",
+      "inventories": [{ "resourceId": "general-supplies", "quantity": 300 }, { "resourceId": "ground-fuel", "quantity": 20000 }] },
+    { "match": { "kinds": ["ground"] }, "groundTemplateId": "regiment",
+      "inventories": [{ "resourceId": "general-supplies", "quantity": 150 }, { "resourceId": "ground-fuel", "quantity": 5000 }] },
+    { "match": { "kinds": ["air"] }, "operationalPercent": 80 },
+    { "match": { "kinds": ["installation"], "airbase": true }, "airfieldTemplateId": "field",
+      "inventories": [{ "resourceId": "aviation-fuel", "quantity": 400000, "capacity": 500000, "reserve": 40000 },
+        { "resourceId": "general-supplies", "quantity": 300, "capacity": 400, "reserve": 40 }] }
+  ]
+}
