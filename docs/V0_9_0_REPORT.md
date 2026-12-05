@@ -45,7 +45,7 @@ Branch `claude/project-thread-mpzvca`, from v0.8.0 (`492a233`), with the complet
 
 ## Validation
 
-All checks ran locally on 5 December 2026 on an Apple M5 with Node 22, against the merged branch.
+All checks ran locally on 5 December 2026 on an Apple M5 with Node 24, against the merged branch.
 
 | Check | Result |
 | --- | --- |
