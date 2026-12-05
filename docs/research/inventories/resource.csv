@@ -1,0 +1,6 @@
+inventoryId,suggestedCatalogId,scope,name,aliases,factions,usageRecords,usageQuantity,quantityUnit,examples,scenarioRecordIds,populated,provisional,context
+inv:resource:aviation-fuel,resource:aviation-fuel,Resource,Aviation fuel,,,0,,,,aviation-fuel,"{""unit"":""L"",""category"":""Aviation fuel""}",,"{""consumptionRules"":0,""holders"":0,""builtIn"":true}"
+inv:resource:forage,resource:forage,Resource,Forage (transport animals),,Empire of Japan,499,,,4th Recon Regiment;HQ;Chinhae Fortress Artillery;Rashin Fortress Artillery;Eiko Fortress Artillery;Yosu Fortress Artillery,,,,"{""note"":""No forage resource is defined yet; transport animals are recorded on formations.""}"
+inv:resource:general-supplies,resource:general-supplies,Resource,General supplies,,,0,,,,general-supplies,"{""unit"":""t"",""category"":""Supplies""}",,"{""consumptionRules"":0,""holders"":0,""builtIn"":true}"
+inv:resource:ground-fuel,resource:ground-fuel,Resource,Ground fuel,,,0,,,,ground-fuel,"{""unit"":""L"",""category"":""Ground fuel""}",,"{""consumptionRules"":0,""holders"":0,""builtIn"":true}"
+inv:resource:ship-fuel,resource:ship-fuel,Resource,Ship fuel,,,0,,,,ship-fuel,"{""unit"":""t"",""category"":""Naval fuel""}",,"{""consumptionRules"":0,""holders"":0,""builtIn"":true}"

@@ -129,3 +129,27 @@ test('An administrator bulk-edits a shared campaign and reverses the change on t
   await expect(history.getByText(/Reversed revision \d+ · Bulk edit/)).toBeVisible();
   await expect(history.getByText(/reversed by r\d+/)).toBeVisible();
 });
+
+test('An administrator creates a campaign clock region from a polygon and both clients receive it', async ({ browser }) => {
+  const a = await client(browser, demoTokens[0]);
+  const b = await client(browser, demoTokens[1]);
+  const start = await snapshot(a.context);
+  const layer = { id: 'fictional-test-layer', name: 'Fictional test layer', kind: 'Regions', visible: true, opacity: 1, color: '#336699',
+    editable: true, minZoom: 0, maxZoom: 22, source: 'Fictional test fixture' };
+  expect((await operation(a.context, start.id, { kind: 'layer.save', layer, expected: null })).status()).toBe(200);
+  const now = new Date().toISOString();
+  const feature = { id: 'fictional-region-boundary', layerId: layer.id, name: 'Fictional test boundary', properties: {}, createdAt: now, updatedAt: now,
+    geometry: { type: 'Polygon', coordinates: [[[120, 10], [125, 10], [125, 15], [120, 15], [120, 10]]] } };
+  expect((await operation(a.context, start.id, { kind: 'feature.save', feature, expected: null })).status()).toBe(200);
+
+  await a.page.getByRole('button', { name: 'Administration', exact: true }).click();
+  await a.page.getByText('Campaign regions', { exact: true }).click();
+  const regions = a.page.getByRole('region', { name: 'Campaign regions' });
+  await regions.getByText('New region', { exact: true }).click();
+  await regions.getByLabel('Name').fill('Fictional test region');
+  await regions.getByLabel('Boundary feature').selectOption({ label: 'Fictional test boundary' });
+  await regions.getByRole('button', { name: 'Create region', exact: true }).click();
+  await expect(regions.getByText('Region created.')).toBeVisible();
+  await expect.poll(async () => (await snapshot(b.context)).scenario.campaign.regions.map((item) => item.name)).toContain('Fictional test region');
+  await expect(regions.getByText('Fictional test region', { exact: true })).toBeVisible();
+});

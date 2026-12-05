@@ -15,7 +15,8 @@
     "oob:japan": "vitest run tools/convert-japan-oob.test.ts --exclude '**/.worktrees/**'",
     "test:offline": "node --test tests/offline.mjs",
     "test:server": "pnpm --dir apps/server typecheck && pnpm --dir apps/server test",
-    "test:shared": "playwright test -c playwright.shared.config.ts"
+    "test:shared": "playwright test -c playwright.shared.config.ts",
+    "research:pack": "vitest run tools/research/generate-research-pack.test.ts"
   },
   "dependencies": {
     "react": "18.3.1",

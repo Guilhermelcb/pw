@@ -16,6 +16,7 @@ import { ResourcePanel } from './resource-panel.js';
 import { AggregatePanel, JournalPanel, MultiPanel, OrganizationSettings } from './organization-panels.js';
 import { BulkEditPanel } from './bulk-panel.js';
 import { GameplayPanel, type GameplayActions } from './gameplay-panel.js';
+import { CatalogPanel, type CatalogActions } from './catalog-panel.js';
 import { resolveBulk } from '../../../../packages/domain/military/bulk.js';
 
 const pageSize = 60;
@@ -28,6 +29,8 @@ const panes = {
   'Import military data': [],
   'Organization settings': [],
   'Event journal': [],
+  'Reference catalog': [],
+  'Data completeness': [],
 } satisfies Record<string, readonly RecordKind[]>;
 type Pane = keyof typeof panes;
 type Edit = { kind: RecordKind; original?: MilitaryRecord; initial?: Draft };
@@ -151,8 +154,9 @@ export function MilitaryInspector({ record, records, location, open, locate, rep
   </section>;
 }
 
-export function MilitaryWorkspace({ military, journal, profiles = [], gameplay, initialSelected, initialEdit, center, commit, locate, reposition, fitPhysical, planMovement, close, download }: {
-  military: Military; journal: JournalEvent[]; profiles?: { id: string; name: string }[]; gameplay?: GameplayActions; initialSelected?: string; initialEdit?: Edit; center: Location; commit: MilitaryCommit;
+export function MilitaryWorkspace({ military, journal, profiles = [], gameplay, catalog, initialSelected, initialEdit, center, commit, locate, reposition, fitPhysical, planMovement, close, download }: {
+  military: Military; journal: JournalEvent[]; profiles?: { id: string; name: string }[]; gameplay?: GameplayActions;
+  catalog?: Omit<CatalogActions, 'openRecord' | 'download'>; initialSelected?: string; initialEdit?: Edit; center: Location; commit: MilitaryCommit;
   locate: (id: string) => void; reposition: (id: string) => void; fitPhysical: (id: string) => void; planMovement: (id: string) => void;
   close: () => void; download: (name: string, data: unknown) => void;
 }) {
@@ -220,6 +224,13 @@ export function MilitaryWorkspace({ military, journal, profiles = [], gameplay, 
       }} />
         : pane === 'Import military data' ? <MilitaryImport military={military} commit={(next) => commit(next, { type: 'Bulk import' })} />
         : pane === 'Event journal' ? <JournalPanel journal={journal} military={military} />
+        : pane === 'Reference catalog' || pane === 'Data completeness' ? (catalog ? <CatalogPanel key={pane} {...catalog} download={download}
+          initialTab={pane === 'Data completeness' ? 'Data completeness' : 'Reference catalog'} openRecord={(id) => {
+            const target = military.records.find((item) => item.id === id);
+            if (!target) return;
+            setPane(templateKinds.includes(target.kind as never) ? 'Templates' : target.kind === 'installation' ? 'Installations' : 'Order of battle');
+            setKind(target.kind); select(target.id); setEdit({ kind: target.kind, original: target });
+          }} /> : <p>The reference catalog needs an open scenario.</p>)
         : pane === 'Organization settings' ? <>{gameplay && <GameplayPanel {...gameplay} />}<OrganizationSettings military={military} commit={commit} /></>
         : <div className="mil-columns">
         <section className="mil-list">

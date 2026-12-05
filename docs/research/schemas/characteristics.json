@@ -1,0 +1,1238 @@
+{
+  "format": "pacific-atlas-characteristics",
+  "formatVersion": 1,
+  "characteristics": [
+    {
+      "key": "manufacturer",
+      "label": "Manufacturer",
+      "meaning": "Manufacturer or design bureau.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "text",
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.manufacturer"
+    },
+    {
+      "key": "role",
+      "label": "Role",
+      "meaning": "Primary operational role, e.g. fighter, light bomber, reconnaissance, transport, trainer.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "text",
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.role"
+    },
+    {
+      "key": "crew",
+      "label": "Crew",
+      "meaning": "Normal crew complement (aircraft) or complement (ship).",
+      "entityTypes": [
+        "aircraft",
+        "ship-class"
+      ],
+      "type": "integer",
+      "unit": "persons",
+      "minimum": 0,
+      "maximum": 5000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.crew"
+    },
+    {
+      "key": "maximumKnots",
+      "label": "Maximum speed",
+      "meaning": "Maximum level speed. State the altitude in conditions for aircraft.",
+      "entityTypes": [
+        "aircraft",
+        "ship-class"
+      ],
+      "type": "number",
+      "unit": "kn",
+      "units": {
+        "kn": 1,
+        "km/h": 0.5399568034557235,
+        "mph": 0.8689762419006479
+      },
+      "minimum": 0,
+      "maximum": 500,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [
+        "Naval movement"
+      ],
+      "simulation": true,
+      "target": "specs.maximumKnots"
+    },
+    {
+      "key": "cruisingKnots",
+      "label": "Cruising speed",
+      "meaning": "Normal cruising speed. Aircraft: economical cruise used for mission timing. Ships: cruising speed for the endurance figure.",
+      "entityTypes": [
+        "aircraft",
+        "ship-class"
+      ],
+      "type": "number",
+      "unit": "kn",
+      "units": {
+        "kn": 1,
+        "km/h": 0.5399568034557235,
+        "mph": 0.8689762419006479
+      },
+      "minimum": 0,
+      "maximum": 400,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [
+        "Air mission planning",
+        "Naval movement"
+      ],
+      "simulation": true,
+      "target": "specs.cruisingKnots"
+    },
+    {
+      "key": "ferryKm",
+      "label": "Ferry range",
+      "meaning": "Maximum one-way range without combat load, with any documented drop tanks stated in conditions.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "number",
+      "unit": "km",
+      "units": {
+        "km": 1,
+        "nmi": 1.852,
+        "mi": 1.609344,
+        "m": 0.001
+      },
+      "minimum": 0,
+      "maximum": 20000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [
+        "Air mission planning"
+      ],
+      "simulation": true,
+      "target": "specs.ferryKm"
+    },
+    {
+      "key": "rangeKm",
+      "label": "Normal range",
+      "meaning": "Documented normal range with typical load. Kept as evidence; the simulation uses combat radius and ferry range.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "number",
+      "unit": "km",
+      "units": {
+        "km": 1,
+        "nmi": 1.852,
+        "mi": 1.609344,
+        "m": 0.001
+      },
+      "minimum": 0,
+      "maximum": 20000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false
+    },
+    {
+      "key": "combatRadiusKm",
+      "label": "Combat radius",
+      "meaning": "Documented operational radius for a typical mission. Never derive it from range; report Unknown instead.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "number",
+      "unit": "km",
+      "units": {
+        "km": 1,
+        "nmi": 1.852,
+        "mi": 1.609344,
+        "m": 0.001
+      },
+      "minimum": 0,
+      "maximum": 10000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [
+        "Air mission planning"
+      ],
+      "simulation": true,
+      "target": "specs.combatRadiusKm"
+    },
+    {
+      "key": "enduranceHours",
+      "label": "Endurance",
+      "meaning": "Maximum flight time at economical cruise.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "number",
+      "unit": "h",
+      "units": {
+        "h": 1,
+        "min": 0.016666666666666666
+      },
+      "minimum": 0,
+      "maximum": 72,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [
+        "Air mission planning"
+      ],
+      "simulation": true,
+      "target": "specs.enduranceHours"
+    },
+    {
+      "key": "payloadKg",
+      "label": "Payload",
+      "meaning": "Normal bomb or cargo load. State maximum overload loads as a separate observation with conditions.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "number",
+      "unit": "kg",
+      "units": {
+        "kg": 1,
+        "t": 1000,
+        "lb": 0.45359237
+      },
+      "minimum": 0,
+      "maximum": 20000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": true,
+      "target": "specs.payloadKg"
+    },
+    {
+      "key": "fuelCapacityLitres",
+      "label": "Internal fuel capacity",
+      "meaning": "Internal fuel capacity per aircraft. External tanks as a separate observation with conditions.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "number",
+      "unit": "L",
+      "units": {
+        "L": 1,
+        "US gal": 3.785411784,
+        "imp gal": 4.54609
+      },
+      "minimum": 0,
+      "maximum": 50000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [
+        "Fuel consumption"
+      ],
+      "simulation": true,
+      "target": "specs.fuelCapacityLitres"
+    },
+    {
+      "key": "fuelConsumptionLitresPerHour",
+      "label": "Fuel consumption at speed",
+      "meaning": "Fuel used per aircraft per hour at the speed given in conditions.speedKnots. Several observations form a speed curve.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "number",
+      "unit": "L/h",
+      "units": {
+        "L/h": 1,
+        "US gal/h": 3.785411784,
+        "imp gal/h": 4.54609
+      },
+      "minimum": 0,
+      "maximum": 10000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [
+        "Fuel consumption"
+      ],
+      "simulation": true,
+      "curve": {
+        "x": "speedKnots",
+        "target": "specs.fuelProfile",
+        "y": "litresPerHour"
+      }
+    },
+    {
+      "key": "minimumRunwayMeters",
+      "label": "Minimum runway length",
+      "meaning": "Documented take-off run or minimum field length at normal load.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "number",
+      "unit": "m",
+      "units": {
+        "m": 1,
+        "ft": 0.3048,
+        "yd": 0.9144,
+        "km": 1000
+      },
+      "minimum": 0,
+      "maximum": 5000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [
+        "Airfield and carrier operations"
+      ],
+      "simulation": true,
+      "target": "specs.minimumRunwayMeters"
+    },
+    {
+      "key": "carrierCapable",
+      "label": "Carrier capable",
+      "meaning": "Aircraft: can operate from aircraft carriers. Ship class: can launch and recover aircraft.",
+      "entityTypes": [
+        "aircraft",
+        "ship-class"
+      ],
+      "type": "boolean",
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [
+        "Airfield and carrier operations"
+      ],
+      "simulation": true,
+      "target": "specs.carrierCapable"
+    },
+    {
+      "key": "serviceCeilingMeters",
+      "label": "Service ceiling",
+      "meaning": "Service ceiling. Evidence only.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "number",
+      "unit": "m",
+      "units": {
+        "m": 1,
+        "ft": 0.3048,
+        "yd": 0.9144,
+        "km": 1000
+      },
+      "minimum": 0,
+      "maximum": 20000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false
+    },
+    {
+      "key": "reconnaissanceRangeKm",
+      "label": "Reconnaissance range",
+      "meaning": "Documented reconnaissance radius or search range.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "number",
+      "unit": "km",
+      "units": {
+        "km": 1,
+        "nmi": 1.852,
+        "mi": 1.609344,
+        "m": 0.001
+      },
+      "minimum": 0,
+      "maximum": 10000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": true,
+      "target": "specs.reconnaissanceRangeKm"
+    },
+    {
+      "key": "armamentNotes",
+      "label": "Armament",
+      "meaning": "Defensive and offensive armament, as text.",
+      "entityTypes": [
+        "aircraft",
+        "ship-class"
+      ],
+      "type": "text",
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.armamentNotes"
+    },
+    {
+      "key": "availableOn",
+      "label": "In service from",
+      "meaning": "Date the type or class entered operational service with the faction.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "date",
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": true,
+      "target": "specs.availableOn"
+    },
+    {
+      "key": "reserveMinutes",
+      "label": "Fuel reserve",
+      "meaning": "Required fuel reserve on return. Gameplay rule set by the administrator.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "number",
+      "unit": "min",
+      "minimum": 0,
+      "maximum": 600,
+      "nature": "Gameplay rule",
+      "research": false,
+      "requiredFor": [],
+      "simulation": true
+    },
+    {
+      "key": "availabilityPercent",
+      "label": "Aircraft availability assumption",
+      "meaning": "Share of present aircraft assumed operational. Gameplay rule.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "number",
+      "unit": "%",
+      "minimum": 0,
+      "maximum": 100,
+      "nature": "Gameplay rule",
+      "research": false,
+      "requiredFor": [],
+      "simulation": false
+    },
+    {
+      "key": "category",
+      "label": "Hull category",
+      "meaning": "Hull classification such as BB, CV, CA, CL, DD, SS, AV, AO. Equipment: equipment category.",
+      "entityTypes": [
+        "ship-class",
+        "equipment"
+      ],
+      "type": "text",
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.category"
+    },
+    {
+      "key": "standardTonnes",
+      "label": "Standard displacement",
+      "meaning": "Standard displacement.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "number",
+      "unit": "t",
+      "units": {
+        "t": 1,
+        "long ton": 1.0160469088,
+        "short ton": 0.90718474,
+        "kg": 0.001
+      },
+      "minimum": 0,
+      "maximum": 100000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.standardTonnes"
+    },
+    {
+      "key": "fullLoadTonnes",
+      "label": "Full load displacement",
+      "meaning": "Full load displacement.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "number",
+      "unit": "t",
+      "units": {
+        "t": 1,
+        "long ton": 1.0160469088,
+        "short ton": 0.90718474,
+        "kg": 0.001
+      },
+      "minimum": 0,
+      "maximum": 100000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.fullLoadTonnes"
+    },
+    {
+      "key": "fuelType",
+      "label": "Fuel type",
+      "meaning": "Fuel burned: oil, coal, mixed or diesel.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "enum",
+      "enum": [
+        "Oil",
+        "Coal",
+        "Mixed",
+        "Diesel",
+        "Other"
+      ],
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.fuelType"
+    },
+    {
+      "key": "fuelCapacityTonnes",
+      "label": "Fuel capacity",
+      "meaning": "Bunker capacity at full load.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "number",
+      "unit": "t",
+      "units": {
+        "t": 1,
+        "long ton": 1.0160469088,
+        "short ton": 0.90718474,
+        "kg": 0.001
+      },
+      "minimum": 0,
+      "maximum": 20000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [
+        "Fuel consumption"
+      ],
+      "simulation": true,
+      "target": "specs.fuelCapacityTonnes"
+    },
+    {
+      "key": "enduranceNmi",
+      "label": "Cruising endurance",
+      "meaning": "Documented range at the speed given in conditions.speedKnots. Evidence; several observations help build the fuel curve.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "number",
+      "unit": "nmi",
+      "units": {
+        "nmi": 1,
+        "km": 0.5399568034557235
+      },
+      "minimum": 0,
+      "maximum": 50000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false
+    },
+    {
+      "key": "fuelConsumptionTonnesPerHour",
+      "label": "Fuel consumption at speed",
+      "meaning": "Fuel burned per hour at conditions.speedKnots. Several observations form the fuel curve used by naval movement.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "number",
+      "unit": "t/h",
+      "units": {
+        "t/h": 1,
+        "t/day": 0.041666666666666664
+      },
+      "minimum": 0,
+      "maximum": 100,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [
+        "Fuel consumption"
+      ],
+      "simulation": true,
+      "curve": {
+        "x": "speedKnots",
+        "target": "specs.fuelProfile",
+        "y": "tonnesPerHour"
+      }
+    },
+    {
+      "key": "aircraftCapacity",
+      "label": "Aircraft capacity",
+      "meaning": "Aircraft normally embarked (ship) or accommodated (installation).",
+      "entityTypes": [
+        "ship-class",
+        "installation"
+      ],
+      "type": "integer",
+      "unit": "aircraft",
+      "minimum": 0,
+      "maximum": 500,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [
+        "Airfield and carrier operations"
+      ],
+      "simulation": true,
+      "target": "specs.aircraftCapacity"
+    },
+    {
+      "key": "cargoTonnes",
+      "label": "Cargo capacity",
+      "meaning": "Cargo or troop-lift capacity in tonnes.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "number",
+      "unit": "t",
+      "units": {
+        "t": 1,
+        "long ton": 1.0160469088,
+        "short ton": 0.90718474,
+        "kg": 0.001
+      },
+      "minimum": 0,
+      "maximum": 100000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.cargoTonnes"
+    },
+    {
+      "key": "armor",
+      "label": "Armor",
+      "meaning": "Belt and deck armor, as text.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "text",
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.armor"
+    },
+    {
+      "key": "sensors",
+      "label": "Sensors",
+      "meaning": "Radar and sonar fitted at the date, as text.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "text",
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.sensors"
+    },
+    {
+      "key": "launchPerHour",
+      "label": "Launch rate",
+      "meaning": "Aircraft launched per hour. Gameplay rule abstracting deck or field handling.",
+      "entityTypes": [
+        "ship-class",
+        "installation"
+      ],
+      "type": "number",
+      "unit": "aircraft/h",
+      "minimum": 0,
+      "maximum": 500,
+      "nature": "Gameplay rule",
+      "research": false,
+      "requiredFor": [],
+      "simulation": true
+    },
+    {
+      "key": "recoveryPerHour",
+      "label": "Recovery rate",
+      "meaning": "Aircraft recovered per hour. Gameplay rule.",
+      "entityTypes": [
+        "ship-class",
+        "installation"
+      ],
+      "type": "number",
+      "unit": "aircraft/h",
+      "minimum": 0,
+      "maximum": 500,
+      "nature": "Gameplay rule",
+      "research": false,
+      "requiredFor": [],
+      "simulation": true
+    },
+    {
+      "key": "echelon",
+      "label": "Echelon",
+      "meaning": "Formation level: Army, Division, Brigade, Regiment, Battalion, Group.",
+      "entityTypes": [
+        "ground-formation"
+      ],
+      "type": "text",
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "echelon"
+    },
+    {
+      "key": "authorizedPersonnel",
+      "label": "Authorized personnel",
+      "meaning": "Table of organization strength.",
+      "entityTypes": [
+        "ground-formation"
+      ],
+      "type": "integer",
+      "unit": "persons",
+      "minimum": 0,
+      "maximum": 2000000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [
+        "Statistics"
+      ],
+      "simulation": true,
+      "target": "strength.authorized"
+    },
+    {
+      "key": "authorizedEquipment",
+      "label": "Authorized equipment",
+      "meaning": "Authorized equipment of one type. Give the equipment catalog ID in conditions.equipmentId; one observation per equipment type.",
+      "entityTypes": [
+        "ground-formation"
+      ],
+      "type": "integer",
+      "unit": "items",
+      "minimum": 0,
+      "maximum": 1000000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": true,
+      "target": "equipment"
+    },
+    {
+      "key": "roadMarchKmPerDay",
+      "label": "Documented road march",
+      "meaning": "Documented daily road march. Evidence for mobility rules; not applied directly.",
+      "entityTypes": [
+        "ground-formation",
+        "mobility-category"
+      ],
+      "type": "number",
+      "unit": "km/day",
+      "units": {
+        "km/day": 1,
+        "mi/day": 1.609344
+      },
+      "minimum": 0,
+      "maximum": 1000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false
+    },
+    {
+      "key": "roadSpeedKmh",
+      "label": "Documented road speed",
+      "meaning": "Documented march or convoy speed on roads. Evidence for mobility rules; not applied directly.",
+      "entityTypes": [
+        "ground-formation",
+        "mobility-category",
+        "equipment"
+      ],
+      "type": "number",
+      "unit": "km/h",
+      "units": {
+        "km/h": 1,
+        "mph": 1.609344
+      },
+      "minimum": 0,
+      "maximum": 200,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false
+    },
+    {
+      "key": "offRoadSpeedKmh",
+      "label": "Documented cross-country speed",
+      "meaning": "Documented cross-country speed. Evidence only.",
+      "entityTypes": [
+        "mobility-category",
+        "equipment"
+      ],
+      "type": "number",
+      "unit": "km/h",
+      "units": {
+        "km/h": 1,
+        "mph": 1.609344
+      },
+      "minimum": 0,
+      "maximum": 200,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false
+    },
+    {
+      "key": "massKg",
+      "label": "Mass",
+      "meaning": "Combat or travelling mass of one item.",
+      "entityTypes": [
+        "equipment"
+      ],
+      "type": "number",
+      "unit": "kg",
+      "units": {
+        "kg": 1,
+        "t": 1000,
+        "lb": 0.45359237
+      },
+      "minimum": 0,
+      "maximum": 500000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "massKg"
+    },
+    {
+      "key": "calibreMm",
+      "label": "Calibre",
+      "meaning": "Gun calibre.",
+      "entityTypes": [
+        "equipment"
+      ],
+      "type": "number",
+      "unit": "mm",
+      "units": {
+        "mm": 1,
+        "in": 25.4,
+        "cm": 10
+      },
+      "minimum": 0,
+      "maximum": 1000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false
+    },
+    {
+      "key": "equipmentCrew",
+      "label": "Crew",
+      "meaning": "Crew or detachment per item.",
+      "entityTypes": [
+        "equipment"
+      ],
+      "type": "integer",
+      "unit": "persons",
+      "minimum": 0,
+      "maximum": 100,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false
+    },
+    {
+      "key": "traction",
+      "label": "Traction",
+      "meaning": "How the item moves.",
+      "entityTypes": [
+        "equipment"
+      ],
+      "type": "enum",
+      "enum": [
+        "Tracked",
+        "Half-tracked",
+        "Wheeled",
+        "Towed",
+        "Animal-drawn",
+        "Pack",
+        "Man-portable",
+        "Other"
+      ],
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false
+    },
+    {
+      "key": "vehicleFuelLitresPer100Km",
+      "label": "Vehicle fuel consumption",
+      "meaning": "Road fuel consumption of one vehicle. Evidence for consumption rules; not applied directly.",
+      "entityTypes": [
+        "equipment"
+      ],
+      "type": "number",
+      "unit": "L/100 km",
+      "units": {
+        "L/100 km": 1,
+        "km/L": -1
+      },
+      "minimum": 0,
+      "maximum": 2000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "note": "km/L is accepted and converted as 100 / value."
+    },
+    {
+      "key": "vehicleFuelCapacityLitres",
+      "label": "Vehicle fuel capacity",
+      "meaning": "Fuel tank capacity of one vehicle.",
+      "entityTypes": [
+        "equipment"
+      ],
+      "type": "number",
+      "unit": "L",
+      "units": {
+        "L": 1,
+        "US gal": 3.785411784,
+        "imp gal": 4.54609
+      },
+      "minimum": 0,
+      "maximum": 5000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false
+    },
+    {
+      "key": "vehicleRangeKm",
+      "label": "Vehicle road range",
+      "meaning": "Road range of one vehicle on internal fuel.",
+      "entityTypes": [
+        "equipment"
+      ],
+      "type": "number",
+      "unit": "km",
+      "units": {
+        "km": 1,
+        "nmi": 1.852,
+        "mi": 1.609344,
+        "m": 0.001
+      },
+      "minimum": 0,
+      "maximum": 5000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false
+    },
+    {
+      "key": "runwayMeters",
+      "label": "Runway length",
+      "meaning": "Longest usable runway or landing strip at the date.",
+      "entityTypes": [
+        "installation"
+      ],
+      "type": "number",
+      "unit": "m",
+      "units": {
+        "m": 1,
+        "ft": 0.3048,
+        "yd": 0.9144,
+        "km": 1000
+      },
+      "minimum": 0,
+      "maximum": 5000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [
+        "Airfield and carrier operations"
+      ],
+      "simulation": true,
+      "target": "capability.runwayMeters"
+    },
+    {
+      "key": "runwayWidthMeters",
+      "label": "Runway width",
+      "meaning": "Width of the longest runway. Evidence only.",
+      "entityTypes": [
+        "installation"
+      ],
+      "type": "number",
+      "unit": "m",
+      "units": {
+        "m": 1,
+        "ft": 0.3048,
+        "yd": 0.9144,
+        "km": 1000
+      },
+      "minimum": 0,
+      "maximum": 1000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false
+    },
+    {
+      "key": "runwaySurface",
+      "label": "Runway surface",
+      "meaning": "Surface of the main runway, e.g. grass, gravel, concrete.",
+      "entityTypes": [
+        "installation"
+      ],
+      "type": "text",
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": true,
+      "target": "capability.runwaySurface"
+    },
+    {
+      "key": "berths",
+      "label": "Berths",
+      "meaning": "Ship berths at a port.",
+      "entityTypes": [
+        "installation"
+      ],
+      "type": "integer",
+      "unit": "berths",
+      "minimum": 0,
+      "maximum": 1000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "capability.berths"
+    },
+    {
+      "key": "storageTonnes",
+      "label": "Storage capacity",
+      "meaning": "Fuel or supply storage capacity. Name the resource in conditions.resourceId.",
+      "entityTypes": [
+        "installation"
+      ],
+      "type": "number",
+      "unit": "t",
+      "units": {
+        "t": 1,
+        "long ton": 1.0160469088,
+        "short ton": 0.90718474,
+        "kg": 0.001
+      },
+      "minimum": 0,
+      "maximum": 10000000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false
+    },
+    {
+      "key": "perCapitaKgPerDay",
+      "label": "Daily requirement per person",
+      "meaning": "Documented daily ration or supply requirement per person. Evidence for consumption rules.",
+      "entityTypes": [
+        "resource"
+      ],
+      "type": "number",
+      "unit": "kg/person/day",
+      "units": {
+        "kg/person/day": 1,
+        "lb/person/day": 0.45359237
+      },
+      "minimum": 0,
+      "maximum": 100,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false
+    },
+    {
+      "key": "perAnimalKgPerDay",
+      "label": "Daily forage per animal",
+      "meaning": "Documented daily forage per animal.",
+      "entityTypes": [
+        "resource"
+      ],
+      "type": "number",
+      "unit": "kg/animal/day",
+      "units": {
+        "kg/animal/day": 1,
+        "lb/animal/day": 0.45359237
+      },
+      "minimum": 0,
+      "maximum": 100,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false
+    },
+    {
+      "key": "densityKgPerLitre",
+      "label": "Density",
+      "meaning": "Density of a liquid resource. Evidence only; the simulation never converts mass into volume.",
+      "entityTypes": [
+        "resource"
+      ],
+      "type": "number",
+      "unit": "kg/L",
+      "minimum": 0,
+      "maximum": 5,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false
+    },
+    {
+      "key": "formationTonnesPerDay",
+      "label": "Formation supply requirement",
+      "meaning": "Documented daily supply requirement for a formation template (conditions.formationId) and activity (conditions.activity).",
+      "entityTypes": [
+        "resource",
+        "ground-formation"
+      ],
+      "type": "number",
+      "unit": "t/day",
+      "units": {
+        "t/day": 1,
+        "long ton/day": 1.0160469088,
+        "short ton/day": 0.90718474
+      },
+      "minimum": 0,
+      "maximum": 100000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false
+    },
+    {
+      "key": "roadMetersPerHour",
+      "label": "Road movement rate",
+      "meaning": "Planning rate on roads. Gameplay rule derived from documented evidence.",
+      "entityTypes": [
+        "mobility-category"
+      ],
+      "type": "number",
+      "unit": "m/h",
+      "minimum": 0,
+      "maximum": 200000,
+      "nature": "Gameplay rule",
+      "research": false,
+      "requiredFor": [
+        "Ground movement"
+      ],
+      "simulation": true
+    },
+    {
+      "key": "offRoadMetersPerHour",
+      "label": "Off-road movement rate",
+      "meaning": "Planning rate off roads. Gameplay rule.",
+      "entityTypes": [
+        "mobility-category"
+      ],
+      "type": "number",
+      "unit": "m/h",
+      "minimum": 0,
+      "maximum": 200000,
+      "nature": "Gameplay rule",
+      "research": false,
+      "requiredFor": [
+        "Ground movement"
+      ],
+      "simulation": true
+    },
+    {
+      "key": "terrainModifiers",
+      "label": "Terrain modifiers",
+      "meaning": "Speed multipliers by land cover. Gameplay rule.",
+      "entityTypes": [
+        "mobility-category"
+      ],
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "nature": "Gameplay rule",
+      "research": false,
+      "requiredFor": [
+        "Ground movement"
+      ],
+      "simulation": true
+    },
+    {
+      "key": "dutyCycle",
+      "label": "Movement duty cycle",
+      "meaning": "Share of each day spent moving. Gameplay rule.",
+      "entityTypes": [
+        "mobility-category"
+      ],
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "nature": "Gameplay rule",
+      "research": false,
+      "requiredFor": [],
+      "simulation": true
+    },
+    {
+      "key": "railwayMetersPerHour",
+      "label": "Railway rate",
+      "meaning": "Railway transport rate. Gameplay rule.",
+      "entityTypes": [
+        "mobility-category"
+      ],
+      "type": "number",
+      "unit": "m/h",
+      "minimum": 0,
+      "maximum": 200000,
+      "nature": "Gameplay rule",
+      "research": false,
+      "requiredFor": [
+        "Railway transportation"
+      ],
+      "simulation": true
+    },
+    {
+      "key": "loadingSeconds",
+      "label": "Loading and unloading delays",
+      "meaning": "Railway loading and unloading delays. Gameplay rule.",
+      "entityTypes": [
+        "mobility-category"
+      ],
+      "type": "number",
+      "unit": "s",
+      "minimum": 0,
+      "maximum": 1000000,
+      "nature": "Gameplay rule",
+      "research": false,
+      "requiredFor": [
+        "Railway transportation"
+      ],
+      "simulation": true
+    },
+    {
+      "key": "consumptionRules",
+      "label": "Consumption rules",
+      "meaning": "Per-hour and per-kilometre consumption by activity on templates and entities. Gameplay rule.",
+      "entityTypes": [
+        "resource",
+        "ground-formation"
+      ],
+      "type": "number",
+      "minimum": 0,
+      "nature": "Gameplay rule",
+      "research": false,
+      "requiredFor": [
+        "Supply consumption"
+      ],
+      "simulation": true
+    }
+  ]
+}

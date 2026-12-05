@@ -23,6 +23,7 @@ import { applyReferenceVisibility, elevationId, fetchBasemap, referenceKey, refe
 import { ReferenceControls } from './reference-controls.js';
 import { boot, change, changeMilitary, changeScenario, editLayer, retrySave, state, travel } from './store.js';
 import { applyGameplayPackage, gameplaySummary, removeGameplayPackage } from '../../../packages/domain/military/gameplay.js';
+import { applyCatalog } from '../../../packages/domain/catalog/apply.js';
 import { Dialog, download, message, type Screen } from './forms.js';
 import { MilitaryCounterList, MilitaryInspector, MilitaryWorkspace } from './military/workspace.js';
 import { ResourcePanel } from './military/resource-panel.js';
@@ -868,6 +869,7 @@ function Editor({ s, openShared }: { s: Scenario; openShared?: () => void }) {
         profiles={s.mobility.profiles} gameplay={{ summary: gameplaySummary(s),
           apply: (input, options) => changeScenario((current) => applyGameplayPackage(current, input, options)),
           remove: (options) => changeScenario((current) => removeGameplayPackage(current, options)) }}
+        catalog={{ scenario: s, apply: (catalog, options) => changeScenario((current) => applyCatalog(current, catalog, options).scenario) }}
         center={militaryCenter} commit={changeMilitary} close={() => setMilitaryOpen(false)} download={download}
         locate={locateMilitary} reposition={beginPlacement} fitPhysical={fitMilitary} planMovement={planMilitary} />}
     </main>
