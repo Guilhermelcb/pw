@@ -1,3 +1,4 @@
+import { administrativeRoles } from '../../../../packages/shared-campaign/play.js';
 import React, { useState } from 'react';
 import type { SharedAdvancePreview, SharedSnapshot } from '../../../../packages/shared-campaign/protocol.js';
 import type { SharedChange } from '../../../../packages/shared-campaign/protocol.js';
@@ -10,6 +11,7 @@ export function SharedAdvancement({ snapshot, accept, canEdit }: {
   snapshot: SharedSnapshot; accept: (change: SharedChange) => void; canEdit: boolean;
 }) {
   const { scenario, id, revision, role } = snapshot;
+  const administrator = administrativeRoles.has(role) && !snapshot.restricted;
   const regions = scenario.campaign.regions;
   const [selected, select] = useState(() => regions.map((region) => region.id));
   const [hours, setHours] = useState('6');
@@ -31,14 +33,14 @@ export function SharedAdvancement({ snapshot, accept, canEdit }: {
   return <section aria-label="Campaign clocks">
     <h2>Regional clocks</h2>
     {regions.map((region) => <div className="region-row" key={region.id}>
-      <label className="check">{role === 'admin' && <input type="checkbox" checked={selected.includes(region.id)} disabled={busy}
+      <label className="check">{administrator && <input type="checkbox" checked={selected.includes(region.id)} disabled={busy}
         onChange={(event) => {
           setPreview(undefined);
           select(event.target.checked ? [...selected, region.id] : selected.filter((item) => item !== region.id));
         }} />} <strong>{region.name}</strong></label>
       <span className="region-clock">{clock(region.at)}</span>
     </div>)}
-    {role === 'admin' && <form className="shared-form" onSubmit={(event) => {
+    {administrator && <form className="shared-form" onSubmit={(event) => {
       event.preventDefault();
       void run(async () => {
         setPreview(undefined);
