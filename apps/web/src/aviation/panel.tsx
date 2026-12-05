@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Fix } from '../diagnostic.js';
 import type { MissionInput } from '../../../../packages/domain/aviation/admin.js';
 import type { Scenario } from '../../../../packages/domain/model.js';
 import type { Location } from '../../../../packages/domain/military/positions.js';
@@ -57,7 +58,7 @@ function PlanSummary({ plan, names }: { plan: MissionPlan; names: Map<string, st
     {plan.recovery && <p>Planned recovery {plan.recovery.alternate ? 'at the alternate ' : 'at '}<strong>{names.get(plan.recovery.hostId)}</strong> · {coords(plan.recovery.position)} ·
       {' '}{plan.recovery.basis ? basisText[plan.recovery.basis] : ''}</p>}
     <p className="hint">Farthest point {km(plan.farthestMeters)} from the launch point.</p>
-    {plan.checks.map((check, i) => <p key={i} className={check.severity === 'error' ? 'error' : check.severity === 'warning' ? 'warning' : 'hint'}>{check.message}</p>)}
+    {plan.checks.map((check, i) => <p key={i} className={check.severity === 'error' ? 'error' : check.severity === 'warning' ? 'warning' : 'hint'}>{check.message}{check.severity !== 'info' && <Fix code={check.code} />}</p>)}
   </div>;
 }
 

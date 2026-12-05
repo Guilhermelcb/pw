@@ -5,7 +5,8 @@ import { migrate, openDatabase } from './db.js';
 import { serverTerrain } from './terrain.js';
 
 const databaseUrl = z.string().url().regex(/^postgres(?:ql)?:\/\//).parse(process.env.DATABASE_URL);
-const db = openDatabase(databaseUrl);
+const poolMax = z.coerce.number().int().min(1).max(100).default(10).parse(process.env.ATLAS_DB_POOL_MAX || undefined);
+const db = openDatabase(databaseUrl, poolMax);
 if (process.argv.includes('--migrate')) {
   try { await migrate(db); } finally { await db.close(); }
 } else {

@@ -10,6 +10,8 @@ Open `/japan1941` on the site, or open **Scenario files** in the editor and choo
 
 For an existing scenario, use **Military → Import military data** with [the military records](japan-1941-12-08.military.json). This imports the OOB without replacing geography or changing the existing scenario date. Review the preview and duplicate strategy before confirming. Stable record IDs and source IDs support repeat imports. To add just the Navy to an existing Japan save, use [the Navy-only military import](japan-1941-12-08.navy.json). It includes the shared faction and equipment templates so references resolve in the import preview.
 
+For movement, air and resource testing, use the [playable test copy](PLAYABLE.md), which adds provisional gameplay values, roads, railways and rivers.
+
 ## Army and Army aviation coverage
 
 | Record group | Count | Treatment |

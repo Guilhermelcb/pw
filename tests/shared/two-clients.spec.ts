@@ -103,3 +103,29 @@ test('Two administrators see, edit and advance one shared Japan campaign', async
   await a.page.screenshot({ path: 'test-results/shared-demo-a.png' });
   await b.page.screenshot({ path: 'test-results/shared-demo-b.png' });
 });
+
+test('An administrator bulk-edits a shared campaign and reverses the change on the server', async ({ browser }) => {
+  const a = await client(browser, demoTokens[0]);
+  const b = await client(browser, demoTokens[1]);
+  await openRecord(a.page, '16th Division');
+  await openRecord(b.page, '16th Division');
+  await expect(b.page.locator('.mil-inspector')).toContainText('Available');
+  await a.page.getByLabel(/Include in bulk selection/).check();
+  await a.page.getByRole('button', { name: 'Administration', exact: true }).click();
+  const bulk = a.page.getByRole('region', { name: 'Bulk edit' });
+  await bulk.getByLabel('Unit status').selectOption('Limited');
+  await bulk.getByRole('button', { name: 'Preview bulk edit', exact: true }).click();
+  await expect(bulk.getByText('1 records will change')).toBeVisible();
+  await bulk.getByRole('button', { name: 'Apply to 1 records', exact: true }).click();
+  await expect(bulk.getByText('Applied to 1 records as one change.')).toBeVisible();
+  await expect(b.page.locator('.mil-inspector')).toContainText('Limited');
+
+  const history = a.page.getByRole('region', { name: 'Change history' });
+  const entry = history.getByRole('listitem').filter({ hasText: /Bulk edit · 1 records/ }).first();
+  await entry.getByRole('button', { name: 'Reverse', exact: true }).click();
+  await entry.getByLabel(/Reason for reversing/).fill('Fictional reversal test');
+  await entry.getByRole('button', { name: 'Reverse change', exact: true }).click();
+  await expect(b.page.locator('.mil-inspector')).toContainText('Available');
+  await expect(history.getByText(/Reversed revision \d+ · Bulk edit/)).toBeVisible();
+  await expect(history.getByText(/reversed by r\d+/)).toBeVisible();
+});

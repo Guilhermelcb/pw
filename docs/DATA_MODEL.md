@@ -74,3 +74,20 @@ Version 7 adds resource tracking. It is a strict extension of version 6:
 
 
 The v0.7.0 aviation collection stores distinct air missions, aircraft allocations, status and flight phases, regional synchronization holds, onboard aviation fuel and recovery outcomes. Retained carrier movement intervals provide time-specific position fixes. Aircraft templates, airfield capabilities and organizational relationships remain in the existing military records. The repository stores the aviation collection with the scenario revision and commits it together with updated military records and journal events. No IndexedDB version change is required. See [Air operations](AIR_OPERATIONS.md).
+
+## Shared-campaign participation records (v0.9.0, server only)
+
+These collections exist only in shared campaigns, as `play.*` rows next to the scenario rows. They are never written to `.scenario.json`, so the portable format and its schema version are unchanged. Schemas are in `packages/shared-campaign/play.ts`, and `validate.ts` checks their invariants: unique IDs, one owner, grants that name members, and revisions numbered in order.
+
+| Collection | Holds |
+| --- | --- |
+| `play.members` | Account ID, display name, role (owner, admin, player, observer), factions, note |
+| `play.grants` | Member, target record or branch, hierarchies followed, allow or deny, view, edit and order rights, optional record kinds |
+| `play.rules` | Audience (everyone, faction, command, player), target (all, faction, branch, record, layer), information categories shown or hidden |
+| `play.settings` | Own-faction and allied defaults, campaign-wide categories, revise and withdraw statuses, attributes players may edit |
+| `play.intelligence` | Reported contacts with audience, position, accuracy, observation time, estimates, confidence, source, disclosed characteristics, umpire notes and history |
+| `play.submissions` | Player orders: kind, status, subjects, immutable revisions, history, response and links to the authoritative order, mission or schedule |
+| `play.adjudications` | Authoritative outcome, applied effects, per-audience disclosures and journal event IDs |
+| `play.notifications` | Activity items with audience and record IDs (the latest 600) |
+
+Restricted views also carry `play.control` (the viewer's resolved rights) and `play.reports` (the disclosures addressed to the viewer). The server derives both and never stores them. Migration `0090_player_participation.sql` widens the role and visibility checks, maps v0.8.0 `member` rows to `observer` and makes each campaign's first member its owner.

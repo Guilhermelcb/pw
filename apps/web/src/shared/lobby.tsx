@@ -65,6 +65,10 @@ export function SharedApp({ local }: { local: () => void }) {
   </main>;
 }
 
+const visibilityLabels: Record<CampaignVisibility, string> = { 'administrator-only': 'Administrator-only', restricted: 'Restricted player views',
+  'unrestricted-testing': 'Unrestricted testing' };
+const roleLabels: Record<CampaignSummary['role'], string> = { owner: 'Owner', admin: 'Administrator', player: 'Player', observer: 'Observer' };
+
 function CampaignLobby({ session, open }: { session: Session; open: (id: string) => void }) {
   const [campaigns, setCampaigns] = useState<CampaignSummary[]>();
   const [visibility, setVisibility] = useState<CampaignVisibility>('administrator-only');
@@ -97,7 +101,7 @@ function CampaignLobby({ session, open }: { session: Session; open: (id: string)
     <div className="shared-campaigns">
       {campaigns ? campaigns.map((campaign) => <button type="button" className="savedrow" key={campaign.id} onClick={() => open(campaign.id)}>
         <strong>{campaign.name}</strong>
-        <small>{campaign.visibility === 'administrator-only' ? 'Administrator-only' : 'Unrestricted testing'} · {campaign.role === 'admin' ? 'Administrator' : 'Member'}</small>
+        <small>{visibilityLabels[campaign.visibility]} · {roleLabels[campaign.role]}</small>
       </button>) : !error && <p role="status">Loading campaigns…</p>}
       {campaigns?.length === 0 && <p>No shared campaigns yet.</p>}
     </div>
@@ -107,8 +111,10 @@ function CampaignLobby({ session, open }: { session: Session; open: (id: string)
       {!file && <label>Campaign name<input required value={name} onChange={(event) => setName(event.target.value)} /></label>}
       <label>Campaign visibility<select value={visibility} onChange={(event) => setVisibility(event.target.value as CampaignVisibility)}>
         <option value="administrator-only">Administrator-only</option>
+        <option value="restricted">Restricted player views</option>
         <option value="unrestricted-testing">Unrestricted testing</option>
       </select></label>
+      {visibility === 'restricted' && <p>Players and observers receive only what their permissions and visibility rules allow, filtered on the server.</p>}
       {visibility === 'unrestricted-testing' && <p>Authorized test members can view all campaign records.</p>}
       <button className="primary" disabled={busy || (!file && !name.trim())}>{file ? 'Import shared campaign' : 'Create shared campaign'}</button>
     </form>

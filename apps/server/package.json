@@ -1,7 +1,7 @@
 {
   "name": "@pacific/atlas-server",
   "private": true,
-  "version": "0.8.0",
+  "version": "0.9.0",
   "type": "module",
   "scripts": {
     "build": "esbuild src/index.ts --bundle --platform=node --target=node22 --format=esm --external:pg --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\" --outfile=dist/index.js",
@@ -11,7 +11,7 @@
     "demo": "esbuild tools/demo-server.ts --bundle --platform=node --target=node22 --format=esm --external:pg --external:@electric-sql/pglite --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\" --outfile=dist/demo-server.js && node dist/demo-server.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run tests",
-    "benchmark": "vitest run tools/benchmark-clients.test.ts"
+    "benchmark": "vitest run tools/benchmark-clients.test.ts tools/benchmark-restricted.test.ts"
   },
   "dependencies": {
     "@fastify/cors": "11.2.0",

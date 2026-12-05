@@ -1,4 +1,5 @@
 import { MobilityEditor } from './mobility-editor.js';
+import { Fix } from '../diagnostic.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { Scenario } from '../../../../packages/domain/model.js';
 import type { Location } from '../../../../packages/domain/military/positions.js';
@@ -112,7 +113,7 @@ export function OrderWorkspace({ s, plan }: { s: Scenario; plan: Planner }) {
 export function OrderInspector({ s, plan, locate, openSubject, terrain, setPreview, shared }: {
   s: Scenario; plan: Planner; locate: (point: Location) => void; openSubject: (id: string) => void;
   terrain?: TerrainEnvironment; setPreview: (preview?: PreviewDisplay) => void;
-  shared?: { save?: (order: MovementOrder, status: 'Draft' | 'Ready', expected: string | null) => Promise<void> };
+  shared?: { save?: (order: MovementOrder, status: 'Draft' | 'Ready', expected: string | null) => Promise<void>; readyLabel?: string; draftLabel?: string };
 }) {
   const [saving, setSaving] = useState(false);
   const [ackReason, setAckReason] = useState('');
@@ -283,7 +284,7 @@ export function OrderInspector({ s, plan, locate, openSubject, terrain, setPrevi
         <p key={label as string}><strong>{label}</strong> · {(ids as string[] | undefined)?.map((id) => names.get(id)).join(', ') || 'None'}</p>)}
     </details>
     <details open><summary>Route validation</summary>
-      {diagnostics.map((item, i) => <p key={i} className={item.severity === 'error' ? 'error' : ''}>{item.message}</p>)}
+      {diagnostics.map((item, i) => <p key={i} className={item.severity === 'error' ? 'error' : ''}>{item.message}<Fix code={item.code} /></p>)}
       {editing && unacknowledged(order, diagnostics).length > 0 && <div className="route-point">
         <label>Acknowledgement reason<textarea value={ackReason} onChange={(e) => setAckReason(e.target.value)} /></label>
         {unacknowledged(order, diagnostics).map((issue, i) => <button key={i} onClick={() => attempt(() => { plan.update(acknowledge(order, issue, ackReason)); setAckReason(''); })}>
@@ -297,8 +298,8 @@ export function OrderInspector({ s, plan, locate, openSubject, terrain, setPrevi
     </details>
     {!editing && recorded && terrain && !shared && <MovementAnalysis s={s} order={order} terrain={terrain} locate={locate} setPreview={setPreview} />}
     {editing ? <div className="actions">
-      <button className="primary" disabled={saving} onClick={() => void persist('Draft')}>Save draft</button>
-      <button disabled={saving} onClick={() => void persist('Ready')}>Mark ready</button>
+      <button className="primary" disabled={saving} onClick={() => void persist('Draft')}>{shared?.draftLabel ?? 'Save draft'}</button>
+      <button disabled={saving} onClick={() => void persist('Ready')}>{shared?.readyLabel ?? 'Mark ready'}</button>
       <button disabled={saving} onClick={plan.cancel}>Discard route edit</button>
     </div> : <>
       <div className="actions">

@@ -24,3 +24,19 @@ These defaults were chosen without explicit project-owner guidance. Each is reve
 - **Midpoint sampling.** Each route piece takes a midpoint sample with a 500 m default step and a 4,000-sample cap. It is simple, deterministic and fast enough (see the [v0.5.0 report](V0_5_0_REPORT.md)). No Web Worker was introduced because measurements did not show a need.
 - **Cumulative-distance execution.** Position is derived from the cumulative route distance, not integrated step by step, so split advances match single advances.
 - **Pilot region.** The Singapore and southern Johor pilot uses ESA WorldCover 2021 and Copernicus GLO-90 at 0.002°. It is a small, well-documented coastline inside the theatre with reclamation that exercises corrections.
+
+## Player participation (v0.9.0)
+
+These defaults were chosen without explicit project-owner guidance. Each is reversible.
+
+- **Participation records live on the server, not in the portable format.** Members, grants, visibility rules, intelligence, submissions, adjudications and notifications are `play.*` rows in the campaign tables. Rationale: they belong to one shared campaign and contain account IDs. The scenario schema version is unchanged, so no portable-format migration was needed.
+- **Views are rebuilt per member and diffed.** Non-administrators never receive the unrestricted change log. The server keeps a hash of each row of the last view it sent and sends only the rows that differ. Rationale: it is the simplest construction that cannot leak a hidden row through replay. Row hashes are cached by object identity, so 36 observers on the 832-record Japan campaign stay within half a second of an edit.
+- **Any change of access resets the client.** A changed role, faction, grant, rule or setting forces a fresh snapshot instead of an incremental diff. Rationale: a diff across a permission change could imply what was removed.
+- **The campaign revision number is visible to players.** Hidden changes send no event, and the view's timestamps and revision markers are normalized, but a player who reconnects can notice that the counter advanced. Hiding it would need a separate per-viewer counter.
+- **Orders are proposals.** The authoritative movement order or air mission is created only at approval, and it starts from the formation's position at that moment. Players use the existing planner with any of the subject's movement modes. Infrastructure legs are traced at approval.
+- **Player exports are not importable.** They are records of what the player could see (`pacific-atlas-player-view`), not scenarios.
+- **Hidden and missing records return the same 404.** Rationale: different errors would confirm that a hidden record exists.
+- **Deny grants remove the rights they name.** At equal distance a deny beats an allow. Rationale: an exception must always be able to override an inherited grant.
+- **Batches of dependent orders are refused.** Two orders in a batch that share a formation must be reviewed separately. Rationale: it keeps the preview equal to the commit.
+- **Reversal skips participation records.** Undoing an approval restores the scenario records but leaves the order's audit trail. An administrator records the outcome on the order.
+- **Membership events use the existing journal kinds.** Rationale: the portable `EventKind` enum stays unchanged.

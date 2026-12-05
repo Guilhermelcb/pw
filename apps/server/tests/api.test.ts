@@ -97,7 +97,7 @@ describe('Shared campaign API', () => {
     expect(stale.status).toBe(409);
     expect(stale.body.code).toBe('stale_record');
     const current = (await call<SharedSnapshot>(admin, 'GET', '/campaigns/' + campaign.id)).body;
-    expect(current.revision).toBe(3);
+    expect(current.revision).toBe(4);
     expect(current.scenario.military.records.map((item) => item.notes)).toEqual(['First edit', 'Unrelated edit']);
     expect(current.scenario.journal.at(-1)?.actor).toContain(second.name);
   });
@@ -110,7 +110,7 @@ describe('Shared campaign API', () => {
     const results = await Promise.all([call(admin, 'POST', path, edit(alpha, 'From the first')), call(second, 'POST', path, edit(alpha, 'From the second'))]);
     expect(results.map((item) => item.status).sort()).toEqual([200, 409]);
     const current = (await call<SharedSnapshot>(admin, 'GET', '/campaigns/' + campaign.id)).body;
-    expect(current.revision).toBe(2);
+    expect(current.revision).toBe(3);
   });
 
   it('commits a previewed advancement atomically and rejects a second preview from the same revision', async () => {
@@ -123,12 +123,12 @@ describe('Shared campaign API', () => {
     expect(mine.status).toBe(200);
     expect(mine.body.summary.resources.entries).toHaveLength(2);
     // A preview never changes committed state.
-    expect((await call<SharedSnapshot>(admin, 'GET', '/campaigns/' + campaign.id)).body.revision).toBe(1);
+    expect((await call<SharedSnapshot>(admin, 'GET', '/campaigns/' + campaign.id)).body.revision).toBe(2);
     const [a, b] = await Promise.all([call<SharedChange>(admin, 'POST', base + 'confirm', { previewId: mine.body.previewId }),
       call<{ code: string }>(second, 'POST', base + 'confirm', { previewId: theirs.body.previewId })]);
     expect([a.status, b.status].sort()).toEqual([200, 409]);
     const current = (await call<SharedSnapshot>(admin, 'GET', '/campaigns/' + campaign.id)).body;
-    expect(current.revision).toBe(2);
+    expect(current.revision).toBe(3);
     const supplies = current.scenario.military.records.map((item) => 'inventories' in item ? item.inventories[0].quantity : undefined);
     expect(supplies).toEqual(a.status === 200 ? [16, 16] : [18, 18]);
     expect((await call(admin, 'POST', base + 'confirm', { previewId: mine.body.previewId })).status).toBe(409);

@@ -9,7 +9,10 @@ import { frontendOrigin, serverFor, signIn } from '../tests/helpers.js';
 import { testDatabase } from '../tests/database.js';
 
 const clients = 40;
-const japan = parseScenario(JSON.parse(readFileSync(new URL('../../../scenarios/japan-oob/japan-1941-12-08.scenario.json', import.meta.url), 'utf8')));
+// ATLAS_BENCH_SCENARIO=playable benchmarks the playable copy (configured resources, infrastructure, regional clocks).
+const scenarioFile = process.env.ATLAS_BENCH_SCENARIO === 'playable' ? 'japan-1941-12-08.playable.scenario.json' : 'japan-1941-12-08.scenario.json';
+const japan = parseScenario(JSON.parse(readFileSync(new URL('../../../scenarios/japan-oob/' + scenarioFile, import.meta.url), 'utf8')));
+const sourceRecords = japan.military.records.length;
 const round = (ms: number) => Math.round(ms * 10) / 10;
 const percentile = (values: number[], p: number) => round([...values].sort((a, b) => a - b)[Math.min(values.length - 1, Math.floor(values.length * p))]);
 
@@ -34,15 +37,17 @@ test('Forty connected clients on the Japan campaign', async () => {
   const id = created.id;
   for (let i = 1; i < clients; i++) {
     const response = await fetch(origin + '/campaigns/' + id + '/members/' + users[i].id, { method: 'PUT',
-      headers: { cookie: cookies[0], origin: frontendOrigin, 'content-type': 'application/json' }, body: JSON.stringify({ role: i < 4 ? 'admin' : 'member' }) });
+      headers: { cookie: cookies[0], origin: frontendOrigin, 'content-type': 'application/json' }, body: JSON.stringify({ role: i < 4 ? 'admin' : 'observer' }) });
     expect(response.status).toBe(204);
   }
 
   started = performance.now();
+  const revisions: number[] = [];
   const loads = await Promise.all(users.map(async (_, i) => {
     const begin = performance.now();
     const snapshot = await (await send(i, '/campaigns/' + id)).json() as SharedSnapshot;
-    expect(snapshot.scenario.military.records).toHaveLength(japan.military.records.length);
+    expect(snapshot.scenario.military.records).toHaveLength(sourceRecords);
+    revisions[i] = snapshot.revision;
     return performance.now() - begin;
   }));
   const concurrentLoadMs = round(performance.now() - started);
@@ -51,7 +56,7 @@ test('Forty connected clients on the Japan campaign', async () => {
   const arrivals = new Map<number, number[]>();
   const controllers = await Promise.all(users.map(async (_, i) => {
     const controller = new AbortController();
-    const response = await fetch(origin + '/campaigns/' + id + '/events?after=1', { headers: { cookie: cookies[i] }, signal: controller.signal });
+    const response = await fetch(origin + '/campaigns/' + id + '/events?after=' + revisions[i], { headers: { cookie: cookies[i] }, signal: controller.signal });
     const reader = response.body!.getReader(), decoder = new TextDecoder();
     void (async () => {
       let buffer = '';
@@ -124,7 +129,7 @@ test('Forty connected clients on the Japan campaign', async () => {
   expect(propagation).toHaveLength(commits.size * clients);
 
   const result = {
-    clients, records: japan.military.records.length, importMs, snapshotLoad: { concurrentWallMs: concurrentLoadMs, p50Ms: percentile(loads, 0.5), p95Ms: percentile(loads, 0.95) },
+    clients, scenario: scenarioFile, records: sourceRecords, database: process.env.ATLAS_TEST_DATABASE_URL ? 'PostgreSQL server' : 'PGlite', importMs, snapshotLoad: { concurrentWallMs: concurrentLoadMs, p50Ms: percentile(loads, 0.5), p95Ms: percentile(loads, 0.95) },
     edits: { concurrentWriters: 4, committed: writes.length, conflicts, p50Ms: percentile(writes, 0.5), p95Ms: percentile(writes, 0.95),
       uncontendedP50Ms: percentile(single, 0.5) },
     advance: { previewMs, confirmMs },

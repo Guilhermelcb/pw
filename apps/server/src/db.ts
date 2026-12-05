@@ -24,8 +24,8 @@ function executor(connection: Executor): Sql {
   };
 }
 
-export function openDatabase(connectionString: string): Database {
-  const pool = new pg.Pool({ connectionString, max: 10, connectionTimeoutMillis: 5_000 });
+export function openDatabase(connectionString: string, max = 10): Database {
+  const pool = new pg.Pool({ connectionString, max, connectionTimeoutMillis: 5_000 });
   // Idle connection failures are surfaced as unavailable connections to subsequent queries.
   pool.on('error', () => {});
   return {
@@ -53,7 +53,7 @@ export function openDatabase(connectionString: string): Database {
   };
 }
 
-const migrations = ['0001_shared_campaign.sql'];
+const migrations = ['0001_shared_campaign.sql', '0002_change_reversal.sql', '0090_player_participation.sql'];
 
 export async function migrate(db: Database): Promise<void> {
   await db.transaction(async (sql) => {

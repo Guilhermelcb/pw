@@ -10,6 +10,17 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       PW_DISABLE_TS_ESM: '1'
+    services:
+      # Real PostgreSQL for the server tests and the production validation (the runner's pg_dump is version 16).
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: atlas
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: atlas
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U atlas" --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,6 +32,12 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm test:server
+      - run: pnpm --dir apps/server test
+        env:
+          ATLAS_TEST_DATABASE_URL: postgres://atlas:ci-only@127.0.0.1:5432/atlas
+      - run: pnpm --dir apps/server build && node apps/server/tools/validate-production.mjs
+        env:
+          ATLAS_VALIDATION_DATABASE_URL: postgres://atlas:ci-only@127.0.0.1:5432/atlas
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e

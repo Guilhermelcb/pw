@@ -1,3 +1,6 @@
 {
-  "rewrites": [{ "source": "/japan1941", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/japan1941", "destination": "/index.html" },
+    { "source": "/japan1941-playable", "destination": "/index.html" }
+  ]
 }

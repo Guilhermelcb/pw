@@ -1,0 +1,48 @@
+# Render Blueprint for the Pacific Atlas shared-campaign backend: one free web service and one free PostgreSQL database.
+# The frontend stays on Vercel and proxies /api/v1 to this service (see docs/DEPLOYMENT.md), so cookies stay same-site.
+# Nothing here is Render-specific in the application: the same image runs on any container host with PostgreSQL.
+# Free databases expire 30 days after creation and have no backups: export campaigns and run pg_dump regularly.
+services:
+  - type: web
+    name: pacific-atlas-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./apps/server/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pacific-atlas-db
+          property: connectionString
+      - key: NODE_ENV
+        value: production
+      - key: ATLAS_HOST
+        value: 0.0.0.0
+      # The free instance has 512 MB. Measured RSS with this cap: ~380-420 MiB for the 5 MB playable campaign.
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=192
+      # Render sets PORT for the service; the server listens on it.
+      # Exact origin of the Vercel frontend, for example https://pacific-atlas.vercel.app
+      - key: ATLAS_FRONTEND_URL
+        sync: false
+      # Public URL on the frontend origin: https://<frontend>/api/v1/auth/discord/callback (proxied by Vercel)
+      - key: ATLAS_DISCORD_REDIRECT_URI
+        sync: false
+      - key: ATLAS_DISCORD_CLIENT_ID
+        sync: false
+      - key: ATLAS_DISCORD_CLIENT_SECRET
+        sync: false
+      # Connections per server process. Keep well under the database's connection limit.
+      - key: ATLAS_DB_POOL_MAX
+        value: "8"
+
+databases:
+  - name: pacific-atlas-db
+    plan: free
+    databaseName: pacific_atlas
+    user: pacific_atlas
+    postgresMajorVersion: "17"
+    # Reachable only from Render services in the same region; use the Render dashboard or a temporary allow-list entry for pg_dump.
+    ipAllowList: []

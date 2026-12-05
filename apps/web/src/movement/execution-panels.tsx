@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { Fix } from '../diagnostic.js';
 import { ResourceSummaryView } from '../military/resource-panel.js';
 import type { Scenario } from '../../../../packages/domain/model.js';
 import type { Location } from '../../../../packages/domain/military/positions.js';
@@ -136,8 +137,8 @@ function AssessmentView({ s, order, assessment, naval, locate, showAll, setShowA
       {assessment.diagnostics.map((item, i) => item.from !== undefined
         ? <button type="button" key={i} className={'entry' + (item.severity === 'error' ? ' error' : '')} onClick={() => at((item.from! + (item.to ?? item.from!)) / 2)}>
           {km(item.from)}{item.to !== undefined && item.to > item.from ? '–' + km(item.to) : ''} · {item.message}
-          {item.evidence && ' · ' + item.evidence}</button>
-        : <p key={i} className={item.severity === 'error' ? 'error' : ''}>{item.message}</p>)}</details>}
+          {item.evidence && ' · ' + item.evidence}<Fix code={item.code} /></button>
+        : <p key={i} className={item.severity === 'error' ? 'error' : ''}>{item.message}<Fix code={item.code} /></p>)}</details>}
     {!!summary.excludes.length && <p className="hint">Not modelled: {summary.excludes.join(' ')}</p>}
   </div>;
 }

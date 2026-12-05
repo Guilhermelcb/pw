@@ -8,7 +8,9 @@ import { naturalEarthManifest } from '../../../packages/terrain-data/coarse.js';
 import { fixtureManifest, fixtureProvider } from '../../../packages/terrain-data/fixture.js';
 import { RasterTileProvider, RegionalVectorProvider, VectorSurfaceProvider, type TerrainSource } from '../../../packages/terrain-data/provider.js';
 
-const terrainPath = /^\/terrain\/(?:[a-z0-9_-]+\/)+[a-z0-9_.{}-]+$/i;
+const terrainPath = /^\/terrain\/(?:[a-z0-9_-]+\/)+[a-z0-9_.-]+$/i;
+/** Manifest addresses may template tile directories, as in /terrain/<dataset>/{column}/{row}.paat. */
+const terrainTemplate = /^\/terrain\/[a-z0-9_-]+\/(?:(?:[a-z0-9_-]+|\{column\}|\{row\})\/)*[a-z0-9_.{}-]+$/i;
 
 export function checkDatasets(scenario: Scenario) {
   const datasetIds = new Set<string>();
@@ -20,7 +22,7 @@ export function checkDatasets(scenario: Scenario) {
       if (manifest.id === fixtureManifest.id && manifest.revision === fixtureManifest.revision) continue;
       throw Error('Unknown generated dataset: ' + manifest.id + '@' + manifest.revision + '.');
     }
-    if (!manifest.url || !terrainPath.test(manifest.url) || /(?:\/\.\.?\/|\/\.\.?$)/.test(manifest.url)) {
+    if (!manifest.url || !terrainTemplate.test(manifest.url) || /(?:\/\.\.?\/|\/\.\.?$)/.test(manifest.url)) {
       throw Error('Provide a versioned /terrain/ asset path for ' + manifest.name + ', or disable its manifest before importing.');
     }
     if (manifest.kind === 'vector' && !manifest.assetSha256) throw Error('Provide the asset SHA-256 for ' + manifest.name + '.');
