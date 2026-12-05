@@ -17,9 +17,10 @@ import { campaignSandbox } from '../../../packages/domain/campaign/sandbox.js';
 import { editFeatureProperties, featurePropertyEditor } from '../../../packages/domain/feature-properties.js';
 import { sandbox } from '../../../packages/domain/sandbox.js';
 import { change, editFeature, open, openBuiltIn, list, duplicate, importScenario, removeScenario } from './store.js';
-import { japanScenario, japanScenarioId } from './builtin-scenarios.js';
+import { japanScenario, japanScenarioId, playableJapanId, playableJapanScenario } from './builtin-scenarios.js';
 const builtInScenarios: Record<string, { id: string; create: () => Scenario | Promise<Scenario> }> = {
   'Japan 1941': { id: japanScenarioId, create: japanScenario },
+  'Japan 1941 · playable test (provisional values)': { id: playableJapanId, create: playableJapanScenario },
   'Fresh sandbox': { id: 'builtin-western-pacific', create: sandbox },
   'Military sandbox': { id: 'builtin-military', create: militarySandbox },
   'Formation sandbox': { id: 'builtin-formation', create: formationSandbox },

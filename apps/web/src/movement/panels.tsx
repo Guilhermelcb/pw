@@ -1,4 +1,5 @@
 import { MobilityEditor } from './mobility-editor.js';
+import { Fix } from '../diagnostic.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { Scenario } from '../../../../packages/domain/model.js';
 import type { Location } from '../../../../packages/domain/military/positions.js';
@@ -283,7 +284,7 @@ export function OrderInspector({ s, plan, locate, openSubject, terrain, setPrevi
         <p key={label as string}><strong>{label}</strong> · {(ids as string[] | undefined)?.map((id) => names.get(id)).join(', ') || 'None'}</p>)}
     </details>
     <details open><summary>Route validation</summary>
-      {diagnostics.map((item, i) => <p key={i} className={item.severity === 'error' ? 'error' : ''}>{item.message}</p>)}
+      {diagnostics.map((item, i) => <p key={i} className={item.severity === 'error' ? 'error' : ''}>{item.message}<Fix code={item.code} /></p>)}
       {editing && unacknowledged(order, diagnostics).length > 0 && <div className="route-point">
         <label>Acknowledgement reason<textarea value={ackReason} onChange={(e) => setAckReason(e.target.value)} /></label>
         {unacknowledged(order, diagnostics).map((issue, i) => <button key={i} onClick={() => attempt(() => { plan.update(acknowledge(order, issue, ackReason)); setAckReason(''); })}>

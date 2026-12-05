@@ -20,6 +20,7 @@ import { finalizeChange, OperationError, operationSchema, runOperation } from '.
 import { actorLabel, advancementNotices, airFeasibility, movementFeasibility, playerOperationSchema, playOperationKinds, playOperationSchema,
   previewBatch, reviewOperationSchema, runPlayerOperation, runPlayOperation, syncSubmissions, viewerOf, type CampaignState } from './play.js';
 import { CampaignRepository, type Membership, type MutationContext } from './repository.js';
+import { administrativeEvent } from '../../../packages/domain/military/journal.js';
 import { checkDatasets } from './terrain.js';
 
 type AuthOptions = Omit<Parameters<typeof registerAuth>[1], 'db'>;
@@ -292,6 +293,23 @@ export function buildServer(options: ServerOptions) {
         return settle(context, state, actor);
       });
     });
+    // Server-authoritative reversal: the stored inverse of one committed change is applied as a new, journalled revision.
+    api.post('/campaigns/:id/revert', async (request) => {
+      const identity = await user(request), id = idOf(request.params);
+      const input = z.object({ revision, reason: z.string().trim().min(1).max(2000) }).strict().parse(request.body);
+      const change = await repository.revert(identity.id, id, input.revision, (before, proposed, summary) => {
+        const event = administrativeEvent({ scenarioId: before.id, campaignDate: before.campaignDate }, 'Undo',
+          ('Reversed revision ' + input.revision + ' · ' + summary).slice(0, 500), [], input.reason);
+        return finalizeChange(before, { ...proposed, journal: [...before.journal, event] }, actorLabel(identity));
+      });
+      notify(id);
+      return change;
+    });
+    api.get('/campaigns/:id/history', async (request) => {
+      const identity = await user(request), id = idOf(request.params);
+      const { limit } = z.object({ limit: z.coerce.number().int().min(1).max(200).default(50) }).parse(request.query);
+      return { changes: await repository.history(identity.id, id, limit) };
+    });
     api.put('/campaigns/:id/members/:userId', async (request, reply) => {
       const identity = await user(request), id = idOf(request.params);
       const params = z.object({ userId: discordId }).parse(request.params);
@@ -386,21 +404,30 @@ export function buildServer(options: ServerOptions) {
         if (closed) return;
         closed = true;
         clearTimeout(timer);
+        clearTimeout(draining);
         callbacks.delete(wake);
         if (!callbacks.size) subscribers.delete(id);
         closeStreams.delete(close);
         stream.end();
       }
+      // A large change fills the socket buffer: wait for it to drain instead of dropping the stream. A client that does
+      // not read for a minute is disconnected and resumes from Last-Event-ID when it reconnects.
+      let draining: ReturnType<typeof setTimeout> | undefined;
+      function backpressure() {
+        draining = setTimeout(close, 60_000);
+        stream.once('drain', () => { clearTimeout(draining); draining = undefined; void wake(); });
+      }
       function send(updates: SharedUpdates) {
         seen = Math.max(seen, updates.revision);
         if (!updates.changes.length && !updates.reset && !updates.revoked) return;
         if (!updates.reset) cursor = updates.revision;
-        if (!stream.write('id: ' + cursor + '\ndata: ' + JSON.stringify(updates) + '\n\n')) close();
+        const written = stream.write('id: ' + cursor + '\ndata: ' + JSON.stringify(updates) + '\n\n');
         // After a reset or revocation the client reloads its snapshot and opens a new stream.
         if (updates.reset || updates.revoked) close();
+        else if (!written) backpressure();
       }
       async function wake() {
-        if (closed || running) return;
+        if (closed || running || draining) return;
         clearTimeout(timer);
         running = true;
         try {
@@ -418,8 +445,8 @@ export function buildServer(options: ServerOptions) {
             }
           }
           if (closed) return;
-          if (Date.now() >= nextHeartbeat) {
-            if (!stream.write(': connected\n\n')) { close(); return; }
+          if (!draining && Date.now() >= nextHeartbeat) {
+            if (!stream.write(': connected\n\n')) backpressure();
             nextHeartbeat = Date.now() + 15_000;
           }
         } catch { close(); }
