@@ -223,7 +223,7 @@ export function applyGameplayPackage(s: Scenario, input: unknown, options: { res
     administrativeEvent(context, 'Mobility profile modified', 'Gameplay configuration · mobility profiles and movement rules',
       [{ recordId: s.id, name: 'Mobility', fields: { profiles: { before: s.mobility.profiles.map((item) => item.id), after: profiles.map((item) => item.id) },
         rules: { before: s.mobility.rules, after: mobility.rules } } }], options.reason),
-  ].flatMap((event) => event ? [{ ...event, actor: options.actor ?? event.actor }] : []);
+  ].flatMap((event) => event ? [{ ...compactAdditional(event), actor: options.actor ?? event.actor }] : []);
   return { ...s, military, mobility, journal: [...s.journal, ...events] };
 }
 
@@ -238,7 +238,19 @@ export function removeGameplayPackage(s: Scenario, options: { resetState?: boole
   const mobility = { profiles, rules: { ...s.mobility.rules, revision: crypto.randomUUID() } };
   const event = describeTransaction(s.military, military, { scenarioId: s.id, campaignDate: s.campaignDate, type: 'Template modification',
     summary: 'Gameplay configuration removed', reason: options.reason });
-  return { ...s, military, mobility, journal: event ? [...s.journal, { ...event, actor: options.actor ?? event.actor }] : s.journal };
+  return { ...s, military, mobility, journal: event ? [...s.journal, { ...compactAdditional(event), actor: options.actor ?? event.actor }] : s.journal };
+}
+
+/** Journal only the package tag of `additional`, not the unchanged imported source rows it sits beside. */
+function compactAdditional<T extends { changes: { fields: Record<string, { before?: unknown; after?: unknown }> }[] }>(event: T): T {
+  const pick = (value: unknown) => {
+    const additional = value as Record<string, unknown> | undefined;
+    return additional && (additional.gameplay ?? additional.gameplayRetained);
+  };
+  return { ...event, changes: event.changes.map((change) => {
+    const { additional, ...fields } = change.fields;
+    return additional ? { ...change, fields: { ...fields, gameplay: { before: pick(additional.before), after: pick(additional.after) } } } : change;
+  }) };
 }
 
 function configureAircraft(record: Extract<MilitaryRecord, { kind: 'aircraft-type' }>, pkg: GameplayPackage,
