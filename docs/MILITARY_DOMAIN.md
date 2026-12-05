@@ -58,3 +58,5 @@ Military imports accept mapped CSV, mixed JSON arrays and version 1 template pac
 **Event journal** shows scenario-local actions, newest first. Filter by event type, entity ID or transaction and search names, summaries or reasons. Record details show relevant before and after fields. Recorded time identifies when the administrator acted and campaign time identifies the scenario date. Deleting a record preserves its events. Undo and redo append compensating entries. For a storage conflict, export the working scenario or reopen the newer local version.
 
 The movement planner uses a read-only subject query for manually plotted routes. It identifies independent position, required detachment, resolved characteristics, physical followers and hosted followers. Existing position tools are administrative authoring actions. They leave campaign time and resource quantities intact.
+
+Historical characteristics come from the reference catalog. See [REFERENCE_CATALOG.md](REFERENCE_CATALOG.md) for the research pack, the import workflow, applying a catalog to a scenario and the completeness dashboard.
