@@ -32,12 +32,15 @@ let s: Scenario;
 beforeAll(() => { s = load(); });
 
 describe('Japan 1941 scenario acceptance', () => {
-  test('loads the 832 records with only the expected unknown-composition warnings', () => {
-    expect(s.military.records).toHaveLength(832);
+  test('loads all four factions and retains the original Japanese Army and air roster', () => {
+    expect(new Set(s.military.records.filter((item) => item.kind === 'faction').map((item) => item.name))).toEqual(
+      new Set(['Empire of Japan', 'Republic of China', 'British Commonwealth', 'Netherlands']));
+    const japaneseArmyAndAir = s.military.records.filter((item) => item.id.startsWith('japan-oob-1941:'));
+    expect(japaneseArmyAndAir).toHaveLength(832);
     const counts: Record<string, number> = {};
-    for (const item of s.military.records) counts[item.kind] = (counts[item.kind] ?? 0) + 1;
+    for (const item of japaneseArmyAndAir) counts[item.kind] = (counts[item.kind] ?? 0) + 1;
     expect(counts).toMatchObject({ ground: 618, air: 90, installation: 39, 'aircraft-type': 22, command: 58 });
-    const warnings = validateMilitary(s.military);
+    const warnings = validateMilitary({ ...s.military, records: japaneseArmyAndAir });
     expect(warnings).toHaveLength(8);
     expect(warnings.every((item) => /present aircraft are unknown/.test(item))).toBe(true);
     expect(resolvePoses(s.military.records).size).toBeGreaterThanOrEqual(618 + 90 + 39);

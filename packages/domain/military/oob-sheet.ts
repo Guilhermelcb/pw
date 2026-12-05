@@ -10,6 +10,7 @@ export interface OobTab {
   branch: 'army' | 'air';
   values: (string | number | null)[][];
   hierarchy: { row: number; name?: string; color: string }[];
+  locationOverrides?: Record<number, string>;
 }
 export interface OobPlace {
   coordinates: [number, number];
@@ -38,14 +39,15 @@ export function oobCount(value: unknown): number | undefined {
   const number = Number(raw.replaceAll(',', ''));
   return Number.isSafeInteger(number) ? number : undefined;
 }
-export function oobAircraft(value: unknown) {
+export function oobAircraft(value: unknown, allowBareCount = false) {
   if (!text(value)) return [];
   return text(value).split(',').map((part) => {
-    const match = /^\s*\[x(\d+)\]\s+(.+?)\s*$/i.exec(part);
+    const tokens = allowBareCount ? part.replace(/^\s*(\d+)(?=\s)/, 'x$1') : part;
+    const match = /^\s*(?:\[x(\d+)\]|x(\d+))\s+(.+?)\s*$/i.exec(tokens);
     if (!match) throw Error('Unrecognized aircraft composition: ' + part);
-    const present = oobCount(match[1]);
+    const present = oobCount(match[1] ?? match[2]);
     if (present === undefined) throw Error('Invalid aircraft count: ' + part);
-    return { name: match[2], present };
+    return { name: match[3], present };
   });
 }
 
@@ -57,7 +59,11 @@ export function convertOobSheets(input: {
   namespace: string; source: string; capturedAt: string; tabs: OobTab[]; places: Record<string, OobPlace>;
   airbases?: { sites?: Record<string, OobAirbaseSite> };
   inheritedSpacingMeters?: number;
+  hierarchyDepths?: Record<string, number>;
+  factionColor?: string;
+  factionName?: string;
 }) {
+  const rowDepths = input.hierarchyDepths ?? depths;
   const drafts: Draft[] = [], issues: OobIssue[] = [];
   const recordsById = new Map<string, Draft>(), shared = new Map<string, Draft>();
   const anchors = new Map<string, { place: OobPlace; sourceRow: SourceRow }>();
@@ -97,7 +103,7 @@ export function convertOobSheets(input: {
         if (values.some((value) => text(value))) throw Error(tab.name + ': unnamed populated row ' + (i + 1));
         continue;
       }
-      const info = hierarchy.get(i + 1), depth = info && depths[info.color];
+      const info = hierarchy.get(i + 1), depth = info && rowDepths[info.color];
       if (!info || depth === undefined || text(info.name) !== name) throw Error(tab.name + ': missing or mismatched hierarchy evidence at row ' + (i + 1));
       const source: SourceRow = { sheet: tab.name, sheetId: tab.sheetId, row: i + 1, color: info.color,
         cells: Object.fromEntries(headers.map((header, column) => [header, values[column] ?? null])) };
@@ -109,10 +115,11 @@ export function convertOobSheets(input: {
       const newDraft = (kind: string): Draft => ({ ...metadata, kind, id: idFor(sourceId), name,
         sourceId, additional: { sourceRows: [source], hierarchy: 'Inferred from source row colors and order; requires historical review.' } });
       if (depth === 0) {
+        const factionName = input.factionName ?? name;
         if (faction) {
-          if (faction.name !== name) throw Error('Tabs disagree on the faction.');
+          if (faction.name !== factionName) throw Error('Tabs disagree on the faction.');
           appendSource(faction, source);
-        } else faction = add({ ...newDraft('faction'), color: '#b44855' });
+        } else faction = add({ ...newDraft('faction'), name: factionName, color: input.factionColor ?? '#b44855' });
         stack.push({ depth, draft: faction });
         continue;
       }
@@ -141,13 +148,13 @@ export function convertOobSheets(input: {
         draft.notes = [text(source.cells.Commander) && 'Commander / source annotation: ' + text(source.cells.Commander),
           text(source.cells.Notes ?? source.cells.Note)].filter(Boolean).join('\n');
         if (kind === 'ground') {
-          const modeledChildren = depth === 5 && tab.hierarchy.some((row) => row.row === i + 2 && depths[row.color] > depth);
+          const modeledChildren = depth === 5 && tab.hierarchy.some((row) => row.row === i + 2 && rowDepths[row.color] > depth);
           draft.echelon = /Division/.test(name) ? 'Division' : /Brigade/.test(name) ? 'Brigade'
             : /Battalion|^[IVX]+\//.test(name) ? 'Battalion' : /Regiment/.test(name) ? 'Regiment' : 'Group';
           draft.role = /Anti-Air/.test(name) ? 'Anti-aircraft' : /Artillery/.test(name) ? 'Artillery'
             : /Engineer/.test(name) ? 'Engineer' : /Tank/.test(name) ? 'Armor' : 'Ground';
           draft.strength = { basis: modeledChildren ? 'Aggregate' : 'Direct',
-            present: oobCount(source.cells.Strength), coverage: 'Unknown' };
+            present: oobCount(source.cells.Strength), authorized: oobCount(source.cells['TOE Strength']), coverage: 'Unknown' };
           const counts = equipment.flatMap(([column]) => {
             const quantity = oobCount(source.cells[column]);
             return quantity === undefined ? [] : [{ templateId: idFor('equipment:' + column.toLowerCase()), quantity }];
@@ -174,7 +181,7 @@ export function convertOobSheets(input: {
           if (/^on loan$/i.test(location)) aliases.push({ draft, parentId: draft.parentId as string | undefined, source });
         } else {
           let composition: { name: string; present: number }[] = [];
-          try { composition = oobAircraft(source.cells['Aircraft Type']); }
+          try { composition = oobAircraft(source.cells['Aircraft Type'], Object.hasOwn(source.cells, 'Aircraft')); }
           catch (error) { issue(source, 'aircraft-composition', String(error)); }
           const combined = new Map<string, { templateId: string; present: number }>();
           for (const part of composition) {
@@ -188,8 +195,8 @@ export function convertOobSheets(input: {
           const categories = ['Fighters', 'Bombers', 'Attack', 'Recon/Other'];
           const categoryValues = categories.map((column) => source.cells[column]);
           const valid = categoryValues.every((value) => !text(value) || oobCount(value) !== undefined);
-          const reported = valid && categoryValues.some((value) => text(value))
-            ? categoryValues.reduce<number>((sum, value) => sum + (oobCount(value) ?? 0), 0) : undefined;
+          const reported = oobCount(source.cells.Aircraft) ?? (valid && categoryValues.some((value) => text(value))
+            ? categoryValues.reduce<number>((sum, value) => sum + (oobCount(value) ?? 0), 0) : undefined);
           if (!valid) issue(source, 'aircraft-count', 'Aircraft category annotation is not a number; composition retained separately.');
           draft.presentAircraft = reported;
           const detailed = composition.reduce((sum, part) => sum + part.present, 0);
@@ -206,7 +213,9 @@ export function convertOobSheets(input: {
       }
       const sourcePlace = text(source.cells.Location ?? source.cells.Base);
       const assignmentAnnotation = /^on loan$/i.test(sourcePlace) || /^\d+\s+btn\s+with\s+/i.test(sourcePlace);
-      const rawPlace = assignmentAnnotation ? '' : sourcePlace;
+      const override = tab.locationOverrides?.[source.row];
+      const rawPlace = override ?? (assignmentAnnotation ? '' : sourcePlace);
+      if (override) draft.additional.locationOverride = { original: sourcePlace, scenarioLocation: override };
       if (assignmentAnnotation) draft.additional.locationAnnotation = sourcePlace;
       const deployment = rawPlace ? { label: rawPlace, sourceRow: source } : parent ? deployments.get(parent.id) : undefined;
       if (deployment && !deployments.has(draft.id)) deployments.set(draft.id, deployment);

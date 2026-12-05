@@ -4,6 +4,56 @@ Each aviation location has a base installation or an unresolved base review reco
 
 | Airbase | Placement | Historical existence | Coordinate evidence | Source names | Hosted air units |
 | --- | --- | --- | --- | --- | ---: |
+| Alor Setar airbase | Placed | Inferred | City reference point | Alor Star | 1 |
+| Auckland airbase | Placed | Inferred | City reference point | Whenupai, North Is. | 1 |
+| Australia airbase | Unresolved | Inferred | Unresolved | Australia | 0 |
+| Brisbane airbase | Placed | Inferred | City reference point | Archefield, Queensland | 1 |
+| Bullsbrook airbase | Placed | Inferred | City reference point | Pearce, West Australia | 2 |
+| Canberra airbase | Placed | Inferred | City reference point | Canberra | 1 |
+| Christchurch airbase | Placed | Inferred | City reference point | Harewood, South Is. | 1 |
+| Darwin airbase | Placed | Inferred | Representative base for a multi-base unit | Darwin, Darwin/Ambon, Darwin/Timor | 3 |
+| Hong Kong airbase | Placed | Inferred | City reference point | Hong Kong | 2 |
+| Kota Bharu airbase | Placed | Inferred | City reference point | Kota Bharu | 1 |
+| Kuala Lumpur airbase | Placed | Inferred | Unresolved | Kuala Lumpur, Kuala Lumpur, Ipoh, etc. | 1 |
+| Kuantan airbase | Placed | Inferred | Representative base for a multi-base unit | Mingaladon/Kuantan | 1 |
+| Laverton airbase | Placed | Inferred | City reference point | Leverton, Leverton/Richmond | 2 |
+| Melborune airbase | Unresolved | Inferred | Unresolved | Melborune | 0 |
+| Nadi airbase | Placed | Inferred | City reference point | Nandi, Fiji | 1 |
+| Nelson airbase | Placed | Inferred | City reference point | Nelson, South Is. | 1 |
+| New Zealand airbase | Unresolved | Inferred | Unresolved | New Zealand | 0 |
+| Perth airbase | Unresolved | Inferred | Unresolved | Perth | 0 |
+| Port Moresby airbase | Placed | Inferred | City reference point | Port Moresby | 2 |
+| Rangoon (Mingaladon) airbase | Unresolved | Inferred | Unresolved | Rangoon (Mingaladon) | 0 |
+| Richmond airbase | Placed | Inferred | City reference point | Richmond | 2 |
+| Singapore airbase | Placed | Inferred | Unresolved | Singapore, Singapore/Gong Kedah, Singapore/Kota Bharu, Singapore/Kuantan | 9 |
+| Sungai Petani airbase | Placed | Inferred | City reference point | Sungai Petani | 2 |
+| Suva airbase | Placed | Inferred | City reference point | Luthala Bay, Fiji | 1 |
+| Townsville airbase | Unresolved | Inferred | Unresolved | Townsville | 0 |
+| Yangon airbase | Placed | Inferred | City reference point | Mingaladon | 2 |
+| Bandung airbase | Placed | Inferred | City reference point | Bandung, Bandung/Ambon | 3 |
+| Batavia (Jakarta) airbase | Unresolved | Inferred | Unresolved | Batavia (Jakarta) | 0 |
+| Bogor airbase | Unresolved | Inferred | Unresolved | Bogor | 0 |
+| Jakarta airbase | Placed | Inferred | City reference point | Batavia (Jakarta) | 1 |
+| Madiun airbase | Placed | Inferred | Unresolved | Madiun | 1 |
+| Malang airbase | Placed | Inferred | Unresolved | Malang | 2 |
+| Samarinda airbase | Placed | Inferred | City reference point | Samarinda, Singkawang/Samarinda | 2 |
+| Singapore airbase | Placed | Inferred | Unresolved | Singapore | 4 |
+| Singkawang airbase | Placed | Inferred | City reference point | Singkawang | 1 |
+| Subang airbase | Placed | Inferred | City reference point | Kalidjati (Subang) | 4 |
+| Yogyakarta airbase | Placed | Inferred | City reference point | Jogjakarta | 2 |
+| Ho Chi Minh City airbase | Placed | Inferred | City reference, exact field unknown | Saigon | 3 |
+| Kisarazu airbase | Placed | Inferred | Unresolved | Kisarazu | 1 |
+| Koror airbase | Placed | Inferred | Regional reference, exact field unknown | Palau | 3 |
+| Kure airbase | Placed | Inferred | Unresolved | Kure | 1 |
+| Marshall Islands (Kwajalein reference) airbase | Placed | Inferred | Regional reference, exact field unknown | Marshal Islands | 1 |
+| Ominato, Mutsu airbase | Placed | Inferred | town reference point | Ominato | 1 |
+| Saiki airbase | Placed | Inferred | Unresolved | Saeki | 1 |
+| Sasebo airbase | Placed | Inferred | Unresolved | Sasebo | 1 |
+| Taiwan (Tainan reference) airbase | Placed | Inferred | Regional reference, exact field unknown | Formosa | 9 |
+| Tateyama airbase | Placed | Inferred | Unresolved | Tateyama | 1 |
+| Usa airbase | Placed | Inferred | Unresolved | Usa | 1 |
+| Weno airbase | Placed | Inferred | Regional reference, exact field unknown | Truk | 2 |
+| Yokosuka airbase | Placed | Inferred | Unresolved | Yokosuka | 1 |
 | Bailuoji (Hakuraki) airbase | Placed | Documented | approximate historical airfield area | Hakuraki, Pee Luo Ji | 2 |
 | Chofu airbase | Placed | Documented | Verified historical site | Chofu | 2 |
 | Chaozhou, Pingtung airbase | Placed | Documented | town reference point | Chauchou | 1 |
