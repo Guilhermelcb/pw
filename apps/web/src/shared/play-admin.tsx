@@ -187,8 +187,7 @@ function SettingsForm({ settings, run, busy }: { settings: PlaySettings; run: Ru
   return <details><summary>Defaults and order rules</summary>
     <form className="shared-form" aria-label="Participation settings" onSubmit={(event) => {
       event.preventDefault();
-      const { id: _id, updatedAt: _updated, ...rest } = draft;
-      void run({ kind: 'settings.save', settings: rest });
+      void run({ kind: 'settings.save', settings: Object.fromEntries(Object.entries(draft).filter(([key]) => key !== 'id' && key !== 'updatedAt')) });
     }}>
       <h3>Own faction, outside the player's command</h3><CategoryEditor value={draft.ownFaction} change={(ownFaction) => setDraft({ ...draft, ownFaction })} />
       <h3>Allied factions</h3><CategoryEditor value={draft.allied} change={(allied) => setDraft({ ...draft, allied })} />

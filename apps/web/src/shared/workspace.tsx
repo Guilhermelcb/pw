@@ -235,8 +235,6 @@ function SharedMap({ snapshot, accept, connection, showLobby, preview, previewOf
     try { download(s.name + '.administration.json', await sharedAPI.administration(id)); }
     catch (failure) { setError(message(failure)); }
   };
-  const visibleRecords = useMemo(() => playing ? [...records].sort((a, b) => Number(!!control.get(b.id)?.view) - Number(!!control.get(a.id)?.view)) : records,
-    [records, control, playing]);
   const describeRecord = (item: MilitaryRecord) => recordLabels[item.kind] + (playing ? control.get(item.id)?.order ? ' · under your command'
     : control.get(item.id)?.view ? ' · visible to you' : '' : '');
   const listTab = (name: Panel) => (
