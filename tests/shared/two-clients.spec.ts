@@ -96,7 +96,7 @@ test('Two administrators see, edit and advance one shared Japan campaign', async
   const download = a.page.waitForEvent('download');
   await a.page.getByRole('button', { name: 'Export portable scenario', exact: true }).click();
   const exported = JSON.parse(await readFile((await (await download).path())!, 'utf8'));
-  expect(exported.military.records).toHaveLength(832);
+  expect(exported.military.records).toEqual(after.scenario.military.records);
   expect(exported.campaignDate).toBe('1941-12-08T02:00:00.000Z');
   await a.page.screenshot({ path: 'test-results/shared-demo-a.png' });
   await b.page.screenshot({ path: 'test-results/shared-demo-b.png' });
