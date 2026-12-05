@@ -77,8 +77,12 @@ export const ruleTargetSchema = z.discriminatedUnion('type', [
 export const ruleSchema = z.object({ id, audience: audienceSchema, target: ruleTargetSchema, categories: categorySet, note: text.optional(), updatedAt: iso });
 export type VisibilityRule = z.infer<typeof ruleSchema>;
 
+/**
+ * v0.9.1 adds `Reversed`: an administrator reversed the approved operation. The submission keeps its history and waits for
+ * an administrator to approve it again, request a revision or reject it.
+ */
 export const submissionStatuses = ['Draft', 'Submitted', 'Under review', 'Revision requested', 'Approved', 'Rejected', 'Scheduled',
-  'Executing', 'Completed', 'Cancelled'] as const;
+  'Executing', 'Completed', 'Cancelled', 'Reversed'] as const;
 export type SubmissionStatus = typeof submissionStatuses[number];
 export const pendingStatuses = new Set<SubmissionStatus>(['Draft', 'Submitted', 'Under review', 'Revision requested']);
 export const editableAttributes = ['shortName', 'notes', 'mapVisibility'] as const;

@@ -258,11 +258,12 @@ export class CampaignRepository {
    * validated and journalled like any edit, and it becomes a new revision. A later change to any of the same records
    * makes the reversal a conflict: those later changes must be reversed first. The journal is never rewritten.
    */
-  async revert(userId: string, id: string, target: number, finalize: (before: Scenario, proposed: Scenario, summary: string) => Scenario): Promise<SharedChange> {
+  async revert(userId: string, id: string, target: number,
+    finalize: (before: CampaignState, proposed: Scenario, summary: string, reverted: SharedChange) => CampaignState): Promise<SharedChange> {
     return this.db.transaction(async (sql) => {
       const row = await adminCampaign(sql, userId, id);
-      const [entry] = await sql.query<{ inverse: Inverse | null; touched: string[] | null; summary: string | null; reverted_by: number | null }>(
-        `SELECT inverse, touched, summary, reverted_by FROM pa_campaign_changes WHERE campaign_id = $1 AND revision = $2`, [id, target]);
+      const [entry] = await sql.query<{ inverse: Inverse | null; touched: string[] | null; summary: string | null; reverted_by: number | null; change: SharedChange }>(
+        `SELECT inverse, touched, summary, reverted_by, change FROM pa_campaign_changes WHERE campaign_id = $1 AND revision = $2`, [id, target]);
       if (!entry) throw new CampaignRepositoryError(404, 'change-not-found', 'This revision is not in the campaign history.');
       if (!entry.inverse || !entry.touched) throw new CampaignRepositoryError(409, 'not-reversible', 'This revision was recorded before reversal was available and cannot be reversed.');
       if (entry.reverted_by) throw new CampaignRepositoryError(409, 'already-reverted', 'Revision ' + target + ' was already reversed by revision ' + entry.reverted_by + '.');
@@ -279,12 +280,19 @@ export class CampaignRepository {
         if (prior.value === null) restored.delete(keyOf(prior));
         else restored.set(keyOf(prior), prior);
       }
-      const current = joinCampaign(row.metadata, currentRows).scenario;
-      const play = joinCampaign(row.metadata, currentRows).play;
+      const before = joinCampaign(row.metadata, currentRows);
       const proposed = validatedScenario(joinScenario(entry.inverse.metadata ? Object.fromEntries(Object.entries({ ...row.metadata, ...entry.inverse.metadata })
         .filter(([, value]) => value !== null)) as typeof row.metadata : row.metadata, [...restored.values()].filter((item) => !isPlayCollection(item.collection))));
-      const next = validatedScenario(finalize(current, proposed, entry.summary ?? 'revision ' + target));
-      const change = await commitRows(sql, userId, id, row, currentRows, { scenario: next, play });
+      // Participation records are never restored, but the submissions whose approved operations the reversal removes are
+      // updated by the caller, in the same transaction.
+      const finalized = finalize(before, proposed, entry.summary ?? 'revision ' + target, entry.change);
+      const next = { scenario: validatedScenario(finalized.scenario), play: validatedPlay(finalized.play) };
+      for (const prior of before.play.submissions) {
+        const after = next.play.submissions.find((item) => item.id === prior.id);
+        if (!after || !isDeepStrictEqual(after.revisions.slice(0, prior.revisions.length), prior.revisions))
+          throw new CampaignRepositoryError(409, 'immutable-revision', 'Submitted order revisions cannot be changed or removed.');
+      }
+      const change = await commitRows(sql, userId, id, row, currentRows, next);
       if (change.revision === row.revision) throw new CampaignRepositoryError(409, 'nothing-to-revert', 'Revision ' + target + ' no longer changes anything.');
       await sql.query('UPDATE pa_campaign_changes SET reverted_by = $3 WHERE campaign_id = $1 AND revision = $2', [id, target, change.revision]);
       return change;
