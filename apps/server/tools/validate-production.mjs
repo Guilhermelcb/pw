@@ -102,7 +102,10 @@ try {
     if (typeof x !== 'object' || typeof y !== 'object' || !x || !y) return [path];
     return [...new Set([...Object.keys(x), ...Object.keys(y)])].flatMap((key) => differences(x[key], y[key], path + '.' + key)).slice(0, 5);
   };
-  const diff = differences(loaded.body.scenario, created.body.scenario);
+  // Membership changes are journalled (v0.9.0), so compare with the first administrator's view after the grant.
+  const reference = (await a('/campaigns/' + id)).body;
+  check(reference.revision === created.body.revision + 1, 'the membership grant is one journalled revision');
+  const diff = differences(loaded.body.scenario, reference.scenario);
   check(!diff.length, 'round trip of the imported scenario: ' + diff.join(', '));
 
   // Event stream: B listens while A edits.
