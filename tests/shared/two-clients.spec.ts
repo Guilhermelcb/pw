@@ -8,6 +8,8 @@ const demoTokens = ['demo-token-a-000000000000000000000000000000', 'demo-token-b
 const api = 'http://127.0.0.1:8797/api/v1';
 const frontend = 'http://127.0.0.1:5331';
 const campaignName = 'Japan 1941 shared demonstration copy';
+const divisionName = 'Imperial Guards Division';
+const editedDivisionName = `${divisionName} (shared edit)`;
 const revision = (page: Page) => page.getByText(/Live updates · Revision \d+/);
 
 async function client(browser: Browser, token: string) {
@@ -42,7 +44,7 @@ async function operation(context: BrowserContext, id: string, body: unknown) {
 async function openRecord(page: Page, name: string) {
   await page.getByRole('button', { name: 'Military records', exact: true }).click();
   await page.getByLabel('Search military records').fill(name);
-  await page.getByRole('button', { name: new RegExp('^' + name + ' ') }).first().click();
+  await page.getByRole('button', { name: new RegExp('^' + name + ' ') }).click();
   await expect(page.locator('.mil-inspector h2')).toHaveText(name);
 }
 
@@ -54,21 +56,21 @@ test('Two administrators see, edit and advance one shared Japan campaign', async
   expect(await status(a.page)).toBe(start.revision);
   expect(await status(b.page)).toBe(start.revision);
 
-  // B opens an editor on the 5th Division before A renames it; B's save must then be rejected as stale.
-  await openRecord(b.page, '5th Division');
+  // B opens an editor on the division before A renames it; B's save must then be rejected as stale.
+  await openRecord(b.page, divisionName);
   await b.page.getByRole('button', { name: 'Edit record', exact: true }).click();
-  await openRecord(a.page, '5th Division');
+  await openRecord(a.page, divisionName);
   await a.page.getByRole('button', { name: 'Edit record', exact: true }).click();
-  await a.page.getByRole('form').or(a.page.locator('.mil-record-form')).getByLabel('Name', { exact: true }).fill('5th Division (shared edit)');
+  await a.page.getByRole('form').or(a.page.locator('.mil-record-form')).getByLabel('Name', { exact: true }).fill(editedDivisionName);
   await a.page.getByRole('button', { name: 'Save record', exact: true }).click();
   await expect(revision(b.page)).toHaveText(new RegExp('Revision ' + (start.revision + 1)));
-  await expect(b.page.locator('.mil-inspector h2')).toHaveText('5th Division (shared edit)');
-  await b.page.locator('.mil-record-form').getByLabel('Name', { exact: true }).fill('5th Division (stale edit)');
+  await expect(b.page.locator('.mil-inspector h2')).toHaveText(editedDivisionName);
+  await b.page.locator('.mil-record-form').getByLabel('Name', { exact: true }).fill(`${divisionName} (stale edit)`);
   await b.page.getByRole('button', { name: 'Save record', exact: true }).click();
   await expect(b.page.getByRole('alert')).toContainText(/changed/i);
 
   // A movement order prepared by A appears for B.
-  const division = (await snapshot(a.context)).scenario.military.records.find((item) => item.name === '5th Division (shared edit)') as MilitaryRecord & { position: { coordinates: [number, number] } };
+  const division = (await snapshot(a.context)).scenario.military.records.find((item) => item.name === editedDivisionName) as MilitaryRecord & { position: { coordinates: [number, number] } };
   const now = new Date().toISOString();
   const [lon, lat] = division.position.coordinates;
   const order = { id: 'demo-order-1', revision: 'demo-order-1', scenarioId: start.scenario.id, subjectId: division.id, name: 'Shared demonstration march', status: 'Draft',
