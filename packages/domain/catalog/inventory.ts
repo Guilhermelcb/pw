@@ -66,6 +66,24 @@ function provisionalOf(record: MilitaryRecord) {
   return [...keys].sort();
 }
 
+/** Inventory ID of an individual ship. Stable whether or not the ship has a class, so identifications survive classification. */
+export const shipInventoryId = (ship: { name: string; classification?: string }, faction: string) =>
+  'inv:ship:' + faction + ':' + slug(ship.name) + (ship.classification ? '-' + slug(ship.classification) : '');
+/** Inventory IDs of every ship in a scenario (classified or not), with the duplicate-name suffixes the inventory uses. */
+export function shipInventoryIds(records: MilitaryRecord[]) {
+  const byId = new Map(records.map((item) => [item.id, item]));
+  const factionSlug = (id?: string) => { const f = id ? byId.get(id) : undefined; return slug(f?.kind === 'faction' ? f.name : 'unassigned'); };
+  const seen = new Map<string, number>(), out = new Map<string, string[]>();
+  for (const ship of records) {
+    if (ship.kind !== 'ship') continue;
+    let key = shipInventoryId(ship, factionSlug(ship.factionId));
+    const n = (seen.get(key) ?? 0) + 1; seen.set(key, n);
+    if (n > 1) key += '-' + n;
+    out.set(key, [ship.id]);
+  }
+  return out;
+}
+
 export function scenarioFingerprint(s: Pick<Scenario, 'military' | 'mobility'>) {
   return fingerprint({ records: s.military.records.map((item) => [item.id, item.revision]), profiles: s.mobility.profiles.map((item) => [item.id, item.revision]) });
 }
@@ -114,7 +132,7 @@ export function researchInventories(s: Scenario): Record<CatalogEntityType, Inve
       context: { hullCategory: item.specs.category, shipOverrides: members.filter((ship) => Object.keys(ship.overrides).length).map((ship) => ({ ship: ship.name, overrides: ship.overrides })) } };
   });
   const unclassified = ships.filter((ship) => !ship.templateId || byId.get(ship.templateId)?.kind !== 'ship-class').map((ship): InventoryItem => ({
-    inventoryId: 'inv:ship:' + factionSlug(ship.factionId) + ':' + slug(ship.name) + (ship.classification ? '-' + slug(ship.classification) : ''),
+    inventoryId: shipInventoryId(ship, factionSlug(ship.factionId)),
     suggestedCatalogId: 'ship-class:' + factionSlug(ship.factionId) + ':unidentified', entityType: 'ship-class', scope: 'Unclassified ship',
     name: normalizeName(ship.name), aliases: [], factions: [factionName(ship.factionId) ?? 'Unassigned'], scenarioRecordIds: [ship.id],
     usage: { records: 1, quantity: 1, quantityUnit: 'ships', examples: [ship.name] },

@@ -4,7 +4,7 @@ import { validateMilitary } from '../military/operations.js';
 import { militaryRecordSchema, isEntity, type MilitaryRecord } from '../military/schema.js';
 import type { Catalog, CatalogEntry, CatalogValue } from './catalog.js';
 import { characteristicsFor, targetOf, type Characteristic } from './dictionary.js';
-import { researchInventories } from './inventory.js';
+import { researchInventories, shipInventoryIds } from './inventory.js';
 
 /**
  * Applying catalog characteristics to a scenario. Values are copied into the existing templates (aircraft types,
@@ -80,7 +80,8 @@ function templateValue(record: MilitaryRecord, item: Characteristic, value: Cata
   if (record.kind === 'ship-class' && item.key === 'fuelType' && typeof value.value === 'string') return value.value;
   return value.value;
 }
-function provisionalKeys(record: MilitaryRecord) {
+/** Characteristics a record holds as provisional gameplay or test values rather than researched facts. */
+export function provisionalKeys(record: MilitaryRecord) {
   const keys = new Set<string>(record.kind === 'aircraft-type' ? record.specs.provisional ?? [] : []);
   const tag = record.additional.gameplay as { specs?: string[]; fuelProfile?: boolean; created?: boolean } | undefined;
   for (const key of tag?.specs ?? []) keys.add(key);
@@ -102,6 +103,7 @@ export function planCatalogApplication(s: Scenario, catalog: Catalog, options: A
   const inventories = researchInventories(s);
   const inventory = new Map<string, string[]>();
   for (const inv of Object.values(inventories)) for (const item of inv.items) inventory.set(item.inventoryId, item.scenarioRecordIds);
+  for (const [key, ids] of shipInventoryIds(records)) if (!inventory.has(key)) inventory.set(key, ids);
   const entries = catalog.entries.filter((entry) => !options.entryIds || options.entryIds.includes(entry.id));
   const targets: ApplyTarget[] = [], unlinked: ApplyPlan['unlinked'] = [];
   for (const entry of entries) {
@@ -111,8 +113,13 @@ export function planCatalogApplication(s: Scenario, catalog: Catalog, options: A
     let templates = matched.map((id) => byId.get(id)!).filter((record) => templateKinds.has(record.kind) && targetOf[entry.entityType] === record.kind ||
       (entry.entityType === 'installation' && record.kind === 'installation'));
     if (entry.entityType === 'ship-class' && ships.length && !templates.length) {
+      const unclassified = ships.filter((id) => !(byId.get(id) as Extract<MilitaryRecord, { kind: 'ship' }>).templateId);
+      if (!unclassified.length) {
+        unlinked.push({ entryId: entry.id, name: entry.name, reason: 'The identified ships already have a ship class. Link that class template explicitly to apply this entry.' });
+        continue;
+      }
       // Ships identified as members of a class the scenario does not have yet: create the class template.
-      const first = byId.get(ships[0]) as Extract<MilitaryRecord, { kind: 'ship' }>;
+      const first = byId.get(unclassified[0]) as Extract<MilitaryRecord, { kind: 'ship' }>;
       const created = militaryRecordSchema.parse({ id: 'catalog:' + entry.id, kind: 'ship-class', name: entry.name, factionId: first.factionId,
         createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), revision: crypto.randomUUID(), lastAction: 'import',
         source: catalog.name + ' v' + catalog.version, sourceId: entry.id, specs: {}, additional: {} });

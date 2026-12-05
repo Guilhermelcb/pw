@@ -7,6 +7,7 @@ import { effectiveRules, resourceState } from '../resources/catalog.js';
 import { resourceIds } from '../resources/definitions.js';
 import { gameplayPrefix } from '../military/gameplay.js';
 import type { SimulationUse } from './dictionary.js';
+import { provisionalKeys } from './apply.js';
 
 /**
  * Operational data completeness: for every unit, whether the characteristics each simulation subsystem needs are
@@ -74,15 +75,18 @@ export function scenarioCompleteness(s: Pick<Scenario, 'military' | 'mobility'>)
       const template = index.get(record.templateId ?? '');
       if (record.templateId) templateIds.push(record.templateId);
       const spec = effectiveShip(record, template);
+      const marked = template ? provisionalKeys(template) : new Set<string>();
+      const own = record.overrides as Record<string, unknown>;
+      const prov = (key: string) => marked.has(key) && own[key] === undefined;
       checks.push(judge('Naval movement', [
         { label: 'Ship class', known: template?.kind === 'ship-class' },
-        { label: 'Maximum speed', known: known(spec.maximumKnots), essential: true },
-        { label: 'Cruising speed', known: known(spec.cruisingKnots) },
+        { label: 'Maximum speed', known: known(spec.maximumKnots), essential: true, provisional: prov('maximumKnots') },
+        { label: 'Cruising speed', known: known(spec.cruisingKnots), provisional: prov('cruisingKnots') },
       ]));
       const fuel = resourceState(record, resourceIds.navalFuel, index, settings);
       checks.push(judge('Fuel consumption', [
-        { label: 'Fuel curve', known: known(spec.fuelProfile) },
-        { label: 'Fuel capacity', known: known(spec.fuelCapacityTonnes) },
+        { label: 'Fuel curve', known: known(spec.fuelProfile), provisional: prov('fuelProfile') },
+        { label: 'Fuel capacity', known: known(spec.fuelCapacityTonnes), provisional: prov('fuelCapacityTonnes') },
         { label: 'Fuel on board', known: fuel?.quantity !== undefined },
       ]));
       if (spec.carrierCapable) checks.push(judge('Airfield and carrier operations', [
