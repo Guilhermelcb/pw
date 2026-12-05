@@ -11,6 +11,7 @@ import { registerAuth } from './auth.js';
 import type { Database } from './db.js';
 import { finalizeChange, OperationError, operationSchema, runOperation } from './operations.js';
 import { CampaignRepository } from './repository.js';
+import { administrativeEvent } from '../../../packages/domain/military/journal.js';
 import { checkDatasets } from './terrain.js';
 
 type AuthOptions = Omit<Parameters<typeof registerAuth>[1], 'db'>;
@@ -126,6 +127,23 @@ export function buildServer(options: ServerOptions) {
       const change = await repository.mutate(identity.id, id, (snapshot) => validate(() => runOperation(snapshot.scenario, op, actor(identity), options.environment)));
       notify(id);
       return change;
+    });
+    // Server-authoritative reversal: the stored inverse of one committed change is applied as a new, journalled revision.
+    api.post('/campaigns/:id/revert', async (request) => {
+      const identity = await user(request), id = idOf(request.params);
+      const input = z.object({ revision, reason: z.string().trim().min(1).max(2000) }).strict().parse(request.body);
+      const change = await repository.revert(identity.id, id, input.revision, (before, proposed, summary) => {
+        const event = administrativeEvent({ scenarioId: before.id, campaignDate: before.campaignDate }, 'Undo',
+          ('Reversed revision ' + input.revision + ' · ' + summary).slice(0, 500), [], input.reason);
+        return finalizeChange(before, { ...proposed, journal: [...before.journal, event] }, actor(identity));
+      });
+      notify(id);
+      return change;
+    });
+    api.get('/campaigns/:id/history', async (request) => {
+      const identity = await user(request), id = idOf(request.params);
+      const { limit } = z.object({ limit: z.coerce.number().int().min(1).max(200).default(50) }).parse(request.query);
+      return { changes: await repository.history(identity.id, id, limit) };
     });
     api.put('/campaigns/:id/members/:userId', async (request, reply) => {
       const identity = await user(request), id = idOf(request.params);

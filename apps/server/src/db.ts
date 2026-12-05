@@ -53,7 +53,7 @@ export function openDatabase(connectionString: string): Database {
   };
 }
 
-const migrations = ['0001_shared_campaign.sql'];
+const migrations = ['0001_shared_campaign.sql', '0002_change_reversal.sql'];
 
 export async function migrate(db: Database): Promise<void> {
   await db.transaction(async (sql) => {
