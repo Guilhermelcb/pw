@@ -1,0 +1,5243 @@
+{
+  "format": "pacific-atlas-research-inventory",
+  "formatVersion": 1,
+  "entityType": "equipment",
+  "generatedFrom": {
+    "scenarioId": "japan-oob-1941-12-08",
+    "scenarioName": "Japan OOB — December 8, 1941 (source draft)",
+    "campaignDate": "1941-12-08T00:00:00.000Z",
+    "records": 2202,
+    "fingerprint": "2tw8-hnytc"
+  },
+  "requestedCharacteristics": [
+    "category",
+    "roadSpeedKmh",
+    "offRoadSpeedKmh",
+    "massKg",
+    "calibreMm",
+    "equipmentCrew",
+    "traction",
+    "vehicleFuelLitresPer100Km",
+    "vehicleFuelCapacityLitres",
+    "vehicleRangeKm"
+  ],
+  "items": [
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:armor:humber-scout-cars",
+      "suggestedCatalogId": "equipment:british-commonwealth:humber-scout-cars",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "Humber Scout Cars",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 25,
+        "quantityUnit": "items",
+        "examples": [
+          "1st Armoured Brigade"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Armor Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:armor:lanchester-armoured-cars",
+      "suggestedCatalogId": "equipment:british-commonwealth:lanchester-armoured-cars",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "Lanchester Armoured Cars",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 24,
+        "quantityUnit": "items",
+        "examples": [
+          "S.S.V.F Brigade",
+          "12th Indian Brigade",
+          "L.O.C Brigade"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Armor Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:armor:marmon-herrington-armoured-cars",
+      "suggestedCatalogId": "equipment:british-commonwealth:marmon-herrington-armoured-cars",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "Marmon-Herrington Armoured Cars",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 5,
+        "quantity": 165,
+        "quantityUnit": "items",
+        "examples": [
+          "1st Malaya Brigade",
+          "2nd Malaya Brigade",
+          "2/11th Armoured-Car Regiment",
+          "1st Armoured Brigade",
+          "3rd Cavalry Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Armor Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:armor:universal-carriers",
+      "suggestedCatalogId": "equipment:british-commonwealth:universal-carriers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "Universal Carriers",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 46,
+        "quantity": 1915,
+        "quantityUnit": "items",
+        "examples": [
+          "1st Batt. Gloucester",
+          "16th Indian Brigade",
+          "13th Indian Brigade",
+          "39th Batt.",
+          "49th Batt.",
+          "53rd Batt."
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Armor Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:12pdr-guns",
+      "suggestedCatalogId": "equipment:british-commonwealth:12pdr-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "12pdr Guns",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 9,
+        "quantityUnit": "items",
+        "examples": [
+          "7th Coastal Regiment",
+          "9th Coastal Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:15in-guns",
+      "suggestedCatalogId": "equipment:british-commonwealth:15in-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "15in. Guns",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 5,
+        "quantityUnit": "items",
+        "examples": [
+          "7th Coastal Regiment",
+          "9th Coastal Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:18pdr-guns",
+      "suggestedCatalogId": "equipment:british-commonwealth:18pdr-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "18pdr Guns",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 15,
+        "quantity": 182,
+        "quantityUnit": "items",
+        "examples": [
+          "9th Coastal Regiment",
+          "16th Defence Regiment",
+          "5th Field Battery BAF",
+          "6th Field Regiment",
+          "2nd Field Regiment",
+          "4th Field Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:25pdr-guns",
+      "suggestedCatalogId": "equipment:british-commonwealth:25pdr-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "25pdr Guns",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 16,
+        "quantity": 338,
+        "quantityUnit": "items",
+        "examples": [
+          "123rd Field Regiment",
+          "2/14th Field Regiment",
+          "3rd Field Regiment",
+          "7th Field Regiment",
+          "18th Field Regiment",
+          "1st Indian Field Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:2pdr-at",
+      "suggestedCatalogId": "equipment:british-commonwealth:2pdr-at",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "2pdr AT",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 12,
+        "quantityUnit": "items",
+        "examples": [
+          "2/4th Anti-Tank Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:2pdr-at-gun",
+      "suggestedCatalogId": "equipment:british-commonwealth:2pdr-at-gun",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "2pdr AT Gun",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 20,
+        "quantityUnit": "items",
+        "examples": [
+          "107th Anti-Tank Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:2pdr-at-guns",
+      "suggestedCatalogId": "equipment:british-commonwealth:2pdr-at-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "2pdr AT Guns",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 6,
+        "quantity": 136,
+        "quantityUnit": "items",
+        "examples": [
+          "110th Anti-Tank Regiment",
+          "103rd Anti-Tank Regiment",
+          "2nd Anti-Tank Regiment",
+          "102nd Anti-Tank Regiment",
+          "3rd Anti-Tank Regiment",
+          "80th Anti-Tank Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:2pdr-coastal-guns",
+      "suggestedCatalogId": "equipment:british-commonwealth:2pdr-coastal-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "2pdr Coastal Guns",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 8,
+        "quantityUnit": "items",
+        "examples": [
+          "16th Defence Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:2pdr-guns",
+      "suggestedCatalogId": "equipment:british-commonwealth:2pdr-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "2pdr Guns",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 4,
+        "quantityUnit": "items",
+        "examples": [
+          "965 Defence Battery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:3.1in-aa",
+      "suggestedCatalogId": "equipment:british-commonwealth:3.1in-aa",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "3.1in. AA",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 16,
+        "quantityUnit": "items",
+        "examples": [
+          "1st AA Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:3.7in-aa",
+      "suggestedCatalogId": "equipment:british-commonwealth:3.7in-aa",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "3.7in. AA",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 4,
+        "quantity": 38,
+        "quantityUnit": "items",
+        "examples": [
+          "1st HV. AA Regiment",
+          "2nd HV. AA Regiment",
+          "3rd HV. AA Regiment",
+          "5th Anti-Air Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:3.7in-howitzer",
+      "suggestedCatalogId": "equipment:british-commonwealth:3.7in-howitzer",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "3.7in. Howitzer",
+      "aliases": [
+        "3.7in Howitzer"
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 30,
+        "quantityUnit": "items",
+        "examples": [
+          "27th Mountain Regiment",
+          "L.O.C Brigade",
+          "22nd Mtn Art. Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:3.7in-howitzers",
+      "suggestedCatalogId": "equipment:british-commonwealth:3.7in-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "3.7in. Howitzers",
+      "aliases": [
+        "3.7in Howitzers"
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 8,
+        "quantity": 98,
+        "quantityUnit": "items",
+        "examples": [
+          "1st Field Regiment",
+          "9th Field Regiment",
+          "28th Indian Mountain Regiment",
+          "21st Field Regiment",
+          "35th NZ Battery",
+          "37th NZ Battery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:3in-aa",
+      "suggestedCatalogId": "equipment:british-commonwealth:3in-aa",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "3in. AA",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 12,
+        "quantityUnit": "items",
+        "examples": [
+          "2nd HV. AA Regiment",
+          "5th Anti-Air Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:3in.aa",
+      "suggestedCatalogId": "equipment:british-commonwealth:3in.aa",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "3in.AA",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 2,
+        "quantityUnit": "items",
+        "examples": [
+          "1st HV. AA Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:4.5in-howitzers",
+      "suggestedCatalogId": "equipment:british-commonwealth:4.5in-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "4.5in. Howitzers",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 9,
+        "quantity": 108,
+        "quantityUnit": "items",
+        "examples": [
+          "13th Field Regiment",
+          "14th Field Regiment",
+          "16th Field Regiment",
+          "H.K-Singapore Regiment",
+          "2nd Batt. 16th Punjab",
+          "21st Mountain Battery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:4.7in-guns",
+      "suggestedCatalogId": "equipment:british-commonwealth:4.7in-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "4.7in. Guns",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 2,
+        "quantityUnit": "items",
+        "examples": [
+          "965 Defence Battery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:40mm-aa",
+      "suggestedCatalogId": "equipment:british-commonwealth:40mm-aa",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "40mm AA",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 7,
+        "quantity": 104,
+        "quantityUnit": "items",
+        "examples": [
+          "1st AA Regiment",
+          "1st HV. AA Regiment",
+          "3rd L. AA Regiment",
+          "9th NZ Coast Regiment",
+          "10th NZ Coast Regiment",
+          "11th NZ Coast Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:4in-guns",
+      "suggestedCatalogId": "equipment:british-commonwealth:4in-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "4in. Guns",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 9,
+        "quantityUnit": "items",
+        "examples": [
+          "9th NZ Coast Regiment",
+          "10th NZ Coast Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:5in-gun",
+      "suggestedCatalogId": "equipment:british-commonwealth:5in-gun",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "5in. Gun",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "items",
+        "examples": [
+          "9th NZ Coast Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:5in-guns",
+      "suggestedCatalogId": "equipment:british-commonwealth:5in-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "5in. Guns",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 5,
+        "quantityUnit": "items",
+        "examples": [
+          "10th NZ Coast Regiment",
+          "11th NZ Coast Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:6in-guns",
+      "suggestedCatalogId": "equipment:british-commonwealth:6in-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "6in. Guns",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 7,
+        "quantity": 62,
+        "quantityUnit": "items",
+        "examples": [
+          "7th Coastal Regiment",
+          "9th NZ Coast Regiment",
+          "10th NZ Coast Regiment",
+          "11th NZ Coast Regiment",
+          "8th Coastal Regiment",
+          "12th Coastal Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:6in-howitzers",
+      "suggestedCatalogId": "equipment:british-commonwealth:6in-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "6in. Howitzers",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 12,
+        "quantityUnit": "items",
+        "examples": [
+          "H.K-Singapore Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:6in.gun",
+      "suggestedCatalogId": "equipment:british-commonwealth:6in.gun",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "6in.Gun",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "items",
+        "examples": [
+          "965 Defence Battery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:6pdr-at-guns",
+      "suggestedCatalogId": "equipment:british-commonwealth:6pdr-at-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "6pdr AT Guns",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 25,
+        "quantityUnit": "items",
+        "examples": [
+          "105th Anti-Tank Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:75mm-anti-tank-guns",
+      "suggestedCatalogId": "equipment:british-commonwealth:75mm-anti-tank-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Anti-Tank Guns",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 30,
+        "quantityUnit": "items",
+        "examples": [
+          "104th Anti-Tank Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:75mm-at",
+      "suggestedCatalogId": "equipment:british-commonwealth:75mm-at",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm AT",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 54,
+        "quantityUnit": "items",
+        "examples": [
+          "106th Anti-Tank Regiment",
+          "2/4th Anti-Tank Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:75mm-at-guns",
+      "suggestedCatalogId": "equipment:british-commonwealth:75mm-at-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm AT Guns",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 55,
+        "quantityUnit": "items",
+        "examples": [
+          "7th Anti-Tank Regiment",
+          "108th Anti-Tank Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:9.2in-guns",
+      "suggestedCatalogId": "equipment:british-commonwealth:9.2in-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "9.2in. Guns",
+      "aliases": [
+        "9.2in Guns"
+      ],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 6,
+        "quantity": 19,
+        "quantityUnit": "items",
+        "examples": [
+          "7th Coastal Regiment",
+          "9th Coastal Regiment",
+          "9th NZ Coast Regiment",
+          "10th NZ Coast Regiment",
+          "8th Coastal Regiment",
+          "12th Coastal Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:searchlights",
+      "suggestedCatalogId": "equipment:british-commonwealth:searchlights",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "Searchlights",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 30,
+        "quantityUnit": "items",
+        "examples": [
+          "5th Searchlight Reg."
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:artillery:twin-6pdr-guns",
+      "suggestedCatalogId": "equipment:british-commonwealth:twin-6pdr-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "twin 6pdr Guns",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 11,
+        "quantityUnit": "items",
+        "examples": [
+          "7th Coastal Regiment",
+          "9th Coastal Regiment",
+          "11th NZ Coast Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:category:armored-vehicles",
+      "suggestedCatalogId": "equipment:british-commonwealth:category:armored-vehicles",
+      "entityType": "equipment",
+      "scope": "Category",
+      "name": "Armored vehicles",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:equipment:armor"
+      ],
+      "usage": {
+        "records": 196,
+        "quantity": 2192,
+        "quantityUnit": "vehicles",
+        "examples": [
+          "Royal Engineers Brigade",
+          "1st AA Regiment",
+          "1st HV. AA Regiment",
+          "2nd HV. AA Regiment",
+          "3rd HV. AA Regiment",
+          "3rd L. AA Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "category": "Armor",
+        "unit": "vehicles",
+        "note": "Reported category totals. Do not add the textual type breakdown again."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:category:artillery-pieces",
+      "suggestedCatalogId": "equipment:british-commonwealth:category:artillery-pieces",
+      "entityType": "equipment",
+      "scope": "Category",
+      "name": "Artillery pieces",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:equipment:artillery"
+      ],
+      "usage": {
+        "records": 208,
+        "quantity": 1438,
+        "quantityUnit": "pieces",
+        "examples": [
+          "50th Indian Tank Brigade",
+          "Royal Engineers Brigade",
+          "1st AA Regiment",
+          "1st HV. AA Regiment",
+          "2nd HV. AA Regiment",
+          "3rd HV. AA Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "category": "Artillery",
+        "unit": "pieces",
+        "note": "Reported category totals. Do not add the textual type breakdown again."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:category:transport-animals",
+      "suggestedCatalogId": "equipment:british-commonwealth:category:transport-animals",
+      "entityType": "equipment",
+      "scope": "Category",
+      "name": "Transport animals",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:equipment:animals"
+      ],
+      "usage": {
+        "records": 0,
+        "quantity": 0,
+        "quantityUnit": "animals",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "category": "Animals",
+        "unit": "animals",
+        "note": "Reported category totals. Do not add the textual type breakdown again."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:british-commonwealth:category:vehicles",
+      "suggestedCatalogId": "equipment:british-commonwealth:category:vehicles",
+      "entityType": "equipment",
+      "scope": "Category",
+      "name": "Vehicles",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:equipment:vehicles"
+      ],
+      "usage": {
+        "records": 0,
+        "quantity": 0,
+        "quantityUnit": "vehicles",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "category": "Vehicles",
+        "unit": "vehicles",
+        "note": "Reported category totals. Do not add the textual type breakdown again."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:armor:tankettes",
+      "suggestedCatalogId": "equipment:empire-of-japan:tankettes",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "Tankettes",
+      "aliases": [
+        "tankettes"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 28,
+        "quantity": 239,
+        "quantityUnit": "items",
+        "examples": [
+          "4th Recon Regiment",
+          "19th Recon Regiment",
+          "20th Recon Regiment",
+          "10th Recon Regiment",
+          "12th Recon Regiment",
+          "1st Recon Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Armor Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:armor:type-89-mediums",
+      "suggestedCatalogId": "equipment:empire-of-japan:type-89-mediums",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "Type 89 Mediums",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 5,
+        "quantity": 185,
+        "quantityUnit": "items",
+        "examples": [
+          "9th Tank Regiment",
+          "15th Tank Regiment",
+          "7th Tank Regiment",
+          "8th Tank Regiment",
+          "6th Tank Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Armor Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:armor:type-95-light-tanks",
+      "suggestedCatalogId": "equipment:empire-of-japan:type-95-light-tanks",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "Type 95 Light Tanks",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 12,
+        "quantityUnit": "items",
+        "examples": [
+          "Tank Unit"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Armor Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:armor:type-95-lights",
+      "suggestedCatalogId": "equipment:empire-of-japan:type-95-lights",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "Type 95 lights",
+      "aliases": [
+        "Type 95 Lights"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 17,
+        "quantity": 355,
+        "quantityUnit": "items",
+        "examples": [
+          "HQ",
+          "3rd Tank Regiment",
+          "5th Tank Regiment",
+          "9th Tank Regiment",
+          "HQ",
+          "10th Tank Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Armor Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:armor:type-97-mediums",
+      "suggestedCatalogId": "equipment:empire-of-japan:type-97-mediums",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "Type 97 Mediums",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 9,
+        "quantity": 246,
+        "quantityUnit": "items",
+        "examples": [
+          "HQ",
+          "3rd Tank Regiment",
+          "5th Tank Regiment",
+          "HQ",
+          "10th Tank Regiment",
+          "11th Tank Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Armor Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:105-mm-field-how",
+      "suggestedCatalogId": "equipment:empire-of-japan:105-mm-field-how",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "105 mm Field How",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 7,
+        "quantity": 168,
+        "quantityUnit": "items",
+        "examples": [
+          "26th Field Artillery Regiment",
+          "7th Mtn Artillery Regiment",
+          "3rd Field Artillery Regiment",
+          "6th Field Artillery Regiment",
+          "22nd Field Artillery Regiment",
+          "2nd Field Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:105mm-field-howitzers",
+      "suggestedCatalogId": "equipment:empire-of-japan:105mm-field-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "105mm Field Howitzers",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 9,
+        "quantity": 153,
+        "quantityUnit": "items",
+        "examples": [
+          "10th Field Artillery Regiment",
+          "12th Field Artillery Regiment",
+          "1st Field Artillery Regiment",
+          "20th Field Artillery Regiment",
+          "24th Field Artillery Regiment",
+          "8th Field Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:105mm-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:105mm-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "105mm guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 6,
+        "quantityUnit": "items",
+        "examples": [
+          "Tsugaru Fortress Artillery",
+          "Soya Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:105mm-howitzers",
+      "suggestedCatalogId": "equipment:empire-of-japan:105mm-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "105mm Howitzers",
+      "aliases": [
+        "105mm howitzers"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 16,
+        "quantity": 176,
+        "quantityUnit": "items",
+        "examples": [
+          "29th Mtn Artillery Regiment",
+          "57th Field Artillery Regiment",
+          "4th Border Guards Brigade",
+          "36th Mtn Artillery Regiment",
+          "32nd Field Artillery Regiment",
+          "11th Field Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:105mm-mt-how",
+      "suggestedCatalogId": "equipment:empire-of-japan:105mm-mt-how",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "105mm Mt. How",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 12,
+        "quantityUnit": "items",
+        "examples": [
+          "28th Mtn Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:105mm-mtn-howitzers",
+      "suggestedCatalogId": "equipment:empire-of-japan:105mm-mtn-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "105mm Mtn Howitzers",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 4,
+        "quantity": 48,
+        "quantityUnit": "items",
+        "examples": [
+          "19th Mtn Artillery Regiment",
+          "9th Mtn Artillery Regiment",
+          "11th Mtn Artillery Regiment",
+          "15th Mtn Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:10cm-krupp-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:10cm-krupp-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "10cm Krupp guns",
+      "aliases": [
+        "10cm Krupp Guns"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 12,
+        "quantityUnit": "items",
+        "examples": [
+          "Ryojun Fortress Artillery",
+          "Paramushio Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:10cm-type-38-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:10cm-type-38-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "10cm Type 38 guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 5,
+        "quantity": 18,
+        "quantityUnit": "items",
+        "examples": [
+          "Rashin Fortress Artillery",
+          "Kitachishima Fortress Artillery",
+          "North Chishima Fortress Artillery",
+          "Paramushio Fortress Artillery",
+          "Nemuro Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:120mm-howitzers",
+      "suggestedCatalogId": "equipment:empire-of-japan:120mm-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "120mm howitzers",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 6,
+        "quantityUnit": "items",
+        "examples": [
+          "Soya Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:120mm-mortars",
+      "suggestedCatalogId": "equipment:empire-of-japan:120mm-mortars",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "120mm mortars",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 12,
+        "quantityUnit": "items",
+        "examples": [
+          "53rd Field Artillery Regiment",
+          "54th Field Artillery Regiment",
+          "16th Mtn Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:12cm-canet-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:12cm-canet-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "12cm Canet guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 2,
+        "quantityUnit": "items",
+        "examples": [
+          "Nakagusu Bay Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:12cm-krupp-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:12cm-krupp-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "12cm Krupp guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 4,
+        "quantityUnit": "items",
+        "examples": [
+          "Nagasaki Fortres Artillery",
+          "Karimata Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:12cm-type-38-howitzers",
+      "suggestedCatalogId": "equipment:empire-of-japan:12cm-type-38-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "12cm Type 38 Howitzers",
+      "aliases": [
+        "12cm Type 38 howitzers"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 12,
+        "quantityUnit": "items",
+        "examples": [
+          "Rashin Fortress Artillery",
+          "Chichijima Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:12cmschneider-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:12cmschneider-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "12cmSchneider guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 2,
+        "quantityUnit": "items",
+        "examples": [
+          "Funauke Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:150mm-field-how",
+      "suggestedCatalogId": "equipment:empire-of-japan:150mm-field-how",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "150mm Field How",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 12,
+        "quantityUnit": "items",
+        "examples": [
+          "17th Field Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:150mm-field-howitzers",
+      "suggestedCatalogId": "equipment:empire-of-japan:150mm-field-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "150mm Field Howitzers",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 6,
+        "quantity": 72,
+        "quantityUnit": "items",
+        "examples": [
+          "10th Field Artillery Regiment",
+          "12th Field Artillery Regiment",
+          "1st Field Artillery Regiment",
+          "20th Field Artillery Regiment",
+          "24th Field Artillery Regiment",
+          "8th Field Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:150mm-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:150mm-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "150mm guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 26,
+        "quantityUnit": "items",
+        "examples": [
+          "Tsugaru Fortress Artillery",
+          "Soya Fortress Artillery",
+          "4th Border Guards Brigade"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:150mm-heavy-howitzers",
+      "suggestedCatalogId": "equipment:empire-of-japan:150mm-heavy-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "150mm Heavy Howitzers",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 7,
+        "quantity": 123,
+        "quantityUnit": "items",
+        "examples": [
+          "14th Heavy Field Gun Regiment",
+          "2nd I. Heavy Artillery Battalion",
+          "3rd I. Heavy Artillery Battalion",
+          "1st Heavy Field Artillery Regiment",
+          "9th I. Heavy Field Artillery Battalion",
+          "17th Heavy Field Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:150mm-mortars",
+      "suggestedCatalogId": "equipment:empire-of-japan:150mm-mortars",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "150mm Mortars",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 12,
+        "quantityUnit": "items",
+        "examples": [
+          "2nd Heavy Mortar Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:15cm-armstrong-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:15cm-armstrong-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "15cm Armstrong Guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 5,
+        "quantityUnit": "items",
+        "examples": [
+          "Penghu Fortress Artillery",
+          "Paramushio Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:15cm-type-45-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:15cm-type-45-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "15cm Type 45 guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 8,
+        "quantityUnit": "items",
+        "examples": [
+          "Rashin Fortress Artillery",
+          "Chichijima Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:15cm-type-96-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:15cm-type-96-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "15cm Type 96 guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 2,
+        "quantityUnit": "items",
+        "examples": [
+          "Paramushio Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:20mm-autocannon",
+      "suggestedCatalogId": "equipment:empire-of-japan:20mm-autocannon",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "20mm Autocannon",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 8,
+        "quantityUnit": "items",
+        "examples": [
+          "HQ",
+          "HQ"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:240mm-heavy-howitzer",
+      "suggestedCatalogId": "equipment:empire-of-japan:240mm-heavy-howitzer",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "240mm Heavy Howitzer",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 8,
+        "quantityUnit": "items",
+        "examples": [
+          "1st Heavy Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:240mm-howitzer",
+      "suggestedCatalogId": "equipment:empire-of-japan:240mm-howitzer",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "240mm howitzer",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "items",
+        "examples": [
+          "Tsugaru Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:240mm-howitzers",
+      "suggestedCatalogId": "equipment:empire-of-japan:240mm-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "240mm howitzers",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 2,
+        "quantityUnit": "items",
+        "examples": [
+          "4th Border Guards Brigade"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:24cm-howitzers",
+      "suggestedCatalogId": "equipment:empire-of-japan:24cm-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "24cm Howitzers",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 10,
+        "quantityUnit": "items",
+        "examples": [
+          "Anami-O-Shima Fortress Artillery",
+          "Shimonoseki Fortress Artillery",
+          "Nagasaki Fortres Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:24cm-type-45-howitzers",
+      "suggestedCatalogId": "equipment:empire-of-japan:24cm-type-45-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "24cm Type 45 Howitzers",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 4,
+        "quantityUnit": "items",
+        "examples": [
+          "Chichijima Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:280mm-howitzers",
+      "suggestedCatalogId": "equipment:empire-of-japan:280mm-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "280mm howitzers",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 8,
+        "quantityUnit": "items",
+        "examples": [
+          "Tsugaru Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:28cm-howitzers",
+      "suggestedCatalogId": "equipment:empire-of-japan:28cm-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "28cm Howitzers",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 6,
+        "quantity": 18,
+        "quantityUnit": "items",
+        "examples": [
+          "Chinhae Fortress Artillery",
+          "Rashin Fortress Artillery",
+          "Keelung Fortress Artillery",
+          "Kaosing (Takao) Fortress Artillery",
+          "Iki Fortress Artillery",
+          "Tsushima Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:300mm-howitzers",
+      "suggestedCatalogId": "equipment:empire-of-japan:300mm-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "300mm howitzers",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 2,
+        "quantityUnit": "items",
+        "examples": [
+          "4th Border Guards Brigade"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:305mm-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:305mm-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "305mm guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 2,
+        "quantityUnit": "items",
+        "examples": [
+          "Tsugaru Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:30cm-turret",
+      "suggestedCatalogId": "equipment:empire-of-japan:30cm-turret",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "30cm Turret",
+      "aliases": [
+        "30cm turret"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 6,
+        "quantityUnit": "items",
+        "examples": [
+          "Nakajo-Wan Fortress Artillery",
+          "Hoyo Fortress Artillery",
+          "Tokyo Bay Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:30mm-at-gun",
+      "suggestedCatalogId": "equipment:empire-of-japan:30mm-at-gun",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "30mm AT Gun",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "items",
+        "examples": [
+          "55th Cavalry Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:30mm-at-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:30mm-at-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "30mm AT Guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 18,
+        "quantityUnit": "items",
+        "examples": [
+          "1st Anti-Tank Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:320mm-spigot-mortars",
+      "suggestedCatalogId": "equipment:empire-of-japan:320mm-spigot-mortars",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "320mm Spigot Mortars",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 16,
+        "quantityUnit": "items",
+        "examples": [
+          "14th I. Mortar Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:37mm-at-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:37mm-at-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "37mm AT Guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 142,
+        "quantity": 797,
+        "quantityUnit": "items",
+        "examples": [
+          "4th Recon Regiment",
+          "Guards Cavalry Regiment",
+          "101st Regiment",
+          "149th Regiment",
+          "157th Regiment",
+          "129th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:37mm-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:37mm-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "37mm guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 20,
+        "quantity": 40,
+        "quantityUnit": "items",
+        "examples": [
+          "110th Regiment",
+          "139th Regiment",
+          "140th Regiment",
+          "163rd Regiment",
+          "58th Regiment",
+          "65th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:70mm-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:70mm-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "70mm guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 2,
+        "quantityUnit": "items",
+        "examples": [
+          "25th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:70mm-howitzer-platoon",
+      "suggestedCatalogId": "equipment:empire-of-japan:70mm-howitzer-platoon",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "70mm howitzer platoon",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 28,
+        "quantity": 56,
+        "quantityUnit": "items",
+        "examples": [
+          "101st Regiment",
+          "149th Regiment",
+          "157th Regiment",
+          "129th Regiment",
+          "130th Regiment",
+          "158th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:70mm-inf-howitzers",
+      "suggestedCatalogId": "equipment:empire-of-japan:70mm-inf-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "70mm Inf Howitzers",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 80,
+        "quantity": 504,
+        "quantityUnit": "items",
+        "examples": [
+          "144th Regiment",
+          "18th Regiment",
+          "38th Regiment",
+          "50th Regiment",
+          "52nd Regiment",
+          "117th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:70mm-mortars",
+      "suggestedCatalogId": "equipment:empire-of-japan:70mm-mortars",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "70mm Mortars",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 20,
+        "quantity": 80,
+        "quantityUnit": "items",
+        "examples": [
+          "110th Regiment",
+          "139th Regiment",
+          "140th Regiment",
+          "163rd Regiment",
+          "58th Regiment",
+          "65th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:70mm-type-92-infantry-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:70mm-type-92-infantry-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "70mm Type 92 infantry guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 16,
+        "quantityUnit": "items",
+        "examples": [
+          "4th Border Guards Brigade"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:75m-mtn-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:75m-mtn-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75m Mtn guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 8,
+        "quantityUnit": "items",
+        "examples": [
+          "25th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:75mm-aa-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:75mm-aa-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm AA Guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 29,
+        "quantity": 386,
+        "quantityUnit": "items",
+        "examples": [
+          "41st Anti-Air Regiment",
+          "42nd Anti-Air Regiment",
+          "5th Reserve Anti-Air Regiment",
+          "6th Reserve Anti-Air Regiment",
+          "35th Anti-Air Battalion",
+          "41st Anti-Air Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:75mm-field-gun",
+      "suggestedCatalogId": "equipment:empire-of-japan:75mm-field-gun",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Field Gun",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 48,
+        "quantityUnit": "items",
+        "examples": [
+          "57th Field Artillery Regiment",
+          "14th Field Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:75mm-field-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:75mm-field-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Field Guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 27,
+        "quantity": 656,
+        "quantityUnit": "items",
+        "examples": [
+          "26th Field Artillery Regiment",
+          "9th Border Guard Unit",
+          "7th Border Guard Unit",
+          "Arshan Garrison Unit",
+          "Hunchun Garrison Unit",
+          "10th Field Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:75mm-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:75mm-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm guns",
+      "aliases": [
+        "75mm Guns"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 38,
+        "quantity": 263,
+        "quantityUnit": "items",
+        "examples": [
+          "Tsugaru Fortress Artillery",
+          "Soya Fortress Artillery",
+          "1st Border Guard Brigade",
+          "5th Border Guard Brigade",
+          "6th Border Guard Brigade",
+          "7th Border Guard Brigade"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:75mm-guns-type-11-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:75mm-guns-type-11-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm guns Type 11 guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 4,
+        "quantityUnit": "items",
+        "examples": [
+          "Chichijima Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:75mm-mt",
+      "suggestedCatalogId": "equipment:empire-of-japan:75mm-mt",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Mt.",
+      "aliases": [
+        "75mm Mt"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 36,
+        "quantityUnit": "items",
+        "examples": [
+          "I/55th Artillery Regiment",
+          "28th Mtn Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:75mm-mtn-gun",
+      "suggestedCatalogId": "equipment:empire-of-japan:75mm-mtn-gun",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm mtn gun",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 24,
+        "quantityUnit": "items",
+        "examples": [
+          "10th Independent Mtn Gun Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:75mm-mtn-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:75mm-mtn-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Mtn Guns",
+      "aliases": [
+        "75mm Mtn guns"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 51,
+        "quantity": 618,
+        "quantityUnit": "items",
+        "examples": [
+          "101st Regiment",
+          "149th Regiment",
+          "157th Regiment",
+          "129th Regiment",
+          "130th Regiment",
+          "158th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:75mm-reg-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:75mm-reg-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Reg Guns",
+      "aliases": [
+        "75mm Reg guns"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 135,
+        "quantity": 488,
+        "quantityUnit": "items",
+        "examples": [
+          "144th Regiment",
+          "73rd Regiment",
+          "74th Regiment",
+          "75th Regiment",
+          "76th Regiment",
+          "77th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:75mm-type-38-field-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:75mm-type-38-field-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Type 38 field guns",
+      "aliases": [
+        "75mm Type 38 Field guns"
+      ],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 21,
+        "quantityUnit": "items",
+        "examples": [
+          "4th Border Guards Brigade",
+          "Chichijima Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:75mm-type-38-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:75mm-type-38-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Type 38 guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 10,
+        "quantity": 108,
+        "quantityUnit": "items",
+        "examples": [
+          "Eiko Fortress Artillery",
+          "Yosu Fortress Artillery",
+          "Kitachishima Fortress Artillery",
+          "North Chishima Fortress Artillery",
+          "Paramushio Fortress Artillery",
+          "Nemuro Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:75mm-type-88",
+      "suggestedCatalogId": "equipment:empire-of-japan:75mm-type-88",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Type 88",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 4,
+        "quantityUnit": "items",
+        "examples": [
+          "I/47th Anti-Air Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:75mm-type-90-field-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:75mm-type-90-field-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Type 90 field guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 8,
+        "quantityUnit": "items",
+        "examples": [
+          "4th Border Guards Brigade"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:75mm-type-95-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:75mm-type-95-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Type 95 guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 9,
+        "quantityUnit": "items",
+        "examples": [
+          "53rd Field Artillery Regiment",
+          "54th Field Artillery Regiment",
+          "16th Mtn Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:7cm-aa-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:7cm-aa-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "7cm AA guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 4,
+        "quantity": 14,
+        "quantityUnit": "items",
+        "examples": [
+          "Eiko Fortress Artillery",
+          "Yosu Fortress Artillery",
+          "Soya Fortress Artillery",
+          "Muroran Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:81mm-mortars",
+      "suggestedCatalogId": "equipment:empire-of-japan:81mm-mortars",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "81mm Mortars",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 11,
+        "quantity": 180,
+        "quantityUnit": "items",
+        "examples": [
+          "7th Regiment",
+          "19th Regiment",
+          "35th Regiment",
+          "12th Regiment",
+          "43rd Regiment",
+          "44th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:90mm-schneider-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:90mm-schneider-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "90mm Schneider guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 6,
+        "quantityUnit": "items",
+        "examples": [
+          "Rashin Fortress Artillery",
+          "Ryojun Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:aa-mg",
+      "suggestedCatalogId": "equipment:empire-of-japan:aa-mg",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "AA MG",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 2,
+        "quantityUnit": "items",
+        "examples": [
+          "I/47th Anti-Air Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:anti-aircraft-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:anti-aircraft-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "anti-aircraft guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 18,
+        "quantityUnit": "items",
+        "examples": [
+          "4th Border Guards Brigade"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:anti-aircraft-machine-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:anti-aircraft-machine-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "anti-aircraft machine guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 10,
+        "quantityUnit": "items",
+        "examples": [
+          "4th Border Guards Brigade"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:medium-trench-mortars",
+      "suggestedCatalogId": "equipment:empire-of-japan:medium-trench-mortars",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "medium trench mortars",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 8,
+        "quantityUnit": "items",
+        "examples": [
+          "4th Border Guards Brigade"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:artillery:mountain-guns",
+      "suggestedCatalogId": "equipment:empire-of-japan:mountain-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "mountain guns",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 17,
+        "quantityUnit": "items",
+        "examples": [
+          "4th Border Guards Brigade"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:category:armored-vehicles",
+      "suggestedCatalogId": "equipment:empire-of-japan:category:armored-vehicles",
+      "entityType": "equipment",
+      "scope": "Category",
+      "name": "Armored vehicles",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:equipment:armor"
+      ],
+      "usage": {
+        "records": 494,
+        "quantity": 1152,
+        "quantityUnit": "vehicles",
+        "examples": [
+          "Sasebo 3rd SNLF",
+          "Yokosuka 3rd SNLF",
+          "Shanghai SNLF",
+          "Kure 1st SNLF",
+          "Sasebo 1st SNLF",
+          "4th Recon Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "category": "Armor",
+        "unit": "vehicles",
+        "note": "Reported category totals. Do not add the textual type breakdown again."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:category:artillery-pieces",
+      "suggestedCatalogId": "equipment:empire-of-japan:category:artillery-pieces",
+      "entityType": "equipment",
+      "scope": "Category",
+      "name": "Artillery pieces",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:equipment:artillery"
+      ],
+      "usage": {
+        "records": 539,
+        "quantity": 5665,
+        "quantityUnit": "pieces",
+        "examples": [
+          "Sasebo 3rd SNLF",
+          "Sasebo 8th SNLF",
+          "Yokosuka 1st SNLF",
+          "Yokosuka 2nd SNLF",
+          "Yokosuka 3rd SNLF",
+          "Yokosuka 4th SNLF"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "category": "Artillery",
+        "unit": "pieces",
+        "note": "Reported category totals. Do not add the textual type breakdown again."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:category:transport-animals",
+      "suggestedCatalogId": "equipment:empire-of-japan:category:transport-animals",
+      "entityType": "equipment",
+      "scope": "Category",
+      "name": "Transport animals",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:equipment:animals"
+      ],
+      "usage": {
+        "records": 499,
+        "quantity": 265857,
+        "quantityUnit": "animals",
+        "examples": [
+          "4th Recon Regiment",
+          "HQ",
+          "Chinhae Fortress Artillery",
+          "Rashin Fortress Artillery",
+          "Eiko Fortress Artillery",
+          "Yosu Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "category": "Animals",
+        "unit": "animals",
+        "note": "Reported category totals. Do not add the textual type breakdown again."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:category:vehicles",
+      "suggestedCatalogId": "equipment:empire-of-japan:category:vehicles",
+      "entityType": "equipment",
+      "scope": "Category",
+      "name": "Vehicles",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:equipment:vehicles"
+      ],
+      "usage": {
+        "records": 517,
+        "quantity": 14438,
+        "quantityUnit": "vehicles",
+        "examples": [
+          "4th Recon Regiment",
+          "Guards Cavalry Regiment",
+          "101st Regiment",
+          "149th Regiment",
+          "157th Regiment",
+          "129th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "category": "Vehicles",
+        "unit": "vehicles",
+        "note": "Reported category totals. Do not add the textual type breakdown again."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:vehicle:cars",
+      "suggestedCatalogId": "equipment:empire-of-japan:cars",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "cars",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 126,
+        "quantity": 1540,
+        "quantityUnit": "items",
+        "examples": [
+          "4th Recon Regiment",
+          "41st Anti-Air Regiment",
+          "42nd Anti-Air Regiment",
+          "5th Reserve Anti-Air Regiment",
+          "6th Reserve Anti-Air Regiment",
+          "35th Anti-Air Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Vehicle Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:vehicle:movers",
+      "suggestedCatalogId": "equipment:empire-of-japan:movers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "movers",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 19,
+        "quantityUnit": "items",
+        "examples": [
+          "1st Heavy Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Vehicle Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:vehicle:repair",
+      "suggestedCatalogId": "equipment:empire-of-japan:repair",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "repair",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 43,
+        "quantity": 107,
+        "quantityUnit": "items",
+        "examples": [
+          "4th Recon Regiment",
+          "HQ",
+          "19th Recon Regiment",
+          "HQ",
+          "20th Recon Regiment",
+          "HQ"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Vehicle Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:vehicle:repairs",
+      "suggestedCatalogId": "equipment:empire-of-japan:repairs",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "repairs",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 22,
+        "quantity": 67,
+        "quantityUnit": "items",
+        "examples": [
+          "HQ",
+          "3rd Tank Regiment",
+          "5th Tank Regiment",
+          "9th Tank Regiment",
+          "HQ",
+          "10th Tank Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Vehicle Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:vehicle:tractors",
+      "suggestedCatalogId": "equipment:empire-of-japan:tractors",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "tractors",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 23,
+        "quantity": 470,
+        "quantityUnit": "items",
+        "examples": [
+          "35th Anti-Air Battalion",
+          "41st Anti-Air Battalion",
+          "42nd Anti-Air Battalion",
+          "43rd Anti-Air Battalion",
+          "44th Anti-Air Battalion",
+          "45th Anti-Air Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Vehicle Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:empire-of-japan:vehicle:trucks",
+      "suggestedCatalogId": "equipment:empire-of-japan:trucks",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "trucks",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 132,
+        "quantity": 10715,
+        "quantityUnit": "items",
+        "examples": [
+          "4th Recon Regiment",
+          "35th Anti-Air Battalion",
+          "41st Anti-Air Battalion",
+          "42nd Anti-Air Battalion",
+          "43rd Anti-Air Battalion",
+          "44th Anti-Air Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Vehicle Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:armor:amphibian-tanks",
+      "suggestedCatalogId": "equipment:netherlands:amphibian-tanks",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "Amphibian Tanks",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 19,
+        "quantityUnit": "items",
+        "examples": [
+          "Mobile Group",
+          "Singkawang Defence Company"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Armor Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:armor:armoured-cars",
+      "suggestedCatalogId": "equipment:netherlands:armoured-cars",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "Armoured Cars",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 9,
+        "quantity": 90,
+        "quantityUnit": "items",
+        "examples": [
+          "Makassar Company",
+          "1st Reserve Corps Battalion",
+          "Timor Garrison Battalion",
+          "Mobile Group",
+          "Cavalry Depot",
+          "4th Home Guard Company"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Armor Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:armor:ctls-tanks",
+      "suggestedCatalogId": "equipment:netherlands:ctls-tanks",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "CTLS Tanks",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 7,
+        "quantityUnit": "items",
+        "examples": [
+          "Mobile Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Armor Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:105mm-aa",
+      "suggestedCatalogId": "equipment:netherlands:105mm-aa",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "105mm AA",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 4,
+        "quantityUnit": "items",
+        "examples": [
+          "3rd Anti-Aircraft Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:105mm-guns",
+      "suggestedCatalogId": "equipment:netherlands:105mm-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "105mm Guns",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 4,
+        "quantityUnit": "items",
+        "examples": [
+          "5th Coastal Defence/AA Batt."
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:105mm-howitzers",
+      "suggestedCatalogId": "equipment:netherlands:105mm-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "105mm Howitzers",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 16,
+        "quantityUnit": "items",
+        "examples": [
+          "1st Artillery Battalion",
+          "Bali Detachment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:12.7m-aa-guns",
+      "suggestedCatalogId": "equipment:netherlands:12.7m-aa-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "12.7m AA Guns",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 21,
+        "quantityUnit": "items",
+        "examples": [
+          "1st Anti-Aircraft Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:12.7mm-aa",
+      "suggestedCatalogId": "equipment:netherlands:12.7mm-aa",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "12.7mm AA",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 23,
+        "quantityUnit": "items",
+        "examples": [
+          "3rd Anti-Aircraft Battalion",
+          "2nd Coastal Defence/AA Battalion",
+          "3rd Coastal Defence/AA Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:12.7mm-aa-guns",
+      "suggestedCatalogId": "equipment:netherlands:12.7mm-aa-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "12.7mm AA Guns",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 7,
+        "quantity": 48,
+        "quantityUnit": "items",
+        "examples": [
+          "1st Reserve Corps Battalion",
+          "4th Coastal Defence/AA Battalion",
+          "2nd Anti-Aircraft Battalion",
+          "Tjilatjap Brigade",
+          "Pekan Baroe Anti-Aircraft Battery",
+          "Palembang Air Defence Battery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:120mm-guns",
+      "suggestedCatalogId": "equipment:netherlands:120mm-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "120mm Guns",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 15,
+        "quantityUnit": "items",
+        "examples": [
+          "1st Coastal Defence/AA Battalion",
+          "2nd Coastal Defence Battalion",
+          "2nd Coastal Defence/AA Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:150mm-guns",
+      "suggestedCatalogId": "equipment:netherlands:150mm-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "150mm Guns",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 20,
+        "quantityUnit": "items",
+        "examples": [
+          "Tjilatjap Brigade",
+          "2nd Coastal Defence Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:180mm-gun",
+      "suggestedCatalogId": "equipment:netherlands:180mm-gun",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "180mm Gun",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "items",
+        "examples": [
+          "1st Coastal Defence/AA Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:180mm-guns",
+      "suggestedCatalogId": "equipment:netherlands:180mm-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "180mm Guns",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 4,
+        "quantityUnit": "items",
+        "examples": [
+          "2nd Coastal Defence Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:20mm-aa",
+      "suggestedCatalogId": "equipment:netherlands:20mm-aa",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "20mm AA",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 6,
+        "quantityUnit": "items",
+        "examples": [
+          "3rd Anti-Aircraft Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:20mm-aa-guns",
+      "suggestedCatalogId": "equipment:netherlands:20mm-aa-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "20mm AA Guns",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 2,
+        "quantityUnit": "items",
+        "examples": [
+          "2nd Anti-Aircraft Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:37mm-at-guns",
+      "suggestedCatalogId": "equipment:netherlands:37mm-at-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "37mm AT Guns",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 6,
+        "quantityUnit": "items",
+        "examples": [
+          "1st Reserve Corps Battalion",
+          "3rd Coastal Defence/AA Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:40mm-aa",
+      "suggestedCatalogId": "equipment:netherlands:40mm-aa",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "40mm AA",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 16,
+        "quantityUnit": "items",
+        "examples": [
+          "3rd Anti-Aircraft Battalion",
+          "2nd Coastal Defence/AA Battalion",
+          "3rd Coastal Defence/AA Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:40mm-aa-guns",
+      "suggestedCatalogId": "equipment:netherlands:40mm-aa-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "40mm AA Guns",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 4,
+        "quantity": 24,
+        "quantityUnit": "items",
+        "examples": [
+          "4th Coastal Defence/AA Battalion",
+          "1st Anti-Aircraft Battalion",
+          "Palembang Air Defence Battery",
+          "Kendari Airfield Garrison"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:47mm-at-guns",
+      "suggestedCatalogId": "equipment:netherlands:47mm-at-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "47mm AT Guns",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 4,
+        "quantity": 33,
+        "quantityUnit": "items",
+        "examples": [
+          "Mobile Group",
+          "1st Regiment",
+          "2nd Regiment",
+          "6th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:47mm-atvguns",
+      "suggestedCatalogId": "equipment:netherlands:47mm-atvguns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "47mm ATvGuns",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 6,
+        "quantityUnit": "items",
+        "examples": [
+          "4th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:50mm-guns",
+      "suggestedCatalogId": "equipment:netherlands:50mm-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "50mm Guns",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 2,
+        "quantityUnit": "items",
+        "examples": [
+          "1st Coastal Defence/AA Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:7.7mm-aa-guns",
+      "suggestedCatalogId": "equipment:netherlands:7.7mm-aa-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "7.7mm AA Guns",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 3,
+        "quantityUnit": "items",
+        "examples": [
+          "1st South & East Borneo Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:70mm-guns",
+      "suggestedCatalogId": "equipment:netherlands:70mm-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "70mm Guns",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 11,
+        "quantityUnit": "items",
+        "examples": [
+          "5th Coastal Defence/AA Batt.",
+          "Medan Artillery Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:75mm-field-guns",
+      "suggestedCatalogId": "equipment:netherlands:75mm-field-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Field Guns",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 9,
+        "quantity": 101,
+        "quantityUnit": "items",
+        "examples": [
+          "2nd Artillery Battalion",
+          "Gun Depot",
+          "1st Coastal Defence/AA Battalion",
+          "5th Coastal Defence/AA Batt.",
+          "Tjilatjap Brigade",
+          "3rd Artillery Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:75mm-guns",
+      "suggestedCatalogId": "equipment:netherlands:75mm-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Guns",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 30,
+        "quantityUnit": "items",
+        "examples": [
+          "2nd Coastal Defence Battalion",
+          "Medan Artillery Battalion",
+          "Sabang Detachment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:75mm-mountain-guns",
+      "suggestedCatalogId": "equipment:netherlands:75mm-mountain-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Mountain Guns",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 10,
+        "quantity": 63,
+        "quantityUnit": "items",
+        "examples": [
+          "Makassar Company",
+          "1st Reserve Corps Battalion",
+          "1st Mountain Artillery Battalion",
+          "4th Coastal Defence/AA Battalion",
+          "Gun Depot",
+          "Mobile Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:80mm-aa",
+      "suggestedCatalogId": "equipment:netherlands:80mm-aa",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "80mm AA",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 10,
+        "quantityUnit": "items",
+        "examples": [
+          "3rd Anti-Aircraft Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:artillery:80mm-aa-guns",
+      "suggestedCatalogId": "equipment:netherlands:80mm-aa-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "80mm AA Guns",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 22,
+        "quantityUnit": "items",
+        "examples": [
+          "1st Anti-Aircraft Battalion",
+          "2nd Anti-Aircraft Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:category:armored-vehicles",
+      "suggestedCatalogId": "equipment:netherlands:category:armored-vehicles",
+      "entityType": "equipment",
+      "scope": "Category",
+      "name": "Armored vehicles",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [
+        "dutch-1941:equipment:armor"
+      ],
+      "usage": {
+        "records": 104,
+        "quantity": 116,
+        "quantityUnit": "vehicles",
+        "examples": [
+          "1st Artillery Battalion",
+          "Makassar Company",
+          "7th Home Guard Company",
+          "1st Reserve Corps Company",
+          "1st Kort Verband Company",
+          "Militia & Landstrum Company"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "category": "Armor",
+        "unit": "vehicles",
+        "note": "Reported category totals. Do not add the textual type breakdown again."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:category:artillery-pieces",
+      "suggestedCatalogId": "equipment:netherlands:category:artillery-pieces",
+      "entityType": "equipment",
+      "scope": "Category",
+      "name": "Artillery pieces",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [
+        "dutch-1941:equipment:artillery"
+      ],
+      "usage": {
+        "records": 104,
+        "quantity": 494,
+        "quantityUnit": "pieces",
+        "examples": [
+          "1st Artillery Battalion",
+          "Makassar Company",
+          "7th Home Guard Company",
+          "1st Reserve Corps Company",
+          "1st Kort Verband Company",
+          "Militia & Landstrum Company"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "category": "Artillery",
+        "unit": "pieces",
+        "note": "Reported category totals. Do not add the textual type breakdown again."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:category:transport-animals",
+      "suggestedCatalogId": "equipment:netherlands:category:transport-animals",
+      "entityType": "equipment",
+      "scope": "Category",
+      "name": "Transport animals",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [
+        "dutch-1941:equipment:animals"
+      ],
+      "usage": {
+        "records": 0,
+        "quantity": 0,
+        "quantityUnit": "animals",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "category": "Animals",
+        "unit": "animals",
+        "note": "Reported category totals. Do not add the textual type breakdown again."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:netherlands:category:vehicles",
+      "suggestedCatalogId": "equipment:netherlands:category:vehicles",
+      "entityType": "equipment",
+      "scope": "Category",
+      "name": "Vehicles",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [
+        "dutch-1941:equipment:vehicles"
+      ],
+      "usage": {
+        "records": 0,
+        "quantity": 0,
+        "quantityUnit": "vehicles",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "category": "Vehicles",
+        "unit": "vehicles",
+        "note": "Reported category totals. Do not add the textual type breakdown again."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:armor:ba20",
+      "suggestedCatalogId": "equipment:republic-of-china:ba20",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "BA20",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 3,
+        "quantityUnit": "items",
+        "examples": [
+          "200th Division"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Armor Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:armor:cv-33-tankettes",
+      "suggestedCatalogId": "equipment:republic-of-china:cv-33-tankettes",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "CV-33 Tankettes",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 11,
+        "quantityUnit": "items",
+        "examples": [
+          "1st Tank Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Armor Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:armor:m3a1-white-scout-cars",
+      "suggestedCatalogId": "equipment:republic-of-china:m3a1-white-scout-cars",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "M3A1 White Scout Cars",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 5,
+        "quantityUnit": "items",
+        "examples": [
+          "200th Division"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Armor Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:armor:sdkfz-221-223",
+      "suggestedCatalogId": "equipment:republic-of-china:sdkfz-221-223",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "Sdkfz 221/223",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 2,
+        "quantityUnit": "items",
+        "examples": [
+          "200th Division"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Armor Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:armor:t-26b-light-tanks",
+      "suggestedCatalogId": "equipment:republic-of-china:t-26b-light-tanks",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "T-26B Light Tanks",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 13,
+        "quantityUnit": "items",
+        "examples": [
+          "1st Tank Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Armor Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:artillery:105mm-howitzers",
+      "suggestedCatalogId": "equipment:republic-of-china:105mm-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "105mm Howitzers",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 33,
+        "quantityUnit": "items",
+        "examples": [
+          "11th Artillery Reg",
+          "94th Army",
+          "13th Artillery Reg"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:artillery:114mm-howitzers",
+      "suggestedCatalogId": "equipment:republic-of-china:114mm-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "114mm Howitzers",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 5,
+        "quantity": 37,
+        "quantityUnit": "items",
+        "examples": [
+          "7th Artillery Reg",
+          "15th Artillery Reg",
+          "20th Artillery Reg",
+          "2nd Artillery Reg",
+          "3rd Artillery Reg"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:artillery:120mm-krupp-howitzers",
+      "suggestedCatalogId": "equipment:republic-of-china:120mm-krupp-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "120mm Krupp Howitzers",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 6,
+        "quantityUnit": "items",
+        "examples": [
+          "2nd Army",
+          "2nd Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:artillery:122mm-howitzers",
+      "suggestedCatalogId": "equipment:republic-of-china:122mm-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "122mm Howitzers",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 12,
+        "quantityUnit": "items",
+        "examples": [
+          "5th Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:artillery:150mm-howitzers",
+      "suggestedCatalogId": "equipment:republic-of-china:150mm-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "150mm Howitzers",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 42,
+        "quantityUnit": "items",
+        "examples": [
+          "10th Artillery Reg",
+          "13th Artillery Reg",
+          "14th Artillery Reg"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:artillery:20mm-at-guns",
+      "suggestedCatalogId": "equipment:republic-of-china:20mm-at-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "20mm AT Guns",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 168,
+        "quantityUnit": "items",
+        "examples": [
+          "51st Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:artillery:37mm-at-guns",
+      "suggestedCatalogId": "equipment:republic-of-china:37mm-at-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "37mm AT Guns",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 10,
+        "quantity": 534,
+        "quantityUnit": "items",
+        "examples": [
+          "53rd Artillery Regiment",
+          "55th Artillery Regiment",
+          "56th Artillery Regiment",
+          "57th Artillery Regiment",
+          "58th Artillery Regiment",
+          "96th Division"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:artillery:45mm-at-guns",
+      "suggestedCatalogId": "equipment:republic-of-china:45mm-at-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "45mm AT Guns",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 4,
+        "quantity": 63,
+        "quantityUnit": "items",
+        "examples": [
+          "54th Artillery Regiment",
+          "49th Division",
+          "93rd Division",
+          "Temp. 55th Division"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:artillery:75mm-bofors-gun",
+      "suggestedCatalogId": "equipment:republic-of-china:75mm-bofors-gun",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Bofors Gun",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 3,
+        "quantityUnit": "items",
+        "examples": [
+          "41st Army"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:artillery:75mm-bofors-guns",
+      "suggestedCatalogId": "equipment:republic-of-china:75mm-bofors-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Bofors Guns",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 38,
+        "quantityUnit": "items",
+        "examples": [
+          "9th Artillery Reg",
+          "1st Artillery Reg"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:artillery:75mm-field-guns",
+      "suggestedCatalogId": "equipment:republic-of-china:75mm-field-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Field Guns",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 12,
+        "quantityUnit": "items",
+        "examples": [
+          "25th Army"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:artillery:75mm-guns",
+      "suggestedCatalogId": "equipment:republic-of-china:75mm-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Guns",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 23,
+        "quantity": 325,
+        "quantityUnit": "items",
+        "examples": [
+          "6th Artillery Reg",
+          "8th Artillery Reg",
+          "I/13th Artillery Regiment",
+          "9th Artillery Reg",
+          "54th Artillery Battalion",
+          "31st Army"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:artillery:75mm-howitzers",
+      "suggestedCatalogId": "equipment:republic-of-china:75mm-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Howitzers",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 12,
+        "quantityUnit": "items",
+        "examples": [
+          "54th Army"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:artillery:75mm-krupp-guns",
+      "suggestedCatalogId": "equipment:republic-of-china:75mm-krupp-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Krupp Guns",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 12,
+        "quantityUnit": "items",
+        "examples": [
+          "30th Army"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:artillery:75mm-mle-1897-guns",
+      "suggestedCatalogId": "equipment:republic-of-china:75mm-mle-1897-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Mle. 1897 Guns",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 12,
+        "quantityUnit": "items",
+        "examples": [
+          "71st Artillery Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:artillery:75mm-mtn-guns",
+      "suggestedCatalogId": "equipment:republic-of-china:75mm-mtn-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "75mm Mtn Guns",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 5,
+        "quantity": 54,
+        "quantityUnit": "items",
+        "examples": [
+          "7th Army",
+          "52nd Artillery Battalion",
+          "32nd Army",
+          "5th Artillery Regiment",
+          "22nd Army"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:artillery:76mm-guns",
+      "suggestedCatalogId": "equipment:republic-of-china:76mm-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "76mm Guns",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 5,
+        "quantity": 60,
+        "quantityUnit": "items",
+        "examples": [
+          "7th Artillery Reg",
+          "94th Army",
+          "15th Artillery Reg",
+          "2nd Artillery Reg",
+          "3rd Artillery Reg"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:artillery:76mm-howitzers",
+      "suggestedCatalogId": "equipment:republic-of-china:76mm-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "76mm Howitzers",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 44,
+        "quantityUnit": "items",
+        "examples": [
+          "2nd Army",
+          "2nd Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:artillery:76mm-mtn-guns",
+      "suggestedCatalogId": "equipment:republic-of-china:76mm-mtn-guns",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "76mm Mtn Guns",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 23,
+        "quantityUnit": "items",
+        "examples": [
+          "4th Artillery Reg"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:artillery:76mm-pack-howitzers",
+      "suggestedCatalogId": "equipment:republic-of-china:76mm-pack-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "76mm pack howitzers",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 12,
+        "quantityUnit": "items",
+        "examples": [
+          "74th Army",
+          "74th Artillery Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:artillery:76mm-pck-howitzers",
+      "suggestedCatalogId": "equipment:republic-of-china:76mm-pck-howitzers",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "76mm Pck Howitzers",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 21,
+        "quantityUnit": "items",
+        "examples": [
+          "86th Army",
+          "75th Army",
+          "10th Army"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Artillery Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:category:armored-vehicles",
+      "suggestedCatalogId": "equipment:republic-of-china:category:armored-vehicles",
+      "entityType": "equipment",
+      "scope": "Category",
+      "name": "Armored vehicles",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [
+        "china-nra-1941:equipment:armor"
+      ],
+      "usage": {
+        "records": 8,
+        "quantity": 34,
+        "quantityUnit": "vehicles",
+        "examples": [
+          "HQ",
+          "Training Depot",
+          "5th Artillery Regiment",
+          "1st Tank Regiment",
+          "96th Division",
+          "New 22nd Division"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "category": "Armor",
+        "unit": "vehicles",
+        "note": "Reported category totals. Do not add the textual type breakdown again."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:category:artillery-pieces",
+      "suggestedCatalogId": "equipment:republic-of-china:category:artillery-pieces",
+      "entityType": "equipment",
+      "scope": "Category",
+      "name": "Artillery pieces",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [
+        "china-nra-1941:equipment:artillery"
+      ],
+      "usage": {
+        "records": 69,
+        "quantity": 1507,
+        "quantityUnit": "pieces",
+        "examples": [
+          "6th Artillery Reg",
+          "53rd Artillery Regiment",
+          "7th Artillery Reg",
+          "25th Army",
+          "86th Army",
+          "8th Artillery Reg"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "category": "Artillery",
+        "unit": "pieces",
+        "note": "Reported category totals. Do not add the textual type breakdown again."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:category:transport-animals",
+      "suggestedCatalogId": "equipment:republic-of-china:category:transport-animals",
+      "entityType": "equipment",
+      "scope": "Category",
+      "name": "Transport animals",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [
+        "china-nra-1941:equipment:animals"
+      ],
+      "usage": {
+        "records": 0,
+        "quantity": 0,
+        "quantityUnit": "animals",
+        "examples": []
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "category": "Animals",
+        "unit": "animals",
+        "note": "Reported category totals. Do not add the textual type breakdown again."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:category:vehicles",
+      "suggestedCatalogId": "equipment:republic-of-china:category:vehicles",
+      "entityType": "equipment",
+      "scope": "Category",
+      "name": "Vehicles",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [
+        "china-nra-1941:equipment:vehicles"
+      ],
+      "usage": {
+        "records": 13,
+        "quantity": 36,
+        "quantityUnit": "vehicles",
+        "examples": [
+          "HQ",
+          "HQ",
+          "2nd Artillery Regiment",
+          "9th Division",
+          "33rd Division",
+          "76th Division"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "category": "Vehicles",
+        "unit": "vehicles",
+        "note": "Reported category totals. Do not add the textual type breakdown again."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:vehicle:car",
+      "suggestedCatalogId": "equipment:republic-of-china:car",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "car",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 3,
+        "quantityUnit": "items",
+        "examples": [
+          "HQ",
+          "HQ",
+          "200th Division"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Vehicle Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    },
+    {
+      "inventoryId": "inv:equipment:republic-of-china:vehicle:trucks",
+      "suggestedCatalogId": "equipment:republic-of-china:trucks",
+      "entityType": "equipment",
+      "scope": "Source description",
+      "name": "trucks",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 5,
+        "quantity": 33,
+        "quantityUnit": "items",
+        "examples": [
+          "HQ",
+          "HQ",
+          "5th Artillery Regiment",
+          "1st Tank Regiment",
+          "200th Division"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceColumn": "Vehicle Types",
+        "task": "Identify the exact model where the source allows; otherwise record identification Generic."
+      }
+    }
+  ],
+  "unparsedSourceText": []
+}

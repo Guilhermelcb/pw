@@ -1,0 +1,3800 @@
+{
+  "format": "pacific-atlas-research-inventory",
+  "formatVersion": 1,
+  "entityType": "ground-formation",
+  "generatedFrom": {
+    "scenarioId": "japan-oob-1941-12-08",
+    "scenarioName": "Japan OOB — December 8, 1941 (source draft)",
+    "campaignDate": "1941-12-08T00:00:00.000Z",
+    "records": 2202,
+    "fingerprint": "2tw8-hnytc"
+  },
+  "requestedCharacteristics": [
+    "echelon",
+    "authorizedPersonnel",
+    "authorizedEquipment",
+    "roadMarchKmPerDay",
+    "roadSpeedKmh",
+    "formationTonnesPerDay"
+  ],
+  "items": [
+    {
+      "inventoryId": "inv:ground-formation:british-commonwealth:battalion:ground",
+      "suggestedCatalogId": "ground-formation:british-commonwealth:battalion:ground",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "British Commonwealth · Battalion · Ground",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "formations",
+        "examples": [
+          "21st Recon Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Battalion",
+        "role": "Ground",
+        "reportedPresentPersonnel": {
+          "count": 1,
+          "minimum": 800,
+          "median": 800,
+          "maximum": 800
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:british-commonwealth:brigade:armor",
+      "suggestedCatalogId": "ground-formation:british-commonwealth:brigade:armor",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "British Commonwealth · Brigade · Armor",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 3,
+        "quantityUnit": "formations",
+        "examples": [
+          "50th Indian Tank Brigade",
+          "254th Indian Tank Brigade",
+          "255th Indian Tank Brigade"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Brigade",
+        "role": "Armor",
+        "reportedPresentPersonnel": {
+          "count": 3,
+          "minimum": 3000,
+          "median": 3000,
+          "maximum": 4700
+        },
+        "equipmentCategories": [
+          "Artillery pieces"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:british-commonwealth:brigade:engineer",
+      "suggestedCatalogId": "ground-formation:british-commonwealth:brigade:engineer",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "British Commonwealth · Brigade · Engineer",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "formations",
+        "examples": [
+          "Royal Engineers Brigade"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Brigade",
+        "role": "Engineer",
+        "reportedPresentPersonnel": {
+          "count": 1,
+          "minimum": 1250,
+          "median": 1250,
+          "maximum": 1250
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:british-commonwealth:brigade:ground",
+      "suggestedCatalogId": "ground-formation:british-commonwealth:brigade:ground",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "British Commonwealth · Brigade · Ground",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 62,
+        "quantity": 62,
+        "quantityUnit": "formations",
+        "examples": [
+          "1st Malaya Brigade",
+          "2nd Malaya Brigade",
+          "S.S.V.F Brigade",
+          "16th Indian Brigade",
+          "1st Burma Brigade",
+          "2nd Burma Brigade",
+          "13th Indian Brigade",
+          "23rd Aust. Brigade",
+          "3rd Australian Brigade",
+          "12th Australian Brigade"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Brigade",
+        "role": "Ground",
+        "reportedPresentPersonnel": {
+          "count": 62,
+          "minimum": 1400,
+          "median": 2700,
+          "maximum": 4500
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:british-commonwealth:division:ground",
+      "suggestedCatalogId": "ground-formation:british-commonwealth:division:ground",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "British Commonwealth · Division · Ground",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 20,
+        "quantity": 20,
+        "quantityUnit": "formations",
+        "examples": [
+          "1st Burma Division",
+          "1st Australian Division",
+          "17th Indian Division",
+          "2nd Australian Division",
+          "3rd Australian Division",
+          "4th Australian Division",
+          "5th Australian Division",
+          "1st Australian Cav Division",
+          "2nd Australian Cav Division",
+          "1st Australian Armoured Division"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Division",
+        "role": "Ground",
+        "reportedPresentPersonnel": {
+          "count": 20,
+          "minimum": 5000,
+          "median": 8850,
+          "maximum": 12850
+        },
+        "equipmentCategories": []
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:british-commonwealth:group:anti-aircraft",
+      "suggestedCatalogId": "ground-formation:british-commonwealth:group:anti-aircraft",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "British Commonwealth · Group · Anti-aircraft",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "formations",
+        "examples": [
+          "4th Anti-Air Cooperation Unit"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Group",
+        "role": "Anti-aircraft",
+        "equipmentCategories": []
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:british-commonwealth:group:ground",
+      "suggestedCatalogId": "ground-formation:british-commonwealth:group:ground",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "British Commonwealth · Group · Ground",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 68,
+        "quantity": 68,
+        "quantityUnit": "formations",
+        "examples": [
+          "Fortress Singapore",
+          "32nd Ind. Armour Div.",
+          "5th Searchlight Reg.",
+          "3rd Batt. Burma R.",
+          "7th Batt. Burma R.",
+          "9th Batt. Burma R.",
+          "10th Batt. Burma R.",
+          "11th Batt. Burma R.",
+          "4/4th Bombay Gren.",
+          "12th Batt. Burma R."
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Group",
+        "role": "Ground",
+        "reportedPresentPersonnel": {
+          "count": 68,
+          "minimum": 100,
+          "median": 800,
+          "maximum": 14800
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:british-commonwealth:regiment:anti-aircraft",
+      "suggestedCatalogId": "ground-formation:british-commonwealth:regiment:anti-aircraft",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "British Commonwealth · Regiment · Anti-aircraft",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "formations",
+        "examples": [
+          "5th Anti-Air Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Anti-aircraft",
+        "reportedPresentPersonnel": {
+          "count": 1,
+          "minimum": 588,
+          "median": 588,
+          "maximum": 588
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:british-commonwealth:regiment:armor",
+      "suggestedCatalogId": "ground-formation:british-commonwealth:regiment:armor",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "British Commonwealth · Regiment · Armor",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 13,
+        "quantity": 13,
+        "quantityUnit": "formations",
+        "examples": [
+          "7th Anti-Tank Regiment",
+          "110th Anti-Tank Regiment",
+          "103rd Anti-Tank Regiment",
+          "104th Anti-Tank Regiment",
+          "106th Anti-Tank Regiment",
+          "107th Anti-Tank Regiment",
+          "2nd Anti-Tank Regiment",
+          "102nd Anti-Tank Regiment",
+          "105th Anti-Tank Regiment",
+          "108th Anti-Tank Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Armor",
+        "reportedPresentPersonnel": {
+          "count": 13,
+          "minimum": 600,
+          "median": 700,
+          "maximum": 1000
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:british-commonwealth:regiment:ground",
+      "suggestedCatalogId": "ground-formation:british-commonwealth:regiment:ground",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "British Commonwealth · Regiment · Ground",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 63,
+        "quantity": 63,
+        "quantityUnit": "formations",
+        "examples": [
+          "1st AA Regiment",
+          "1st HV. AA Regiment",
+          "2nd HV. AA Regiment",
+          "3rd HV. AA Regiment",
+          "3rd L. AA Regiment",
+          "7th Coastal Regiment",
+          "9th Coastal Regiment",
+          "16th Defence Regiment",
+          "123rd Field Regiment",
+          "27th Mountain Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Ground",
+        "reportedPresentPersonnel": {
+          "count": 63,
+          "minimum": 350,
+          "median": 750,
+          "maximum": 1000
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:battalion:anti-aircraft",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:battalion:anti-aircraft",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Battalion · Anti-aircraft",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 7,
+        "quantity": 7,
+        "quantityUnit": "formations",
+        "examples": [
+          "40th Anti-Air Battalion",
+          "32nd Anti-Air Battalion",
+          "36th Anti-Air Battalion",
+          "I/47th Anti-Air Battalion",
+          "45th Anti-Air Battalion",
+          "47th Anti-Air Battalion",
+          "48th Anti-Air Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Battalion",
+        "role": "Anti-aircraft",
+        "reportedPresentPersonnel": {
+          "count": 4,
+          "minimum": 176,
+          "median": 176,
+          "maximum": 280
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:battalion:anti-aircraft:b",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:battalion:anti-aircraft:b",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Battalion · Anti-aircraft · type B",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 14,
+        "quantity": 14,
+        "quantityUnit": "formations",
+        "examples": [
+          "35th Anti-Air Battalion",
+          "41st Anti-Air Battalion",
+          "42nd Anti-Air Battalion",
+          "43rd Anti-Air Battalion",
+          "44th Anti-Air Battalion",
+          "45th Anti-Air Battalion",
+          "47th Anti-Air Battalion",
+          "51st Anti-Air Battalion",
+          "31st Anti-Aircraft Battalion",
+          "33rd Anti-Aircraft Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Battalion",
+        "role": "Anti-aircraft",
+        "sourceTypeCode": "B",
+        "reportedPresentPersonnel": {
+          "count": 14,
+          "minimum": 522,
+          "median": 522,
+          "maximum": 522
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:battalion:armor",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:battalion:armor",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Battalion · Armor",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "formations",
+        "examples": [
+          "1st Anti-Tank Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Battalion",
+        "role": "Armor",
+        "reportedPresentPersonnel": {
+          "count": 1,
+          "minimum": 491,
+          "median": 491,
+          "maximum": 491
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:battalion:artillery",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:battalion:artillery",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Battalion · Artillery",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 7,
+        "quantity": 7,
+        "quantityUnit": "formations",
+        "examples": [
+          "I/55th Artillery Regiment",
+          "2nd I. Rapid Fire Artillery Battalion",
+          "5th I. Rapid Fire Artillery Battalion",
+          "2nd I. Heavy Artillery Battalion",
+          "3rd I. Heavy Artillery Battalion",
+          "9th I. Heavy Field Artillery Battalion",
+          "21st Heavy Field Artillery Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Battalion",
+        "role": "Artillery",
+        "reportedPresentPersonnel": {
+          "count": 7,
+          "minimum": 491,
+          "median": 567,
+          "maximum": 1105
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:battalion:ground",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:battalion:ground",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Battalion · Ground",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 6,
+        "quantity": 6,
+        "quantityUnit": "formations",
+        "examples": [
+          "III/55th Cavalry Regiment",
+          "20th I. Mtn Gun Battalion",
+          "2nd Heavy Mortar Battalion",
+          "3rd Mortar Battalion",
+          "5th Mortar Battalion",
+          "14th I. Mortar Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Battalion",
+        "role": "Ground",
+        "reportedPresentPersonnel": {
+          "count": 5,
+          "minimum": 130,
+          "median": 648,
+          "maximum": 648
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:brigade:ground",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:brigade:ground",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Brigade · Ground",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 34,
+        "quantity": 34,
+        "quantityUnit": "formations",
+        "examples": [
+          "4th Border Guards Brigade",
+          "12th Border Guards Brigade",
+          "3rd Cavalry Brigade",
+          "8th Border Guards Brigade",
+          "2nd Border Guards Brigade",
+          "3rd Border Guards Brigade",
+          "10th Border Guards Brigade",
+          "11th Border Guards Brigade",
+          "1st I. Mixed Brigade",
+          "7th I. Mixed Brigade"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Brigade",
+        "role": "Ground",
+        "reportedPresentPersonnel": {
+          "count": 34,
+          "minimum": 1020,
+          "median": 4913,
+          "maximum": 11065
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:brigade:ground:a1",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:brigade:ground:a1",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Brigade · Ground · type A1",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "formations",
+        "examples": [
+          "Imperial Guards Brigade"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Brigade",
+        "role": "Ground",
+        "sourceTypeCode": "A1",
+        "reportedPresentPersonnel": {
+          "count": 1,
+          "minimum": 10022,
+          "median": 10022,
+          "maximum": 10022
+        },
+        "equipmentCategories": []
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:brigade:ground:bgc",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:brigade:ground:bgc",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Brigade · Ground · type BGC",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 2,
+        "quantityUnit": "formations",
+        "examples": [
+          "1st Border Guard Brigade",
+          "8th Border Guard Brigade"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Brigade",
+        "role": "Ground",
+        "sourceTypeCode": "BGC",
+        "reportedPresentPersonnel": {
+          "count": 2,
+          "minimum": 2895,
+          "median": 4421,
+          "maximum": 4421
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:brigade:ground:bgu",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:brigade:ground:bgu",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Brigade · Ground · type BGU",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 4,
+        "quantity": 4,
+        "quantityUnit": "formations",
+        "examples": [
+          "5th Border Guard Brigade",
+          "6th Border Guard Brigade",
+          "7th Border Guard Brigade",
+          "13th Border Guard Brigade"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Brigade",
+        "role": "Ground",
+        "sourceTypeCode": "BGU",
+        "reportedPresentPersonnel": {
+          "count": 4,
+          "minimum": 1020,
+          "median": 2895,
+          "maximum": 2895
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:division:ground",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:division:ground",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Division · Ground",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 13,
+        "quantity": 13,
+        "quantityUnit": "formations",
+        "examples": [
+          "2nd Depot Division",
+          "3rd Depot Division",
+          "51st Depot Division",
+          "57th Depot Division",
+          "1st Mongol Cavalry Division",
+          "2nd Mongol Cavalry Division",
+          "3rd Mongol Cavalry Division",
+          "4th Mongol Cavalry Division",
+          "5th Mongol Cavalry Division",
+          "6th Mongol Cavalry Division"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Division",
+        "role": "Ground",
+        "reportedPresentPersonnel": {
+          "count": 9,
+          "minimum": 700,
+          "median": 900,
+          "maximum": 1000
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:division:ground:a1",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:division:ground:a1",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Division · Ground · type A1",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 13,
+        "quantity": 13,
+        "quantityUnit": "formations",
+        "examples": [
+          "19th Division",
+          "20th Division",
+          "10th Division",
+          "28th Division",
+          "12th Division",
+          "1st Division",
+          "14th Division",
+          "24th Division",
+          "8th Division",
+          "7th Division"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Division",
+        "role": "Ground",
+        "sourceTypeCode": "A1",
+        "reportedPresentPersonnel": {
+          "count": 13,
+          "minimum": 23693,
+          "median": 24493,
+          "maximum": 29252
+        },
+        "equipmentCategories": []
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:division:ground:a2",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:division:ground:a2",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Division · Ground · type A2",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 3,
+        "quantityUnit": "formations",
+        "examples": [
+          "9th Division",
+          "11th Division",
+          "25th Division"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Division",
+        "role": "Ground",
+        "sourceTypeCode": "A2",
+        "reportedPresentPersonnel": {
+          "count": 3,
+          "minimum": 28403,
+          "median": 28403,
+          "maximum": 28403
+        },
+        "equipmentCategories": []
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:division:ground:a3",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:division:ground:a3",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Division · Ground · type A3",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "formations",
+        "examples": [
+          "23rd Division"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Division",
+        "role": "Ground",
+        "sourceTypeCode": "A3",
+        "reportedPresentPersonnel": {
+          "count": 1,
+          "minimum": 25210,
+          "median": 25210,
+          "maximum": 25210
+        },
+        "equipmentCategories": []
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:division:ground:b1",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:division:ground:b1",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Division · Ground · type B1",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 4,
+        "quantity": 4,
+        "quantityUnit": "formations",
+        "examples": [
+          "57th Division",
+          "51st Division",
+          "53rd Division (D)",
+          "54th Division (D)"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Division",
+        "role": "Ground",
+        "sourceTypeCode": "B1",
+        "reportedPresentPersonnel": {
+          "count": 4,
+          "minimum": 12370,
+          "median": 16829,
+          "maximum": 20618
+        },
+        "equipmentCategories": []
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:division:ground:b2",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:division:ground:b2",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Division · Ground · type B2",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "formations",
+        "examples": [
+          "52nd Division (D)"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Division",
+        "role": "Ground",
+        "sourceTypeCode": "B2",
+        "reportedPresentPersonnel": {
+          "count": 1,
+          "minimum": 12370,
+          "median": 12370,
+          "maximum": 12370
+        },
+        "equipmentCategories": []
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:division:ground:bs",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:division:ground:bs",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Division · Ground · type BS",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 2,
+        "quantityUnit": "formations",
+        "examples": [
+          "55th Division",
+          "56th Division"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Division",
+        "role": "Ground",
+        "sourceTypeCode": "BS",
+        "reportedPresentPersonnel": {
+          "count": 2,
+          "minimum": 11075,
+          "median": 11399,
+          "maximum": 11399
+        },
+        "equipmentCategories": []
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:division:ground:d",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:division:ground:d",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Division · Ground · type D",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 7,
+        "quantity": 7,
+        "quantityUnit": "formations",
+        "examples": [
+          "20th Depot Division",
+          "8th Depot Division",
+          "4th Depot Division",
+          "5th Depot Division",
+          "55th Depot Division",
+          "6th Depot Division",
+          "56th Depot Division"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Division",
+        "role": "Ground",
+        "sourceTypeCode": "D",
+        "equipmentCategories": []
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:division:ground:m",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:division:ground:m",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Division · Ground · type M",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 3,
+        "quantityUnit": "formations",
+        "examples": [
+          "48th Division",
+          "Imperial Guards Division",
+          "5th Division"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Division",
+        "role": "Ground",
+        "sourceTypeCode": "M",
+        "reportedPresentPersonnel": {
+          "count": 3,
+          "minimum": 12427,
+          "median": 12427,
+          "maximum": 15007
+        },
+        "equipmentCategories": []
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:division:ground:sa",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:division:ground:sa",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Division · Ground · type SA",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 2,
+        "quantityUnit": "formations",
+        "examples": [
+          "16th Division",
+          "2nd Division"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Division",
+        "role": "Ground",
+        "sourceTypeCode": "SA",
+        "reportedPresentPersonnel": {
+          "count": 2,
+          "minimum": 14709,
+          "median": 14709,
+          "maximum": 14709
+        },
+        "equipmentCategories": []
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:division:ground:w",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:division:ground:w",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Division · Ground · type W",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 25,
+        "quantity": 25,
+        "quantityUnit": "formations",
+        "examples": [
+          "29th Division",
+          "27th Division",
+          "35th Division",
+          "110th Division",
+          "36th Division",
+          "37th Division",
+          "41st Division",
+          "32nd Division",
+          "26th Division",
+          "13th Division"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Division",
+        "role": "Ground",
+        "sourceTypeCode": "W",
+        "reportedPresentPersonnel": {
+          "count": 25,
+          "minimum": 3222,
+          "median": 14435,
+          "maximum": 22914
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:group:anti-aircraft",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:group:anti-aircraft",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Group · Anti-aircraft",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 3,
+        "quantityUnit": "formations",
+        "examples": [
+          "[x7] Anti-Air Batteries",
+          "[x2] Anti-Air Batteries",
+          "x3 Anti-Air Companies"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Group",
+        "role": "Anti-aircraft",
+        "reportedPresentPersonnel": {
+          "count": 3,
+          "minimum": 210,
+          "median": 315,
+          "maximum": 735
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:group:armor",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:group:armor",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Group · Armor",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 6,
+        "quantity": 6,
+        "quantityUnit": "formations",
+        "examples": [
+          "1st Tank Group",
+          "2nd Tank Group",
+          "Anti-Tank Company",
+          "Tank Unit",
+          "Anti-Tank Company",
+          "3rd Tank Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Group",
+        "role": "Armor",
+        "reportedPresentPersonnel": {
+          "count": 6,
+          "minimum": 95,
+          "median": 1696,
+          "maximum": 2802
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:group:armor:m-l",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:group:armor:m-l",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Group · Armor · type M(L)",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "formations",
+        "examples": [
+          "13th Tank regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Group",
+        "role": "Armor",
+        "sourceTypeCode": "M(L)",
+        "reportedPresentPersonnel": {
+          "count": 1,
+          "minimum": 649,
+          "median": 649,
+          "maximum": 649
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:group:artillery",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:group:artillery",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Group · Artillery",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 30,
+        "quantity": 30,
+        "quantityUnit": "formations",
+        "examples": [
+          "Chinhae Fortress Artillery",
+          "Rashin Fortress Artillery",
+          "Eiko Fortress Artillery",
+          "Yosu Fortress Artillery",
+          "Penghu Fortress Artillery",
+          "Keelung Fortress Artillery",
+          "Kaosing (Takao) Fortress Artillery",
+          "Ryojun Fortress Artillery",
+          "Kitachishima Fortress Artillery",
+          "North Chishima Fortress Artillery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Group",
+        "role": "Artillery",
+        "reportedPresentPersonnel": {
+          "count": 30,
+          "minimum": 475,
+          "median": 710,
+          "maximum": 6068
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:group:ground",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:group:ground",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Group · Ground",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 28,
+        "quantity": 28,
+        "quantityUnit": "formations",
+        "examples": [
+          "South Seas Detachment",
+          "9th Border Guard Unit",
+          "7th Border Guard Unit",
+          "Arshan Garrison Unit",
+          "Hunchun Garrison Unit",
+          "1st I. Garrison Unit",
+          "2nd I. Garrison Unit",
+          "3rd I. Garrison Unit",
+          "5th I. Garrison Unit",
+          "9th I. Garrison Unit"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Group",
+        "role": "Ground",
+        "reportedPresentPersonnel": {
+          "count": 28,
+          "minimum": 100,
+          "median": 2895,
+          "maximum": 9606
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:group:ground:a",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:group:ground:a",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Group · Ground · type A",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 17,
+        "quantity": 17,
+        "quantityUnit": "formations",
+        "examples": [
+          "HQ",
+          "HQ",
+          "HQ",
+          "HQ",
+          "HQ",
+          "HQ",
+          "HQ",
+          "HQ",
+          "HQ",
+          "HQ"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Group",
+        "role": "Ground",
+        "sourceTypeCode": "A",
+        "reportedPresentPersonnel": {
+          "count": 17,
+          "minimum": 5542,
+          "median": 6302,
+          "maximum": 8607
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:group:ground:b",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:group:ground:b",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Group · Ground · type B",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 5,
+        "quantity": 5,
+        "quantityUnit": "formations",
+        "examples": [
+          "HQ",
+          "HQ",
+          "HQ",
+          "HQ",
+          "HQ"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Group",
+        "role": "Ground",
+        "sourceTypeCode": "B",
+        "reportedPresentPersonnel": {
+          "count": 5,
+          "minimum": 1817,
+          "median": 1817,
+          "maximum": 6342
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:group:ground:b1",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:group:ground:b1",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Group · Ground · type B1",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "formations",
+        "examples": [
+          "Araki Detachment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Group",
+        "role": "Ground",
+        "sourceTypeCode": "B1",
+        "reportedPresentPersonnel": {
+          "count": 1,
+          "minimum": 5892,
+          "median": 5892,
+          "maximum": 5892
+        },
+        "equipmentCategories": []
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:group:ground:bs",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:group:ground:bs",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Group · Ground · type BS",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 3,
+        "quantityUnit": "formations",
+        "examples": [
+          "HQ",
+          "HQ",
+          "HQ"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Group",
+        "role": "Ground",
+        "sourceTypeCode": "BS",
+        "reportedPresentPersonnel": {
+          "count": 3,
+          "minimum": 774,
+          "median": 4009,
+          "maximum": 4009
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:group:ground:d",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:group:ground:d",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Group · Ground · type D",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 4,
+        "quantity": 4,
+        "quantityUnit": "formations",
+        "examples": [
+          "61st I. Infantry Group",
+          "62nd I. Infantry Group",
+          "63rd I. Infantry Group",
+          "67th I. Infantry Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Group",
+        "role": "Ground",
+        "sourceTypeCode": "D",
+        "reportedPresentPersonnel": {
+          "count": 4,
+          "minimum": 9606,
+          "median": 9606,
+          "maximum": 9606
+        },
+        "equipmentCategories": []
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:group:ground:m",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:group:ground:m",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Group · Ground · type M",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 3,
+        "quantityUnit": "formations",
+        "examples": [
+          "HQ",
+          "HQ",
+          "HQ"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Group",
+        "role": "Ground",
+        "sourceTypeCode": "M",
+        "reportedPresentPersonnel": {
+          "count": 3,
+          "minimum": 2779,
+          "median": 2779,
+          "maximum": 2779
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:group:ground:sa",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:group:ground:sa",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Group · Ground · type SA",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 2,
+        "quantityUnit": "formations",
+        "examples": [
+          "HQ",
+          "HQ"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Group",
+        "role": "Ground",
+        "sourceTypeCode": "SA",
+        "reportedPresentPersonnel": {
+          "count": 2,
+          "minimum": 3861,
+          "median": 3861,
+          "maximum": 3861
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:group:ground:w",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:group:ground:w",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Group · Ground · type W",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 22,
+        "quantity": 22,
+        "quantityUnit": "formations",
+        "examples": [
+          "HQ",
+          "HQ",
+          "HQ",
+          "HQ",
+          "HQ",
+          "HQ",
+          "HQ",
+          "HQ",
+          "HQ",
+          "HQ"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Group",
+        "role": "Ground",
+        "sourceTypeCode": "W",
+        "reportedPresentPersonnel": {
+          "count": 22,
+          "minimum": 1119,
+          "median": 2855,
+          "maximum": 4956
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:anti-aircraft",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:anti-aircraft",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Anti-aircraft",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 10,
+        "quantity": 10,
+        "quantityUnit": "formations",
+        "examples": [
+          "20th Anti-Air Regiment",
+          "41st Anti-Air Regiment",
+          "42nd Anti-Air Regiment",
+          "5th Reserve Anti-Air Regiment",
+          "6th Reserve Anti-Air Regiment",
+          "51st Anti-Air Regiment",
+          "8th Reserve Anti-Air Regiment",
+          "21st Anti-Air Regiment",
+          "23rd Anti-Air Regiment",
+          "16th Anti-Air Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Anti-aircraft",
+        "reportedPresentPersonnel": {
+          "count": 9,
+          "minimum": 757,
+          "median": 970,
+          "maximum": 2577
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:armor",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:armor",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Armor",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 7,
+        "quantity": 7,
+        "quantityUnit": "formations",
+        "examples": [
+          "10th Tank Regiment",
+          "11th Tank Regiment",
+          "15th Tank Regiment",
+          "1st Tank Regiment",
+          "2nd Tank Regiment",
+          "6th Tank Regiment",
+          "14th Tank Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Armor",
+        "reportedPresentPersonnel": {
+          "count": 7,
+          "minimum": 341,
+          "median": 649,
+          "maximum": 649
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:armor:a",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:armor:a",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Armor · type A",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 2,
+        "quantityUnit": "formations",
+        "examples": [
+          "3rd Tank Regiment",
+          "5th Tank Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Armor",
+        "sourceTypeCode": "A",
+        "reportedPresentPersonnel": {
+          "count": 2,
+          "minimum": 649,
+          "median": 649,
+          "maximum": 649
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:armor:b",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:armor:b",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Armor · type B",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 3,
+        "quantityUnit": "formations",
+        "examples": [
+          "9th Tank Regiment",
+          "7th Tank Regiment",
+          "8th Tank Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Armor",
+        "sourceTypeCode": "B",
+        "reportedPresentPersonnel": {
+          "count": 3,
+          "minimum": 649,
+          "median": 649,
+          "maximum": 649
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:armor:l",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:armor:l",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Armor · type L",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "formations",
+        "examples": [
+          "4th Tank Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Armor",
+        "sourceTypeCode": "L",
+        "reportedPresentPersonnel": {
+          "count": 1,
+          "minimum": 457,
+          "median": 457,
+          "maximum": 457
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:artillery",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:artillery",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Artillery",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 9,
+        "quantity": 9,
+        "quantityUnit": "formations",
+        "examples": [
+          "3rd Horse Artillery Regiment",
+          "110th Field Artillery Regiment",
+          "13th Mtn Artillery Regiment",
+          "1st Heavy Artillery Regiment",
+          "1st Heavy Field Artillery Regiment",
+          "8th Heavy Field Artillery Regiment",
+          "17th Heavy Field Artillery Regiment",
+          "3rd Heavy Field Artillery Regiment",
+          "18th Heavy Field Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Artillery",
+        "reportedPresentPersonnel": {
+          "count": 9,
+          "minimum": 526,
+          "median": 1773,
+          "maximum": 2000
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:artillery:a1",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:artillery:a1",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Artillery · type A1",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 9,
+        "quantity": 9,
+        "quantityUnit": "formations",
+        "examples": [
+          "19th Mtn Artillery Regiment",
+          "26th Field Artillery Regiment",
+          "9th Mtn Artillery Regiment",
+          "11th Mtn Artillery Regiment",
+          "15th Mtn Artillery Regiment",
+          "7th Mtn Artillery Regiment",
+          "3rd Field Artillery Regiment",
+          "6th Field Artillery Regiment",
+          "4th Field Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Artillery",
+        "sourceTypeCode": "A1",
+        "reportedPresentPersonnel": {
+          "count": 9,
+          "minimum": 3156,
+          "median": 3156,
+          "maximum": 3706
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:artillery:a2",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:artillery:a2",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Artillery · type A2",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 7,
+        "quantity": 7,
+        "quantityUnit": "formations",
+        "examples": [
+          "10th Field Artillery Regiment",
+          "28th Mtn Artillery Regiment",
+          "12th Field Artillery Regiment",
+          "1st Field Artillery Regiment",
+          "20th Field Artillery Regiment",
+          "24th Field Artillery Regiment",
+          "8th Field Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Artillery",
+        "sourceTypeCode": "A2",
+        "reportedPresentPersonnel": {
+          "count": 7,
+          "minimum": 3793,
+          "median": 3956,
+          "maximum": 3956
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:artillery:a3",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:artillery:a3",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Artillery · type A3",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "formations",
+        "examples": [
+          "17th Field Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Artillery",
+        "sourceTypeCode": "A3",
+        "reportedPresentPersonnel": {
+          "count": 1,
+          "minimum": 2341,
+          "median": 2341,
+          "maximum": 2341
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:artillery:b",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:artillery:b",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Artillery · type B",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 6,
+        "quantity": 6,
+        "quantityUnit": "formations",
+        "examples": [
+          "57th Field Artillery Regiment",
+          "14th Field Artillery Regiment",
+          "48th Mtn Artillery Regiment",
+          "53rd Field Artillery Regiment",
+          "54th Field Artillery Regiment",
+          "16th Mtn Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Artillery",
+        "sourceTypeCode": "B",
+        "reportedPresentPersonnel": {
+          "count": 6,
+          "minimum": 760,
+          "median": 1486,
+          "maximum": 2135
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:artillery:m",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:artillery:m",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Artillery · type M",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 2,
+        "quantityUnit": "formations",
+        "examples": [
+          "Guards Field Artillery Regiment",
+          "5th Field Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Artillery",
+        "sourceTypeCode": "M",
+        "reportedPresentPersonnel": {
+          "count": 2,
+          "minimum": 1486,
+          "median": 1486,
+          "maximum": 1486
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:artillery:s",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:artillery:s",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Artillery · type S",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 3,
+        "quantityUnit": "formations",
+        "examples": [
+          "104th Field Artillery Regiment",
+          "55th Mtn Artillery Regiment",
+          "56th Field Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Artillery",
+        "sourceTypeCode": "S",
+        "reportedPresentPersonnel": {
+          "count": 3,
+          "minimum": 860,
+          "median": 1015,
+          "maximum": 1922
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:artillery:sa",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:artillery:sa",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Artillery · type SA",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 2,
+        "quantity": 2,
+        "quantityUnit": "formations",
+        "examples": [
+          "22nd Field Artillery Regiment",
+          "2nd Field Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Artillery",
+        "sourceTypeCode": "SA",
+        "reportedPresentPersonnel": {
+          "count": 2,
+          "minimum": 1766,
+          "median": 1766,
+          "maximum": 1766
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:artillery:w",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:artillery:w",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Artillery · type W",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 19,
+        "quantity": 19,
+        "quantityUnit": "formations",
+        "examples": [
+          "29th Mtn Artillery Regiment",
+          "27th Mtn Artillery Regiment",
+          "35th Field Artillery Regiment",
+          "36th Mtn Artillery Regiment",
+          "37th Mtn Artillery Regiment",
+          "41st Mtn Artillery Regiment",
+          "32nd Field Artillery Regiment",
+          "11th Field Artillery Regiment",
+          "34th Field Artillery Regiment",
+          "39th Field Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Artillery",
+        "sourceTypeCode": "W",
+        "reportedPresentPersonnel": {
+          "count": 19,
+          "minimum": 1205,
+          "median": 1745,
+          "maximum": 2234
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:engineer",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:engineer",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Engineer",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 17,
+        "quantity": 17,
+        "quantityUnit": "formations",
+        "examples": [
+          "23rd I. Engineer Regiment",
+          "9th I. Engineer Regiment",
+          "27th I. Engineer Regiment",
+          "7th I. Engineer Regiment",
+          "22th I. Engineer Regiment",
+          "24th I. Engineer Regiment",
+          "2nd I. Engineer Regiment",
+          "8th I. Engineer Regiment",
+          "19th I. Engineer Regiment",
+          "20th I. Engineer Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Engineer",
+        "reportedPresentPersonnel": {
+          "count": 17,
+          "minimum": 1000,
+          "median": 1000,
+          "maximum": 1000
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:engineer:landing",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:engineer:landing",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Engineer · type Landing",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 6,
+        "quantity": 6,
+        "quantityUnit": "formations",
+        "examples": [
+          "6th I. Engineer Regiment",
+          "28th I. Engineer Regiment",
+          "10th I. Engineer Regiment",
+          "11th I. Engineer Regiment",
+          "14th I. Engineer Regiment",
+          "26th I. Engineer Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Engineer",
+        "sourceTypeCode": "Landing",
+        "reportedPresentPersonnel": {
+          "count": 6,
+          "minimum": 1000,
+          "median": 1000,
+          "maximum": 1000
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:ground",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:ground",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Ground",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 58,
+        "quantity": 58,
+        "quantityUnit": "formations",
+        "examples": [
+          "4th Recon Regiment",
+          "Guards Cavalry Regiment",
+          "19th Recon Regiment",
+          "20th Recon Regiment",
+          "10th Recon Regiment",
+          "28th Cavalry Regiment",
+          "29th Cavalry Regiment",
+          "9th Cavalry Regiment",
+          "12th Recon Regiment",
+          "1st Recon Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Ground",
+        "reportedPresentPersonnel": {
+          "count": 56,
+          "minimum": 187,
+          "median": 774,
+          "maximum": 3818
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:ground:a1",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:ground:a1",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Ground · type A1",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 45,
+        "quantity": 45,
+        "quantityUnit": "formations",
+        "examples": [
+          "73rd Regiment",
+          "74th Regiment",
+          "75th Regiment",
+          "76th Regiment",
+          "77th Regiment",
+          "78th Regiment",
+          "79th Regiment",
+          "80th Regiment",
+          "10th Regiment",
+          "39th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Ground",
+        "sourceTypeCode": "A1",
+        "reportedPresentPersonnel": {
+          "count": 45,
+          "minimum": 4487,
+          "median": 4487,
+          "maximum": 8149
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:ground:a2",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:ground:a2",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Ground · type A2",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 9,
+        "quantity": 9,
+        "quantityUnit": "formations",
+        "examples": [
+          "7th Regiment",
+          "19th Regiment",
+          "35th Regiment",
+          "12th Regiment",
+          "43rd Regiment",
+          "44th Regiment",
+          "14th Regiment",
+          "40th Regiment",
+          "70th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Ground",
+        "sourceTypeCode": "A2",
+        "reportedPresentPersonnel": {
+          "count": 9,
+          "minimum": 5014,
+          "median": 5014,
+          "maximum": 5014
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:ground:a3",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:ground:a3",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Ground · type A3",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 3,
+        "quantityUnit": "formations",
+        "examples": [
+          "64th Regiment",
+          "71st Regiment",
+          "72nd Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Ground",
+        "sourceTypeCode": "A3",
+        "reportedPresentPersonnel": {
+          "count": 3,
+          "minimum": 5546,
+          "median": 5546,
+          "maximum": 5546
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:ground:b1",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:ground:b1",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Ground · type B1",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 13,
+        "quantity": 13,
+        "quantityUnit": "formations",
+        "examples": [
+          "52nd Regiment",
+          "117th Regiment",
+          "132nd Regiment",
+          "102nd Regiment",
+          "115th Regiment",
+          "66th Regiment (w/support)",
+          "119th Regiment",
+          "128th Regiment",
+          "151st Regiment",
+          "153rd Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Ground",
+        "sourceTypeCode": "B1",
+        "reportedPresentPersonnel": {
+          "count": 13,
+          "minimum": 3202,
+          "median": 3202,
+          "maximum": 5892
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:ground:b2",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:ground:b2",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Ground · type B2",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "formations",
+        "examples": [
+          "69th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Ground",
+        "sourceTypeCode": "B2",
+        "reportedPresentPersonnel": {
+          "count": 1,
+          "minimum": 3202,
+          "median": 3202,
+          "maximum": 3202
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:ground:b3",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:ground:b3",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Ground · type B3",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "formations",
+        "examples": [
+          "107th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Ground",
+        "sourceTypeCode": "B3",
+        "reportedPresentPersonnel": {
+          "count": 1,
+          "minimum": 3202,
+          "median": 3202,
+          "maximum": 3202
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:ground:b4",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:ground:b4",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Ground · type B4",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "formations",
+        "examples": [
+          "150th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Ground",
+        "sourceTypeCode": "B4",
+        "reportedPresentPersonnel": {
+          "count": 1,
+          "minimum": 3202,
+          "median": 3202,
+          "maximum": 3202
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:ground:bs",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:ground:bs",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Ground · type BS",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 6,
+        "quantity": 6,
+        "quantityUnit": "formations",
+        "examples": [
+          "144th Regiment",
+          "112th Regiment",
+          "143rd Regiment",
+          "146th Regiment",
+          "133rd Regiment",
+          "148th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Ground",
+        "sourceTypeCode": "BS",
+        "reportedPresentPersonnel": {
+          "count": 6,
+          "minimum": 2802,
+          "median": 2806,
+          "maximum": 2806
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:ground:d",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:ground:d",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Ground · type D",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 18,
+        "quantity": 18,
+        "quantityUnit": "formations",
+        "examples": [
+          "101st Regiment",
+          "149th Regiment",
+          "157th Regiment",
+          "129th Regiment",
+          "130th Regiment",
+          "158th Regiment",
+          "118th Regiment",
+          "135th Regiment",
+          "136th Regiment",
+          "105th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Ground",
+        "sourceTypeCode": "D",
+        "reportedPresentPersonnel": {
+          "count": 18,
+          "minimum": 3202,
+          "median": 3202,
+          "maximum": 3202
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:ground:m",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:ground:m",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Ground · type M",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 10,
+        "quantity": 10,
+        "quantityUnit": "formations",
+        "examples": [
+          "1st Formosa Regiment",
+          "2nd Formosa Regiment",
+          "47th Regiment",
+          "3rd Guards Regiment",
+          "4th Guards Regiment",
+          "5th Guards Regiment",
+          "11th Regiment",
+          "21st Regiment",
+          "41st Regiment",
+          "42nd Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Ground",
+        "sourceTypeCode": "M",
+        "reportedPresentPersonnel": {
+          "count": 10,
+          "minimum": 2580,
+          "median": 2580,
+          "maximum": 2580
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:ground:sa",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:ground:sa",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Ground · type SA",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 6,
+        "quantity": 6,
+        "quantityUnit": "formations",
+        "examples": [
+          "9th Regiment",
+          "20th Regiment",
+          "33rd Regiment",
+          "4th Regiment",
+          "16th Regiment",
+          "29th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Ground",
+        "sourceTypeCode": "SA",
+        "reportedPresentPersonnel": {
+          "count": 6,
+          "minimum": 2881,
+          "median": 2881,
+          "maximum": 2881
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:regiment:ground:w",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:regiment:ground:w",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Regiment · Ground · type W",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 68,
+        "quantity": 68,
+        "quantityUnit": "formations",
+        "examples": [
+          "18th Regiment",
+          "38th Regiment",
+          "50th Regiment",
+          "1st China Occupation Regiment",
+          "2nd China Occupation Regiment",
+          "3rd China Occupation Regiment",
+          "219th Regiment",
+          "220th Regiment",
+          "221st Regiment",
+          "110th Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Ground",
+        "sourceTypeCode": "W",
+        "reportedPresentPersonnel": {
+          "count": 68,
+          "minimum": 3093,
+          "median": 3190,
+          "maximum": 4037
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Transport animals",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:empire-of-japan:unspecified:unspecified",
+      "suggestedCatalogId": "ground-formation:empire-of-japan:unspecified:unspecified",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Empire of Japan · Unspecified echelon",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 26,
+        "quantity": 26,
+        "quantityUnit": "formations",
+        "examples": [
+          "Sasebo 3rd SNLF",
+          "Sasebo 8th SNLF",
+          "Yokosuka 1st SNLF",
+          "Yokosuka 2nd SNLF",
+          "Yokosuka 3rd SNLF",
+          "Yokosuka 4th SNLF",
+          "Shanghai SNLF",
+          "Yangtze SNLF",
+          "1st Base Force Takao",
+          "2nd Base Force Takao"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "reportedPresentPersonnel": {
+          "count": 26,
+          "minimum": 219,
+          "median": 849,
+          "maximum": 2350
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:netherlands:battalion:anti-aircraft",
+      "suggestedCatalogId": "ground-formation:netherlands:battalion:anti-aircraft",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Netherlands · Battalion · Anti-aircraft",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 3,
+        "quantityUnit": "formations",
+        "examples": [
+          "1st Anti-Aircraft Battalion",
+          "2nd Anti-Aircraft Battalion",
+          "3rd Anti-Aircraft Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Battalion",
+        "role": "Anti-aircraft",
+        "reportedPresentPersonnel": {
+          "count": 3,
+          "minimum": 600,
+          "median": 600,
+          "maximum": 750
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:netherlands:battalion:artillery",
+      "suggestedCatalogId": "ground-formation:netherlands:battalion:artillery",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Netherlands · Battalion · Artillery",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 6,
+        "quantity": 6,
+        "quantityUnit": "formations",
+        "examples": [
+          "1st Artillery Battalion",
+          "2nd Artillery Battalion",
+          "1st Mountain Artillery Battalion",
+          "2nd Mountain Artillery Battalion",
+          "3rd Artillery Battalion",
+          "Medan Artillery Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Battalion",
+        "role": "Artillery",
+        "reportedPresentPersonnel": {
+          "count": 6,
+          "minimum": 500,
+          "median": 600,
+          "maximum": 700
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:netherlands:battalion:ground",
+      "suggestedCatalogId": "ground-formation:netherlands:battalion:ground",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Netherlands · Battalion · Ground",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 27,
+        "quantity": 27,
+        "quantityUnit": "formations",
+        "examples": [
+          "1st Reserve Corps Battalion",
+          "Timor Garrison Battalion",
+          "Molucca Garrison Battalion",
+          "Molucca Milita Battalion",
+          "4th Coastal Defence/AA Battalion",
+          "1st Coastal Defence/AA Battalion",
+          "1st Marechausse Battalion",
+          "1st Landstrum Battalion",
+          "4th Landstrum Battalion",
+          "1st Pioneer Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Battalion",
+        "role": "Ground",
+        "reportedPresentPersonnel": {
+          "count": 27,
+          "minimum": 300,
+          "median": 750,
+          "maximum": 1000
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:netherlands:brigade:ground",
+      "suggestedCatalogId": "ground-formation:netherlands:brigade:ground",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Netherlands · Brigade · Ground",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "formations",
+        "examples": [
+          "Tjilatjap Brigade"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Brigade",
+        "role": "Ground",
+        "reportedPresentPersonnel": {
+          "count": 1,
+          "minimum": 1500,
+          "median": 1500,
+          "maximum": 1500
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:netherlands:division:ground",
+      "suggestedCatalogId": "ground-formation:netherlands:division:ground",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Netherlands · Division · Ground",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 3,
+        "quantity": 3,
+        "quantityUnit": "formations",
+        "examples": [
+          "2nd RNEI Division",
+          "3rd RNEI Division",
+          "1st RNEI Division"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Division",
+        "role": "Ground",
+        "reportedPresentPersonnel": {
+          "count": 3,
+          "minimum": 12237,
+          "median": 15337,
+          "maximum": 16974
+        },
+        "equipmentCategories": []
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:netherlands:group:anti-aircraft",
+      "suggestedCatalogId": "ground-formation:netherlands:group:anti-aircraft",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Netherlands · Group · Anti-aircraft",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "formations",
+        "examples": [
+          "Pekan Baroe Anti-Aircraft Battery"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Group",
+        "role": "Anti-aircraft",
+        "reportedPresentPersonnel": {
+          "count": 1,
+          "minimum": 500,
+          "median": 500,
+          "maximum": 500
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:netherlands:group:artillery",
+      "suggestedCatalogId": "ground-formation:netherlands:group:artillery",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Netherlands · Group · Artillery",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "formations",
+        "examples": [
+          "Palembang Artillery Detachment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Group",
+        "role": "Artillery",
+        "reportedPresentPersonnel": {
+          "count": 1,
+          "minimum": 600,
+          "median": 600,
+          "maximum": 600
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:netherlands:group:engineer",
+      "suggestedCatalogId": "ground-formation:netherlands:group:engineer",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Netherlands · Group · Engineer",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "formations",
+        "examples": [
+          "Engineer Company"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Group",
+        "role": "Engineer",
+        "reportedPresentPersonnel": {
+          "count": 1,
+          "minimum": 165,
+          "median": 165,
+          "maximum": 165
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:netherlands:group:ground",
+      "suggestedCatalogId": "ground-formation:netherlands:group:ground",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Netherlands · Group · Ground",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 71,
+        "quantity": 71,
+        "quantityUnit": "formations",
+        "examples": [
+          "Makassar Command",
+          "Makassar Company",
+          "7th Home Guard Company",
+          "1st Reserve Corps Company",
+          "1st Kort Verband Company",
+          "Militia & Landstrum Company",
+          "Motorized Company",
+          "Independent Group",
+          "Menado Command",
+          "2nd Kort Verband Company"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Group",
+        "role": "Ground",
+        "reportedPresentPersonnel": {
+          "count": 71,
+          "minimum": 50,
+          "median": 250,
+          "maximum": 3800
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:netherlands:regiment:ground",
+      "suggestedCatalogId": "ground-formation:netherlands:regiment:ground",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Netherlands · Regiment · Ground",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 5,
+        "quantity": 5,
+        "quantityUnit": "formations",
+        "examples": [
+          "1st Regiment",
+          "2nd Regiment",
+          "4th Regiment",
+          "6th Regiment",
+          "1st Cavalry Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Ground",
+        "reportedPresentPersonnel": {
+          "count": 5,
+          "minimum": 3000,
+          "median": 3687,
+          "maximum": 3687
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:republic-of-china:battalion:artillery",
+      "suggestedCatalogId": "ground-formation:republic-of-china:battalion:artillery",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Republic of China · Battalion · Artillery",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 7,
+        "quantity": 7,
+        "quantityUnit": "formations",
+        "examples": [
+          "I/13th Artillery Regiment",
+          "54th Artillery Battalion",
+          "74th Artillery Battalion",
+          "8th Artillery Battalion",
+          "52nd Artillery Battalion",
+          "I/18th Artillery Regiment",
+          "71st Artillery Battalion"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Battalion",
+        "role": "Artillery",
+        "reportedAuthorizedPersonnel": {
+          "count": 7,
+          "minimum": 383,
+          "median": 1000,
+          "maximum": 3073
+        },
+        "reportedPresentPersonnel": {
+          "count": 7,
+          "minimum": 356,
+          "median": 448,
+          "maximum": 1000
+        },
+        "equipmentCategories": [
+          "Artillery pieces"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:republic-of-china:brigade:ground",
+      "suggestedCatalogId": "ground-formation:republic-of-china:brigade:ground",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Republic of China · Brigade · Ground",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "formations",
+        "examples": [
+          "9th Ind. Brigade"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Brigade",
+        "role": "Ground",
+        "reportedAuthorizedPersonnel": {
+          "count": 1,
+          "minimum": 6441,
+          "median": 6441,
+          "maximum": 6441
+        },
+        "reportedPresentPersonnel": {
+          "count": 1,
+          "minimum": 6441,
+          "median": 6441,
+          "maximum": 6441
+        },
+        "equipmentCategories": []
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:republic-of-china:division:ground",
+      "suggestedCatalogId": "ground-formation:republic-of-china:division:ground",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Republic of China · Division · Ground",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 30,
+        "quantity": 30,
+        "quantityUnit": "formations",
+        "examples": [
+          "49th Division",
+          "93rd Division",
+          "Temp. 55th Division",
+          "14th Division",
+          "50th Division",
+          "23rd Division",
+          "51st Division",
+          "57th Division",
+          "58th Division",
+          "Honorable 1st Division"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Division",
+        "role": "Ground",
+        "reportedAuthorizedPersonnel": {
+          "count": 30,
+          "minimum": 11000,
+          "median": 11000,
+          "maximum": 11000
+        },
+        "reportedPresentPersonnel": {
+          "count": 30,
+          "minimum": 5700,
+          "median": 8000,
+          "maximum": 11000
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:republic-of-china:group:artillery",
+      "suggestedCatalogId": "ground-formation:republic-of-china:group:artillery",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Republic of China · Group · Artillery",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 17,
+        "quantity": 17,
+        "quantityUnit": "formations",
+        "examples": [
+          "6th Artillery Reg",
+          "7th Artillery Reg",
+          "8th Artillery Reg",
+          "9th Artillery Reg",
+          "10th Artillery Reg",
+          "11th Artillery Reg",
+          "13th Artillery Reg",
+          "14th Artillery Reg",
+          "15th Artillery Reg",
+          "16th Artillery Reg"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Group",
+        "role": "Artillery",
+        "reportedAuthorizedPersonnel": {
+          "count": 17,
+          "minimum": 1000,
+          "median": 2000,
+          "maximum": 2500
+        },
+        "reportedPresentPersonnel": {
+          "count": 17,
+          "minimum": 1000,
+          "median": 2000,
+          "maximum": 2500
+        },
+        "equipmentCategories": [
+          "Artillery pieces"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:republic-of-china:group:ground",
+      "suggestedCatalogId": "ground-formation:republic-of-china:group:ground",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Republic of China · Group · Ground",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 153,
+        "quantity": 153,
+        "quantityUnit": "formations",
+        "examples": [
+          "Temporary 1st Army",
+          "HQ",
+          "49th Army",
+          "Temporary 9th Army",
+          "HQ",
+          "21st Army",
+          "50th Army",
+          "HQ",
+          "88th Army",
+          "100th Army"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Group",
+        "role": "Ground",
+        "reportedAuthorizedPersonnel": {
+          "count": 153,
+          "minimum": 1266,
+          "median": 33339,
+          "maximum": 56000
+        },
+        "reportedPresentPersonnel": {
+          "count": 153,
+          "minimum": 1266,
+          "median": 27400,
+          "maximum": 45145
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:republic-of-china:regiment:armor",
+      "suggestedCatalogId": "ground-formation:republic-of-china:regiment:armor",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Republic of China · Regiment · Armor",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "formations",
+        "examples": [
+          "1st Tank Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Armor",
+        "reportedAuthorizedPersonnel": {
+          "count": 1,
+          "minimum": 3162,
+          "median": 3162,
+          "maximum": 3162
+        },
+        "reportedPresentPersonnel": {
+          "count": 1,
+          "minimum": 3162,
+          "median": 3162,
+          "maximum": 3162
+        },
+        "equipmentCategories": [
+          "Vehicles",
+          "Armored vehicles"
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ground-formation:republic-of-china:regiment:artillery",
+      "suggestedCatalogId": "ground-formation:republic-of-china:regiment:artillery",
+      "entityType": "ground-formation",
+      "scope": "Formation group",
+      "name": "Republic of China · Regiment · Artillery",
+      "aliases": [],
+      "factions": [
+        "Republic of China"
+      ],
+      "scenarioRecordIds": [],
+      "usage": {
+        "records": 10,
+        "quantity": 10,
+        "quantityUnit": "formations",
+        "examples": [
+          "53rd Artillery Regiment",
+          "54th Artillery Regiment",
+          "55th Artillery Regiment",
+          "56th Artillery Regiment",
+          "57th Artillery Regiment",
+          "58th Artillery Regiment",
+          "2nd Artillery Regiment",
+          "5th Artillery Regiment",
+          "51st Artillery Regiment",
+          "52nd Artillery Regiment"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "echelon": "Regiment",
+        "role": "Artillery",
+        "reportedAuthorizedPersonnel": {
+          "count": 10,
+          "minimum": 1200,
+          "median": 3000,
+          "maximum": 4200
+        },
+        "reportedPresentPersonnel": {
+          "count": 10,
+          "minimum": 1200,
+          "median": 3000,
+          "maximum": 4200
+        },
+        "equipmentCategories": [
+          "Artillery pieces",
+          "Vehicles",
+          "Armored vehicles"
+        ]
+      }
+    }
+  ]
+}

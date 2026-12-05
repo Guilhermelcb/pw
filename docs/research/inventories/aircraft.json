@@ -1,0 +1,2450 @@
+{
+  "format": "pacific-atlas-research-inventory",
+  "formatVersion": 1,
+  "entityType": "aircraft",
+  "generatedFrom": {
+    "scenarioId": "japan-oob-1941-12-08",
+    "scenarioName": "Japan OOB — December 8, 1941 (source draft)",
+    "campaignDate": "1941-12-08T00:00:00.000Z",
+    "records": 2202,
+    "fingerprint": "2tw8-hnytc"
+  },
+  "requestedCharacteristics": [
+    "manufacturer",
+    "role",
+    "crew",
+    "maximumKnots",
+    "cruisingKnots",
+    "ferryKm",
+    "rangeKm",
+    "combatRadiusKm",
+    "enduranceHours",
+    "payloadKg",
+    "fuelCapacityLitres",
+    "fuelConsumptionLitresPerHour",
+    "minimumRunwayMeters",
+    "carrierCapable",
+    "serviceCeilingMeters",
+    "reconnaissanceRangeKm",
+    "armamentNotes",
+    "availableOn"
+  ],
+  "items": [
+    {
+      "inventoryId": "inv:aircraft:a5m4",
+      "suggestedCatalogId": "aircraft:a5m4",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "A5M4",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:aircraft:a5m4"
+      ],
+      "usage": {
+        "records": 9,
+        "quantity": 141,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "Ominato Naval Air Group",
+          "Sasebo Air Group",
+          "Yokosuka Air Group",
+          "3. Naval Air Group",
+          "Chitose Air Group",
+          "Palau Air Detachment",
+          "Tainan Naval Air Group",
+          "Toko Naval Air Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": []
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:a6m2-11",
+      "suggestedCatalogId": "aircraft:a6m2-11",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "A6M2/11",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:aircraft:a6m2-11"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 25,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "Yamada Naval Air Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": []
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:a6m2-21",
+      "suggestedCatalogId": "aircraft:a6m2-21",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "A6M2/21",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:aircraft:a6m2-21"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 107,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "3. Naval Air Group",
+          "Tainan Naval Air Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": []
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:avro-cadets",
+      "suggestedCatalogId": "aircraft:avro-cadets",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Avro Cadets",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:avro cadets"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 2,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "H.K.V.D.F"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x2 Hornet Moth, x2 Avro Cadets, x1 Misc."
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:b-10-martin-bombers",
+      "suggestedCatalogId": "aircraft:b-10-martin-bombers",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "B-10 Martin Bombers",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [
+        "dutch-1941:aircraft:b-10 martin bombers"
+      ],
+      "usage": {
+        "records": 7,
+        "quantity": 70,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "1st Squadron, 1st Group",
+          "2nd Squadron, 2nd Group",
+          "1st Squadron, 2nd Group",
+          "2nd Squadron, 2nd Group",
+          "2nd Squadron, 3rd Group",
+          "1st Squadron, 3rd Group",
+          "3rd Squadron, 3rd Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x11 B-10 Martin Bombers",
+          "x8 B-10 Martin Bombers",
+          "x10 B-10 Martin Bombers"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:b5m1",
+      "suggestedCatalogId": "aircraft:b5m1",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "B5M1",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:aircraft:b5m1"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 71,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "Ominato Naval Air Group",
+          "USA Air Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": []
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:b5n1",
+      "suggestedCatalogId": "aircraft:b5n1",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "B5N1",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:aircraft:b5n1"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 48,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "Tateyama Air Group",
+          "Yokosuka Air Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": []
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:bristol-beauforts",
+      "suggestedCatalogId": "aircraft:bristol-beauforts",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Bristol Beauforts",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:bristol beauforts"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 16,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "100 Torpedo Bomber Squadron RAF"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x14 Vildebeest, x16 Bristol Beauforts"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:bristol-blenheim-iis",
+      "suggestedCatalogId": "aircraft:bristol-blenheim-iis",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Bristol Blenheim IIs",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:bristol blenheim iis"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 18,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "62 Bomber Squadron RAF"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x18 Bristol Blenheim IIs"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:bristol-blenheim-is",
+      "suggestedCatalogId": "aircraft:bristol-blenheim-is",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Bristol Blenheim Is",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:bristol blenheim is"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 10,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "60 Bomber Squadron RAF"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x10 Bristol Blenheim Is"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:bristol-blenheim-ivs",
+      "suggestedCatalogId": "aircraft:bristol-blenheim-ivs",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Bristol Blenheim IVs",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:bristol blenheim ivs"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 17,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "34 Bomber Squadron RAF"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x17 Bristol Blenheim IVs"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:bristol-blenheims-night-fighter",
+      "suggestedCatalogId": "aircraft:bristol-blenheims-night-fighter",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Bristol Blenheims Night Fighter",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:bristol blenheims night fighter"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 12,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "27 Night Fighter Squadron RAF"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x12 Bristol Blenheims Night Fighter"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:buffaloes",
+      "suggestedCatalogId": "aircraft:buffaloes",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Buffaloes",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth",
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:buffaloes",
+        "dutch-1941:aircraft:buffaloes"
+      ],
+      "usage": {
+        "records": 11,
+        "quantity": 143,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "Reserve",
+          "453 Fighter Squadron RAAF",
+          "488 Fighter Squadron RNZAF",
+          "243 Fighter Squadron RAF",
+          "21 Fighter Squadron RAAF",
+          "67 Fighter Squadron RAF",
+          "3rd Squadron, 4th Group",
+          "1st Squadron, 5th Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x2 Buffaloes, x2 Vildebeests, 2 Misc.",
+          "x18 Buffaloes, x1 Tiger Moth",
+          "x17 Buffaloes",
+          "x15 Buffaloes",
+          "x12 Buffaloes",
+          "x16 Buffaloes",
+          "x13 Buffaloes",
+          "x12 P-36 Hawks, x10 Buffaloes"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:c5m2",
+      "suggestedCatalogId": "aircraft:c5m2",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "C5M2",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:aircraft:c5m2"
+      ],
+      "usage": {
+        "records": 3,
+        "quantity": 23,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "3. Naval Air Group",
+          "Tainan Naval Air Group",
+          "Yamada Naval Air Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": []
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:catalina-aircraft",
+      "suggestedCatalogId": "aircraft:catalina-aircraft",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Catalina Aircraft",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:catalina aircraft"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 5,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "205 Ground Recon Squadron RAF"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x5 Catalina Aircraft"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:catalinas",
+      "suggestedCatalogId": "aircraft:catalinas",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Catalinas",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:catalinas"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 12,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "11 Ground Recon RAAF",
+          "20 Ground Recon RAAF"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x6 Catalinas, x4 Flying Boats",
+          "x6 Catalinas, x3 Flying Boats"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:cw-21b",
+      "suggestedCatalogId": "aircraft:cw-21b",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "CW-21B",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [
+        "dutch-1941:aircraft:cw-21b"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 9,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "2nd Squadron, 4th Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x9 CW-21B, x3 P-36 Hawks"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:cw-22-falcons",
+      "suggestedCatalogId": "aircraft:cw-22-falcons",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "CW-22 Falcons",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [
+        "dutch-1941:aircraft:cw-22 falcons"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 23,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "1st RNEI Support Squadron",
+          "2nd RNEI Support Squadron"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x12 CW-22 Falcons, x1 FK.51",
+          "x11 CW-22 Falcons, x2 FK.51"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:d1a1",
+      "suggestedCatalogId": "aircraft:d1a1",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "D1A1",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:aircraft:d1a1"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 52,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "Saeki Air Group",
+          "USA Air Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": []
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:d3a1",
+      "suggestedCatalogId": "aircraft:d3a1",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "D3A1",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:aircraft:d3a1"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 12,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "Yokosuka Air Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": []
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:e13a1",
+      "suggestedCatalogId": "aircraft:e13a1",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "E13A1",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:aircraft:e13a1"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 14,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "Sasebo Air Group",
+          "19. Naval Air Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": []
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:e7k2",
+      "suggestedCatalogId": "aircraft:e7k2",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "E7K2",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:aircraft:e7k2"
+      ],
+      "usage": {
+        "records": 3,
+        "quantity": 16,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "Ominato Naval Air Group",
+          "Yokosuka Air Group",
+          "AV Kiyokawa Maru"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": []
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:e8n2",
+      "suggestedCatalogId": "aircraft:e8n2",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "E8N2",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:aircraft:e8n2"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 18,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "Yokosuka Air Group",
+          "AV Kiyokawa Maru"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": []
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:f1m2",
+      "suggestedCatalogId": "aircraft:f1m2",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "F1M2",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:aircraft:f1m2"
+      ],
+      "usage": {
+        "records": 3,
+        "quantity": 40,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "Kure Air Group",
+          "Tateyama Air Group",
+          "19. Naval Air Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": []
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:fk.51",
+      "suggestedCatalogId": "aircraft:fk.51",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "FK.51",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [
+        "dutch-1941:aircraft:fk.51"
+      ],
+      "usage": {
+        "records": 5,
+        "quantity": 39,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "1st RNEI Recon Squadron",
+          "2nd RNEI Recon Squadron",
+          "3rd RNEI Recon Squadron",
+          "1st RNEI Support Squadron",
+          "2nd RNEI Support Squadron"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x12 FK.51",
+          "x12 CW-22 Falcons, x1 FK.51",
+          "x11 CW-22 Falcons, x2 FK.51"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:flying-boats",
+      "suggestedCatalogId": "aircraft:flying-boats",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Flying Boats",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:flying boats"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 7,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "11 Ground Recon RAAF",
+          "20 Ground Recon RAAF"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x6 Catalinas, x4 Flying Boats",
+          "x6 Catalinas, x3 Flying Boats"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:g3m2",
+      "suggestedCatalogId": "aircraft:g3m2",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "G3M2",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:aircraft:g3m2"
+      ],
+      "usage": {
+        "records": 5,
+        "quantity": 240,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "Kisarazu Air Group",
+          "1. Naval Air Group",
+          "Bihoro Naval Air Group",
+          "Chitose Air Group",
+          "Genzan Naval Air Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": []
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:g4m1",
+      "suggestedCatalogId": "aircraft:g4m1",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "G4M1",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:aircraft:g4m1"
+      ],
+      "usage": {
+        "records": 4,
+        "quantity": 157,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "Yokosuka Air Group",
+          "Chitose Air Group",
+          "Kanoya Naval Air Group",
+          "Takao Naval Air Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": []
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:g6m-l2",
+      "suggestedCatalogId": "aircraft:g6m-l2",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "G6M-L2",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:aircraft:g6m-l2"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "1001. Naval Air Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": []
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:h6k2-l",
+      "suggestedCatalogId": "aircraft:h6k2-l",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "H6K2-L",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:aircraft:h6k2-l"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 10,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "Toko Naval Air Group",
+          "Yokohama Air Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": []
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:h6k4",
+      "suggestedCatalogId": "aircraft:h6k4",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "H6K4",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:aircraft:h6k4"
+      ],
+      "usage": {
+        "records": 4,
+        "quantity": 66,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "Sasebo Air Group",
+          "Yokosuka Air Group",
+          "Toko Naval Air Group",
+          "Yokohama Air Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": []
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:hornet-moth",
+      "suggestedCatalogId": "aircraft:hornet-moth",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Hornet Moth",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:hornet moth"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 2,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "H.K.V.D.F"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x2 Hornet Moth, x2 Avro Cadets, x1 Misc."
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:hudson-iis",
+      "suggestedCatalogId": "aircraft:hudson-iis",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Hudson IIs",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:hudson iis"
+      ],
+      "usage": {
+        "records": 7,
+        "quantity": 64,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "8 Ground Attack Squadron RAAF",
+          "1 Ground Attack Squadron RAAF",
+          "23 Squadron RAAF",
+          "2 Squadron RAAF",
+          "13 Squadron RAAF",
+          "14th Ground Attack Squadron RAAF",
+          "22 Squadron RAAF"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x12 Hudson IIs",
+          "x10 Hudson IIs",
+          "x12 Wirraways, x3 Hudson IIs",
+          "x12 Hudson IIs ",
+          "x17 Wirrays, x3 Hudson IIs"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:hudsons",
+      "suggestedCatalogId": "aircraft:hudsons",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Hudsons",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:hudsons"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 23,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "1 Squadron RNZAF",
+          "2 Squadron RNZAF"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x12 Hudsons",
+          "x11 Hudsons"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:hudsons-iis",
+      "suggestedCatalogId": "aircraft:hudsons-iis",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Hudsons IIs",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:hudsons iis"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 10,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "6 Squadron RAAF"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x10 Hudsons IIs"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:ki-15",
+      "suggestedCatalogId": "aircraft:ki-15",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Ki-15",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:ki-15"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 9,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "8th Light Sentai"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Mitsubishi",
+        "role": "Command reconnaissance"
+      },
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "[x27] Ki-48, [x9] Ki-15, [x2] Ki-46"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:ki-15-ii",
+      "suggestedCatalogId": "aircraft:ki-15-ii",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Ki-15-II",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:ki-15-ii"
+      ],
+      "usage": {
+        "records": 12,
+        "quantity": 101,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "51st I. Chutai",
+          "70th I. Chutai",
+          "76th I. Chutai",
+          "63rd I. Chutai",
+          "81st I. Chutai",
+          "13th Sentai",
+          "44th Sentai",
+          "18th I. Chutai"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Mitsubishi",
+        "role": "Command reconnaissance"
+      },
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "[x3] Ki-15-II, [x3] Ki-46-II",
+          "[x8] Ki-15-II",
+          "[x9] Ki-15-II, [x2] Ki-46-II",
+          "[x10] Ki-15-II, [x2] Ki-46-I",
+          "[x9] Ki-27B, [x9] Ki-15-II",
+          "[x24] Ki-51, [x8] Ki-15-II",
+          "[x12] Ki-15-II",
+          "[x10] Ki-15-II",
+          "[x9] Ki-15-II, [x7] Ki-46-II",
+          "[x3] Ki-15-II, [x2] Ki-46-II"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:ki-21",
+      "suggestedCatalogId": "aircraft:ki-21",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Ki-21",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:ki-21"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 18,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "14th Heavy Sentai"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Mitsubishi",
+        "role": "Heavy bomber"
+      },
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "[x18] Ki-21"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:ki-21-ic",
+      "suggestedCatalogId": "aircraft:ki-21-ic",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Ki-21-Ic",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:ki-21-ic"
+      ],
+      "usage": {
+        "records": 3,
+        "quantity": 81,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "7th Heavy Sentai",
+          "61st Heavy Sentai",
+          "58th Heavy Sentai"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Mitsubishi",
+        "role": "Heavy bomber"
+      },
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "[x27] Ki-21-Ic",
+          "[x27] Ki-21-Ic, [x9] Ki-49-I"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:ki-21-iia",
+      "suggestedCatalogId": "aircraft:ki-21-iia",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Ki-21-IIa",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:ki-21-iia"
+      ],
+      "usage": {
+        "records": 4,
+        "quantity": 124,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "12th Heavy Sentai",
+          "60th Heavy Sentai",
+          "98th Heavy Sentai",
+          "62nd Heavy Sentai"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Mitsubishi",
+        "role": "Heavy bomber"
+      },
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "[x21] Ki-21-IIa",
+          "[x39] Ki-21-IIa",
+          "[x42] Ki-21-IIa",
+          "[x22] Ki-21-IIa"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:ki-27b",
+      "suggestedCatalogId": "aircraft:ki-27b",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Ki-27B",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:ki-27b"
+      ],
+      "usage": {
+        "records": 17,
+        "quantity": 498,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "59th Sentai",
+          "64th Sentai",
+          "77th Sentai",
+          "1st Sentai",
+          "11th Sentai",
+          "50th Sentai",
+          "5th Sentai",
+          "144th Sentai"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Nakajima",
+        "role": "Fighter"
+      },
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "[x24] Ki-27b",
+          "[x35] Ki-43-Ia, [x6] Ki-27b",
+          "[x36] Ki-27b",
+          "[x42] Ki-27b",
+          "[x39] Ki-27b",
+          "[x25] Ki-27b",
+          "[x19] Ki-27b",
+          "[x9] Ki-27B, [x9] Ki-15-II",
+          "[x10] Ki-27b"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:ki-30",
+      "suggestedCatalogId": "aircraft:ki-30",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Ki-30",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:ki-30"
+      ],
+      "usage": {
+        "records": 18,
+        "quantity": 156,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "HQ",
+          "HQ",
+          "HQ",
+          "31st Light Sentai",
+          "HQ",
+          "HQ",
+          "16th Light Sentai",
+          "HQ"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Mitsubishi",
+        "role": "Light bomber"
+      },
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "[x2] Ki-30, [x1] Ki-9a",
+          "[x24] Ki-30",
+          "[x31] Ki-30",
+          "[x36] Ki-30",
+          "[x27] Ki-30",
+          "[x12] Ki-30"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:ki-32",
+      "suggestedCatalogId": "aircraft:ki-32",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Ki-32",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:ki-32"
+      ],
+      "usage": {
+        "records": 3,
+        "quantity": 68,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "45th Light Sentai",
+          "32nd Light Sentai",
+          "89th Chutai"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Kawasaki",
+        "role": "Light bomber"
+      },
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "[x29] Ki-32",
+          "[x27] Ki-32",
+          "[x12] Ki-32"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:ki-36",
+      "suggestedCatalogId": "aircraft:ki-36",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Ki-36",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:ki-36"
+      ],
+      "usage": {
+        "records": 5,
+        "quantity": 57,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "74th Hikotai",
+          "6th CAS Hentai",
+          "7th CAS Hentai",
+          "66th Hikotai",
+          "6th Sentai"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Tachikawa",
+        "role": "Army cooperation"
+      },
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "[x10] Ki-36",
+          "[x4] Ki-36",
+          "[x12] Ki-36",
+          "[x27] Ki-36"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:ki-43-ia",
+      "suggestedCatalogId": "aircraft:ki-43-ia",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Ki-43-Ia",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:ki-43-ia"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 35,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "64th Sentai"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Nakajima",
+        "role": "Fighter"
+      },
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "[x35] Ki-43-Ia, [x6] Ki-27b"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:ki-46",
+      "suggestedCatalogId": "aircraft:ki-46",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Ki-46",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:ki-46"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 2,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "8th Light Sentai"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Mitsubishi",
+        "role": "Command reconnaissance"
+      },
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "[x27] Ki-48, [x9] Ki-15, [x2] Ki-46"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:ki-46-i",
+      "suggestedCatalogId": "aircraft:ki-46-i",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Ki-46-I",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:ki-46-i"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 4,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "63rd I. Chutai",
+          "81st I. Chutai"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Mitsubishi",
+        "role": "Command reconnaissance"
+      },
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "[x10] Ki-15-II, [x2] Ki-46-I"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:ki-46-ii",
+      "suggestedCatalogId": "aircraft:ki-46-ii",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Ki-46-II",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:ki-46-ii"
+      ],
+      "usage": {
+        "records": 4,
+        "quantity": 14,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "51st I. Chutai",
+          "76th I. Chutai",
+          "81st Sentai",
+          "15th Sentai (50th Chutai)"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Mitsubishi",
+        "role": "Command reconnaissance",
+        "maximumKnots": 298.1,
+        "cruisingKnots": 218.1
+      },
+      "provisional": [
+        "cruisingKnots",
+        "maximumKnots"
+      ],
+      "context": {
+        "sourceDescriptions": [
+          "[x3] Ki-15-II, [x3] Ki-46-II",
+          "[x9] Ki-15-II, [x2] Ki-46-II",
+          "[x9] Ki-15-II, [x7] Ki-46-II",
+          "[x3] Ki-15-II, [x2] Ki-46-II"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:ki-48",
+      "suggestedCatalogId": "aircraft:ki-48",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Ki-48",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:ki-48"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 27,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "8th Light Sentai"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Kawasaki",
+        "role": "Twin-engine light bomber"
+      },
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "[x27] Ki-48, [x9] Ki-15, [x2] Ki-46"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:ki-48-i",
+      "suggestedCatalogId": "aircraft:ki-48-i",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Ki-48-I",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:ki-48-i"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 55,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "75th Light Sentai",
+          "90th Light Sentai"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Kawasaki",
+        "role": "Twin-engine light bomber",
+        "maximumKnots": 241.6,
+        "cruisingKnots": 179
+      },
+      "provisional": [
+        "cruisingKnots",
+        "maximumKnots"
+      ],
+      "context": {
+        "sourceDescriptions": [
+          "[x25] Ki-48-I",
+          "[x30] Ki-48-I"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:ki-49-i",
+      "suggestedCatalogId": "aircraft:ki-49-i",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Ki-49-I",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:ki-49-i"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 9,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "61st Heavy Sentai"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Nakajima",
+        "role": "Heavy bomber"
+      },
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "[x27] Ki-21-Ic, [x9] Ki-49-I"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:ki-51",
+      "suggestedCatalogId": "aircraft:ki-51",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Ki-51",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:ki-51"
+      ],
+      "usage": {
+        "records": 7,
+        "quantity": 118,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "27th Light Sentai",
+          "52nd I. Chutai",
+          "6th Light Sentai",
+          "44th Sentai",
+          "8th Hikotai",
+          "71st Chutai",
+          "73rd Chutai"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Mitsubishi",
+        "role": "Army assault / reconnaissance"
+      },
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "[x23] Ki-51",
+          "[x13] Ki-51",
+          "[x27] Ki-51",
+          "[x24] Ki-51, [x8] Ki-15-II",
+          "[x12] Ki-51",
+          "[x10] Ki-51",
+          "[x9] Ki-51"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:ki-55",
+      "suggestedCatalogId": "aircraft:ki-55",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Ki-55",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:ki-55"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 12,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "87th I. Chutai"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Tachikawa",
+        "role": "Advanced trainer"
+      },
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "[x12] Ki-55"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:ki-57",
+      "suggestedCatalogId": "aircraft:ki-57",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Ki-57",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:ki-57"
+      ],
+      "usage": {
+        "records": 8,
+        "quantity": 69,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "11th Transport Chutai",
+          "12th Transport Chutai",
+          "3rd Transport Chutai",
+          "4th Transport Chutai",
+          "5th Transport Chutai",
+          "6th Transport Chutai",
+          "13th Transport Chutai",
+          "15th Transport Chutai"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Mitsubishi",
+        "role": "Transport"
+      },
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "[x9] Ki-57",
+          "[x9] Ki-59, [x12] Ki-57",
+          "[x6] Ki-59, [x3] Ki-57, [x12] MC-21"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:ki-59",
+      "suggestedCatalogId": "aircraft:ki-59",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Ki-59",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:ki-59"
+      ],
+      "usage": {
+        "records": 4,
+        "quantity": 27,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "1st Transport Chutai",
+          "2nd Transport Chutai",
+          "13th Transport Chutai",
+          "15th Transport Chutai"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Kokusai",
+        "role": "Light transport"
+      },
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "[x6] Ki-59",
+          "[x9] Ki-59, [x12] Ki-57",
+          "[x6] Ki-59, [x3] Ki-57, [x12] MC-21"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:ki-9a",
+      "suggestedCatalogId": "aircraft:ki-9a",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Ki-9a",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:ki-9a"
+      ],
+      "usage": {
+        "records": 13,
+        "quantity": 13,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "HQ",
+          "HQ",
+          "HQ",
+          "HQ",
+          "HQ",
+          "HQ",
+          "HQ",
+          "HQ"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Tachikawa",
+        "role": "Primary trainer"
+      },
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "[x2] Ki-30, [x1] Ki-9a"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:l0",
+      "suggestedCatalogId": "aircraft:l0",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "L0",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:aircraft:l0"
+      ],
+      "usage": {
+        "records": 3,
+        "quantity": 7,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "1. Naval Air Group",
+          "Kanoya Naval Air Group",
+          "Takao Naval Air Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": []
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:l3y1",
+      "suggestedCatalogId": "aircraft:l3y1",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "L3Y1",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:aircraft:l3y1"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 25,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "1001. Naval Air Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": []
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:mc-21",
+      "suggestedCatalogId": "aircraft:mc-21",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "MC-21",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-oob-1941:aircraft:mc-21"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 12,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "15th Transport Chutai"
+        ]
+      },
+      "populated": {
+        "manufacturer": "Mitsubishi",
+        "role": "Transport"
+      },
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "[x6] Ki-59, [x3] Ki-57, [x12] MC-21"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:misc",
+      "suggestedCatalogId": "aircraft:misc",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Misc.",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:misc."
+      ],
+      "usage": {
+        "records": 3,
+        "quantity": 6,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "Reserve",
+          "4 Squadron RNZAF",
+          "H.K.V.D.F"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x2 Buffaloes, x2 Vildebeests, 2 Misc.",
+          "x6 Vincents, x3 Misc.",
+          "x2 Hornet Moth, x2 Avro Cadets, x1 Misc."
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:misc-aircraft",
+      "suggestedCatalogId": "aircraft:misc-aircraft",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Misc. Aircraft",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:misc. aircraft"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 30,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "Burma Volunteer Air Force",
+          "Malaya Volunteer Air Force"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x5 Misc. Aircraft",
+          "x25 Misc. Aircraft"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:misc-transport-aircraft",
+      "suggestedCatalogId": "aircraft:misc-transport-aircraft",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Misc. Transport Aircraft",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [
+        "dutch-1941:aircraft:misc. transport aircraft"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 23,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "Transport Squadron"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x23 Misc. Transport Aircraft"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:p-36-hawks",
+      "suggestedCatalogId": "aircraft:p-36-hawks",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "P-36 Hawks",
+      "aliases": [],
+      "factions": [
+        "Netherlands"
+      ],
+      "scenarioRecordIds": [
+        "dutch-1941:aircraft:p-36 hawks"
+      ],
+      "usage": {
+        "records": 3,
+        "quantity": 28,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "1st Squadron, 4th Group",
+          "2nd Squadron, 4th Group",
+          "1st Squadron, 6th Group"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x13 P-36 Hawks",
+          "x9 CW-21B, x3 P-36 Hawks",
+          "x12 P-36 Hawks, x10 Buffaloes"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:singapore-iis",
+      "suggestedCatalogId": "aircraft:singapore-iis",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Singapore IIs",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:singapore iis"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 3,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "Hong Kong Squadron"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x4 Vildebeests, x3 Singapore IIs"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:singapores",
+      "suggestedCatalogId": "aircraft:singapores",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Singapores",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:singapores"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 4,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "5 Squadron RNZAF"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x4 Singapores"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:tiger-moth",
+      "suggestedCatalogId": "aircraft:tiger-moth",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Tiger Moth",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:tiger moth"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "453 Fighter Squadron RAAF"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x18 Buffaloes, x1 Tiger Moth"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:transport-planes",
+      "suggestedCatalogId": "aircraft:transport-planes",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Transport Planes",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:aircraft:transport-planes"
+      ],
+      "usage": {
+        "records": 3,
+        "quantity": 28,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "22. NAF Transport Unit",
+          "23. NAF Transport Unit",
+          "NAF Transport Unit"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": []
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:vildebeest",
+      "suggestedCatalogId": "aircraft:vildebeest",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Vildebeest",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:vildebeest"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 26,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "100 Torpedo Bomber Squadron RAF",
+          "36 Torpedo Bomber Squadron RAF"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x14 Vildebeest, x16 Bristol Beauforts",
+          "x12 Vildebeest"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:vildebeests",
+      "suggestedCatalogId": "aircraft:vildebeests",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Vildebeests",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:vildebeests"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 6,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "Reserve",
+          "Hong Kong Squadron"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x2 Buffaloes, x2 Vildebeests, 2 Misc.",
+          "x4 Vildebeests, x3 Singapore IIs"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:vincents",
+      "suggestedCatalogId": "aircraft:vincents",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Vincents",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:vincents"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 21,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "3 Squadron RNZAF",
+          "4 Squadron RNZAF"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x15 Vincents",
+          "x6 Vincents, x3 Misc."
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:walrus",
+      "suggestedCatalogId": "aircraft:walrus",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Walrus",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:walrus"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 11,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "9 Squadron RAAF"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x11 Walrus"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:wirraways",
+      "suggestedCatalogId": "aircraft:wirraways",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Wirraways",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:wirraways"
+      ],
+      "usage": {
+        "records": 4,
+        "quantity": 60,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "23 Squadron RAAF",
+          "12 Squadron RAAF",
+          "25th General Purpose Squadron RAAF",
+          "4 Squadron RAAF"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x12 Wirraways, x3 Hudson IIs",
+          "x18 Wirraways",
+          "x12 Wirraways"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    },
+    {
+      "inventoryId": "inv:aircraft:wirrays",
+      "suggestedCatalogId": "aircraft:wirrays",
+      "entityType": "aircraft",
+      "scope": "Type",
+      "name": "Wirrays",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:aircraft:wirrays"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 29,
+        "quantityUnit": "aircraft present",
+        "examples": [
+          "5 Squadron RAAF",
+          "22 Squadron RAAF"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "sourceDescriptions": [
+          "x12 Wirrays",
+          "x17 Wirrays, x3 Hudson IIs"
+        ],
+        "note": "Source spelling preserved; capitalization variants merged. No performance specifications inferred."
+      }
+    }
+  ]
+}

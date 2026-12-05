@@ -1,0 +1,5210 @@
+{
+  "format": "pacific-atlas-research-inventory",
+  "formatVersion": 1,
+  "entityType": "ship-class",
+  "generatedFrom": {
+    "scenarioId": "japan-oob-1941-12-08",
+    "scenarioName": "Japan OOB — December 8, 1941 (source draft)",
+    "campaignDate": "1941-12-08T00:00:00.000Z",
+    "records": 2202,
+    "fingerprint": "2tw8-hnytc"
+  },
+  "requestedCharacteristics": [
+    "crew",
+    "maximumKnots",
+    "cruisingKnots",
+    "carrierCapable",
+    "armamentNotes",
+    "category",
+    "standardTonnes",
+    "fullLoadTonnes",
+    "fuelType",
+    "fuelCapacityTonnes",
+    "enduranceNmi",
+    "fuelConsumptionTonnesPerHour",
+    "aircraftCapacity",
+    "cargoTonnes",
+    "armor",
+    "sensors"
+  ],
+  "items": [
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:akagi",
+      "suggestedCatalogId": "ship-class:empire-of-japan:akagi",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Akagi",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:cv:akagi"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Akagi"
+        ]
+      },
+      "populated": {
+        "carrierCapable": true,
+        "category": "CV"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "CV",
+        "shipOverrides": [
+          {
+            "ship": "Akagi",
+            "overrides": {
+              "fuelCapacityTonnes": 7600
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:akatsuki",
+      "suggestedCatalogId": "ship-class:empire-of-japan:akatsuki",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Akatsuki",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:dd:akatsuki"
+      ],
+      "usage": {
+        "records": 3,
+        "quantity": 3,
+        "quantityUnit": "ships",
+        "examples": [
+          "Akatsuki",
+          "Hibiki",
+          "Ikazuchi"
+        ]
+      },
+      "populated": {
+        "category": "DD"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "shipOverrides": [
+          {
+            "ship": "Akatsuki",
+            "overrides": {
+              "fuelCapacityTonnes": 475
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:aoba",
+      "suggestedCatalogId": "ship-class:empire-of-japan:aoba",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Aoba",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:ca:aoba"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 2,
+        "quantityUnit": "ships",
+        "examples": [
+          "Aoba",
+          "Kinugasa"
+        ]
+      },
+      "populated": {
+        "category": "CA"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "CA",
+        "shipOverrides": [
+          {
+            "ship": "Aoba",
+            "overrides": {
+              "fuelCapacityTonnes": 2040
+            }
+          },
+          {
+            "ship": "Kinugasa",
+            "overrides": {
+              "fuelCapacityTonnes": 2040
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:asashio",
+      "suggestedCatalogId": "ship-class:empire-of-japan:asashio",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Asashio",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:dd:asashio"
+      ],
+      "usage": {
+        "records": 10,
+        "quantity": 10,
+        "quantityUnit": "ships",
+        "examples": [
+          "Arare",
+          "Arashio",
+          "Asagumo",
+          "Asashio",
+          "Kasumi",
+          "Michishio",
+          "Minegumo",
+          "Natsugumo",
+          "Oshio",
+          "Yamagumo"
+        ]
+      },
+      "populated": {
+        "category": "DD"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "shipOverrides": [
+          {
+            "ship": "Asashio",
+            "overrides": {
+              "fuelCapacityTonnes": 580
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:ayanami",
+      "suggestedCatalogId": "ship-class:empire-of-japan:ayanami",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Ayanami",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:dd:ayanami"
+      ],
+      "usage": {
+        "records": 10,
+        "quantity": 10,
+        "quantityUnit": "ships",
+        "examples": [
+          "Akebono",
+          "Amagiri",
+          "Asagiri",
+          "Ayanami",
+          "Oboro",
+          "Sagiri",
+          "Sazanami",
+          "Shikinami",
+          "Ushio",
+          "Yugiri"
+        ]
+      },
+      "populated": {
+        "category": "DD"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "shipOverrides": []
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:fubuki",
+      "suggestedCatalogId": "ship-class:empire-of-japan:fubuki",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Fubuki",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:dd:fubuki"
+      ],
+      "usage": {
+        "records": 10,
+        "quantity": 10,
+        "quantityUnit": "ships",
+        "examples": [
+          "Fubuki",
+          "Hatsuyuki",
+          "Isonami",
+          "Miyuki",
+          "Murakumo",
+          "Shinonome",
+          "Shirakumo",
+          "Shirayuki",
+          "Uranami",
+          "Usugumo"
+        ]
+      },
+      "populated": {
+        "category": "DD"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "shipOverrides": [
+          {
+            "ship": "Fubuki",
+            "overrides": {
+              "fuelCapacityTonnes": 500
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:furutaka",
+      "suggestedCatalogId": "ship-class:empire-of-japan:furutaka",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Furutaka",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:ca:furutaka"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 2,
+        "quantityUnit": "ships",
+        "examples": [
+          "Furutaka",
+          "Kako"
+        ]
+      },
+      "populated": {
+        "category": "CA"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "CA",
+        "shipOverrides": [
+          {
+            "ship": "Furutaka",
+            "overrides": {
+              "fuelCapacityTonnes": 1858
+            }
+          },
+          {
+            "ship": "Kako",
+            "overrides": {
+              "fuelCapacityTonnes": 1858
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:fuso",
+      "suggestedCatalogId": "ship-class:empire-of-japan:fuso",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Fuso",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:bb:fuso"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 2,
+        "quantityUnit": "ships",
+        "examples": [
+          "Fuso",
+          "Yamashira"
+        ]
+      },
+      "populated": {
+        "category": "BB"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "BB",
+        "shipOverrides": [
+          {
+            "ship": "Fuso",
+            "overrides": {
+              "fuelCapacityTonnes": 5182
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:hatsuharu",
+      "suggestedCatalogId": "ship-class:empire-of-japan:hatsuharu",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Hatsuharu",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:dd:hatsuharu"
+      ],
+      "usage": {
+        "records": 5,
+        "quantity": 5,
+        "quantityUnit": "ships",
+        "examples": [
+          "Ariake",
+          "Hatsuharu",
+          "Hatsushimo",
+          "Nenohi",
+          "Yugure"
+        ]
+      },
+      "populated": {
+        "category": "DD"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "shipOverrides": [
+          {
+            "ship": "Hatsuharu",
+            "overrides": {
+              "fuelCapacityTonnes": 458
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:hosho",
+      "suggestedCatalogId": "ship-class:empire-of-japan:hosho",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Hosho",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:cvl:hosho"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Hosho"
+        ]
+      },
+      "populated": {
+        "carrierCapable": true,
+        "category": "CVL"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "CVL",
+        "shipOverrides": [
+          {
+            "ship": "Hosho",
+            "overrides": {
+              "fuelCapacityTonnes": 3660
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:ise",
+      "suggestedCatalogId": "ship-class:empire-of-japan:ise",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Ise",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:bb:ise"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 2,
+        "quantityUnit": "ships",
+        "examples": [
+          "Hyuga",
+          "Ise"
+        ]
+      },
+      "populated": {
+        "category": "BB"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "BB",
+        "shipOverrides": [
+          {
+            "ship": "Hyuga",
+            "overrides": {
+              "fuelCapacityTonnes": 5113
+            }
+          },
+          {
+            "ship": "Ise",
+            "overrides": {
+              "fuelCapacityTonnes": 5113
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:kaga",
+      "suggestedCatalogId": "ship-class:empire-of-japan:kaga",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Kaga",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:cv:kaga"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Kaga"
+        ]
+      },
+      "populated": {
+        "carrierCapable": true,
+        "category": "CV"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "CV",
+        "shipOverrides": [
+          {
+            "ship": "Kaga",
+            "overrides": {
+              "fuelCapacityTonnes": 7620
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:kagero",
+      "suggestedCatalogId": "ship-class:empire-of-japan:kagero",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Kagero",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:dd:kagero"
+      ],
+      "usage": {
+        "records": 18,
+        "quantity": 18,
+        "quantityUnit": "ships",
+        "examples": [
+          "Akigumo",
+          "Amatsukaze",
+          "Arashi",
+          "Hagikaze",
+          "Hatsukaze",
+          "Hayashio",
+          "Isokaze",
+          "Kagero",
+          "Kuroshio",
+          "Maikaze",
+          "Natushio",
+          "Nowaki",
+          "Oyashio",
+          "Shiranui",
+          "Tanikaze",
+          "Tokitsukaze",
+          "Urakaze",
+          "Yukikaze"
+        ]
+      },
+      "populated": {
+        "category": "DD"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "shipOverrides": [
+          {
+            "ship": "Kagero",
+            "overrides": {
+              "fuelCapacityTonnes": 622
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:kamikaze",
+      "suggestedCatalogId": "ship-class:empire-of-japan:kamikaze",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Kamikaze",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:dd:kamikaze"
+      ],
+      "usage": {
+        "records": 9,
+        "quantity": 9,
+        "quantityUnit": "ships",
+        "examples": [
+          "Asakaze",
+          "Asanagi",
+          "Harukaze",
+          "Hatakaze",
+          "Hayate",
+          "Kamikaze",
+          "Matsukaze",
+          "Oite",
+          "Yunagi"
+        ]
+      },
+      "populated": {
+        "category": "DD"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "shipOverrides": [
+          {
+            "ship": "Kamikaze",
+            "overrides": {
+              "fuelCapacityTonnes": 422
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:katori",
+      "suggestedCatalogId": "ship-class:empire-of-japan:katori",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Katori",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:cl:katori"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Katori"
+        ]
+      },
+      "populated": {
+        "category": "CL"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "shipOverrides": []
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:kongo",
+      "suggestedCatalogId": "ship-class:empire-of-japan:kongo",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Kongo",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:bb:kongo"
+      ],
+      "usage": {
+        "records": 4,
+        "quantity": 4,
+        "quantityUnit": "ships",
+        "examples": [
+          "Haruna",
+          "Hiei",
+          "Kirishima",
+          "Kongo"
+        ]
+      },
+      "populated": {
+        "category": "BB"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "BB",
+        "shipOverrides": [
+          {
+            "ship": "Haruna",
+            "overrides": {
+              "fuelCapacityTonnes": 6678
+            }
+          },
+          {
+            "ship": "Hiei",
+            "overrides": {
+              "fuelCapacityTonnes": 6240
+            }
+          },
+          {
+            "ship": "Kirishima",
+            "overrides": {
+              "fuelCapacityTonnes": 6403
+            }
+          },
+          {
+            "ship": "Kongo",
+            "overrides": {
+              "fuelCapacityTonnes": 6000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:kuma",
+      "suggestedCatalogId": "ship-class:empire-of-japan:kuma",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Kuma",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:cl:kuma"
+      ],
+      "usage": {
+        "records": 4,
+        "quantity": 4,
+        "quantityUnit": "ships",
+        "examples": [
+          "Kitakami",
+          "Kuma",
+          "Oi",
+          "Tama"
+        ]
+      },
+      "populated": {
+        "category": "CL"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "shipOverrides": []
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:minekaze",
+      "suggestedCatalogId": "ship-class:empire-of-japan:minekaze",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Minekaze",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:dd:minekaze"
+      ],
+      "usage": {
+        "records": 15,
+        "quantity": 15,
+        "quantityUnit": "ships",
+        "examples": [
+          "Akikaze",
+          "Hakaze",
+          "Hokaze",
+          "Minekaze",
+          "Nadakaze",
+          "Namikaze",
+          "Nokaze",
+          "Numakaze",
+          "Okikaze",
+          "Sawakaze",
+          "Shimakaze",
+          "Shiokaze",
+          "Tachikaze",
+          "Yakaze",
+          "Yukaze"
+        ]
+      },
+      "populated": {
+        "category": "DD"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "shipOverrides": []
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:misc",
+      "suggestedCatalogId": "ship-class:empire-of-japan:misc",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Misc",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:av:misc"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 2,
+        "quantityUnit": "ships",
+        "examples": [
+          "Kimikawa Maru",
+          "Sagara Maru"
+        ]
+      },
+      "populated": {
+        "category": "AV"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "AV",
+        "shipOverrides": [
+          {
+            "ship": "Kimikawa Maru",
+            "overrides": {
+              "fuelCapacityTonnes": 2800
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:misc-cvs",
+      "suggestedCatalogId": "ship-class:empire-of-japan:misc-cvs",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Misc",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:cvs:misc"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Mizuho"
+        ]
+      },
+      "populated": {
+        "category": "CVS"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "CVS",
+        "shipOverrides": [
+          {
+            "ship": "Mizuho",
+            "overrides": {
+              "fuelCapacityTonnes": 3600
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:misc-tender",
+      "suggestedCatalogId": "ship-class:empire-of-japan:misc-tender",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Misc. Tender",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:av:misc-tender"
+      ],
+      "usage": {
+        "records": 3,
+        "quantity": 3,
+        "quantityUnit": "ships",
+        "examples": [
+          "Kamoi",
+          "Kiyokawa Maru",
+          "Notoro"
+        ]
+      },
+      "populated": {
+        "category": "AV"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "AV",
+        "shipOverrides": [
+          {
+            "ship": "Kiyokawa Maru",
+            "overrides": {
+              "fuelCapacityTonnes": 2800
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:mogami",
+      "suggestedCatalogId": "ship-class:empire-of-japan:mogami",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Mogami",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:ca:mogami"
+      ],
+      "usage": {
+        "records": 4,
+        "quantity": 4,
+        "quantityUnit": "ships",
+        "examples": [
+          "Kumano",
+          "Mikuma",
+          "Mogami",
+          "Suzuya"
+        ]
+      },
+      "populated": {
+        "category": "CA"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "CA",
+        "shipOverrides": [
+          {
+            "ship": "Kumano",
+            "overrides": {
+              "fuelCapacityTonnes": 2302
+            }
+          },
+          {
+            "ship": "Mikuma",
+            "overrides": {
+              "fuelCapacityTonnes": 2302
+            }
+          },
+          {
+            "ship": "Mogami",
+            "overrides": {
+              "fuelCapacityTonnes": 2302
+            }
+          },
+          {
+            "ship": "Suzuya",
+            "overrides": {
+              "fuelCapacityTonnes": 2302
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:momi",
+      "suggestedCatalogId": "ship-class:empire-of-japan:momi",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Momi",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:dd:momi"
+      ],
+      "usage": {
+        "records": 21,
+        "quantity": 21,
+        "quantityUnit": "ships",
+        "examples": [
+          "Aoi",
+          "Ashi",
+          "Fuji",
+          "Hagi",
+          "Hasu",
+          "Hishi",
+          "Kaki",
+          "Kaya",
+          "Kiku",
+          "Kuri",
+          "Momi",
+          "Nashi",
+          "Nire",
+          "Sumire",
+          "Susuki",
+          "Tade",
+          "Take",
+          "Tsuga",
+          "Tsuta",
+          "Warabi",
+          "Yomogi"
+        ]
+      },
+      "populated": {
+        "category": "DD"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "shipOverrides": [
+          {
+            "ship": "Momi",
+            "overrides": {
+              "fuelCapacityTonnes": 250
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:mutsuki",
+      "suggestedCatalogId": "ship-class:empire-of-japan:mutsuki",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Mutsuki",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:dd:mutsuki"
+      ],
+      "usage": {
+        "records": 12,
+        "quantity": 12,
+        "quantityUnit": "ships",
+        "examples": [
+          "Fumizuki",
+          "Kikuzuki",
+          "Kisaragi",
+          "Mikazuki",
+          "Minazuki",
+          "Mochizuki",
+          "Mutsuki",
+          "Nagatsuki",
+          "Satasuki",
+          "Uzuki",
+          "Yayoi",
+          "Yuzuki"
+        ]
+      },
+      "populated": {
+        "category": "DD"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "shipOverrides": [
+          {
+            "ship": "Mutsuki",
+            "overrides": {
+              "fuelCapacityTonnes": 450
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:myoko",
+      "suggestedCatalogId": "ship-class:empire-of-japan:myoko",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Myoko",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:ca:myoko"
+      ],
+      "usage": {
+        "records": 4,
+        "quantity": 4,
+        "quantityUnit": "ships",
+        "examples": [
+          "Ashigara",
+          "Haguro",
+          "Myoko",
+          "Nachi"
+        ]
+      },
+      "populated": {
+        "category": "CA"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "CA",
+        "shipOverrides": []
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:nagara",
+      "suggestedCatalogId": "ship-class:empire-of-japan:nagara",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Nagara",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:cl:nagara"
+      ],
+      "usage": {
+        "records": 5,
+        "quantity": 5,
+        "quantityUnit": "ships",
+        "examples": [
+          "Abukuma",
+          "Isuzu",
+          "Kinu",
+          "Natori",
+          "Yura"
+        ]
+      },
+      "populated": {
+        "category": "CL"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "shipOverrides": []
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:nagato",
+      "suggestedCatalogId": "ship-class:empire-of-japan:nagato",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Nagato",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:bb:nagato"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 2,
+        "quantityUnit": "ships",
+        "examples": [
+          "Mutsu",
+          "Nagato"
+        ]
+      },
+      "populated": {
+        "category": "BB"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "BB",
+        "shipOverrides": [
+          {
+            "ship": "Mutsu",
+            "overrides": {
+              "fuelCapacityTonnes": 5560
+            }
+          },
+          {
+            "ship": "Nagato",
+            "overrides": {
+              "fuelCapacityTonnes": 5650
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:otori",
+      "suggestedCatalogId": "ship-class:empire-of-japan:otori",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Otori",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:tb:otori"
+      ],
+      "usage": {
+        "records": 4,
+        "quantity": 4,
+        "quantityUnit": "ships",
+        "examples": [
+          "Hiyodori",
+          "Hyabusa",
+          "Kasasagi",
+          "Otori"
+        ]
+      },
+      "populated": {
+        "category": "TB"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "TB",
+        "shipOverrides": []
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:ryujo",
+      "suggestedCatalogId": "ship-class:empire-of-japan:ryujo",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Ryujo",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:cvl:ryujo"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Ryujo"
+        ]
+      },
+      "populated": {
+        "carrierCapable": true,
+        "category": "CVL"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "CVL",
+        "shipOverrides": [
+          {
+            "ship": "Ryujo",
+            "overrides": {
+              "fuelCapacityTonnes": 2530
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:sendai",
+      "suggestedCatalogId": "ship-class:empire-of-japan:sendai",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Sendai",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:cl:sendai"
+      ],
+      "usage": {
+        "records": 3,
+        "quantity": 3,
+        "quantityUnit": "ships",
+        "examples": [
+          "Jintsu",
+          "Naka",
+          "Sendai"
+        ]
+      },
+      "populated": {
+        "category": "CL"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "shipOverrides": [
+          {
+            "ship": "Sendai",
+            "overrides": {
+              "fuelCapacityTonnes": 1580
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:shiratsuyu",
+      "suggestedCatalogId": "ship-class:empire-of-japan:shiratsuyu",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Shiratsuyu",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:dd:shiratsuyu"
+      ],
+      "usage": {
+        "records": 10,
+        "quantity": 10,
+        "quantityUnit": "ships",
+        "examples": [
+          "Harusame",
+          "Kawakaze",
+          "Murasame",
+          "Samidare",
+          "Shigure",
+          "Shiratsuyu",
+          "Susukaze",
+          "Umikaze",
+          "Yamakaze",
+          "Yudachi"
+        ]
+      },
+      "populated": {
+        "category": "DD"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "shipOverrides": []
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:shokaku",
+      "suggestedCatalogId": "ship-class:empire-of-japan:shokaku",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Shokaku",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:cv:shokaku"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 2,
+        "quantityUnit": "ships",
+        "examples": [
+          "Shokaku",
+          "Zuikaku"
+        ]
+      },
+      "populated": {
+        "carrierCapable": true,
+        "category": "CV"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "CV",
+        "shipOverrides": [
+          {
+            "ship": "Shokaku",
+            "overrides": {
+              "fuelCapacityTonnes": 5000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:soryu",
+      "suggestedCatalogId": "ship-class:empire-of-japan:soryu",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Soryu",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:cv:soryu"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 2,
+        "quantityUnit": "ships",
+        "examples": [
+          "Hiryu",
+          "Soryu"
+        ]
+      },
+      "populated": {
+        "carrierCapable": true,
+        "category": "CV"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "CV",
+        "shipOverrides": [
+          {
+            "ship": "Hiryu",
+            "overrides": {
+              "fuelCapacityTonnes": 4500
+            }
+          },
+          {
+            "ship": "Soryu",
+            "overrides": {
+              "fuelCapacityTonnes": 3730
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:taiyo",
+      "suggestedCatalogId": "ship-class:empire-of-japan:taiyo",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Taiyo",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:cve:taiyo"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Taiyo"
+        ]
+      },
+      "populated": {
+        "carrierCapable": true,
+        "category": "CVE"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "CVE",
+        "shipOverrides": [
+          {
+            "ship": "Taiyo",
+            "overrides": {
+              "fuelCapacityTonnes": 2290
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:takao",
+      "suggestedCatalogId": "ship-class:empire-of-japan:takao",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Takao",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:ca:takao"
+      ],
+      "usage": {
+        "records": 4,
+        "quantity": 4,
+        "quantityUnit": "ships",
+        "examples": [
+          "Atago",
+          "Chokai",
+          "Maya",
+          "Takao"
+        ]
+      },
+      "populated": {
+        "category": "CA"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "CA",
+        "shipOverrides": [
+          {
+            "ship": "Atago",
+            "overrides": {
+              "fuelCapacityTonnes": 2570
+            }
+          },
+          {
+            "ship": "Chokai",
+            "overrides": {
+              "fuelCapacityTonnes": 2570
+            }
+          },
+          {
+            "ship": "Maya",
+            "overrides": {
+              "fuelCapacityTonnes": 2570
+            }
+          },
+          {
+            "ship": "Takao",
+            "overrides": {
+              "fuelCapacityTonnes": 2570
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:tender",
+      "suggestedCatalogId": "ship-class:empire-of-japan:tender",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Tender",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:av:tender"
+      ],
+      "usage": {
+        "records": 3,
+        "quantity": 3,
+        "quantityUnit": "ships",
+        "examples": [
+          "Kasuga Maru",
+          "Sanuki Maru",
+          "Sanyo Maru"
+        ]
+      },
+      "populated": {
+        "category": "AV"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "AV",
+        "shipOverrides": []
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:tone",
+      "suggestedCatalogId": "ship-class:empire-of-japan:tone",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Tone",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:ca:tone"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 2,
+        "quantityUnit": "ships",
+        "examples": [
+          "Chikuma",
+          "Tone"
+        ]
+      },
+      "populated": {
+        "category": "CA"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "CA",
+        "shipOverrides": []
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:type-kiraisen",
+      "suggestedCatalogId": "ship-class:empire-of-japan:type-kiraisen",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Type Kiraisen",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:ssm:type-kiraisen"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 2,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-123",
+          "I-124"
+        ]
+      },
+      "populated": {
+        "category": "SSM"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "SSM",
+        "shipOverrides": []
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:type-l",
+      "suggestedCatalogId": "ship-class:empire-of-japan:type-l",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Type L",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:ss:type-l"
+      ],
+      "usage": {
+        "records": 6,
+        "quantity": 6,
+        "quantityUnit": "ships",
+        "examples": [
+          "RO-63",
+          "RO-64",
+          "RO-65",
+          "RO-66",
+          "RO-67",
+          "RO-68"
+        ]
+      },
+      "populated": {
+        "category": "SS"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "shipOverrides": []
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:wakatake",
+      "suggestedCatalogId": "ship-class:empire-of-japan:wakatake",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Wakatake",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:dd:wakatake"
+      ],
+      "usage": {
+        "records": 8,
+        "quantity": 8,
+        "quantityUnit": "ships",
+        "examples": [
+          "Asagao",
+          "Fuyo",
+          "Karukaya",
+          "Kuretake",
+          "Sanae",
+          "Sawarabi",
+          "Wakatake",
+          "Yugao"
+        ]
+      },
+      "populated": {
+        "category": "DD"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "shipOverrides": [
+          {
+            "ship": "Wakatake",
+            "overrides": {
+              "fuelCapacityTonnes": 250
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:yamato",
+      "suggestedCatalogId": "ship-class:empire-of-japan:yamato",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Yamato",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:bb:yamato"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Yamato"
+        ]
+      },
+      "populated": {
+        "category": "BB"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "BB",
+        "shipOverrides": [
+          {
+            "ship": "Yamato",
+            "overrides": {
+              "fuelCapacityTonnes": 6300
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:yubari",
+      "suggestedCatalogId": "ship-class:empire-of-japan:yubari",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Yubari",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:cl:yubari"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Yubari"
+        ]
+      },
+      "populated": {
+        "category": "CL"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "shipOverrides": []
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:yugumo",
+      "suggestedCatalogId": "ship-class:empire-of-japan:yugumo",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Yugumo",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:dd:yugumo"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Yugumo"
+        ]
+      },
+      "populated": {
+        "category": "DD"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "shipOverrides": [
+          {
+            "ship": "Yugumo",
+            "overrides": {
+              "fuelCapacityTonnes": 600
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship-class:empire-of-japan:zuiho",
+      "suggestedCatalogId": "ship-class:empire-of-japan:zuiho",
+      "entityType": "ship-class",
+      "scope": "Class",
+      "name": "Zuiho",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:class:cvl:zuiho"
+      ],
+      "usage": {
+        "records": 2,
+        "quantity": 2,
+        "quantityUnit": "ships",
+        "examples": [
+          "Shoho",
+          "Zuiho"
+        ]
+      },
+      "populated": {
+        "carrierCapable": true,
+        "category": "CVL"
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "CVL",
+        "shipOverrides": [
+          {
+            "ship": "Shoho",
+            "overrides": {
+              "fuelCapacityTonnes": 2642
+            }
+          },
+          {
+            "ship": "Zuiho",
+            "overrides": {
+              "fuelCapacityTonnes": 2642
+            }
+          }
+        ]
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:adelaide-cl",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Adelaide",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:3:6"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Adelaide"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "formation": "Australian Squadron",
+        "sourceText": "CL Adelaide",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:australia-ca",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Australia",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:3:3"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Australia"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CA",
+        "formation": "Australian Squadron",
+        "sourceText": "CA Australia",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:canberra-ca",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Canberra",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:3:4"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Canberra"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CA",
+        "formation": "Australian Squadron",
+        "sourceText": "CA Canberra",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:capetown-cl",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Capetown",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:5:8"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Capetown"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "formation": "East Indies Squadron",
+        "sourceText": "CL Capetown",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:ceres-cl",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Ceres",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:5:7"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Ceres"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "formation": "East Indies Squadron",
+        "sourceText": "CL Ceres",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:colombo-cl",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Colombo",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:5:9"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Colombo"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "formation": "East Indies Squadron",
+        "sourceText": "CL Colombo",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:cornwall-ca",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Cornwall",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:5:3"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Cornwall"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CA",
+        "formation": "East Indies Squadron",
+        "sourceText": "CA Cornwall",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:danae-cl",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Danae",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:5:10"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Danae"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "formation": "East Indies Squadron",
+        "sourceText": "CL Danae",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:dauntless-cl",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Dauntless",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:5:11"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Dauntless"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "formation": "East Indies Squadron",
+        "sourceText": "CL Dauntless",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:dortetshire-ca",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Dortetshire",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:5:4"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Dortetshire"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CA",
+        "formation": "East Indies Squadron",
+        "sourceText": "CA Dortetshire",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:durban-cl",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Durban",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:5:12"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Durban"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "formation": "East Indies Squadron",
+        "sourceText": "CL Durban",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:electra-dd",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Electra",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:4:7"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Electra"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "formation": "Force Z",
+        "sourceText": "DD Electra",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:emerald-cl",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Emerald",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:5:13"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Emerald"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "formation": "East Indies Squadron",
+        "sourceText": "CL Emerald",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:encounter-dd",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Encounter",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:4:8"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Encounter"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "formation": "Force Z",
+        "sourceText": "DD Encounter",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:enterprise-cl",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Enterprise",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:5:14"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Enterprise"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "formation": "East Indies Squadron",
+        "sourceText": "CL Enterprise",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:exeter-ca",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Exeter",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:5:5"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Exeter"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CA",
+        "formation": "East Indies Squadron",
+        "sourceText": "CA Exeter",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:express-dd",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Express",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:4:9"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Express"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "formation": "Force Z",
+        "sourceText": "DD Express",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:glasgow-cl",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Glasgow",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:5:6"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Glasgow"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "formation": "East Indies Squadron",
+        "sourceText": "CL Glasgow",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:hawkins-cl",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Hawkins",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:5:15"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Hawkins"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "formation": "East Indies Squadron",
+        "sourceText": "CL Hawkins",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:hermes-cvl",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Hermes",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:4:5"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Hermes"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CVL",
+        "formation": "Force Z",
+        "sourceText": "CVL Hermes",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:hobart-cl",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Hobart",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:3:5"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Hobart"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "formation": "Australian Squadron",
+        "sourceText": "CL Hobart",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:jupiter-dd",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Jupiter",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:4:6"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Jupiter"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "formation": "Force Z",
+        "sourceText": "DD Jupiter",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:mauritius-cl",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Mauritius",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:2:3"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Mauritius"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "formation": "Singapore Station",
+        "sourceText": "CL Mauritius",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:perth-cl",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Perth",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:3:7"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Perth"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "formation": "Australian Squadron",
+        "sourceText": "CL Perth",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:prince-of-wales-bb",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Prince of Wales",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:4:3"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Prince of Wales"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "BB",
+        "formation": "Force Z",
+        "sourceText": "BB Prince of Wales",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:repulse-bc",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Repulse",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:4:4"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Repulse"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "BC",
+        "formation": "Force Z",
+        "sourceText": "BC Repulse",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:scout-dd",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Scout",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:1:4"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Scout"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "formation": "China Station",
+        "sourceText": "DD Scout",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:stronghold-dd",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Stronghold",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:2:4"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Stronghold"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "formation": "Singapore Station",
+        "sourceText": "DD Stronghold",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:thanet-dd",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Thanet",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:1:5"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Thanet"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "formation": "China Station",
+        "sourceText": "DD Thanet",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:thenedos-dd",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Thenedos",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:1:6"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Thenedos"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "formation": "China Station",
+        "sourceText": "DD Thenedos",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:british-commonwealth:thracian-dd",
+      "suggestedCatalogId": "ship-class:british-commonwealth:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Thracian",
+      "aliases": [],
+      "factions": [
+        "British Commonwealth"
+      ],
+      "scenarioRecordIds": [
+        "commonwealth-1941:navy:1:3"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Thracian"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "formation": "China Station",
+        "sourceText": "DD Thracian",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:akashi-bb",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Akashi",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:akashi"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Akashi"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "BB",
+        "formation": "HQ Force 'Keibi Kantai' 警備艦隊",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:aratama-maru-ae",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Aratama Maru",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:aratama-maru"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Aratama Maru"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "AE",
+        "formation": "6th Fleet",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:asahi-bb",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Asahi",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:asahi"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Asahi"
+        ]
+      },
+      "populated": {
+        "fuelCapacityTonnes": 2032
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "BB",
+        "formation": "HQ Force 'Keibi Kantai' 警備艦隊",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:chidori-tb",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Chidori",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:chidori"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Chidori"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "TB",
+        "formation": "HQ Force 'Keibi Kantai' 警備艦隊",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:chitose-cvs",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Chitose",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:chitose"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Chitose"
+        ]
+      },
+      "populated": {
+        "fuelCapacityTonnes": 3600
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "CVS",
+        "formation": "6. Carrier Squadron",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:chiyoda-av",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Chiyoda",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:chiyoda"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Chiyoda"
+        ]
+      },
+      "populated": {
+        "fuelCapacityTonnes": 3600
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "AV",
+        "formation": "HQ Force 'Keibi Kantai' 警備艦隊",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:chogei-as",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Chōgei",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:chogei"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Chōgei"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "AS",
+        "formation": "6th Fleet",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:hato-tb",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Hato",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:hato"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Hato"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "TB",
+        "formation": "HQ Force 'Keibi Kantai' 警備艦隊",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:hatsukari-tb",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Hatsukari",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:hatsukari"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Hatsukari"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "TB",
+        "formation": "HQ Force 'Keibi Kantai' 警備艦隊",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-1-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-1",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-1"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-1"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 7",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-10-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-10",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-10"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-10"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "6th Fleet",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-121-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-121",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-121"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-121"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 13",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-122-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-122",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-122"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-122"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 13",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-15-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-15",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-15"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-15"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 1",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-16-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-16",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-16"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-16"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 1",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-17-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-17",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-17"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-17"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 1",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-18-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-18",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-18"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-18"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 2",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-19-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-19",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-19"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-19"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 2",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-2-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-2",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-2"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-2"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 7",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-20-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-20",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-20"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-20"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 2",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-21-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-21",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-21"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-21"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 3",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-22-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-22",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-22"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-22"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 3",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-23-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-23",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-23"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-23"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 3",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-24-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-24",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-24"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-24"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 4",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-25-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-25",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-25"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-25"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 4",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-26-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-26",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-26"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-26"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 4",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-3-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-3",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-3"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-3"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 7",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-4-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-4",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-4"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-4"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 8",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-5-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-5",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-5"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-5"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 8",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-52-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-52",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-52"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-52"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Naval District",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-53-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-53",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-53"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-53"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 18",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-54-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-54",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-54"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-54"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 18",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-55-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-55",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-55"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-55"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 18",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-56-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-56",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-56"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-56"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 19",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-57-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-57",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-57"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-57"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 19",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-58-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-58",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-58"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-58"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 19",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-59-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-59",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-59"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-59"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 28",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-6-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-6",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-6"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-6"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 8",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-60-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-60",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-60"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-60"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 28",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-62-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-62",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-62"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-62"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 29",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-64-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-64",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-64"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-64"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 29",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-65-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-65",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-65"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-65"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 30",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-66-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-66",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-66"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-66"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 30",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-68-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-68",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-68"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-68"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 12",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-69-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-69",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-69"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-69"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 12",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-7-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-7",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-7"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-7"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "6th Fleet",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-70-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-70",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-70"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-70"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 12",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-71-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-71",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-71"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-71"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 20",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-72-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-72",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-72"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-72"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 20",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-73-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-73",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-73"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-73"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 20",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-74-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-74",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-74"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-74"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 11",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-75-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-75",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-75"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-75"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 11",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-8-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-8",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-8"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-8"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "6th Fleet",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:i-9-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "I-9",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:i-9"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "I-9"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "6th Fleet",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:inazuma-dd",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Inazuma",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:inazuma"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Inazuma"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "formation": "20. Division",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:jingei-as",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Jingei",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:jingei"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Jingei"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "AS",
+        "formation": "6th Fleet",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:kamikawa-maru-av",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Kamikawa Maru",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:kamikawa-maru"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Kamikawa Maru"
+        ]
+      },
+      "populated": {
+        "fuelCapacityTonnes": 2800
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "AV",
+        "formation": "6. Carrier Squadron",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:kari-tb",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Kari",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:kari"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Kari"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "TB",
+        "formation": "HQ Force 'Keibi Kantai' 警備艦隊",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:kashii-cl",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Kashii",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:kashii"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Kashii"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "formation": "HQ Force 'Keibi Kantai' 警備艦隊",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:kashima-cl",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Kashima",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:kashima"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Kashima"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "formation": "HQ Force 'Keibi Kantai' 警備艦隊",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:kiji-tb",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Kiji",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:kiji"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Kiji"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "TB",
+        "formation": "HQ Force 'Keibi Kantai' 警備艦隊",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:kiso-cl",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Kiso",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:kiso"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Kiso"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "formation": "88. Cruiser Squadron",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:kunikawa-maru-av",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Kunikawa Maru",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:kunikawa-maru"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Kunikawa Maru"
+        ]
+      },
+      "populated": {
+        "fuelCapacityTonnes": 2800
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "AV",
+        "formation": "1st Fleet 'Yasen Butai' 第二艦隊",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:manazuru-tb",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Manazuru",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:manazuru"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Manazuru"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "TB",
+        "formation": "HQ Force 'Keibi Kantai' 警備艦隊",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:nagara-cl",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Nagara",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:nagara"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Nagara"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "formation": "88. Cruiser Squadron",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:nagoya-maru-as",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Nagoya Maru",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:nagoya-maru"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Nagoya Maru"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "AS",
+        "formation": "6th Fleet",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:ondo-ao",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Ondo",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:ondo"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Ondo"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "AO",
+        "formation": "6th Fleet",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:rio-de-janeiro-maru-as",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Rio de Janeiro Maru",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:rio-de-janeiro-maru"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Rio de Janeiro Maru"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "AS",
+        "formation": "6th Fleet",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:ro-33-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Ro-33",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:ro-33"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Ro-33"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 21",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:ro-34-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Ro-34",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:ro-34"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Ro-34"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 21",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:ro-60-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Ro-60",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:ro-60"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Ro-60"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 26",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:ro-61-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Ro-61",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:ro-61"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Ro-61"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 26",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:ro-62-ss",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Ro-62",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:ro-62"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Ro-62"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "SS",
+        "formation": "Division 26",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:sagi-tb",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Sagi",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:sagi"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Sagi"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "TB",
+        "formation": "HQ Force 'Keibi Kantai' 警備艦隊",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:santos-maru-as",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Santos Maru",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:santos-maru"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Santos Maru"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "AS",
+        "formation": "6th Fleet",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:settsu-bb",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Settsu",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:settsu"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Settsu"
+        ]
+      },
+      "populated": {
+        "fuelCapacityTonnes": 2700
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "BB",
+        "formation": "HQ Force 'Keibi Kantai' 警備艦隊",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:taigei-as",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Taigei",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:taigei"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Taigei"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "AS",
+        "formation": "6th Fleet",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:tatsuta-cl",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Tatsuta",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:tatsuta"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Tatsuta"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "formation": "88. Cruiser Squadron",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:tenryu-cl",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Tenryu",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:tenryu"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Tenryu"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "CL",
+        "formation": "88. Cruiser Squadron",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:toa-maru-ao",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Toa Maru",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:toa-maru"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Toa Maru"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "AO",
+        "formation": "6th Fleet",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:tomozuru-tb",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Tomozuru",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:tomozuru"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Tomozuru"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "TB",
+        "formation": "HQ Force 'Keibi Kantai' 警備艦隊",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:wakaba-dd",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Wakaba",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:wakaba"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Wakaba"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "DD",
+        "formation": "21. Division",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:yamashiro-bb",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Yamashiro",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:yamashiro"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Yamashiro"
+        ]
+      },
+      "populated": {
+        "fuelCapacityTonnes": 5200
+      },
+      "provisional": [],
+      "context": {
+        "hullCategory": "BB",
+        "formation": "HQ Force 'Keibi Kantai' 警備艦隊",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    },
+    {
+      "inventoryId": "inv:ship:empire-of-japan:yasukuni-maru-as",
+      "suggestedCatalogId": "ship-class:empire-of-japan:unidentified",
+      "entityType": "ship-class",
+      "scope": "Unclassified ship",
+      "name": "Yasukuni Maru",
+      "aliases": [],
+      "factions": [
+        "Empire of Japan"
+      ],
+      "scenarioRecordIds": [
+        "japan-ijn:ship:yasukuni-maru"
+      ],
+      "usage": {
+        "records": 1,
+        "quantity": 1,
+        "quantityUnit": "ships",
+        "examples": [
+          "Yasukuni Maru"
+        ]
+      },
+      "populated": {},
+      "provisional": [],
+      "context": {
+        "hullCategory": "AS",
+        "formation": "6th Fleet",
+        "task": "Identify the ship class; give the class entry catalogId and list this inventoryId."
+      }
+    }
+  ]
+}
