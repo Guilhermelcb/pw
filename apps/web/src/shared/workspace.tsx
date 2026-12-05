@@ -29,14 +29,26 @@ import { conditionLayer, ConditionPanel } from '../terrain/panels.js';
 import { download, message } from '../forms.js';
 import { changedMission, SharedError, sharedAPI, useSharedCampaign, type Operation } from './client.js';
 import { SharedAdvancement } from './advancement.js';
+import { drawIntelligence, intelPointLayer } from './intel-map.js';
+import { ActivityFeed, IntelList, MovementFeasibility, movementPayload, PlayerOrders, RecordAttributes } from './player.js';
+import { AdjudicationPanel, IntelligencePanel, ParticipationPanel, ReviewQueue } from './admin.js';
+import { administrativeRoles } from '../../../../packages/shared-campaign/play.js';
 
-const panels = ['Military records', 'Geographical features', 'Movement orders', 'Air operations', 'Regional clocks'] as const;
-type Panel = typeof panels[number];
+const adminPanels = ['Military records', 'Geographical features', 'Movement orders', 'Air operations', 'Regional clocks',
+  'Players', 'Intelligence', 'Review queue', 'Adjudication', 'Activity'] as const;
+const playerPanels = ['Forces', 'Intelligence', 'Orders', 'Activity', 'Geographical features', 'Regional clocks'] as const;
+type Panel = typeof adminPanels[number] | typeof playerPanels[number];
+const roleNames: Record<CampaignRole, string> = { owner: 'Owner', admin: 'Administrator', player: 'Player', observer: 'Observer' };
+const visibilityNames: Record<SharedSnapshot['visibility'], string> = { 'administrator-only': 'Administrator-only', restricted: 'Restricted player views',
+  'unrestricted-testing': 'Unrestricted testing' };
 const pageSize = 35;
 const labelsKey = 'atlas.shared.labels';
 
 export function SharedWorkspace({ id, showLobby }: { id: string; showLobby: () => void }) {
   const { snapshot, accept, problem, connection } = useSharedCampaign(id);
+  const [previewing, setPreviewing] = useState('');
+  if (snapshot && previewing && administrativeRoles.has(snapshot.role))
+    return <PlayerPreview id={id} userId={previewing} close={() => setPreviewing('')} showLobby={showLobby} />;
   if (!snapshot) return <section className="shared-lobby">
     {problem ? <p role="alert">{message(problem)}</p> : <p role="status">Loading shared campaign…</p>}
     <div className="actions">
@@ -44,18 +56,46 @@ export function SharedWorkspace({ id, showLobby }: { id: string; showLobby: () =
       {problem instanceof SharedError && problem.status === 401 && <a href={sharedAPI.login()}>Sign in with Discord</a>}
     </div>
   </section>;
-  return <SharedMap snapshot={snapshot} accept={(change) => accept.current?.(change)} connection={connection} showLobby={showLobby} />;
+  return <SharedMap snapshot={snapshot} accept={(change) => accept.current?.(change)} connection={connection} showLobby={showLobby} preview={setPreviewing} />;
 }
 
-function SharedMap({ snapshot, accept, connection, showLobby }: {
+/** An administrator's look at a player's view. It is the server's restricted read model for that player, not a client-side filter. */
+function PlayerPreview({ id, userId, close, showLobby }: { id: string; userId: string; close: () => void; showLobby: () => void }) {
+  const [snapshot, setSnapshot] = useState<SharedSnapshot>();
+  const [error, setError] = useState('');
+  const [attempt, reload] = useState(0);
+  useEffect(() => {
+    let active = true;
+    setError('');
+    sharedAPI.playerView(id, userId).then((value) => { if (active) setSnapshot(value); }, (failure: unknown) => { if (active) setError(message(failure)); });
+    return () => { active = false; };
+  }, [id, userId, attempt]);
+  if (!snapshot) return <section className="shared-lobby">
+    {error ? <p role="alert">{error}</p> : <p role="status">Loading the player's view…</p>}
+    <button type="button" onClick={close}>Back to administration</button>
+  </section>;
+  return <SharedMap key={snapshot.revision + ':' + attempt} snapshot={snapshot} accept={() => undefined} connection="Live" showLobby={showLobby}
+    previewOf={{ close, refresh: () => reload((old) => old + 1) }} />;
+}
+
+function SharedMap({ snapshot, accept, connection, showLobby, preview, previewOf }: {
   snapshot: SharedSnapshot;
   accept: NonNullable<ReturnType<typeof useSharedCampaign>['accept']['current']>;
   connection: ReturnType<typeof useSharedCampaign>['connection'];
   showLobby: () => void;
+  preview?: (userId: string) => void;
+  previewOf?: { close: () => void; refresh: () => void };
 }) {
-  const { scenario: s, role, id } = snapshot;
-  const editable = role === 'admin';
-  const [panel, setPanel] = useState<Panel>('Military records');
+  const { scenario: s, role, id, play } = snapshot;
+  const administrator = administrativeRoles.has(role) && !previewOf;
+  const editable = administrator;
+  const playing = !administrator;
+  const panels: readonly Panel[] = administrator ? adminPanels : playerPanels;
+  const control = useMemo(() => new Map(play.control.map((entry) => [entry.id, entry])), [play.control]);
+  const [panel, setPanel] = useState<Panel>(administrator ? 'Military records' : 'Forces');
+  const [intelId, selectIntel] = useState('');
+  const [route, setRoute] = useState<Location[]>();
+  const [revising, setRevising] = useState<{ id: string; expected: string }>();
   const [recordId, selectRecord] = useState('');
   const [featureId, selectFeature] = useState('');
   const [missionId, selectMission] = useState<string>();
@@ -86,7 +126,7 @@ function SharedMap({ snapshot, accept, connection, showLobby }: {
   const profile = s.military.settings?.zoom ?? defaultZoomProfile;
   const options = useMemo(() => ({ zoom, profile }), [zoom, profile]);
   const prefs = useMemo(() => ({ ...defaultMilitaryMapPrefs, labels }), [labels]);
-  const orders = useRoutePlanner(s, map, style, ready, recordId, () => setPanel('Movement orders'));
+  const orders = useRoutePlanner(s, map, style, ready, recordId, () => setPanel(administrator ? 'Movement orders' : 'Orders'));
   const track = useMemo(() => s.executions.flatMap((entry) => {
     const order = orderNames.get(entry.orderId);
     return order && entry.status !== 'Cancelled' ? [{ order, distance: entry.distanceMeters, status: entry.status }] : [];
@@ -103,7 +143,8 @@ function SharedMap({ snapshot, accept, connection, showLobby }: {
 
   function setPanelAndPlot(next: Panel) {
     if (next !== 'Air operations') picker.current = undefined;
-    if (next !== 'Movement orders') {
+    if (next !== 'Orders' && next !== 'Review queue') setRoute(undefined);
+    if (next !== 'Movement orders' && next !== 'Orders') {
       orders.setPlot(false);
       orders.setPlacement(undefined);
     }
@@ -113,16 +154,18 @@ function SharedMap({ snapshot, accept, connection, showLobby }: {
   function inspectRecord(next: string) {
     if (next !== recordId) setEdit(undefined);
     selectRecord(next);
-    setPanelAndPlot('Military records');
+    setPanelAndPlot(administrator ? 'Military records' : 'Forces');
   }
 
   const mapClick = useRef<(event: MapMouseEvent) => void>();
   mapClick.current = (event) => {
     if (!map || !ready.current) return;
     if (picker.current) { picker.current([wrap(event.lngLat.lng), event.lngLat.lat]); return; }
-    if (panel === 'Movement orders' && orders.handleClick(event)) return;
+    if ((panel === 'Movement orders' || panel === 'Orders') && orders.handleClick(event)) return;
     setStack([]);
     const hits = map.queryRenderedFeatures(event.point);
+    const contact = hits.find((hit) => hit.layer.id === intelPointLayer)?.properties.intelId;
+    if (contact) { selectIntel(String(contact)); setPanelAndPlot('Intelligence'); return; }
     const air = hits.find((hit) => hit.layer.id === aviationPointLayer)?.properties.missionId;
     if (air) { selectMission(String(air)); setPanelAndPlot('Air operations'); return; }
     const ids = [...new Set(hits.flatMap((hit) =>
@@ -167,6 +210,9 @@ function SharedMap({ snapshot, accept, connection, showLobby }: {
   useEffect(() => {
     if (map && ready.current) drawCampaign(map, s);
   }, [map, style, s.campaign.regions, s.features]);
+  useEffect(() => {
+    if (map && ready.current) drawIntelligence(map, play.intelligence, intelId, route);
+  }, [map, style, play.intelligence, intelId, route]);
 
   const locate = (point: Location) => map?.easeTo({ center: point, zoom: Math.max(7, map.getZoom()) });
   const submit = async (operation: Operation) => {
@@ -177,9 +223,18 @@ function SharedMap({ snapshot, accept, connection, showLobby }: {
   };
   const doExport = async () => {
     setError('');
-    try { download(s.name + '.pw4.json', await sharedAPI.export(id)); }
+    try { download(s.name + (playing ? '.player-view.json' : '.pw4.json'), await sharedAPI.export(id)); }
     catch (failure) { setError(message(failure)); }
   };
+  const doAdministration = async () => {
+    setError('');
+    try { download(s.name + '.administration.json', await sharedAPI.administration(id)); }
+    catch (failure) { setError(message(failure)); }
+  };
+  const visibleRecords = useMemo(() => playing ? [...records].sort((a, b) => Number(!!control.get(b.id)?.view) - Number(!!control.get(a.id)?.view)) : records,
+    [records, control, playing]);
+  const describeRecord = (item: MilitaryRecord) => recordLabels[item.kind] + (playing ? control.get(item.id)?.order ? ' · under your command'
+    : control.get(item.id)?.view ? ' · visible to you' : '' : '');
   const listTab = (name: Panel) => (
     <button key={name} type="button" className={panel === name ? 'active' : ''} aria-pressed={panel === name} onClick={() => setPanelAndPlot(name)}>
       {name}
@@ -188,10 +243,18 @@ function SharedMap({ snapshot, accept, connection, showLobby }: {
 
   return <>
     <div className="shared-banner">
-      <div><h1>{snapshot.name}</h1><p>{snapshot.visibility === 'administrator-only' ? 'Administrator-only' : 'Unrestricted testing'} · {editable ? 'Administrator' : 'Member'}</p></div>
+      <div><h1>{snapshot.name}</h1><p>{visibilityNames[snapshot.visibility]} · {previewOf ? 'Preview of ' + snapshot.viewer.name + ' (' + roleNames[snapshot.viewer.role] + ')'
+        : roleNames[role] + (playing ? ' workspace' : ' workspace')}</p></div>
       <span className="flex" />
-      <button type="button" onClick={showLobby}>All campaigns</button>
-      <button type="button" className="outlined" onClick={() => void doExport()}>Export portable scenario</button>
+      {previewOf ? <>
+        <p role="status" className="shared-preview-note">Read-only preview built by the server from this player's permissions.</p>
+        <button type="button" onClick={previewOf.refresh}>Refresh preview</button>
+        <button type="button" className="primary" onClick={previewOf.close}>Back to administration</button>
+      </> : <>
+        <button type="button" onClick={showLobby}>All campaigns</button>
+        <button type="button" className="outlined" onClick={() => void doExport()}>{playing ? 'Export my view' : 'Export portable scenario'}</button>
+        {administrator && <button type="button" className="outlined" onClick={() => void doAdministration()}>Export administration</button>}
+      </>}
     </div>
     <div className="body shared-body">
       <section className="mapstage shared-canvas" aria-label="Shared campaign map">
@@ -210,7 +273,7 @@ function SharedMap({ snapshot, accept, connection, showLobby }: {
           setLabels(event.target.checked);
           try { localStorage.setItem(labelsKey, String(event.target.checked)); } catch { /* Optional display preference. */ }
         }} /> Military unit labels</label>
-        {panel === 'Military records' && <>
+        {(panel === 'Military records' || panel === 'Forces') && <>
           {stack.length > 1 && <section aria-label="Military counter stack">
             <h2>Counter stack ({stack.length})</h2>
             {stack.map((item) => <button type="button" className="entry" key={item} aria-pressed={item === recordId} onClick={() => inspectRecord(item)}>
@@ -218,8 +281,8 @@ function SharedMap({ snapshot, accept, connection, showLobby }: {
             </button>)}
           </section>}
           <section>
-            <RecordList ariaLabel="Search military records" items={records} selected={recordId} select={inspectRecord}
-              describe={(item) => recordLabels[item.kind]} />
+            <RecordList ariaLabel="Search military records" items={visibleRecords} selected={recordId} select={inspectRecord}
+              describe={describeRecord} />
           </section>
           {record && <>
             <MilitaryInspector record={record} records={records} location={position} select={inspectRecord}
@@ -232,6 +295,8 @@ function SharedMap({ snapshot, accept, connection, showLobby }: {
                   setEdit(undefined);
                 }} cancel={() => setEdit(undefined)} />
             </section>}
+            {playing && !previewOf && <RecordAttributes key={record.revision} id={id} record={record} settings={play.settings[0]}
+              canEdit={!!control.get(record.id)?.edit && role === 'player'} />}
             <AviationSummary key={record.id} s={s} record={record} rings={ringsId === record.id}
               setRings={(on) => setRingsId(on ? record.id : '')}
               openMission={(mission) => { selectMission(mission); setPanelAndPlot('Air operations'); }}
@@ -280,13 +345,38 @@ function SharedMap({ snapshot, accept, connection, showLobby }: {
             save: editable ? async (mission, expected, action) => changedMission(await submit({ kind: 'air.save', mission, action, expected })) : undefined,
           }} />}
         {panel === 'Regional clocks' && <SharedAdvancement snapshot={snapshot} accept={accept} canEdit={connection === 'Live' && editable} />}
-        {editable && <section><ManageAccess id={id} /></section>}
+        {panel === 'Intelligence' && (administrator
+          ? <IntelligencePanel snapshot={snapshot} accept={accept} locate={locate} selected={intelId} select={selectIntel}
+            setPicker={(handler) => { picker.current = handler; }} />
+          : <IntelList contacts={play.intelligence} selected={intelId} select={selectIntel} locate={locate} />)}
+        {panel === 'Orders' && <>
+          <PlayerOrders snapshot={snapshot} planner={orders} revising={revising} setRevising={setRevising} observer={role !== 'player' || !!previewOf}
+            setDraftPoints={setRoute} setPicker={(handler) => { picker.current = handler; }} />
+          {orders.draft && orders.current && <>
+            <OrderInspector key={orders.current.id} s={s} plan={orders} locate={locate} openSubject={inspectRecord} setPreview={() => undefined} shared={{
+              draftLabel: 'Save draft order', readyLabel: 'Submit for approval',
+              save: async (order, status) => {
+                await sharedAPI.player(id, { kind: 'submission.save', id: revising?.id, expected: revising?.expected ?? null,
+                  payload: movementPayload(s, order), submit: status === 'Ready' });
+                setRevising(undefined);
+                orders.cancel();
+              },
+            }} />
+            <MovementFeasibility id={id} payload={movementPayload(s, orders.current)} />
+          </>}
+        </>}
+        {panel === 'Activity' && <ActivityFeed notifications={play.notifications} reports={playing ? play.reports : undefined} />}
+        {panel === 'Players' && preview && <ParticipationPanel snapshot={snapshot} accept={accept} preview={preview} />}
+        {panel === 'Review queue' && <ReviewQueue snapshot={snapshot} accept={accept} showRoute={setRoute} />}
+        {panel === 'Adjudication' && <AdjudicationPanel snapshot={snapshot} accept={accept} />}
+        {editable && panel === 'Players' && <section><ManageAccess id={id} /></section>}
       </aside>
     </div>
     {error && <p className="alert" role="alert">{error}</p>}
     <div className="status">
-      <span role="status">{connection === 'Live' ? 'Live updates' : connection + '…'} · Revision {snapshot.revision}</span>
-      <span>{records.length} military records</span>
+      <span role="status">{previewOf ? 'Preview' : connection === 'Live' ? 'Live updates' : connection + '…'} · Revision {snapshot.revision}</span>
+      <span>{records.length} {playing ? 'known' : ''} military records</span>
+      {playing && <span>{play.intelligence.length} intelligence contacts</span>}
       <span className="flex" />
       <span>{clock(s.campaignDate)}</span>
     </div>
@@ -427,7 +517,7 @@ function OrderDeparture({ scenario, order, editable, schedule }: {
 
 function ManageAccess({ id }: { id: string }) {
   const [userId, setUserId] = useState('');
-  const [role, setRole] = useState<CampaignRole>('member');
+  const [role, setRole] = useState<CampaignRole>('observer');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -444,7 +534,7 @@ function ManageAccess({ id }: { id: string }) {
     }}>
       <label>Atlas account ID<input value={userId} onChange={(event) => setUserId(event.target.value)} required /></label>
       <label>Campaign role<select value={role} onChange={(event) => setRole(event.target.value as CampaignRole)}>
-        <option value="member">Member</option><option value="admin">Administrator</option>
+        <option value="observer">Observer</option><option value="player">Player</option><option value="admin">Administrator</option>
       </select></label>
       <button disabled={busy}>Grant campaign access</button>
     </form>

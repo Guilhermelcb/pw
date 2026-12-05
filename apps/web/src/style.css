@@ -890,3 +890,18 @@ button.date small { color: #8fa0a3; }
     flex-wrap: wrap;
   }
 }
+
+/* v0.9.0 player participation */
+.play-card { display: grid; gap: 4px; padding: 8px; margin: 6px 0; border: 1px solid rgba(201, 178, 124, 0.25); border-radius: 6px; background: rgba(17, 30, 38, 0.55); }
+.play-card small { display: block; opacity: 0.8; }
+.play-card .entry { width: 100%; text-align: left; }
+.play-card[data-selected] { border-color: rgba(127, 209, 255, 0.6); }
+.play-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: end; }
+.play-row label { flex: 1 1 120px; }
+.play-filters { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; }
+.play-categories { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; }
+.play-batch { display: grid; grid-template-columns: auto 1fr; gap: 6px; align-items: start; }
+.play-batch > input { margin-top: 14px; }
+.play-note small { display: block; opacity: 0.7; }
+.shared-preview-note { margin: 0 8px; padding: 4px 8px; border: 1px dashed #f0a35b; border-radius: 4px; color: #f0a35b; }
+.shared-form fieldset { border: 1px solid rgba(201, 178, 124, 0.25); border-radius: 6px; padding: 6px; display: grid; gap: 4px; }

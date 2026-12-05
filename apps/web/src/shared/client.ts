@@ -8,7 +8,8 @@ import type { MovementOrder } from '../../../../packages/domain/movement/schema.
 import type { InfrastructureCondition } from '../../../../packages/domain/movement/characteristics.js';
 import type { CampaignRole, CampaignVisibility, CampaignSummary, SharedAdvancePreview,
   SharedChange, SharedSnapshot, SharedUpdates } from '../../../../packages/shared-campaign/protocol.js';
-import { applySharedChange } from '../../../../packages/shared-campaign/records.js';
+import { applyPlayChange, applySharedChange } from '../../../../packages/shared-campaign/records.js';
+import type { OrderPayload } from '../../../../packages/shared-campaign/play.js';
 
 export type Session = { id: string; name: string };
 export type Operation =
@@ -21,6 +22,17 @@ export type Operation =
     expected: string | null }
   | { kind: 'order.schedule'; orderId: string; departureAt: string; expected: string; reason?: string }
   | { kind: 'order.assess'; orderId: string; expected: string; requestedKnots?: number };
+
+/** Participation operations: administrators only, checked again on the server. */
+export type PlayOperation = { kind: string; [key: string]: unknown };
+export type PlayerOperation =
+  | { kind: 'submission.save'; id?: string; payload: OrderPayload; submit: boolean; expected: string | null; note?: string }
+  | { kind: 'submission.withdraw'; id: string; expected: string; reason?: string }
+  | { kind: 'record.edit'; recordId: string; expected: string; patch: { shortName?: string; notes?: string; mapVisibility?: 'Automatic' | 'Always visible' | 'Hidden' } };
+export type MovementCheck = { feasibility: string; totalMeters: number; unknownMeters: number; impassableMeters: number; movingSeconds: number;
+  transitionSeconds: number; earliestDeparture: string; messages: string[] };
+export type AirCheck = { feasible: boolean; departureAt: string; endAt?: string; errors: string[]; warnings: string[] };
+export type BatchResult = { revision: number; results: { id: string; ok: boolean; message: string; status?: string }[] };
 
 export function changedMission(change: SharedChange) {
   const mission = change.rows.find((row) => row.collection === 'aviation.missions' && row.value !== null)?.value;
@@ -68,6 +80,15 @@ export const sharedAPI = {
   preview: (id: string, advance: AdvanceRequest) => request<SharedAdvancePreview>(campaignPath(id) + '/advance/preview', 'POST', advance),
   confirm: (id: string, previewId: string) => request<SharedChange>(campaignPath(id) + '/advance/confirm', 'POST', { previewId }),
   member: (id: string, userId: string, role: CampaignRole) => request<void>(campaignPath(id) + '/members/' + encodeURIComponent(userId), 'PUT', { role }),
+  play: (id: string, operation: PlayOperation) => request<SharedChange>(campaignPath(id) + '/operations', 'POST', operation),
+  player: (id: string, operation: PlayerOperation) =>
+    request<{ revision: number; submissionId?: string; submissionRevision?: string }>(campaignPath(id) + '/player', 'POST', operation),
+  assess: (id: string, payload: OrderPayload) => request<MovementCheck>(campaignPath(id) + '/player/assess', 'POST', { payload }),
+  airCheck: (id: string, payload: OrderPayload) => request<AirCheck>(campaignPath(id) + '/player/air-check', 'POST', { payload }),
+  batch: (id: string, items: PlayOperation[], confirm?: number) =>
+    request<BatchResult | SharedChange>(campaignPath(id) + '/review/batch', 'POST', confirm === undefined ? { items } : { items, confirm }),
+  playerView: (id: string, userId: string) => request<SharedSnapshot>(campaignPath(id) + '/view?as=' + encodeURIComponent(userId)),
+  administration: (id: string) => request<unknown>(campaignPath(id) + '/export/administration'),
 };
 
 type Connection = 'Loading' | 'Connecting' | 'Live' | 'Reconnecting';
@@ -87,9 +108,10 @@ export function useSharedCampaign(id: string) {
       setView((old) => ({ snapshot, connection: connection ?? old.connection }));
     }
     function apply(change: SharedChange) {
-      if (!current || change.revision !== current.revision + 1) return false;
+      // A restricted view skips revisions with nothing visible: such a change names the revision it applies on.
+      if (!current || (change.base ?? change.revision - 1) !== current.revision) return false;
       const scenario = applySharedChange(current.scenario, change);
-      publish({ ...current, revision: change.revision, name: scenario.name, scenario });
+      publish({ ...current, revision: change.revision, name: scenario.name, scenario, play: applyPlayChange(current.play, change) });
       return true;
     }
     function reconnect(full = false, problem?: unknown) {
@@ -107,12 +129,21 @@ export function useSharedCampaign(id: string) {
       backoff = Math.min(backoff * 2, 8000);
     }
     function consume(batch: SharedUpdates) {
+      if (batch.revoked) {
+        // Access ended: drop everything this campaign sent. What was already displayed cannot be recalled.
+        current = undefined;
+        ++address;
+        stream?.close();
+        setView({ connection: 'Loading', problem: new SharedError('Your access to this campaign has ended.', 403) });
+        return true;
+      }
       if (!current || batch.reset) return false;
       for (const change of batch.changes) {
         if (change.revision <= current.revision) continue;
         if (!apply(change)) return false;
       }
-      return current.revision >= batch.revision;
+      // A restricted view stays on its last visible revision when later revisions changed nothing it may see.
+      return !batch.changes.length || current.revision >= batch.revision;
     }
     async function open(full = false) {
       const nextAddress = ++address;

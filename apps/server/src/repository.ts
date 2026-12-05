@@ -3,7 +3,9 @@ import { isDeepStrictEqual } from 'node:util';
 import { ZodError } from 'zod';
 import { checkTopology, inspectScenarioTopology } from '../../../packages/domain/gis.js';
 import { parseScenario, type Feature, type Scenario } from '../../../packages/domain/model.js';
-import { joinScenario, splitScenario } from '../../../packages/shared-campaign/records.js';
+import { joinCampaign, splitCampaign } from '../../../packages/shared-campaign/records.js';
+import { administrativeRoles, defaultSettings, emptyPlay, type Member, type PlayState } from '../../../packages/shared-campaign/play.js';
+import { parsePlay } from '../../../packages/shared-campaign/validate.js';
 import type {
   CampaignRole, CampaignSummary, CampaignVisibility, SharedChange, SharedRow, SharedSnapshot, SharedUpdates,
 } from '../../../packages/shared-campaign/protocol.js';
@@ -21,7 +23,8 @@ const replayByteLimit = 4 * 1024 * 1024;
 type CampaignRow = Omit<CampaignSummary, 'name'> & { metadata: Record<string, unknown> };
 
 const campaignFields = 'c.id, c.revision, c.visibility, c.metadata, m.role';
-const visibleMembership = "m.role = 'admin' OR c.visibility = 'unrestricted-testing'";
+const visibleMembership = "m.role IN ('owner', 'admin') OR c.visibility <> 'administrator-only'";
+const unrestrictedMembership = "m.role IN ('owner', 'admin')";
 
 function summary({ metadata, ...row }: CampaignRow): CampaignSummary {
   return { ...row, name: metadata.name as string };
@@ -37,14 +40,6 @@ async function campaignRow(sql: Sql, userId: string, id: string, lock = false): 
     WHERE c.id = $1 AND m.user_id = $2 AND (${visibleMembership})
     ${lock ? 'FOR UPDATE OF c, m' : ''}`, [id, userId]);
   return row;
-}
-
-async function adminCampaign(sql: Sql, userId: string, id: string): Promise<CampaignRow> {
-  const campaign = await campaignRow(sql, userId, id, true);
-  if (!campaign) throw notFound();
-  if (campaign.role !== 'admin')
-    throw new CampaignRepositoryError(403, 'administrator-required', 'Only campaign administrators can make changes.');
-  return campaign;
 }
 
 function rowsFor(sql: Sql, id: string): Promise<SharedRow[]> {
@@ -96,12 +91,14 @@ async function saveRows(sql: Sql, id: string, rows: SharedRow[]): Promise<void> 
   [id, JSON.stringify(writes)]);
 }
 
-async function recordMembership(sql: Sql, campaignId: string, actorId: string, memberId: string, role: CampaignRole) {
-  const changed = await sql.query(`INSERT INTO pa_memberships (campaign_id, user_id, role) VALUES ($1, $2, $3)
+async function recordMembership(sql: Sql, campaignId: string, actorId: string, memberId: string, role: CampaignRole | null) {
+  const changed = role === null
+    ? await sql.query('DELETE FROM pa_memberships WHERE campaign_id = $1 AND user_id = $2 RETURNING user_id', [campaignId, memberId])
+    : await sql.query(`INSERT INTO pa_memberships (campaign_id, user_id, role) VALUES ($1, $2, $3)
     ON CONFLICT (campaign_id, user_id) DO UPDATE SET role = EXCLUDED.role
     WHERE pa_memberships.role <> EXCLUDED.role RETURNING user_id`, [campaignId, memberId, role]);
   if (changed.length) await sql.query(`INSERT INTO pa_membership_events (campaign_id, actor_id, member_id, role)
-    VALUES ($1, $2, $3, $4)`, [campaignId, actorId, memberId, role]);
+    VALUES ($1, $2, $3, $4)`, [campaignId, actorId, memberId, role ?? 'removed']);
 }
 
 /** The SQL repository preserves portable JSON, including user properties, as scenario rows. */
@@ -110,6 +107,21 @@ function validatedScenario(raw: unknown): Scenario {
   // The portable format omits optional undefined properties. Compare the same representation that SQL stores.
   return JSON.parse(JSON.stringify(parsed)) as Scenario;
 }
+
+function validatedPlay(play: PlayState): PlayState {
+  const parsed = validateScenarioData(() => parsePlay(play));
+  return JSON.parse(JSON.stringify(parsed)) as PlayState;
+}
+
+export type CampaignState = { scenario: Scenario; play: PlayState };
+export type Membership = CampaignSummary & { metadata: Record<string, unknown> };
+export interface MutationContext extends CampaignSummary {
+  scenario: Scenario;
+  play: PlayState;
+  /** Name of a signed-in Atlas account, or undefined. */
+  userName(userId: string): Promise<string | undefined>;
+}
+const adminOnly = (role: CampaignRole) => administrativeRoles.has(role);
 
 export class CampaignRepository {
   constructor(private readonly db: Database) {}
@@ -122,41 +134,86 @@ export class CampaignRepository {
     return rows.map(summary);
   }
 
-  async create(userId: string, raw: unknown, visibility: CampaignVisibility = 'administrator-only'): Promise<SharedSnapshot> {
+  async create(user: { id: string; name: string }, raw: unknown, visibility: CampaignVisibility = 'administrator-only'): Promise<SharedSnapshot> {
     const id = randomUUID();
     const scenario = validatedScenario(raw);
     validateScenarioData(() => inspectScenarioTopology(scenario));
-    const { metadata, rows } = splitScenario(scenario);
+    const play = validatedPlay({ ...emptyPlay(), members: [{ id: user.id, name: user.name, role: 'owner', factionIds: [], updatedAt: new Date().toISOString() }],
+      settings: [defaultSettings()] });
+    const { metadata, rows } = splitCampaign(scenario, play);
     await this.db.transaction(async (sql) => {
       await sql.query('INSERT INTO pa_campaigns (id, visibility, revision, metadata) VALUES ($1, $2, 1, $3::json)',
         [id, visibility, JSON.stringify(metadata)]);
-      await recordMembership(sql, id, userId, userId, 'admin');
+      await recordMembership(sql, id, user.id, user.id, 'owner');
       await saveRows(sql, id, rows);
     });
-    return { id, name: scenario.name, role: 'admin', visibility, revision: 1, scenario };
+    return { id, name: scenario.name, role: 'owner', visibility, revision: 1, scenario, play, restricted: false, viewer: { ...user, role: 'owner' } };
   }
 
-  async load(userId: string, id: string): Promise<SharedSnapshot | undefined> {
+  /** Membership of one user in one campaign, without loading campaign rows. */
+  async membership(userId: string, id: string): Promise<Membership | undefined> {
+    const row = await campaignRow(this.db, userId, id);
+    return row && { ...summary(row), metadata: row.metadata };
+  }
+
+  /** The authoritative campaign at its current revision. Callers authorize access first. */
+  async state(id: string): Promise<CampaignState & { revision: number }> {
     return this.db.transaction(async (sql) => {
-      const row = await campaignRow(sql, userId, id);
-      if (!row) return undefined;
-      return { ...summary(row), scenario: joinScenario(row.metadata, await rowsFor(sql, id)) };
+      const [row] = await sql.query<{ revision: number; metadata: Record<string, unknown> }>('SELECT revision, metadata FROM pa_campaigns WHERE id = $1', [id]);
+      if (!row) throw notFound();
+      return { revision: row.revision, ...joinCampaign(row.metadata, await rowsFor(sql, id)) };
     }, 'repeatable read');
   }
 
-  async mutate(userId: string, id: string, run: (snapshot: SharedSnapshot) => Scenario | Promise<Scenario>): Promise<SharedChange> {
+  /** Membership and authoritative state together, for tools and tests. */
+  async load(userId: string, id: string): Promise<(CampaignSummary & CampaignState) | undefined> {
+    const membership = await this.membership(userId, id);
+    if (!membership) return undefined;
+    const { metadata: _metadata, ...rest } = membership;
+    const state = await this.state(id);
+    return { ...rest, revision: state.revision, scenario: state.scenario, play: state.play };
+  }
+
+  /** Account names and authoritative roles of a campaign's members. */
+  async roster(id: string): Promise<{ id: string; name: string; role: CampaignRole }[]> {
+    return this.db.query<{ id: string; name: string; role: CampaignRole }>(`SELECT u.id, u.name, m.role FROM pa_memberships m
+      JOIN pa_users u ON u.id = m.user_id WHERE m.campaign_id = $1 ORDER BY u.name, u.id`, [id]);
+  }
+
+  /**
+   * Commit one change. `allow` decides which membership roles may run it; the operation itself enforces finer
+   * permissions. Membership roles follow the campaign's member records in the same transaction.
+   */
+  async mutate(userId: string, id: string, run: (context: MutationContext) => Scenario | CampaignState | Promise<Scenario | CampaignState>,
+    allow: (role: CampaignRole) => boolean = adminOnly): Promise<SharedChange> {
     return this.db.transaction(async (sql) => {
-      const row = await adminCampaign(sql, userId, id);
+      const row = await campaignRow(sql, userId, id, true);
+      if (!row) throw notFound();
+      if (!allow(row.role))
+        throw new CampaignRepositoryError(403, 'administrator-required', 'Only campaign administrators can make changes.');
       const currentRows = await rowsFor(sql, id);
-      const current = joinScenario(row.metadata, currentRows);
-      const next = validatedScenario(await run({ ...summary(row), scenario: structuredClone(current) }));
-      if (next.id !== current.id)
+      const current = joinCampaign(row.metadata, currentRows);
+      const userName = async (member: string) => (await sql.query<{ name: string }>('SELECT name FROM pa_users WHERE id = $1', [member]))[0]?.name;
+      const result = await run({ ...summary(row), scenario: structuredClone(current.scenario), play: structuredClone(current.play), userName });
+      const proposed = 'schemaVersion' in result ? { scenario: result, play: current.play } : result;
+      const next = { scenario: validatedScenario(proposed.scenario), play: validatedPlay(proposed.play) };
+      if (next.scenario.id !== current.scenario.id)
         throw new CampaignRepositoryError(409, 'scenario-id-changed', 'A shared campaign must keep its portable scenario ID.');
-      const { metadata, rows } = splitScenario(next);
+      for (const before of current.play.submissions) {
+        const after = next.play.submissions.find((item) => item.id === before.id);
+        if (!after || !isDeepStrictEqual(after.revisions.slice(0, before.revisions.length), before.revisions))
+          throw new CampaignRepositoryError(409, 'immutable-revision', 'Submitted order revisions cannot be changed or removed.');
+      }
+      const { metadata, rows } = splitCampaign(next.scenario, next.play);
       const changes = changedRows(currentRows, rows);
       const change: SharedChange = { revision: row.revision + 1, rows: changes };
       if (!isDeepStrictEqual(row.metadata, metadata)) change.metadata = metadata;
       if (!changes.length && !change.metadata) return { revision: row.revision, rows: [] };
+      for (const member of changes.filter((item) => item.collection === 'play.members')) {
+        const value = member.value as Member | null;
+        const memberId = value?.id ?? current.play.members.find((item) => item.id === member.id)?.id ?? member.id;
+        await recordMembership(sql, id, userId, memberId, value ? value.role : null);
+      }
       await saveRows(sql, id, changes);
       await sql.query(`UPDATE pa_campaigns SET revision = $2, metadata = COALESCE($3::json, metadata), updated_at = now()
         WHERE id = $1`, [id, change.revision, change.metadata ? JSON.stringify(change.metadata) : null]);
@@ -166,10 +223,11 @@ export class CampaignRepository {
     });
   }
 
+  /** Unrestricted change history. Only administrators may replay it; other members receive filtered views. */
   async updates(userId: string, id: string, after: number): Promise<SharedUpdates> {
     return this.db.transaction(async (sql) => {
       const [row] = await sql.query<{ revision: number }>(`SELECT c.revision FROM pa_campaigns c
-        JOIN pa_memberships m ON m.campaign_id = c.id WHERE c.id = $1 AND m.user_id = $2 AND (${visibleMembership})`,
+        JOIN pa_memberships m ON m.campaign_id = c.id WHERE c.id = $1 AND m.user_id = $2 AND (${unrestrictedMembership})`,
       [id, userId]);
       if (!row) throw notFound();
       const { revision } = row;
@@ -183,17 +241,5 @@ export class CampaignRepository {
         return { revision, changes: [], reset: true };
       return { revision, changes: rows.map((item) => item.change!), reset: false };
     }, 'repeatable read');
-  }
-
-  async grant(userId: string, id: string, memberId: string, role: CampaignRole): Promise<void> {
-    await this.db.transaction(async (sql) => {
-      const campaign = await adminCampaign(sql, userId, id);
-      if (role === 'member' && (campaign.visibility === 'administrator-only' || memberId === userId))
-        throw new CampaignRepositoryError(409, 'invalid-membership',
-          'Member access requires an unrestricted testing campaign and cannot replace your active administrator role.');
-      if (!(await sql.query('SELECT id FROM pa_users WHERE id = $1', [memberId])).length)
-        throw new CampaignRepositoryError(404, 'user-not-found', 'Ask this person to sign in once before granting them access.');
-      await recordMembership(sql, id, userId, memberId, role);
-    });
   }
 }

@@ -34,15 +34,17 @@ test('Forty connected clients on the Japan campaign', async () => {
   const id = created.id;
   for (let i = 1; i < clients; i++) {
     const response = await fetch(origin + '/campaigns/' + id + '/members/' + users[i].id, { method: 'PUT',
-      headers: { cookie: cookies[0], origin: frontendOrigin, 'content-type': 'application/json' }, body: JSON.stringify({ role: i < 4 ? 'admin' : 'member' }) });
+      headers: { cookie: cookies[0], origin: frontendOrigin, 'content-type': 'application/json' }, body: JSON.stringify({ role: i < 4 ? 'admin' : 'observer' }) });
     expect(response.status).toBe(204);
   }
 
   started = performance.now();
+  const revisions: number[] = [];
   const loads = await Promise.all(users.map(async (_, i) => {
     const begin = performance.now();
     const snapshot = await (await send(i, '/campaigns/' + id)).json() as SharedSnapshot;
     expect(snapshot.scenario.military.records).toHaveLength(832);
+    revisions[i] = snapshot.revision;
     return performance.now() - begin;
   }));
   const concurrentLoadMs = round(performance.now() - started);
@@ -51,7 +53,7 @@ test('Forty connected clients on the Japan campaign', async () => {
   const arrivals = new Map<number, number[]>();
   const controllers = await Promise.all(users.map(async (_, i) => {
     const controller = new AbortController();
-    const response = await fetch(origin + '/campaigns/' + id + '/events?after=1', { headers: { cookie: cookies[i] }, signal: controller.signal });
+    const response = await fetch(origin + '/campaigns/' + id + '/events?after=' + revisions[i], { headers: { cookie: cookies[i] }, signal: controller.signal });
     const reader = response.body!.getReader(), decoder = new TextDecoder();
     void (async () => {
       let buffer = '';
