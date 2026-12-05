@@ -63,8 +63,12 @@ export function movementRoots(records: MilitaryRecord[]) {
   return records.filter((item) => isEntity(item) && movable.has(item.kind) && item.position.mode === 'independent')
     .map((record) => ({ record, pose: poses.get(record.id) })).filter((item) => !!item.pose);
 }
+// Record arrays are replaced, never mutated, once a scenario is built, so the index can be cached by identity like the
+// poses in resolvePoses. Without it, a pass over every subject (region reassignment, advancement) is quadratic.
+const recordIndex = new WeakMap<MilitaryRecord[], Map<string, MilitaryRecord>>();
 export function physicalRoot(records: MilitaryRecord[], id: string) {
-  const byId = new Map(records.map((item) => [item.id, item]));
+  let byId = recordIndex.get(records);
+  if (!byId) recordIndex.set(records, byId = new Map(records.map((item) => [item.id, item])));
   let current = byId.get(id), guard = 0;
   while (current && guard++ < 256) {
     const parent = physicalParent(current);

@@ -89,7 +89,7 @@ try {
   const a = api(await session(primary, { id: '40000000000000001', name: 'Fictional validation administrator' }));
   const b = api(await session(primary, { id: '40000000000000002', name: 'Fictional second administrator' }));
   let begin = performance.now();
-  const created = await a('/campaigns', 'POST', { scenario, visibility: 'administrator-only' });
+  const created = await a('/campaigns', 'POST', { scenario, visibility: 'restricted' });
   check(created.status === 201, 'import ' + JSON.stringify(created.body).slice(0, 300));
   results.import = { ms: ms(begin), records: created.body.scenario.military.records.length, features: created.body.scenario.features.length };
   const id = created.body.id;
@@ -107,6 +107,28 @@ try {
   check(reference.revision === created.body.revision + 1, 'the membership grant is one journalled revision');
   const diff = differences(loaded.body.scenario, reference.scenario);
   check(!diff.length, 'round trip of the imported scenario: ' + diff.join(', '));
+
+  // Participation: a player of one faction with a record grant submits an order, which an administrator approves.
+  const playerUser = { id: '40000000000000003', name: 'Fictional validation player' };
+  const p = api(await session(primary, playerUser));
+  const subject = reference.scenario.military.records.find((item) => item.kind === 'ground' && item.factionId && item.position?.mode === 'independent');
+  const joined = await a('/campaigns/' + id + '/operations', 'POST', { kind: 'member.save', member: { id: playerUser.id, role: 'player', factionIds: [subject.factionId] } });
+  check(joined.status === 200, 'player membership ' + JSON.stringify(joined.body).slice(0, 300));
+  check((await a('/campaigns/' + id + '/operations', 'POST', { kind: 'grant.save', expected: null, grant: { userId: playerUser.id, targetId: subject.id,
+    scope: 'record', hierarchies: ['administrative'], effect: 'allow', rights: { view: true, edit: true, order: true } } })).status === 200, 'player grant');
+  const [x, y] = subject.position.coordinates;
+  const submitted = await p('/campaigns/' + id + '/player', 'POST', { kind: 'submission.save', submit: true, expected: null, payload: { kind: 'ground-movement',
+    movement: { subjectId: subject.id, name: 'Validation advance', waypoints: [[x, y], [x + 0.02, y + 0.01]], modes: ['off-road'], departureAt: reference.scenario.campaign.regions[0].at } } });
+  check(submitted.status === 200 && submitted.body.submissionId, 'player submission ' + JSON.stringify(submitted.body).slice(0, 300));
+  check((await a('/campaigns/' + id + '/operations', 'POST', { kind: 'submission.review', id: submitted.body.submissionId, expected: submitted.body.submissionRevision, action: 'Approved' })).status === 200, 'approval');
+  const participation = async (url) => ({
+    roster: (await sql(url, 'SELECT campaign_id, user_id, role FROM pa_memberships ORDER BY campaign_id, user_id')).rows,
+    events: (await sql(url, 'SELECT * FROM pa_membership_events ORDER BY id')).rows.map((row) => JSON.stringify(row)),
+    sessions: (await sql(url, 'SELECT count(*)::int AS n FROM pa_sessions')).rows[0].n,
+    ownerPlay: JSON.stringify((await a('/campaigns/' + id)).body.play),
+    playerView: JSON.stringify((await p('/campaigns/' + id)).body),
+    history: JSON.stringify((await a('/campaigns/' + id + '/history?limit=200')).body),
+  });
 
   // Event stream: B listens while A edits.
   const controller = new AbortController();
@@ -168,6 +190,9 @@ try {
   check(after.revision === before.revision && JSON.stringify(after.scenario) === JSON.stringify(before.scenario), 'state after restart');
   const history = (await a('/campaigns/' + id + '/history')).body.changes;
   results.historyAfterRestart = history.length;
+  const participationBefore = await participation(databaseUrl(primary));
+  const playerView = JSON.parse(participationBefore.playerView);
+  check(playerView.restricted && playerView.play.submissions.length === 1 && playerView.play.submissions[0].status !== 'Submitted', 'the player sees the reviewed order');
   await stop(instance);
 
   // Backup and restore with the documented commands.
@@ -185,6 +210,12 @@ try {
   const primaryExport = JSON.stringify(after.scenario);
   check(JSON.stringify(restoredExport.body) === primaryExport, 'restored export equals the original');
   results.backup.restoredRevision = (await a('/campaigns/' + id)).body.revision;
+  // Memberships, membership journal, sessions, permissions, submission history and the player's filtered view survive.
+  const participationAfter = await participation(databaseUrl(restored));
+  for (const key of Object.keys(participationBefore))
+    check(JSON.stringify(participationAfter[key]) === JSON.stringify(participationBefore[key]), 'restored ' + key + ' equals the original');
+  results.backup.participation = { members: participationAfter.roster.length, membershipEvents: participationAfter.events.length,
+    submissions: playerView.play.submissions.length, submissionStatus: playerView.play.submissions[0].status, playerViewIdentical: true };
   results.portableExportBytes = primaryExport.length;
   await stop(instance);
   instance = undefined;

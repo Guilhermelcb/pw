@@ -30,8 +30,14 @@ export type ServerOptions = {
   auth: AuthOptions;
   environment: Environment;
   logger?: boolean;
+  /**
+   * Fallback check of each open stream for session expiry. Every commit, reversal and sign-out on this process wakes
+   * the affected streams at once, so the interval only bounds how long an expired session keeps a stream open. Each
+   * check costs two queries per stream: at 2 s, forty idle streams used about a tenth of a CPU core.
+   */
   pollIntervalMs?: number;
 };
+const defaultPollIntervalMs = 15_000;
 const bodyLimit = 16 * 1024 * 1024;
 const revision = z.coerce.number().int().min(0).max(Number.MAX_SAFE_INTEGER);
 const campaignId = z.string().uuid();
@@ -59,12 +65,27 @@ async function validate<T>(run: () => T | Promise<T>): Promise<T> {
 }
 
 export function buildServer(options: ServerOptions) {
-  const app = Fastify({ logger: options.logger ?? false, disableRequestLogging: true, bodyLimit });
+  // Event streams are long-lived: on shutdown, close every connection instead of waiting for clients to leave.
+  const app = Fastify({ logger: options.logger ?? false, disableRequestLogging: true, bodyLimit, forceCloseConnections: true });
   const repository = new CampaignRepository(options.db);
   const previews = new Map<string, { campaignId: string; userId: string; revision: number; expires: number; preview: CampaignPreview }>();
   const subscribers = new Map<string, Set<() => void>>();
   const closeStreams = new Set<() => void>();
   const notify = (id: string) => subscribers.get(id)?.forEach((wake) => wake());
+  /**
+   * Writes to one campaign run one at a time in this process. PostgreSQL serializes them anyway (the campaign row is
+   * locked for update), but a burst of writes would otherwise hold every pooled connection while waiting for that lock,
+   * starving reads and timing out on a small instance. Queued here, a write holds a connection only while it runs.
+   */
+  const writeQueues = new Map<string, Promise<unknown>>();
+  function serialized<T>(id: string, run: () => Promise<T>): Promise<T> {
+    const previous = writeQueues.get(id) ?? Promise.resolve();
+    const next = previous.then(run, run);
+    const tail = next.catch(() => undefined);
+    writeQueues.set(id, tail);
+    void tail.then(() => { if (writeQueues.get(id) === tail) writeQueues.delete(id); });
+    return next;
+  }
   const frontendOrigin = new URL(options.auth.frontendOrigin).origin;
   app.register(cors, { origin: frontendOrigin, credentials: true, methods: ['GET', 'POST', 'PUT', 'OPTIONS'] });
   app.addHook('preClose', async () => { closeStreams.forEach((close) => close()); });
@@ -78,6 +99,9 @@ export function buildServer(options: ServerOptions) {
     if (Number.isInteger(status) && status >= 400 && status < 500) {
       return reply.code(status).send({ code: details?.code ?? 'request_rejected', message: details?.message ?? 'The request was rejected.' });
     }
+    // The connection pool timed out: the process is saturated (typically CPU on a small instance). Ask the client to retry.
+    if (details?.message === 'timeout exceeded when trying to connect')
+      return reply.code(503).send({ code: 'temporarily_unavailable', message: 'The server is busy. Try again in a moment.' });
     if (status === 503) return reply.code(503).send({ code: 'temporarily_unavailable', message: details?.message ?? 'The server is temporarily unavailable.' });
     // Database messages, OAuth parameters, cookies and scenario payloads do not belong in API responses or logs.
     app.log.error({ code: details?.code, errorType: details?.name }, 'Server request failed');
@@ -97,6 +121,10 @@ export function buildServer(options: ServerOptions) {
       }
     });
     const { readSession } = registerAuth(api, { ...options.auth, db: options.db });
+    // A signed-out session closes its streams now instead of at the next fallback check.
+    api.addHook('onResponse', async (request) => {
+      if (request.method === 'POST' && request.routeOptions.url?.endsWith('/auth/logout')) subscribers.forEach((wakes) => wakes.forEach((wake) => wake()));
+    });
     const user = async (request: FastifyRequest) => {
       const identity = await readSession(request);
       if (!identity) throw new OperationError(401, 'sign_in_required', 'Sign in with Discord to open a shared campaign.');
@@ -178,7 +206,7 @@ export function buildServer(options: ServerOptions) {
     const commit = async (identity: { id: string; name: string }, id: string,
       run: (context: MutationContext, actor: { id: string; name: string }) => Promise<CampaignState | Scenario> | CampaignState | Scenario,
       allow?: (role: CampaignRole) => boolean) => {
-      const change = await repository.mutate(identity.id, id, (context) => validate(() => run(context, identity)), allow);
+      const change = await serialized(id, () => repository.mutate(identity.id, id, (context) => validate(() => run(context, identity)), allow));
       notify(id);
       return change;
     };
@@ -297,11 +325,11 @@ export function buildServer(options: ServerOptions) {
     api.post('/campaigns/:id/revert', async (request) => {
       const identity = await user(request), id = idOf(request.params);
       const input = z.object({ revision, reason: z.string().trim().min(1).max(2000) }).strict().parse(request.body);
-      const change = await repository.revert(identity.id, id, input.revision, (before, proposed, summary) => {
+      const change = await serialized(id, () => repository.revert(identity.id, id, input.revision, (before, proposed, summary) => {
         const event = administrativeEvent({ scenarioId: before.id, campaignDate: before.campaignDate }, 'Undo',
           ('Reversed revision ' + input.revision + ' · ' + summary).slice(0, 500), [], input.reason);
         return finalizeChange(before, { ...proposed, journal: [...before.journal, event] }, actorLabel(identity));
-      });
+      }));
       notify(id);
       return change;
     });
@@ -426,6 +454,8 @@ export function buildServer(options: ServerOptions) {
         if (updates.reset || updates.revoked) close();
         else if (!written) backpressure();
       }
+      // The next check comes at the poll interval or the heartbeat, whichever is first.
+      const schedule = () => { timer = setTimeout(wake, Math.max(0, Math.min(options.pollIntervalMs ?? defaultPollIntervalMs, nextHeartbeat - Date.now()))); };
       async function wake() {
         if (closed || running || draining) return;
         clearTimeout(timer);
@@ -452,14 +482,14 @@ export function buildServer(options: ServerOptions) {
         } catch { close(); }
         finally {
           running = false;
-          if (!closed) timer = setTimeout(wake, options.pollIntervalMs ?? 2000);
+          if (!closed) schedule();
         }
       }
       stream.on('close', close);
       closeStreams.add(close);
       callbacks.add(wake);
       send(pending);
-      if (!closed) timer = setTimeout(wake, options.pollIntervalMs ?? 2000);
+      if (!closed) schedule();
       return reply;
     });
   }, { prefix: '/api/v1' });

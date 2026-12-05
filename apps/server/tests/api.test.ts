@@ -188,6 +188,30 @@ describe('Shared campaign API', () => {
     resumed.close();
   });
 
+  it('wakes streams on commits and closes a signed-out session at once, without waiting for the fallback check', async () => {
+    await app.close();
+    app = serverFor(db, 60_000);
+    const campaign = await create();
+    await app.listen({ host: '127.0.0.1', port: 0 });
+    const origin = 'http://127.0.0.1:' + (app.server.address() as AddressInfo).port;
+    const response = await fetch(origin + '/api/v1/campaigns/' + campaign.id + '/events?after=1', { headers: { cookie: cookies.get(admin.id)! } });
+    const reader = response.body!.getReader(), decoder = new TextDecoder();
+    let text = '';
+    const until = async (done: () => boolean) => {
+      while (!done()) {
+        const chunk = await Promise.race([reader.read(), new Promise<never>((_, reject) => setTimeout(() => reject(Error('timed out')), 3000))]);
+        if (chunk.done) return 'closed';
+        text += decoder.decode(chunk.value);
+      }
+      return 'open';
+    };
+    await call(admin, 'POST', '/campaigns/' + campaign.id + '/operations', edit(campaign.scenario.military.records[0], 'Live edit'));
+    expect(await until(() => text.includes('id: 2\n'))).toBe('open');
+    const logout = await app.inject({ method: 'POST', url: '/api/v1/auth/logout', headers: { cookie: cookies.get(admin.id)!, origin: frontendOrigin } });
+    expect(logout.statusCode).toBe(204);
+    expect(await until(() => false)).toBe('closed');
+  });
+
   it('imports the Japan scenario and exports a file that local mode accepts unchanged', async () => {
     const source = parseScenario(JSON.parse(readFileSync(japan, 'utf8')));
     const campaign = await create(source, 'administrator-only');
