@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import type { Scenario } from '../../packages/domain/model.js';
 
 const original = 'Japan OOB — December 8, 1941 (source draft)';
+const jointScenario = JSON.parse(readFileSync(new URL('../../scenarios/japan-oob/japan-1941-12-08.scenario.json', import.meta.url), 'utf8')) as Scenario;
 const copyName = 'Japan 1941 acceptance copy';
 const saved = (page: Page) => page.getByText('Saved locally', { exact: true });
 const dialog = (page: Page) => page.getByRole('dialog');
@@ -94,7 +96,8 @@ test('Japan 1941 accepts dense counter selection and preserves a disposable scen
   const exportMs = ms(exporting);
   const scenario = JSON.parse(exported.toString()) as Scenario;
   expect(scenario.name).toBe(copyName);
-  expect(scenario.military.records).toHaveLength(832);
+  expect(scenario.military.records).toHaveLength(jointScenario.military.records.length);
+  expect(scenario.military.records.filter((item) => item.kind === 'faction')).toHaveLength(4);
   expect(scenario.campaignDate).toBe('1941-12-08T01:00:00.000Z');
   expect(scenario.provenance.type).toBe('Duplicated');
   expect(scenario.military.records.find((record) => record.name === 'Shenyeng airbase')).toMatchObject({

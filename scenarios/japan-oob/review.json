@@ -3,15 +3,250 @@
   "capturedAt": "2026-12-04T04:36:04.395Z",
   "campaignDate": "1941-12-08T00:00:00.000Z",
   "counts": {
-    "command": 58,
-    "air": 90,
-    "ground": 618,
-    "faction": 1,
-    "installation": 39,
-    "aircraft-type": 22,
-    "equipment-type": 4
+    "ground": 1215,
+    "command": 187,
+    "faction": 4,
+    "equipment-type": 16,
+    "air": 173,
+    "installation": 81,
+    "aircraft-type": 74,
+    "naval": 86,
+    "ship": 322,
+    "ship-class": 44
   },
   "sourceRows": 781,
+  "commonwealthDutch": {
+    "source": "https://docs.google.com/spreadsheets/d/1P49KCsj36W0SmRVRMRkbHkqEe8tPSEoG48oPhZ0Vi78/edit",
+    "placedGround": 352,
+    "placedAir": 57,
+    "placedShips": 31,
+    "pending": 4,
+    "issues": [
+      {
+        "sheet": "British Army",
+        "row": 15,
+        "unit": "254th Indian Tank Brigade",
+        "code": "invalid-count",
+        "message": "Armor is not an unambiguous nonnegative integer."
+      },
+      {
+        "sheet": "British Army",
+        "row": 16,
+        "unit": "255th Indian Tank Brigade",
+        "code": "invalid-count",
+        "message": "Armor is not an unambiguous nonnegative integer."
+      },
+      {
+        "sheet": "British Army",
+        "row": 42,
+        "unit": "Hong Kong Chinese Regiment",
+        "code": "unplaced",
+        "message": "No reviewed city anchor for Reserve; retained as an unplaced review command, excluded from unit statistics."
+      },
+      {
+        "sheet": "British Army",
+        "row": 43,
+        "unit": "Royal Engineers Batt.",
+        "code": "unplaced",
+        "message": "No reviewed city anchor for Border; retained as an unplaced review command, excluded from unit statistics."
+      },
+      {
+        "sheet": "British Army",
+        "row": 49,
+        "unit": "Hong Kong Volunteer Defence Force",
+        "code": "unplaced",
+        "message": "No reviewed city anchor for Reserve; retained as an unplaced review command, excluded from unit statistics."
+      },
+      {
+        "sheet": "British Army",
+        "row": 152,
+        "unit": "17th Light Horse Regiment",
+        "code": "invalid-count",
+        "message": "Armor is not an unambiguous nonnegative integer."
+      },
+      {
+        "sheet": "British Army",
+        "row": 206,
+        "unit": "2nd Armoured Regiment",
+        "code": "invalid-count",
+        "message": "Armor is not an unambiguous nonnegative integer."
+      },
+      {
+        "sheet": "British Army",
+        "row": 213,
+        "unit": "13th Light Horse Regiment",
+        "code": "invalid-count",
+        "message": "Armor is not an unambiguous nonnegative integer."
+      },
+      {
+        "sheet": "British Army",
+        "row": 225,
+        "unit": "2nd Armoured Brigade",
+        "code": "unplaced",
+        "message": "No reviewed city anchor for Dispersed; retained as an unplaced review command, excluded from unit statistics."
+      },
+      {
+        "sheet": "Commonwealth Air Forces",
+        "row": 14,
+        "unit": "100 Torpedo Bomber Squadron RAF",
+        "code": "aircraft-total-mismatch",
+        "message": "Category total 20 differs from type composition 30. Both retained."
+      },
+      {
+        "sheet": "RNEI",
+        "row": 59,
+        "unit": "Sabang Detachment",
+        "code": "equipment-total-mismatch",
+        "message": "Artillery total 6 differs from textual breakdown 2. Reported total used; breakdown preserved."
+      },
+      {
+        "sheet": "RNEI",
+        "row": 109,
+        "unit": "1st Reserve Corps Battalion",
+        "code": "equipment-total-mismatch",
+        "message": "Artillery total 7 differs from textual breakdown 8. Reported total used; breakdown preserved."
+      }
+    ]
+  },
+  "china": {
+    "source": "https://docs.google.com/spreadsheets/d/1BpTRkBscW0cd5wzqBZZxMb7QNEFiehSx7SBaeIopM-4/edit",
+    "sourceRows": 271,
+    "placedGround": 219,
+    "pending": 0,
+    "issues": [
+      {
+        "sheet": "NRA",
+        "row": 20,
+        "unit": "18th Artillery Reg",
+        "code": "equipment-total-mismatch",
+        "message": "Artillery total 23 differs from textual breakdown 35. Reported total used; breakdown preserved."
+      },
+      {
+        "sheet": "NRA",
+        "row": 121,
+        "unit": "54th Artillery Regiment",
+        "code": "equipment-total-mismatch",
+        "message": "Artillery total 33 differs from textual breakdown 48. Reported total used; breakdown preserved."
+      }
+    ],
+    "validationWarnings": []
+  },
+  "navy": {
+    "source": "https://docs.google.com/spreadsheets/d/1aFQZmgA02aH1cV_fWeu6nuwrRtyCcu2NG5UmGski5_4/edit",
+    "snapshotTabs": 11,
+    "namedShips": 291,
+    "placedShips": 291,
+    "placedGround": 26,
+    "placedAir": 26,
+    "pending": 0,
+    "fleetLocations": {
+      "651074615": "South of Saigon",
+      "799854222": "South of Taiwan",
+      "1434120034": "Truk Atoll",
+      "1778502222": "Tokyo Harbour",
+      "2074038804": "Northwest of Hawaii"
+    },
+    "multipleShipAssignments": [
+      {
+        "vessel": "Kitakami",
+        "parents": [
+          "japan-ijn:fleet:1778502222:12",
+          "japan-ijn:fleet:1778502222:16"
+        ]
+      },
+      {
+        "vessel": "Isuzu",
+        "parents": [
+          "japan-ijn:fleet:799854222:14",
+          "japan-ijn:fleet:1434120034:12"
+        ]
+      },
+      {
+        "vessel": "Katori",
+        "parents": [
+          "japan-ijn:fleet:799854222:16",
+          "japan-ijn:submarines"
+        ]
+      },
+      {
+        "vessel": "Yura",
+        "parents": [
+          "japan-ijn:fleet:1434120034:8:7",
+          "japan-ijn:submarines"
+        ]
+      },
+      {
+        "vessel": "Kinu",
+        "parents": [
+          "japan-ijn:fleet:1434120034:10",
+          "japan-ijn:submarines"
+        ]
+      },
+      {
+        "vessel": "Jingei",
+        "parents": [
+          "japan-ijn:fleet:1434120034:16",
+          "japan-ijn:submarines"
+        ]
+      },
+      {
+        "vessel": "RO-65",
+        "parents": [
+          "japan-ijn:fleet:1434120034:16:4",
+          "japan-ijn:submarines:division-27"
+        ]
+      },
+      {
+        "vessel": "RO-66",
+        "parents": [
+          "japan-ijn:fleet:1434120034:16:4",
+          "japan-ijn:submarines:division-27"
+        ]
+      },
+      {
+        "vessel": "RO-67",
+        "parents": [
+          "japan-ijn:fleet:1434120034:16:4",
+          "japan-ijn:submarines:division-27"
+        ]
+      },
+      {
+        "vessel": "RO-63",
+        "parents": [
+          "japan-ijn:fleet:1434120034:16:9",
+          "japan-ijn:submarines:division-33"
+        ]
+      },
+      {
+        "vessel": "RO-64",
+        "parents": [
+          "japan-ijn:fleet:1434120034:16:9",
+          "japan-ijn:submarines:division-33"
+        ]
+      },
+      {
+        "vessel": "RO-68",
+        "parents": [
+          "japan-ijn:fleet:1434120034:16:9",
+          "japan-ijn:submarines:division-33"
+        ]
+      },
+      {
+        "vessel": "I-123",
+        "parents": [
+          "japan-ijn:fleet:1434120034:16:14",
+          "japan-ijn:submarines:division-9"
+        ]
+      },
+      {
+        "vessel": "I-124",
+        "parents": [
+          "japan-ijn:fleet:1434120034:16:14",
+          "japan-ijn:submarines:division-9"
+        ]
+      }
+    ]
+  },
   "unplaced": 0,
   "airbases": {
     "total": 39,

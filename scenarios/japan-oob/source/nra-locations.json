@@ -1,0 +1,147 @@
+{
+  "Changsha": {
+    "coordinates": [
+      112.97087,
+      28.19874
+    ],
+    "gazetteerName": "Changsha",
+    "precision": "City or county reference",
+    "source": "https://www.geonames.org/1815577/"
+  },
+  "Chongqing": {
+    "coordinates": [
+      106.55771,
+      29.56026
+    ],
+    "gazetteerName": "Chongqing",
+    "ownerInstruction": "Place the main NRA headquarters in Chongqing.",
+    "precision": "City reference",
+    "source": "https://www.geonames.org/1814906/chongqing.html"
+  },
+  "Daming": {
+    "confidence": "Approximate",
+    "coordinates": [
+      115.14454,
+      36.28509
+    ],
+    "gazetteerName": "Daming, Hebei",
+    "interpretation": "Representative point near the southern Hebei and Shandong border for the 69th Army.",
+    "ownerInstruction": "Estimate a starting location for the remaining unplaced army.",
+    "precision": "Regional scenario estimate",
+    "source": "https://www.geonames.org/1813915/"
+  },
+  "Dengzhou": {
+    "coordinates": [
+      112.08873,
+      32.68273
+    ],
+    "gazetteerName": "Dengzhou, Henan",
+    "precision": "City or county reference",
+    "source": "https://www.geonames.org/1812990/"
+  },
+  "Enshi": {
+    "coordinates": [
+      109.48333,
+      30.3
+    ],
+    "gazetteerName": "Enshi",
+    "precision": "City or county reference",
+    "source": "https://www.geonames.org/1811720/"
+  },
+  "Jinzhai": {
+    "coordinates": [
+      115.91241,
+      31.72913
+    ],
+    "gazetteerName": "Meishan, Jinzhai County, Anhui",
+    "precision": "City or county reference",
+    "source": "https://www.geonames.org/1800815/"
+  },
+  "Jiyuan": {
+    "coordinates": [
+      112.58815,
+      35.08912
+    ],
+    "gazetteerName": "Jiyuan",
+    "precision": "City or county reference",
+    "source": "https://www.geonames.org/1805012/"
+  },
+  "Kunming": {
+    "coordinates": [
+      102.71833,
+      25.03889
+    ],
+    "gazetteerName": "Kunming",
+    "precision": "City or county reference",
+    "source": "https://www.geonames.org/1804651/"
+  },
+  "Lanzhou": {
+    "coordinates": [
+      103.83987,
+      36.05701
+    ],
+    "gazetteerName": "Lanzhou",
+    "precision": "City or county reference",
+    "source": "https://www.geonames.org/1804430/"
+  },
+  "Mengyin": {
+    "confidence": "Approximate",
+    "coordinates": [
+      118.01167,
+      35.73917
+    ],
+    "gazetteerName": "Mengyin County, Shandong",
+    "interpretation": "Representative point in the Yimeng region for the 51st Army.",
+    "ownerInstruction": "Estimate a starting location for the remaining unplaced army.",
+    "precision": "Regional scenario estimate",
+    "source": "https://www.geonames.org/1800674/"
+  },
+  "Nanning": {
+    "coordinates": [
+      108.31667,
+      22.81667
+    ],
+    "gazetteerName": "Nanning",
+    "precision": "City or county reference",
+    "source": "https://www.geonames.org/1799869/"
+  },
+  "Xi'an": {
+    "coordinates": [
+      108.92861,
+      34.25833
+    ],
+    "gazetteerName": "Xi’an",
+    "precision": "City or county reference",
+    "source": "https://www.geonames.org/1790630/"
+  },
+  "Xinghua": {
+    "confidence": "Approximate",
+    "coordinates": [
+      119.83576,
+      32.92958
+    ],
+    "gazetteerName": "Xinghua, Jiangsu",
+    "interpretation": "Representative point in northern Jiangsu for the 89th Army.",
+    "ownerInstruction": "Estimate a starting location for the remaining unplaced army.",
+    "precision": "Regional scenario estimate",
+    "source": "https://www.geonames.org/8262129/"
+  },
+  "Yangshan": {
+    "coordinates": [
+      112.69038,
+      24.51242
+    ],
+    "gazetteerName": "Yangshan County, Guangdong",
+    "precision": "City or county reference",
+    "source": "https://www.geonames.org/1787334/"
+  },
+  "Yanshan": {
+    "coordinates": [
+      117.70808,
+      28.31176
+    ],
+    "gazetteerName": "Hekou, Yanshan County, Jiangxi",
+    "precision": "City or county reference",
+    "source": "https://www.geonames.org/1808578/"
+  }
+}

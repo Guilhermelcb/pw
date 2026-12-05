@@ -12,6 +12,7 @@
     "test:e2e": "playwright test",
     "lint": "eslint apps/web/src packages tests",
     "build:offline": "node tools/build-offline.cjs",
+    "oob:japan": "vitest run tools/convert-japan-oob.test.ts --exclude '**/.worktrees/**'",
     "test:offline": "node --test tests/offline.mjs",
     "test:server": "pnpm --dir apps/server typecheck && pnpm --dir apps/server test",
     "test:shared": "playwright test -c playwright.shared.config.ts"

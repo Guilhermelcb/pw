@@ -1,0 +1,1271 @@
+{
+  "Alor Star": {
+    "coordinates": [
+      100.36014,
+      6.12104
+    ],
+    "gazetteerName": "Alor Setar",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1736309/"
+  },
+  "Ambon": {
+    "coordinates": [
+      128.18333,
+      -3.69583
+    ],
+    "gazetteerName": "Ambon",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1651531/"
+  },
+  "Archefield, Queensland": {
+    "coordinates": [
+      153.02809,
+      -27.46794
+    ],
+    "gazetteerName": "Brisbane",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2174003/"
+  },
+  "Australia": {
+    "coordinates": [
+      149.12807,
+      -35.28346
+    ],
+    "gazetteerName": "Canberra",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/2172517/"
+  },
+  "Bali": {
+    "coordinates": [
+      115.21667,
+      -8.65
+    ],
+    "gazetteerName": "Denpasar",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/1645528/"
+  },
+  "Balikpapan": {
+    "coordinates": [
+      116.82887,
+      -1.26753
+    ],
+    "gazetteerName": "Balikpapan",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1650527/"
+  },
+  "Bandar Aceh": {
+    "coordinates": [
+      95.33333,
+      5.54167
+    ],
+    "gazetteerName": "Banda Aceh",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1215502/"
+  },
+  "Bandjermasin": {
+    "coordinates": [
+      114.59075,
+      -3.31987
+    ],
+    "gazetteerName": "Banjarmasin",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1650213/"
+  },
+  "Bandung": {
+    "coordinates": [
+      107.60694,
+      -6.92222
+    ],
+    "gazetteerName": "Bandung",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1650357/"
+  },
+  "Bandung/Ambon": {
+    "coordinates": [
+      107.60694,
+      -6.92222
+    ],
+    "gazetteerName": "Bandung",
+    "precision": "Representative base for a multi-base unit",
+    "source": "https://www.geonames.org/1650357/"
+  },
+  "Batavia": {
+    "coordinates": [
+      106.84513,
+      -6.21462
+    ],
+    "gazetteerName": "Jakarta",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1642911/"
+  },
+  "Batavia (Jakarta)": {
+    "coordinates": [
+      106.84513,
+      -6.21462
+    ],
+    "gazetteerName": "Jakarta",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1642911/"
+  },
+  "Blora": {
+    "coordinates": [
+      111.4186,
+      -6.9698
+    ],
+    "gazetteerName": "Blora",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1648568/"
+  },
+  "Bodjanegara": {
+    "coordinates": [
+      111.8817,
+      -7.1502
+    ],
+    "gazetteerName": "Bojonegoro",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1648451/"
+  },
+  "Bogor": {
+    "coordinates": [
+      106.78917,
+      -6.59444
+    ],
+    "gazetteerName": "Bogor",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1648473/"
+  },
+  "Borneo": {
+    "coordinates": [
+      117.14583,
+      -0.49167
+    ],
+    "gazetteerName": "Samarinda",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/1629001/"
+  },
+  "Brisbane": {
+    "coordinates": [
+      153.02809,
+      -27.46794
+    ],
+    "gazetteerName": "Brisbane",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2174003/"
+  },
+  "Britain": {
+    "coordinates": [
+      -0.12574,
+      51.50853
+    ],
+    "gazetteerName": "London",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/2643743/"
+  },
+  "Bumiaju": {
+    "coordinates": [
+      109,
+      -7.25
+    ],
+    "gazetteerName": "Bumiayu, Brebes",
+    "precision": "Town reference point",
+    "source": "https://www.geonames.org/1647711/bumiayu.html"
+  },
+  "Burma": {
+    "coordinates": [
+      96.15611,
+      16.80528
+    ],
+    "gazetteerName": "Yangon",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/1298824/"
+  },
+  "Canberra": {
+    "coordinates": [
+      149.12807,
+      -35.28346
+    ],
+    "gazetteerName": "Canberra",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2172517/"
+  },
+  "Celebes": {
+    "coordinates": [
+      119.43194,
+      -5.14861
+    ],
+    "gazetteerName": "Makassar",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/1622786/"
+  },
+  "Central Java": {
+    "coordinates": [
+      110.42083,
+      -6.99306
+    ],
+    "gazetteerName": "Semarang",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/1627896/"
+  },
+  "Central NZ": {
+    "coordinates": [
+      174.77557,
+      -41.28664
+    ],
+    "gazetteerName": "Wellington",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/2179537/"
+  },
+  "Colombo": {
+    "coordinates": [
+      79.84868,
+      6.93548
+    ],
+    "gazetteerName": "Colombo",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1248991/"
+  },
+  "Darwin": {
+    "coordinates": [
+      130.84185,
+      -12.46113
+    ],
+    "gazetteerName": "Darwin",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2073124/"
+  },
+  "Darwin/Ambon": {
+    "coordinates": [
+      130.84185,
+      -12.46113
+    ],
+    "gazetteerName": "Darwin",
+    "precision": "Representative base for a multi-base unit",
+    "source": "https://www.geonames.org/2073124/"
+  },
+  "Darwin/Timor": {
+    "coordinates": [
+      130.84185,
+      -12.46113
+    ],
+    "gazetteerName": "Darwin",
+    "precision": "Representative base for a multi-base unit",
+    "source": "https://www.geonames.org/2073124/"
+  },
+  "Djambi": {
+    "coordinates": [
+      103.61667,
+      -1.6
+    ],
+    "gazetteerName": "Jambi City",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1642858/"
+  },
+  "Eastern Java": {
+    "coordinates": [
+      112.75083,
+      -7.24917
+    ],
+    "gazetteerName": "Surabaya",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/1625822/"
+  },
+  "Fiji": {
+    "coordinates": [
+      178.42531,
+      -18.13683
+    ],
+    "gazetteerName": "Suva",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/2198148/"
+  },
+  "Fort De Kock": {
+    "coordinates": [
+      100.37055,
+      -0.30907
+    ],
+    "gazetteerName": "Bukittinggi",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1647866/"
+  },
+  "G.D line": {
+    "coordinates": [
+      114.18333,
+      22.31667
+    ],
+    "gazetteerName": "Kowloon",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1819609/"
+  },
+  "Harewood, South Is.": {
+    "coordinates": [
+      172.63333,
+      -43.53333
+    ],
+    "gazetteerName": "Christchurch",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2192362/"
+  },
+  "Hong Kong": {
+    "coordinates": [
+      114.17469,
+      22.27832
+    ],
+    "gazetteerName": "Hong Kong",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1819729/"
+  },
+  "Hong Kong Is.": {
+    "coordinates": [
+      114.17469,
+      22.27832
+    ],
+    "gazetteerName": "Hong Kong",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1819729/"
+  },
+  "India": {
+    "coordinates": [
+      77.23149,
+      28.65195
+    ],
+    "gazetteerName": "Delhi",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/1273294/"
+  },
+  "Indonesia": {
+    "coordinates": [
+      106.84513,
+      -6.21462
+    ],
+    "gazetteerName": "Jakarta",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/1642911/"
+  },
+  "Ipoh": {
+    "coordinates": [
+      101.0829,
+      4.5841
+    ],
+    "gazetteerName": "Ipoh",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1734634/"
+  },
+  "Java": {
+    "coordinates": [
+      106.84513,
+      -6.21462
+    ],
+    "gazetteerName": "Jakarta",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/1642911/"
+  },
+  "Jogjakarta": {
+    "coordinates": [
+      110.36472,
+      -7.80139
+    ],
+    "gazetteerName": "Yogyakarta",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1621177/"
+  },
+  "Johore": {
+    "coordinates": [
+      103.7578,
+      1.4655
+    ],
+    "gazetteerName": "Johor Bahru",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1732752/"
+  },
+  "Kalidjati (Subang)": {
+    "coordinates": [
+      107.75667,
+      -6.57
+    ],
+    "gazetteerName": "Subang",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1626444/"
+  },
+  "Kavieng": {
+    "coordinates": [
+      150.79516,
+      -2.57337
+    ],
+    "gazetteerName": "Kavieng",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2094342/"
+  },
+  "Kebumen": {
+    "coordinates": [
+      109.65361,
+      -7.66861
+    ],
+    "gazetteerName": "Kebumen",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1640706/"
+  },
+  "Kendari": {
+    "coordinates": [
+      122.51507,
+      -3.9778
+    ],
+    "gazetteerName": "Kendari",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1640344/"
+  },
+  "Kentung": {
+    "coordinates": [
+      99.92676,
+      21.63093
+    ],
+    "gazetteerName": "Kēng Tung",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1319364/"
+  },
+  "Kluang": {
+    "coordinates": [
+      103.31689,
+      2.03046
+    ],
+    "gazetteerName": "Kluang",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1732811/"
+  },
+  "Kota Bharu": {
+    "coordinates": [
+      102.24333,
+      6.12361
+    ],
+    "gazetteerName": "Kota Bharu",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1736376/"
+  },
+  "Kowloon": {
+    "coordinates": [
+      114.18333,
+      22.31667
+    ],
+    "gazetteerName": "Kowloon",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1819609/"
+  },
+  "Krawang": {
+    "coordinates": [
+      107.3197,
+      -6.30525
+    ],
+    "gazetteerName": "Karawang",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1641134/"
+  },
+  "Kroh": {
+    "coordinates": [
+      101.0,
+      5.71667
+    ],
+    "gazetteerName": "Keruh",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1735518/"
+  },
+  "Kuala Lumpur": {
+    "coordinates": [
+      101.68653,
+      3.1412
+    ],
+    "gazetteerName": "Kuala Lumpur",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1735161/"
+  },
+  "Kuala Lumpur, Ipoh, etc.": {
+    "coordinates": [
+      101.68653,
+      3.1412
+    ],
+    "gazetteerName": "Kuala Lumpur",
+    "precision": "Representative base for a multi-base unit",
+    "source": "https://www.geonames.org/1735161/"
+  },
+  "Kuantan": {
+    "coordinates": [
+      103.326,
+      3.8077
+    ],
+    "gazetteerName": "Kuantan",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1735227/"
+  },
+  "Kuching": {
+    "coordinates": [
+      110.33333,
+      1.55
+    ],
+    "gazetteerName": "Kuching",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1735634/"
+  },
+  "Kupang": {
+    "coordinates": [
+      123.60694,
+      -10.17083
+    ],
+    "gazetteerName": "Kupang",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2057087/"
+  },
+  "Labuhan": {
+    "coordinates": [
+      105.83,
+      -6.3784
+    ],
+    "gazetteerName": "Labuan, Banten",
+    "precision": "Town reference point",
+    "source": "https://www.geonames.org/search.html?country=ID&q=&startRow=600"
+  },
+  "Lae": {
+    "coordinates": [
+      146.99611,
+      -6.72333
+    ],
+    "gazetteerName": "Lae",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2092740/"
+  },
+  "Leverton": {
+    "coordinates": [
+      144.76979,
+      -37.86201
+    ],
+    "gazetteerName": "Laverton",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2207598/"
+  },
+  "Leverton/Richmond": {
+    "coordinates": [
+      144.76979,
+      -37.86201
+    ],
+    "gazetteerName": "Laverton",
+    "precision": "Representative base for a multi-base unit",
+    "source": "https://www.geonames.org/2207598/"
+  },
+  "Loikaw": {
+    "coordinates": [
+      97.20975,
+      19.67798
+    ],
+    "gazetteerName": "Loikaw",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1313479/"
+  },
+  "Luthala Bay, Fiji": {
+    "coordinates": [
+      178.42531,
+      -18.13683
+    ],
+    "gazetteerName": "Suva",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2198148/"
+  },
+  "Madiun": {
+    "coordinates": [
+      111.5239,
+      -7.6298
+    ],
+    "gazetteerName": "Madiun",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1636930/"
+  },
+  "Madura": {
+    "coordinates": [
+      113.4746,
+      -7.1568
+    ],
+    "gazetteerName": "Pamekasan",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/1632978/"
+  },
+  "Mainland": {
+    "coordinates": [
+      114.18333,
+      22.31667
+    ],
+    "gazetteerName": "Kowloon",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1819609/"
+  },
+  "Malang": {
+    "coordinates": [
+      112.6304,
+      -7.9797
+    ],
+    "gazetteerName": "Malang",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1636722/"
+  },
+  "Malaya": {
+    "coordinates": [
+      101.68653,
+      3.1412
+    ],
+    "gazetteerName": "Kuala Lumpur",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/1735161/"
+  },
+  "Mandalay": {
+    "coordinates": [
+      96.08359,
+      21.97473
+    ],
+    "gazetteerName": "Mandalay",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1311874/"
+  },
+  "Maymyo": {
+    "coordinates": [
+      96.45683,
+      22.03501
+    ],
+    "gazetteerName": "Pyin Oo Lwin",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1309937/"
+  },
+  "Medan": {
+    "coordinates": [
+      98.66667,
+      3.58333
+    ],
+    "gazetteerName": "Medan",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1214520/"
+  },
+  "Meiktila": {
+    "coordinates": [
+      95.85844,
+      20.87776
+    ],
+    "gazetteerName": "Meiktila",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1309793/"
+  },
+  "Melborune": {
+    "coordinates": [
+      144.96332,
+      -37.814
+    ],
+    "gazetteerName": "Melbourne",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2158177/"
+  },
+  "Melbourne": {
+    "coordinates": [
+      144.96332,
+      -37.814
+    ],
+    "gazetteerName": "Melbourne",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2158177/"
+  },
+  "Menado": {
+    "coordinates": [
+      124.84892,
+      1.48218
+    ],
+    "gazetteerName": "Manado",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1636544/"
+  },
+  "Mersing": {
+    "coordinates": [
+      103.8405,
+      2.4312
+    ],
+    "gazetteerName": "Mersing",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1732826/"
+  },
+  "Mingaladon": {
+    "coordinates": [
+      96.15611,
+      16.80528
+    ],
+    "gazetteerName": "Yangon",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1298824/"
+  },
+  "Mingaladon/Kuantan": {
+    "coordinates": [
+      103.326,
+      3.8077
+    ],
+    "gazetteerName": "Kuantan",
+    "precision": "Representative base for a multi-base unit",
+    "source": "https://www.geonames.org/1735227/"
+  },
+  "Moulmein": {
+    "coordinates": [
+      97.62825,
+      16.49051
+    ],
+    "gazetteerName": "Mawlamyine",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1308465/"
+  },
+  "Myitkyina": {
+    "coordinates": [
+      97.39637,
+      25.38327
+    ],
+    "gazetteerName": "Myitkyina",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1307741/"
+  },
+  "N.South Wales": {
+    "coordinates": [
+      151.20732,
+      -33.86785
+    ],
+    "gazetteerName": "Sydney",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/2147714/"
+  },
+  "Nandi, Fiji": {
+    "coordinates": [
+      177.41617,
+      -17.80309
+    ],
+    "gazetteerName": "Nadi",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2202064/"
+  },
+  "Nelson, South Is.": {
+    "coordinates": [
+      173.28404,
+      -41.27078
+    ],
+    "gazetteerName": "Nelson",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2186280/"
+  },
+  "New Zealand": {
+    "coordinates": [
+      174.77557,
+      -41.28664
+    ],
+    "gazetteerName": "Wellington",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/2179537/"
+  },
+  "Newcastle": {
+    "coordinates": [
+      151.7801,
+      -32.92953
+    ],
+    "gazetteerName": "Newcastle",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2155472/"
+  },
+  "North NZ": {
+    "coordinates": [
+      174.76349,
+      -36.84853
+    ],
+    "gazetteerName": "Auckland",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/2193733/"
+  },
+  "North Sumatra": {
+    "coordinates": [
+      98.66667,
+      3.58333
+    ],
+    "gazetteerName": "Medan",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/1214520/"
+  },
+  "Northern Java": {
+    "coordinates": [
+      106.84513,
+      -6.21462
+    ],
+    "gazetteerName": "Jakarta",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/1642911/"
+  },
+  "Padang": {
+    "coordinates": [
+      100.35427,
+      -0.94924
+    ],
+    "gazetteerName": "Padang",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1633419/"
+  },
+  "Palembang": {
+    "coordinates": [
+      104.7458,
+      -2.91673
+    ],
+    "gazetteerName": "Palembang",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1633070/"
+  },
+  "Pearce, West Australia": {
+    "coordinates": [
+      115.9999,
+      -31.66905
+    ],
+    "gazetteerName": "Bullsbrook",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2075462/"
+  },
+  "Pekanbaru": {
+    "coordinates": [
+      101.44167,
+      0.51667
+    ],
+    "gazetteerName": "Pekanbaru",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1631761/"
+  },
+  "Pemalang": {
+    "coordinates": [
+      109.38263,
+      -6.89193
+    ],
+    "gazetteerName": "Pemalang",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1631648/"
+  },
+  "Penang": {
+    "coordinates": [
+      100.33543,
+      5.41123
+    ],
+    "gazetteerName": "George Town",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1735106/"
+  },
+  "Perth": {
+    "coordinates": [
+      115.8614,
+      -31.95224
+    ],
+    "gazetteerName": "Perth",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2063523/"
+  },
+  "Pointiack": {
+    "coordinates": [
+      109.325,
+      -0.03194
+    ],
+    "gazetteerName": "Pontianak",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1630789/"
+  },
+  "Port Dickson": {
+    "coordinates": [
+      101.79651,
+      2.52462
+    ],
+    "gazetteerName": "Port Dickson",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1734815/"
+  },
+  "Port Moresby": {
+    "coordinates": [
+      147.15089,
+      -9.47723
+    ],
+    "gazetteerName": "Port Moresby",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2088122/"
+  },
+  "Purwakerta": {
+    "coordinates": [
+      107.44333,
+      -6.55694
+    ],
+    "gazetteerName": "Purwakarta",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1630341/"
+  },
+  "Rabaul": {
+    "coordinates": [
+      152.16297,
+      -4.20037
+    ],
+    "gazetteerName": "Rabaul",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2087894/"
+  },
+  "Rangkasitbung": {
+    "coordinates": [
+      106.2494,
+      -6.3591
+    ],
+    "gazetteerName": "Rangkasbitung",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1630058/"
+  },
+  "Rangoon": {
+    "coordinates": [
+      96.15611,
+      16.80528
+    ],
+    "gazetteerName": "Yangon",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1298824/"
+  },
+  "Rangoon (Mingaladon)": {
+    "coordinates": [
+      96.15611,
+      16.80528
+    ],
+    "gazetteerName": "Yangon",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1298824/"
+  },
+  "Richmond": {
+    "coordinates": [
+      150.75142,
+      -33.59956
+    ],
+    "gazetteerName": "Richmond",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2151650/"
+  },
+  "S. Australia": {
+    "coordinates": [
+      138.59863,
+      -34.92866
+    ],
+    "gazetteerName": "Adelaide",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/2078025/"
+  },
+  "Sabang": {
+    "coordinates": [
+      95.31644,
+      5.88969
+    ],
+    "gazetteerName": "Sabang",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1214026/"
+  },
+  "Salatiga": {
+    "coordinates": [
+      110.49278,
+      -7.33194
+    ],
+    "gazetteerName": "Salatiga",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1629131/"
+  },
+  "Samarinda": {
+    "coordinates": [
+      117.14583,
+      -0.49167
+    ],
+    "gazetteerName": "Samarinda",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1629001/"
+  },
+  "Semerang": {
+    "coordinates": [
+      110.42083,
+      -6.99306
+    ],
+    "gazetteerName": "Semarang",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1627896/"
+  },
+  "Serang": {
+    "coordinates": [
+      106.15417,
+      -6.11528
+    ],
+    "gazetteerName": "Serang",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1627549/"
+  },
+  "Singapore": {
+    "coordinates": [
+      103.85007,
+      1.28967
+    ],
+    "gazetteerName": "Singapore",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1880252/"
+  },
+  "Singapore/Gong Kedah": {
+    "coordinates": [
+      103.85007,
+      1.28967
+    ],
+    "gazetteerName": "Singapore",
+    "precision": "Representative base for a multi-base unit",
+    "source": "https://www.geonames.org/1880252/"
+  },
+  "Singapore/Kota Bharu": {
+    "coordinates": [
+      103.85007,
+      1.28967
+    ],
+    "gazetteerName": "Singapore",
+    "precision": "Representative base for a multi-base unit",
+    "source": "https://www.geonames.org/1880252/"
+  },
+  "Singapore/Kuantan": {
+    "coordinates": [
+      103.85007,
+      1.28967
+    ],
+    "gazetteerName": "Singapore",
+    "precision": "Representative base for a multi-base unit",
+    "source": "https://www.geonames.org/1880252/"
+  },
+  "Singkawang": {
+    "coordinates": [
+      108.98463,
+      0.90925
+    ],
+    "gazetteerName": "Singkawang",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1626916/"
+  },
+  "Singkawang/Samarinda": {
+    "coordinates": [
+      117.14583,
+      -0.49167
+    ],
+    "gazetteerName": "Samarinda",
+    "precision": "Representative base for a multi-base unit",
+    "source": "https://www.geonames.org/1629001/"
+  },
+  "South NZ": {
+    "coordinates": [
+      172.63333,
+      -43.53333
+    ],
+    "gazetteerName": "Christchurch",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/2192362/"
+  },
+  "South Sumatra": {
+    "coordinates": [
+      104.7458,
+      -2.91673
+    ],
+    "gazetteerName": "Palembang",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/1633070/"
+  },
+  "South/East Borneo": {
+    "coordinates": [
+      114.59075,
+      -3.31987
+    ],
+    "gazetteerName": "Banjarmasin",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/1650213/"
+  },
+  "Sukarta": {
+    "coordinates": [
+      110.83167,
+      -7.55611
+    ],
+    "gazetteerName": "Surakarta",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1625812/"
+  },
+  "Sumatra": {
+    "coordinates": [
+      104.7458,
+      -2.91673
+    ],
+    "gazetteerName": "Palembang",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/1633070/"
+  },
+  "Sungai Petani": {
+    "coordinates": [
+      100.48772,
+      5.647
+    ],
+    "gazetteerName": "Sungai Petani",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1735498/"
+  },
+  "Surabaya": {
+    "coordinates": [
+      112.75083,
+      -7.24917
+    ],
+    "gazetteerName": "Surabaya",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1625822/"
+  },
+  "Sydeny": {
+    "coordinates": [
+      151.20732,
+      -33.86785
+    ],
+    "gazetteerName": "Sydney",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2147714/"
+  },
+  "Sydney": {
+    "coordinates": [
+      151.20732,
+      -33.86785
+    ],
+    "gazetteerName": "Sydney",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2147714/"
+  },
+  "Tangjungpinang": {
+    "coordinates": [
+      104.45833,
+      0.91667
+    ],
+    "gazetteerName": "Tanjung Pinang",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1624863/"
+  },
+  "Tarakan": {
+    "coordinates": [
+      117.59152,
+      3.31332
+    ],
+    "gazetteerName": "Tarakan",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1624725/"
+  },
+  "Tasmania": {
+    "coordinates": [
+      147.32941,
+      -42.87936
+    ],
+    "gazetteerName": "Hobart",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/2163355/"
+  },
+  "Taunggyi": {
+    "coordinates": [
+      97.03776,
+      20.78919
+    ],
+    "gazetteerName": "Taunggyi",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1293960/"
+  },
+  "Thai Border": {
+    "coordinates": [
+      100.41893,
+      6.51668
+    ],
+    "gazetteerName": "Bukit Kayu Hitam",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1736283/"
+  },
+  "Timor": {
+    "coordinates": [
+      123.60694,
+      -10.17083
+    ],
+    "gazetteerName": "Kupang",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/2057087/"
+  },
+  "Timor &  Ambon": {
+    "coordinates": [
+      128.18333,
+      -3.69583
+    ],
+    "gazetteerName": "Ambon",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/1651531/"
+  },
+  "Tjiandjur": {
+    "coordinates": [
+      107.13944,
+      -6.82222
+    ],
+    "gazetteerName": "Cianjur",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1647142/"
+  },
+  "Tjilatjap": {
+    "coordinates": [
+      109.00944,
+      -7.72639
+    ],
+    "gazetteerName": "Cilacap",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1646559/"
+  },
+  "Tjirebon": {
+    "coordinates": [
+      108.557,
+      -6.7063
+    ],
+    "gazetteerName": "Cirebon",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1646170/"
+  },
+  "Townsville": {
+    "coordinates": [
+      146.80569,
+      -19.26639
+    ],
+    "gazetteerName": "Townsville",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2146142/"
+  },
+  "Victoria": {
+    "coordinates": [
+      144.96332,
+      -37.814
+    ],
+    "gazetteerName": "Melbourne",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/2158177/"
+  },
+  "West Borneo": {
+    "coordinates": [
+      109.325,
+      -0.03194
+    ],
+    "gazetteerName": "Pontianak",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/1630789/"
+  },
+  "West Sumatra": {
+    "coordinates": [
+      100.35427,
+      -0.94924
+    ],
+    "gazetteerName": "Padang",
+    "precision": "Regional reference point",
+    "source": "https://www.geonames.org/1633419/"
+  },
+  "Whenupai, North Is.": {
+    "coordinates": [
+      174.76349,
+      -36.84853
+    ],
+    "gazetteerName": "Auckland",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/2193733/"
+  },
+  "Yenangyaung": {
+    "coordinates": [
+      94.8712,
+      20.46504
+    ],
+    "gazetteerName": "Yenangyaung",
+    "precision": "City reference point",
+    "source": "https://www.geonames.org/1285173/"
+  }
+}

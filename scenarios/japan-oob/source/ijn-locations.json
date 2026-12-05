@@ -1,0 +1,325 @@
+{
+  "Between Fiji & Samoa": {
+    "coordinates": [
+      -176.1,
+      -16.2
+    ],
+    "gazetteerName": "Waters between Fiji and Samoa",
+    "precision": "Representative scenario estimate",
+    "source": "https://repository.library.noaa.gov/view/noaa/6987/noaa_6987_DS1.pdf#page=83"
+  },
+  "Between Molokai & Oahu": {
+    "coordinates": [
+      -157.42,
+      21.23
+    ],
+    "gazetteerName": "Kaiwi Channel",
+    "precision": "Representative scenario estimate",
+    "source": "Scenario estimate based on the workbook description"
+  },
+  "Cam Ranh Bay": {
+    "coordinates": [
+      109.15913,
+      11.92144
+    ],
+    "gazetteerName": "Cam Ranh",
+    "source": "https://www.geonames.org/1586350/"
+  },
+  "Formosa": {
+    "coordinates": [
+      120.20507,
+      22.99259
+    ],
+    "gazetteerName": "Taiwan (Tainan reference)",
+    "precision": "Regional reference, exact field unknown",
+    "source": "https://www.geonames.org/1668355/"
+  },
+  "Hashirajima": {
+    "coordinates": [
+      132.41667,
+      34.01667
+    ],
+    "gazetteerName": "Hashira Jima island reference",
+    "source": "https://www.gsi.go.jp/common/000238295.pdf#page=24"
+  },
+  "Hfw b/w Pearl Hbr & SF": {
+    "coordinates": [
+      -141.7,
+      30.9
+    ],
+    "gazetteerName": "Pacific reference between Hawaii and California",
+    "precision": "Representative scenario estimate",
+    "source": "Scenario estimate based on the workbook description"
+  },
+  "Jailut": {
+    "coordinates": [
+      169.6432,
+      5.9167
+    ],
+    "gazetteerName": "Jaluit Island reference",
+    "source": "https://repository.library.noaa.gov/view/noaa/22613/noaa_22613_DS1.pdf#page=48"
+  },
+  "Kisarazu": {
+    "coordinates": [
+      139.93254,
+      35.38329
+    ],
+    "gazetteerName": "Kisarazu",
+    "source": "https://www.geonames.org/1859393/"
+  },
+  "Kuantan": {
+    "coordinates": [
+      103.326,
+      3.8077
+    ],
+    "gazetteerName": "Kuantan",
+    "precision": "City reference",
+    "source": "https://www.geonames.org/1735227/"
+  },
+  "Kure": {
+    "coordinates": [
+      132.56658,
+      34.23222
+    ],
+    "gazetteerName": "Kure",
+    "source": "https://www.geonames.org/1858296/"
+  },
+  "Kwajalein": {
+    "coordinates": [
+      167.7374,
+      8.7279
+    ],
+    "gazetteerName": "Kwajalein Island reference",
+    "source": "https://repository.library.noaa.gov/view/noaa/22613/noaa_22613_DS1.pdf#page=48"
+  },
+  "Maizuru": {
+    "coordinates": [
+      135.33333,
+      35.45
+    ],
+    "gazetteerName": "Maizuru",
+    "source": "https://www.geonames.org/1857766/"
+  },
+  "Maloelap": {
+    "coordinates": [
+      171.23407,
+      8.7099
+    ],
+    "gazetteerName": "Taroa Island, Maloelap Atoll",
+    "precision": "Representative scenario estimate",
+    "source": "https://www.geonames.org/advanced-search.html?country=MH&q=Marshall+Islands&startRow=50"
+  },
+  "Marshall Islands": {
+    "coordinates": [
+      167.7374,
+      8.7279
+    ],
+    "gazetteerName": "Marshall Islands (Kwajalein reference)",
+    "precision": "Regional reference, exact field unknown",
+    "source": "https://repository.library.noaa.gov/view/noaa/22613/noaa_22613_DS1.pdf#page=48"
+  },
+  "Minelaying NE of Singapore": {
+    "coordinates": [
+      104.65,
+      1.85
+    ],
+    "gazetteerName": "South China Sea regional reference",
+    "precision": "Representative scenario estimate",
+    "source": "Scenario estimate based on the workbook description"
+  },
+  "Minelaying in Balabac Strait": {
+    "coordinates": [
+      117.1,
+      7.55
+    ],
+    "gazetteerName": "Balabac Strait regional reference",
+    "precision": "Representative scenario estimate",
+    "source": "Scenario estimate based on the workbook description"
+  },
+  "Minelaying in Manila Bay": {
+    "coordinates": [
+      120.72,
+      14.49
+    ],
+    "gazetteerName": "Manila Bay regional reference",
+    "precision": "Representative scenario estimate",
+    "source": "Scenario estimate based on the workbook description"
+  },
+  "Northwest of Hawaii": {
+    "coordinates": [
+      -160.5,
+      25.5
+    ],
+    "gazetteerName": "Northwest of Hawaii",
+    "source": "Scenario owner instruction, December 4, 2026. Representative map point."
+  },
+  "Oahu": {
+    "coordinates": [
+      -158,
+      21.44
+    ],
+    "gazetteerName": "O\u02bbahu",
+    "precision": "Island reference",
+    "source": "https://repository.library.noaa.gov/view/noaa/9068/noaa_9068_DS1.pdf#page=11"
+  },
+  "On the way to Kwajalein": {
+    "coordinates": [
+      167.45,
+      8.5
+    ],
+    "gazetteerName": "Waters near Kwajalein",
+    "precision": "Representative scenario estimate",
+    "source": "https://repository.library.noaa.gov/view/noaa/22613/noaa_22613_DS1.pdf#page=48"
+  },
+  "Palau": {
+    "coordinates": [
+      134.47326,
+      7.33978
+    ],
+    "gazetteerName": "Koror",
+    "precision": "Regional reference, exact field unknown",
+    "source": "https://www.geonames.org/1559446/"
+  },
+  "Saeki": {
+    "coordinates": [
+      131.9,
+      32.95
+    ],
+    "gazetteerName": "Saiki",
+    "source": "https://www.geonames.org/1853237/"
+  },
+  "Saigon": {
+    "coordinates": [
+      106.62965,
+      10.82302
+    ],
+    "gazetteerName": "Ho Chi Minh City",
+    "precision": "City reference, exact field unknown",
+    "source": "https://www.geonames.org/1566083/"
+  },
+  "Saipan": {
+    "coordinates": [
+      145.7545,
+      15.21233
+    ],
+    "gazetteerName": "Saipan",
+    "source": "https://www.geonames.org/7828758/"
+  },
+  "Sasebo": {
+    "coordinates": [
+      129.72502,
+      33.16834
+    ],
+    "gazetteerName": "Sasebo",
+    "source": "https://www.geonames.org/1852899/"
+  },
+  "South of Saigon": {
+    "coordinates": [
+      107.15,
+      9.4
+    ],
+    "gazetteerName": "South of Saigon",
+    "source": "Scenario owner instruction, December 4, 2026. Representative map point."
+  },
+  "South of Taiwan": {
+    "coordinates": [
+      120.25,
+      21.2
+    ],
+    "gazetteerName": "South of Taiwan",
+    "source": "Scenario owner instruction, December 4, 2026. Representative map point."
+  },
+  "Tateyama": {
+    "coordinates": [
+      139.86667,
+      34.98333
+    ],
+    "gazetteerName": "Tateyama",
+    "source": "https://www.geonames.org/1850523/"
+  },
+  "Terengganu": {
+    "coordinates": [
+      103.1408,
+      5.3302
+    ],
+    "gazetteerName": "Kuala Terengganu",
+    "precision": "Capital city reference for the coastal region",
+    "source": "https://www.geonames.org/1734705/"
+  },
+  "To Howland and Baker": {
+    "coordinates": [
+      -176.8,
+      0.5
+    ],
+    "gazetteerName": "Waters near Howland and Baker",
+    "precision": "Representative scenario estimate",
+    "source": "https://public-inspection.federalregister.gov/2023-06837.pdf#page=5"
+  },
+  "To Wake Island": {
+    "coordinates": [
+      165.8,
+      19.25
+    ],
+    "gazetteerName": "Waters near Wake Island",
+    "precision": "Representative scenario estimate",
+    "source": "https://public-inspection.federalregister.gov/2023-06837.pdf#page=5"
+  },
+  "Tokyo Harbour": {
+    "coordinates": [
+      139.84,
+      35.59
+    ],
+    "gazetteerName": "Tokyo Harbour",
+    "source": "Scenario owner instruction, December 4, 2026. Representative map point."
+  },
+  "Truk": {
+    "coordinates": [
+      151.84135,
+      7.44648
+    ],
+    "gazetteerName": "Weno",
+    "precision": "Regional reference, exact field unknown",
+    "source": "https://www.geonames.org/2081114/"
+  },
+  "Truk Atoll": {
+    "coordinates": [
+      151.84,
+      7.37
+    ],
+    "gazetteerName": "Truk Atoll",
+    "source": "Scenario owner instruction, December 4, 2026. Representative map point."
+  },
+  "Usa": {
+    "coordinates": [
+      131.33675,
+      33.43946
+    ],
+    "gazetteerName": "Usa",
+    "source": "https://www.geonames.org/11611949/"
+  },
+  "Wotje": {
+    "coordinates": [
+      170.23674,
+      9.45429
+    ],
+    "gazetteerName": "Wotje",
+    "source": "https://www.geonames.org/7306528/"
+  },
+  "Yangtze": {
+    "coordinates": [
+      114.268071,
+      30.581977
+    ],
+    "gazetteerName": "Yangtze River, Wuhan reference",
+    "precision": "Representative scenario estimate",
+    "source": "Scenario estimate based on the workbook description"
+  },
+  "Yokosuka": {
+    "coordinates": [
+      139.66722,
+      35.28361
+    ],
+    "gazetteerName": "Yokosuka",
+    "source": "https://www.geonames.org/1848313/"
+  }
+}
