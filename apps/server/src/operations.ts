@@ -19,7 +19,7 @@ import { checkTopology } from '../../../packages/domain/gis.js';
 import { administrativeEvent, describeTransaction, type JournalEvent } from '../../../packages/domain/military/journal.js';
 import { installRecord, removeMilitaryRecord, reposition } from '../../../packages/domain/military/operations.js';
 import { militaryRecordSchema, recordMetadata, type Military } from '../../../packages/domain/military/schema.js';
-import { featureSchema, layerSchema, parseScenario, type Scenario } from '../../../packages/domain/model.js';
+import { featureSchema, layerSchema, type Scenario } from '../../../packages/domain/model.js';
 import { infrastructureConditionSchema, interpretInfrastructure } from '../../../packages/domain/movement/characteristics.js';
 import { orderEvent } from '../../../packages/domain/movement/history.js';
 import { openExecution, saveOrder } from '../../../packages/domain/movement/orders.js';
@@ -324,7 +324,8 @@ export function finalizeChange(before: Scenario, proposed: Scenario, actor: stri
   const events = correctionEvents(before, proposed);
   const journal = [...before.journal, ...[...proposed.journal.slice(before.journal.length), ...events].map((event) => ({ ...event, actor }))];
   const updatedAt = new Date(Math.max(Date.now(), Date.parse(before.updatedAt) + 1)).toISOString();
-  return parseScenario({ ...proposed, campaign, journal, updatedAt });
+  // The repository validates the complete result once before committing (parsing a large scenario costs ~70 ms).
+  return { ...proposed, campaign, journal, updatedAt };
 }
 
 export async function runOperation(scenario: Scenario, input: z.infer<typeof operationSchema>, actor: string, environment: Environment) {

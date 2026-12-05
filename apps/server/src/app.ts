@@ -213,18 +213,26 @@ export function buildServer(options: ServerOptions) {
         if (closed) return;
         closed = true;
         clearTimeout(timer);
+        clearTimeout(draining);
         callbacks.delete(wake);
         if (!callbacks.size) subscribers.delete(id);
         closeStreams.delete(close);
         stream.end();
       }
+      // A large change fills the socket buffer: wait for it to drain instead of dropping the stream. A client that does
+      // not read for a minute is disconnected and resumes from Last-Event-ID when it reconnects.
+      let draining: ReturnType<typeof setTimeout> | undefined;
+      function backpressure() {
+        draining = setTimeout(close, 60_000);
+        stream.once('drain', () => { clearTimeout(draining); draining = undefined; void wake(); });
+      }
       function send(updates: Awaited<ReturnType<CampaignRepository['updates']>>) {
         if (!updates.changes.length && !updates.reset) return;
         cursor = updates.revision;
-        if (!stream.write('id: ' + cursor + '\ndata: ' + JSON.stringify(updates) + '\n\n')) close();
+        if (!stream.write('id: ' + cursor + '\ndata: ' + JSON.stringify(updates) + '\n\n')) backpressure();
       }
       async function wake() {
-        if (closed || running) return;
+        if (closed || running || draining) return;
         clearTimeout(timer);
         running = true;
         try {
@@ -232,8 +240,8 @@ export function buildServer(options: ServerOptions) {
           const updates = await repository.updates(identity.id, id, cursor);
           if (closed) return;
           send(updates);
-          if (Date.now() >= nextHeartbeat) {
-            if (!stream.write(': connected\n\n')) { close(); return; }
+          if (!draining && Date.now() >= nextHeartbeat) {
+            if (!stream.write(': connected\n\n')) backpressure();
             nextHeartbeat = Date.now() + 15_000;
           }
         } catch { close(); }

@@ -9,7 +9,10 @@ import { frontendOrigin, serverFor, signIn } from '../tests/helpers.js';
 import { testDatabase } from '../tests/database.js';
 
 const clients = 40;
-const japan = parseScenario(JSON.parse(readFileSync(new URL('../../../scenarios/japan-oob/japan-1941-12-08.scenario.json', import.meta.url), 'utf8')));
+// ATLAS_BENCH_SCENARIO=playable benchmarks the playable copy (configured resources, infrastructure, regional clocks).
+const scenarioFile = process.env.ATLAS_BENCH_SCENARIO === 'playable' ? 'japan-1941-12-08.playable.scenario.json' : 'japan-1941-12-08.scenario.json';
+const japan = parseScenario(JSON.parse(readFileSync(new URL('../../../scenarios/japan-oob/' + scenarioFile, import.meta.url), 'utf8')));
+const sourceRecords = japan.military.records.length;
 const round = (ms: number) => Math.round(ms * 10) / 10;
 const percentile = (values: number[], p: number) => round([...values].sort((a, b) => a - b)[Math.min(values.length - 1, Math.floor(values.length * p))]);
 
@@ -42,7 +45,7 @@ test('Forty connected clients on the Japan campaign', async () => {
   const loads = await Promise.all(users.map(async (_, i) => {
     const begin = performance.now();
     const snapshot = await (await send(i, '/campaigns/' + id)).json() as SharedSnapshot;
-    expect(snapshot.scenario.military.records).toHaveLength(832);
+    expect(snapshot.scenario.military.records).toHaveLength(sourceRecords);
     return performance.now() - begin;
   }));
   const concurrentLoadMs = round(performance.now() - started);
@@ -124,7 +127,7 @@ test('Forty connected clients on the Japan campaign', async () => {
   expect(propagation).toHaveLength(commits.size * clients);
 
   const result = {
-    clients, records: 832, importMs, snapshotLoad: { concurrentWallMs: concurrentLoadMs, p50Ms: percentile(loads, 0.5), p95Ms: percentile(loads, 0.95) },
+    clients, scenario: scenarioFile, records: sourceRecords, database: process.env.ATLAS_TEST_DATABASE_URL ? 'PostgreSQL server' : 'PGlite', importMs, snapshotLoad: { concurrentWallMs: concurrentLoadMs, p50Ms: percentile(loads, 0.5), p95Ms: percentile(loads, 0.95) },
     edits: { concurrentWriters: 4, committed: writes.length, conflicts, p50Ms: percentile(writes, 0.5), p95Ms: percentile(writes, 0.95),
       uncontendedP50Ms: percentile(single, 0.5) },
     advance: { previewMs, confirmMs },

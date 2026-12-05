@@ -125,3 +125,15 @@ describe('shared administration', () => {
     expect(rec(await load(id), 'bravo').position).toMatchObject({ coordinates: [151, 11] });
   });
 });
+
+describe('terrain manifests in shared campaigns', () => {
+  it('accepts the bundled tiled datasets, whose addresses template tile directories, and refuses other paths', async () => {
+    const { checkDatasets } = await import('../src/terrain.js');
+    const { readFileSync } = await import('node:fs');
+    const manifest = JSON.parse(readFileSync(new URL('../../web/public/terrain/singapore-johor-pilot/manifest.json', import.meta.url), 'utf8'));
+    const scenario = { ...fictional(), terrain: { datasets: [manifest] } };
+    expect(() => checkDatasets(scenario)).not.toThrow();
+    for (const url of ['/terrain/../secrets/{row}.paat', '/terrain/x/{other}/{row}.paat', 'https://example.test/terrain/x/{row}.paat'])
+      expect(() => checkDatasets({ ...scenario, terrain: { datasets: [{ ...manifest, url }] } }), url).toThrow(/versioned/);
+  });
+});
