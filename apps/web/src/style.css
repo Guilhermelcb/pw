@@ -905,3 +905,21 @@ button.date small { color: #8fa0a3; }
 .play-note small { display: block; opacity: 0.7; }
 .shared-preview-note { margin: 0 8px; padding: 4px 8px; border: 1px dashed #f0a35b; border-radius: 4px; color: #f0a35b; }
 .shared-form fieldset { border: 1px solid rgba(201, 178, 124, 0.25); border-radius: 6px; padding: 6px; display: grid; gap: 4px; }
+
+/* v0.9.1 reference catalog and data completeness */
+.catalog-panel { display: grid; gap: 0.5rem; }
+.catalog-panel table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+.catalog-panel td, .catalog-panel th { border-bottom: 1px solid rgba(127, 127, 127, 0.25); padding: 0.15rem 0.35rem; text-align: left; vertical-align: top; }
+.catalog-panel tr.conflict td { background: rgba(214, 120, 60, 0.12); }
+.catalog-list, .catalog-plan, .completeness-rows { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.25rem; max-height: 26rem; overflow: auto; }
+.catalog-plan > li, .completeness-rows > li { border: 1px solid rgba(127, 127, 127, 0.25); border-radius: 4px; padding: 0.3rem 0.5rem; }
+.completeness-rows > li > ul { margin: 0.2rem 0 0; padding-left: 1rem; }
+.completeness-summary button { min-width: 3rem; }
+.catalog-panel .issues .error { color: #d36b5a; }
+.catalog-panel .file-button input { display: block; }
+.state-complete { color: #5fae6a; }
+.state-provisional { color: #c9a640; }
+.state-partial { color: #d48a3c; }
+.state-unknown { color: #8f98a3; }
+.state-blocked { color: #d36b5a; font-weight: 600; }
+.catalog-panel .pager { display: flex; gap: 0.5rem; align-items: center; }

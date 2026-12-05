@@ -33,6 +33,7 @@ export type Operation =
   | { kind: 'military.bulk'; request: BulkRequest & { basis: Record<string, string> } }
   | { kind: 'gameplay.apply'; package: unknown; resetState: boolean; reason?: string }
   | { kind: 'gameplay.remove'; resetState: boolean; reason?: string }
+  | { kind: 'catalog.apply'; catalog: unknown; entryIds?: string[]; recordIds?: string[]; links?: Record<string, string>; replaceScenarioValues?: boolean; reason?: string }
   | { kind: 'feature.delete'; featureId: string; expected: string }
   | { kind: 'features.import'; layerId: string; collection: unknown; nameField?: string }
   | { kind: 'layer.save'; layer: Layer; expected: string | null }

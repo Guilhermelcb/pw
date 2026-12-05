@@ -8,6 +8,8 @@ import { fingerprint } from '../../../packages/domain/hash.js';
 import { attachPhysical, detachPhysical } from '../../../packages/domain/military/arrangements.js';
 import { applyBulk, BulkConflict, bulkRequestSchema } from '../../../packages/domain/military/bulk.js';
 import { applyGameplayPackage, removeGameplayPackage } from '../../../packages/domain/military/gameplay.js';
+import { applyCatalog } from '../../../packages/domain/catalog/apply.js';
+import { parseCatalog } from '../../../packages/domain/catalog/catalog.js';
 import { assignMany } from '../../../packages/domain/military/organization.js';
 import { mobilitySchema } from '../../../packages/domain/mobility/schema.js';
 import { approveAssumption, cancelExecution, pauseExecution, resumeExecution, startExecution } from '../../../packages/domain/movement/execution.js';
@@ -54,6 +56,9 @@ export const operationSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('military.bulk'), request: bulkRequestSchema.extend({ basis: z.record(z.string()) }) }),
   z.object({ kind: z.literal('gameplay.apply'), package: z.record(z.unknown()), resetState: z.boolean().default(false), reason: reason.optional() }),
   z.object({ kind: z.literal('gameplay.remove'), resetState: z.boolean().default(false), reason: reason.optional() }),
+  // v0.9.1 reference catalog: the administrator's browser sends the catalog entries to apply; the server applies them.
+  z.object({ kind: z.literal('catalog.apply'), catalog: z.record(z.unknown()), entryIds: z.array(z.string()).max(20000).optional(),
+    recordIds: z.array(id).max(20000).optional(), links: z.record(z.string()).optional(), replaceScenarioValues: z.boolean().default(false), reason: reason.optional() }),
   z.object({ kind: z.literal('feature.delete'), featureId: id, expected: id }),
   z.object({ kind: z.literal('features.import'), layerId: id, collection: z.record(z.unknown()), nameField: z.string().max(240).optional() }),
   z.object({ kind: z.literal('layer.save'), layer: z.record(z.unknown()), expected: z.string().nullable() }),
@@ -211,6 +216,8 @@ async function editScenario(s: Scenario, op: z.infer<typeof operationSchema>, ac
       }
     case 'gameplay.apply': return applyGameplayPackage(s, op.package, { resetState: op.resetState, actor, reason: op.reason });
     case 'gameplay.remove': return removeGameplayPackage(s, { resetState: op.resetState, actor, reason: op.reason });
+    case 'catalog.apply': return applyCatalog(s, parseCatalog(op.catalog), { entryIds: op.entryIds, recordIds: op.recordIds, links: op.links,
+      replaceScenarioValues: op.replaceScenarioValues, actor, reason: op.reason }).scenario;
     case 'feature.delete': {
       const before = s.features.find((item) => item.id === op.featureId);
       checkRevision(before?.updatedAt, op.expected);

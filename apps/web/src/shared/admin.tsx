@@ -7,6 +7,7 @@ import { resourceState, entityIndex } from '../../../../packages/domain/resource
 import type { Location } from '../../../../packages/domain/military/positions.js';
 import { BulkEditPanel } from '../military/bulk-panel.js';
 import { GameplayPanel } from '../military/gameplay-panel.js';
+import { CatalogPanel } from '../military/catalog-panel.js';
 import { message } from '../forms.js';
 import { sharedAPI, type ChangeSummary, type Operation } from './client.js';
 import type { SharedChange } from '../../../../packages/shared-campaign/protocol.js';
@@ -27,9 +28,20 @@ export function SharedAdministration({ id, s, revision, submit, accept, checked 
         apply={async (input, options) => { await submit({ kind: 'gameplay.apply', package: input, ...options }); }}
         remove={async (options) => { await submit({ kind: 'gameplay.remove', ...options }); }} />
     </details>
+    <details><summary>Reference catalog and data completeness</summary>
+      <CatalogPanel scenario={s} download={saveJSON}
+        apply={async (catalog, { reason, ...options }) => { await submit({ kind: 'catalog.apply', catalog, ...options, reason }); }} />
+    </details>
     <details><summary>Layers and GIS import</summary><LayerAdmin s={s} submit={submit} /></details>
     <details open><summary>Change history and reversal</summary><History id={id} revision={revision} accept={accept} /></details>
   </>;
+}
+
+function saveJSON(name: string, data: unknown) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+  const link = Object.assign(document.createElement('a'), { href: url, download: name });
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function History({ id, revision, accept }: { id: string; revision: number; accept: (change: SharedChange) => void }) {
