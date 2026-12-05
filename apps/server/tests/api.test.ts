@@ -191,7 +191,7 @@ describe('Shared campaign API', () => {
   it('imports the Japan scenario and exports a file that local mode accepts unchanged', async () => {
     const source = parseScenario(JSON.parse(readFileSync(japan, 'utf8')));
     const campaign = await create(source, 'administrator-only');
-    expect(campaign.scenario.military.records).toHaveLength(832);
+    expect(campaign.scenario.military.records).toEqual(JSON.parse(JSON.stringify(source.military.records)));
     const exported = await app.inject({ url: '/api/v1/campaigns/' + campaign.id + '/export', headers: { cookie: cookies.get(admin.id)! } });
     expect(exported.headers['content-disposition']).toContain('.scenario.json');
     const local = parseScenario(exported.json());

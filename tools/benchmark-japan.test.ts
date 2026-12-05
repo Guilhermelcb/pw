@@ -116,7 +116,7 @@ test('Japan 1941 full-scenario benchmark', async () => {
   const reopen = await measure(() => repository.get(copy.id));
   const exported = await measure(() => JSON.stringify(reopen.result));
   const imported = await measure(() => branchScenario(parseScenario(JSON.parse(exported.result)), 'Japan benchmark import', 'Imported'));
-  expect(imported.result.military.records).toHaveLength(832);
+  expect(imported.result.military.records).toHaveLength(s.military.records.length);
 
   const result = {
     records: s.military.records.length, bytes: text.length,

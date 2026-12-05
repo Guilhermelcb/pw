@@ -8,11 +8,11 @@ The older IJA tab marked “DO NOT USE,” reinforcements, and the three templat
 
 Open `/japan1941` on the site, or open **Scenario files** in the editor and choose **Japan 1941**. The editor saves one local instance and reopens it on subsequent selections. Alternatively, choose **Import**, select [the complete scenario](japan-1941-12-08.scenario.json), then choose **Import** in the preview to create a separate copy. The file uses the existing portable schema version 7 with empty aviation mission state; no new migration or database schema change is needed.
 
-For an existing scenario, use **Military → Import military data** with [the military records](japan-1941-12-08.military.json). This imports the OOB without replacing geography or changing the existing scenario date. Review the preview and duplicate strategy before confirming. Stable record IDs and source IDs support repeat imports. All units now have scenario positions in both files.
+For an existing scenario, use **Military → Import military data** with [the military records](japan-1941-12-08.military.json). This imports the OOB without replacing geography or changing the existing scenario date. Review the preview and duplicate strategy before confirming. Stable record IDs and source IDs support repeat imports. To add just the Navy to an existing Japan save, use [the Navy-only military import](japan-1941-12-08.navy.json). It includes the shared faction and equipment templates so references resolve in the import preview.
 
 For movement, air and resource testing, use the [playable test copy](PLAYABLE.md), which adds provisional gameplay values, roads, railways and rivers.
 
-## Coverage
+## Army and Army aviation coverage
 
 | Record group | Count | Treatment |
 | --- | ---: | --- |
@@ -25,7 +25,7 @@ For movement, air and resource testing, use the [playable test copy](PLAYABLE.md
 | Equipment categories | 4 | Artillery, vehicles, transport animals, armored vehicles |
 | Airbases | 39 | 39 placed installations |
 
-The portable file contains 832 military records: 58 organizational commands, 618 ground records, 90 air records, 39 installations, one faction and 26 templates. Duplicate source occurrences are retained on their canonical records.
+The Army and Army aviation contribution contains 832 military records: 58 organizational commands, 618 ground records, 90 air records, 39 installations, one faction and 26 templates. Duplicate source occurrences are retained on their canonical records.
 
 ## Location rules
 
@@ -39,7 +39,7 @@ City points come from [Natural Earth populated places](https://www.naturalearthd
 
 The final owner-supplied placements resolve the remaining 13 units: **33rd Division and its five subunits → Shanghai**, **Holomoching → Sunwu County, Heilongjiang**, **Kongetsu → Fukuoka**, **Kurile islands → Shumshu**, **Taiwan → Taipei**, and **Teng-shan-tzu → Hai-lang**. Sunwu uses its county-seat reference. Shumshu uses an island reference point at 156.35° E, 50.75° N; the [island dataset](https://geodoi.ac.cn/weben/geodoi.aspx?Id=923) identifies it as the northeasternmost Kuril island. These owner placements are scenario decisions, with original names and previous research notes retained; they do not independently establish historical name equivalence or a precise garrison footprint.
 
-All **618 ground units and 90 air units** have positions. The [unresolved-location report](UNRESOLVED_LOCATIONS.md) is empty of unit entries, and no unresolved base review records remain.
+All **618 Army ground units and 90 Army air units** have positions. The [unresolved-location report](UNRESOLVED_LOCATIONS.md) lists units still awaiting placement.
 
 Military symbols are drawn at their scenario positions. Coincident counter badges show how many displayed records share the point. Click a counter to open the inspector list, select a record directly, or click the map point repeatedly to cycle. Show individual detail in the Military layers panel to see units collapsed at the current zoom. See the [acceptance review](ACCEPTANCE.md) for the position correction workflow and placement evidence.
 
@@ -69,14 +69,34 @@ The hierarchy follows the observed row-color palette and source order, not an in
 
 The detailed 144th Regiment occurrence under South Seas Detachment and the empty ON LOAN reference under 55th Division become one unit. Its administrative parent is 55th Division and its operational parent is South Seas Detachment. Both source rows remain attached to it. The 124th Regiment's Kawaguchi loan destination is unresolved and explicitly flagged. Notes assigning the 24th Sentai to 14th Army and the 45th Light Sentai to 23rd Army become operational links while their source administrative parents remain intact.
 
+## Navy import
+
+The [Navy workbook](https://docs.google.com/spreadsheets/d/1aFQZmgA02aH1cV_fWeu6nuwrRtyCcu2NG5UmGski5_4/edit) is captured in [one snapshot](source/ijn.json). The converter reads the detailed fleet and submarine rosters, named ships and classes from the inventory, naval landing forces and garrisons, and the Home Islands and 11th Air Fleet group tables. Aggregate inventory figures, alternate tables, and ship aircraft annotations remain available in the capture. Navy fuel capacity is used where a named vessel has an unambiguous fuel and range entry. The source does not establish current fuel inventory.
+
+The owner set five [fleet locations](source/ijn-fleets.json). HQ Force starts in Tokyo Harbour, Kidō Butai northwest of Hawaii, 1st Fleet south of Taiwan, 2nd Fleet south of Saigon, and 3rd Fleet in Truk Atoll. These are representative scenario anchors. Ships with no separate deployment follow their placed formation. Ship occurrences that disagree about the parent are listed in [the review](review.json). Named ports are reference points. For a numbered nautical-mile bearing, the converter projects from the named place and uses the midpoint for a distance range. The revised 11th Air Fleet tab assigns groups by deployment column, using representative airbase anchors for Formosa, Saigon, Palau, Truk, and the Marshall Islands. The four 11th Air Fleet transports share the Formosa airbase. Kunikawa Maru joins 1st Fleet, and the other ships with no fleet assignment join Home HQ. Remaining broad Navy locations use representative points documented in the source location file.
+
+## China import
+
+The [NRA roster](https://docs.google.com/spreadsheets/d/1BpTRkBscW0cd5wzqBZZxMb7QNEFiehSx7SBaeIopM-4/edit#gid=0) adds the Republic of China as its own faction. The rebuild retains all 271 named source rows and places 219 ground units. The main headquarters uses Chongqing at the project owner’s direction, which supplies the start location for 19 subordinate units. Three owner-requested estimates complete the roster: 51st Army near Mengyin, 89th Army near Xinghua, and 69th Army near Daming. Shantung–Kiangsu refers to modern Shandong and Jiangsu. Hopei–Chahar refers to modern Hebei and former Chahar, whose territory was divided after the war. See the [Library of Congress place-name crosswalk](https://www.loc.gov/catdir/pinyin/class6.html) and the [historical review of Chahar’s division](https://www.cia.gov/readingroom/docs/CIA-RDP79-01005A000200020004-8.pdf#page=7). The location crosswalk records each estimate as a representative scenario point. Roster colors establish the command hierarchy. Division lists and equipment notes stay attached to their source rows. The Arsenals, Army Templates, and Reinforcements tabs are outside the opening roster.
+
+The [China-only military import](china-1941-12-08.military.json) adds the faction to an existing save through **Military → Import military data**. The [location crosswalk](source/nra-locations.json) records the representative anchor for each named deployment.
+
+## British Commonwealth and Netherlands import
+
+The [Commonwealth and Dutch workbook](https://docs.google.com/spreadsheets/d/1P49KCsj36W0SmRVRMRkbHkqEe8tPSEoG48oPhZ0Vi78/edit) adds two factions to the same opening scenario. The rebuild uses the British Army, British Navy, Commonwealth Air Forces, RNEI, and Dutch Air Forces opening rosters. The workbook snapshot retains the 1942 reinforcements for later review. The Dutch air detachment in Singapore is represented once, using the Dutch roster with RAF operational control.
+
+The Navy workbook gives station assignments. Ships inherit representative harbour or offshore scenario anchors for those stations. Air groups split across sites use one representative base and retain the source notes about the split. The [location crosswalk](source/commonwealth-dutch-locations.json) preserves place-name mappings. Units whose source locations only say Reserve, Border, or Dispersed remain in the placement report.
+
+Use the [Commonwealth and Dutch military import](commonwealth-dutch-1941-12-08.military.json) to add those factions to an existing save through **Military → Import military data**.
+
 ## Rebuild and review
 
 Update `source/locations.json`, `source/airbases.json` and the research evidence when a location or field is resolved, including coordinate precision, then run:
 
 ```sh
-pnpm exec vitest run tools/convert-japan-oob.test.ts
+pnpm oob:japan
 ```
 
-The converter reads the historical aircraft catalogue and ground mobility profiles alongside the captured source snapshots. It writes the complete scenario, military-record array, review report, place-name crosswalk, airbase inventory and full unresolved-unit lists in Markdown and JSON. It validates all records, reference integrity, source-row coverage and the complete version 7 scenario. It does not read or write IndexedDB, modify the Google Sheet, or change the editor's default scenario.
+The rebuild reads the historical Japanese aircraft catalogue and ground mobility profiles alongside the captured source snapshots. The command regenerates the built-in scenario, both military imports, review report, place-name crosswalk, airbase inventory and full unresolved-unit lists in Markdown and JSON. It validates all records, reference integrity, source-row coverage and the complete version 7 scenario. It does not read or write IndexedDB, modify the Google Sheet, or change the editor's default scenario.
 
-Domain conversion logic is in `packages/domain/military/oob-sheet.ts`. The regular tests use fictional OOBs. The Japan browser acceptance test opens the actual import and uses a duplicate for edits, campaign advancement, undo and redo, reopening, export and reimport. Verify historical deployment interpretations and reconcile the aircraft discrepancy before treating this draft as an authoritative campaign OOB.
+Domain conversion logic is in `packages/domain/military/oob-sheet.ts`. Unit and browser tests use fictional OOBs. The browser test verifies conversion followed by the existing import, repository save, reload and export workflow. Verify historical deployment interpretations and reconcile the aircraft discrepancy before treating this draft as an authoritative campaign OOB.

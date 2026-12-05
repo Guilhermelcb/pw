@@ -17,7 +17,7 @@ const round = (ms: number) => Math.round(ms * 10) / 10;
 const percentile = (values: number[], p: number) => round([...values].sort((a, b) => a - b)[Math.min(values.length - 1, Math.floor(values.length * p))]);
 
 /**
- * Forty signed-in browsers hold an event stream on the 832-record Japan campaign while administrators edit and advance it.
+ * Forty signed-in browsers hold an event stream on the December 1941 campaign while administrators edit and advance it.
  * PGlite (embedded PostgreSQL, one connection) stands in for a hosted database, so database figures are conservative.
  */
 test('Forty connected clients on the Japan campaign', async () => {

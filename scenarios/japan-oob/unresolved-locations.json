@@ -1,1 +1,46 @@
-[]
+[
+  {
+    "id": "commonwealth-1941:0:row:43",
+    "unit": "Royal Engineers Batt.",
+    "kind": "ground",
+    "parent": "China Command",
+    "location": "Border",
+    "originalLocation": "Border",
+    "inherited": false,
+    "sheet": "British Army",
+    "row": 43
+  },
+  {
+    "id": "commonwealth-1941:0:row:225",
+    "unit": "2nd Armoured Brigade",
+    "kind": "ground",
+    "parent": "1st Australian Armoured Division",
+    "location": "Dispersed",
+    "originalLocation": "Dispersed",
+    "inherited": false,
+    "sheet": "British Army",
+    "row": 225
+  },
+  {
+    "id": "commonwealth-1941:0:row:42",
+    "unit": "Hong Kong Chinese Regiment",
+    "kind": "ground",
+    "parent": "China Command",
+    "location": "Reserve",
+    "originalLocation": "Reserve",
+    "inherited": false,
+    "sheet": "British Army",
+    "row": 42
+  },
+  {
+    "id": "commonwealth-1941:0:row:49",
+    "unit": "Hong Kong Volunteer Defence Force",
+    "kind": "ground",
+    "parent": "China Command",
+    "location": "Reserve",
+    "originalLocation": "Reserve",
+    "inherited": false,
+    "sheet": "British Army",
+    "row": 49
+  }
+]

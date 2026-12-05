@@ -12,6 +12,9 @@ import type { MilitaryRecord } from '../../packages/domain/military/schema.js';
 const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const original = parseScenario(read('../../scenarios/japan-oob/japan-1941-12-08.scenario.json'));
 const pkg = read('../../scenarios/japan-oob/provisional-gameplay.json');
+// Counts follow the source roster, which grows as more of the December 1941 order of battle is imported.
+const sourceCount = original.military.records.length;
+const aircraftTypes = original.military.records.filter((item) => item.kind === 'aircraft-type').length;
 const sourceFields = (s: Scenario) => s.military.records.filter((item) => item.kind === 'ground' || item.kind === 'air')
   .map((item) => item.kind === 'ground' ? [item.id, item.strength, item.equipment, item.reportedEquipment]
     : [item.id, item.aircraft.map((row) => [row.templateId, row.present, row.authorized, row.quantity])]);
@@ -21,7 +24,7 @@ describe('provisional gameplay package', () => {
   const index = entityIndex(configured.military.records);
 
   it('configures every unit from reusable templates without changing source quantities', () => {
-    expect(original.military.records.filter((item) => !item.id.startsWith('gameplay:'))).toHaveLength(832);
+    expect(original.military.records.filter((item) => !item.id.startsWith('gameplay:'))).toHaveLength(sourceCount);
     expect(sourceFields(configured)).toEqual(sourceFields(original));
     const ground = configured.military.records.filter((item) => item.kind === 'ground');
     expect(ground.every((item) => item.templateId?.startsWith('gameplay:') && !item.mobilityProfileId)).toBe(true);
@@ -35,8 +38,11 @@ describe('provisional gameplay package', () => {
 
   it('fills unknown aircraft values, aircraft availability and airfield capabilities, marked provisional', () => {
     const types = configured.military.records.filter((item): item is Extract<MilitaryRecord, { kind: 'aircraft-type' }> => item.kind === 'aircraft-type');
-    expect(types).toHaveLength(22);
-    for (const type of types) {
+    expect(types).toHaveLength(aircraftTypes);
+    // The package covers the Army aviation types. Navy and Allied types added with the joint roster have no package values yet.
+    const covered = types.filter((type) => pkg.aircraft.types.some((item: { match: string }) => type.name.startsWith(item.match)));
+    expect(covered.length).toBeGreaterThanOrEqual(22);
+    for (const type of covered) {
       const perf = performance(type);
       expect(perf.cruisingKnots.value, type.name).toBeGreaterThan(0);
       expect(perf.cruisingKnots.provisional || perf.cruisingKnots.source === 'Type').toBe(true);
@@ -76,7 +82,7 @@ describe('provisional gameplay package', () => {
     expect(fresh.kind === 'ground' && fresh.inventories.find((row) => row.resourceId === 'general-supplies')?.quantity).toBe(900);
 
     const removed = parseScenario(JSON.parse(JSON.stringify(removeGameplayPackage(configured, { resetState: true }))));
-    expect(removed.military.records).toHaveLength(832);
+    expect(removed.military.records).toHaveLength(sourceCount);
     expect(removed.mobility.profiles.map((item) => item.id)).toEqual(original.mobility.profiles.map((item) => item.id));
     expect(sourceFields(removed)).toEqual(sourceFields(original));
   });
@@ -100,12 +106,14 @@ describe('bulk administrative operations', () => {
   it('previews affected records, applies atomically, journals and rejects stale previews', () => {
     const request = { selection: { ids: [], filter: { kinds: ['ground'], echelons: ['Division'] }, branches: [] },
       change: { status: 'Limited' as const, inventories: [{ resourceId: 'general-supplies', mode: 'set' as const, quantity: 500 }] }, reason: 'Test bulk edit' };
+    const divisions = s.military.records.filter((item) => item.kind === 'ground' && item.echelon === 'Division').length;
     const preview = previewBulk(s.military, request);
-    expect(preview.affected).toBe(74);
+    expect(divisions).toBeGreaterThan(1);
+    expect(preview.affected).toBe(divisions);
     expect(preview.rows[0].fields.status).toEqual({ before: 'Available', after: 'Limited' });
     const { scenario } = applyBulk(s, { ...request, basis: preview.basis });
-    expect(scenario.journal.at(-1)?.summary).toMatch(/^Bulk edit · 74 records/);
-    expect(scenario.journal.at(-1)?.changes).toHaveLength(74);
+    expect(scenario.journal.at(-1)?.summary).toMatch(new RegExp('^Bulk edit · ' + divisions + ' records'));
+    expect(scenario.journal.at(-1)?.changes).toHaveLength(divisions);
     expect(() => parseScenario(JSON.parse(JSON.stringify(scenario)))).not.toThrow();
     // A record edited after the preview makes the preview stale.
     const edited = structuredClone(s);
