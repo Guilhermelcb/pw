@@ -66,7 +66,8 @@ export type Observation = z.infer<typeof observationSchema>;
 /** An observation after validation: `canonical` holds the value in the dictionary unit; the original stays as received. */
 export type NormalizedObservation = Observation & { id: string; canonical: number | string | boolean | null; canonicalUnit?: string };
 export type Issue = { level: 'error' | 'warning'; path: string; message: string };
-export type ValidatedDataset = { dataset?: ResearchDataset; entries: (ResearchEntry & { observations: NormalizedObservation[] })[]; issues: Issue[] };
+export type ValidatedDataset = { dataset?: ResearchDataset; entries: ValidatedEntry[]; issues: Issue[] };
+export type ValidatedEntry = Omit<ResearchEntry, 'observations'> & { observations: NormalizedObservation[] };
 
 /** Validate structure, characteristics, units, ranges, statuses and source references. Nothing is defaulted. */
 export function validateResearch(input: unknown): ValidatedDataset {
