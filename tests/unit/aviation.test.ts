@@ -76,7 +76,7 @@ describe('aircraft characteristics and eligibility', () => {
     const bare = performance(fixture({ scoutSpecs: { combatRadiusKm: undefined } }).military.records.find((item) => item.id === 'scout') as typeof type);
     expect(bare.radiusKm.value).toBeUndefined();
   });
-  it('checks runway, carrier compatibility, supported types and closure', () => {
+  it('checks carrier compatibility, supported types and closure; aircraft carry no runway requirement', () => {
     const s = fixture({ fieldCapability: { supportedAircraftTypeIds: ['scout'] } }), index = new Map(s.military.records.map((item) => [item.id, item]));
     const scout = index.get('scout') as Extract<MilitaryRecord, { kind: 'aircraft-type' }>, heavy = index.get('heavy') as typeof scout;
     expect(hostEligibility(index.get('west-field'), scout, index, 'launch').errors).toEqual([]);

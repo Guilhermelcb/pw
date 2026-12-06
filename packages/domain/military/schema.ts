@@ -103,19 +103,55 @@ export const shipCharacteristics = z.object({
 export const aircraftProfile = z.object({ label: recordId, radiusKm: numeric.optional(), enduranceHours: numeric.optional(), payloadKg: numeric.optional(),
   missionTypes: z.array(z.string()).optional(), cruisingKnots: numeric.optional(), ferryKm: numeric.optional(), reserveMinutes: numeric.optional(),
   litresPerHour: numeric.optional(), provisional: z.boolean().optional(), note: optionalText });
-const aircraftCharacteristics = z.object({
+/**
+ * Characteristics retired from the aircraft model. Values found in older files are moved, unchanged, into
+ * `archivedCharacteristics` so the evidence survives, and operational logic no longer reads them.
+ */
+export const retiredAircraftCharacteristics = ['minimumRunwayMeters', 'reconnaissanceRangeKm'] as const;
+/** Move retired aircraft characteristics into the archive. Applied on every parse, so older scenarios load unchanged otherwise. */
+export function archiveRetiredAircraftCharacteristics(specs: unknown) {
+  if (!specs || typeof specs !== 'object' || !retiredAircraftCharacteristics.some((key) => key in specs)) return specs;
+  const next = { ...specs } as Record<string, unknown>;
+  const provisional = new Set(Array.isArray(next.provisional) ? next.provisional as string[] : []);
+  const archive = { ...(next.archivedCharacteristics as Record<string, unknown> | undefined) };
+  for (const key of retiredAircraftCharacteristics) {
+    if (!(key in next)) continue;
+    if (next[key] !== undefined) archive[key] = { value: next[key], ...(provisional.has(key) ? { provisional: true } : {}) };
+    delete next[key];
+    provisional.delete(key);
+  }
+  next.provisional = Array.isArray(next.provisional) ? (provisional.size ? [...provisional] : undefined) : next.provisional;
+  next.archivedCharacteristics = Object.keys(archive).length ? archive : undefined;
+  return next;
+}
+const aircraftCharacteristics = z.preprocess(archiveRetiredAircraftCharacteristics, z.object({
   variant: optionalText, manufacturer: optionalText, role: optionalText, crew: count.optional(), maximumKnots: numeric.optional(),
   cruisingKnots: numeric.optional(), ferryKm: numeric.optional(), combatRadiusKm: numeric.optional(), enduranceHours: numeric.optional(),
   payloadKg: numeric.optional(), armamentNotes: optionalText, carrierCapable: z.boolean().optional(), availableOn: date.optional(),
   /** v7: mission-specific performance. Profile values replace type values for missions that use the profile. */
   profiles: z.array(aircraftProfile).optional(),
-  minimumRunwayMeters: numeric.optional(), fuelCapacityLitres: numeric.optional(),
+  /** Internal fuel only. External tanks are described by the external fuel characteristics below. */
+  fuelCapacityLitres: numeric.optional(),
   /** Fuel use per aircraft at a speed; values between points are interpolated, never extrapolated. */
   fuelProfile: z.array(z.object({ knots: numeric, litresPerHour: numeric })).optional(),
-  reconnaissanceRangeKm: numeric.optional(), reconnaissanceNotes: optionalText,
+  /** External tank configuration the three external fuel values describe, e.g. one 200 L drop tank. */
+  externalFuelConfiguration: optionalText,
+  /** Additional fuel in external tanks, excluding internal fuel. */
+  externalFuelCapacityLitres: numeric.optional(),
+  /** Total flight range with the external fuel configuration: an absolute distance, not an increment. */
+  externalFuelRangeKm: numeric.optional(),
+  /** Documented combat radius with the external fuel configuration: an absolute distance, never derived from range. */
+  externalFuelCombatRadiusKm: numeric.optional(),
+  /** Passengers or troops, excluding crew. Not combined with cargo or payload. */
+  passengerCapacity: count.optional(),
+  /** Documented freight capacity. Not combined with passengers or payload. */
+  cargoCapacityKg: numeric.optional(),
+  reconnaissanceNotes: optionalText,
   /** Keys of characteristics recorded as provisional assumptions rather than known values. */
   provisional: z.array(z.string()).optional(),
-});
+  /** Retired characteristics kept as evidence (see `retiredAircraftCharacteristics`). Not read by operational logic. */
+  archivedCharacteristics: z.record(z.object({ value: z.unknown(), provisional: z.boolean().optional() })).optional(),
+}));
 const customField = z.object({ key: recordId, label: recordId, type: z.enum(['text', 'number', 'boolean']), unit: optionalText,
   minimum: z.number().finite().optional(), maximum: z.number().finite().optional(), default: z.union([z.string(), z.number().finite(), z.boolean()]).optional(), description: optionalText });
 const template = base.extend({ nationality: optionalText, factionId: recordId.optional(), fields: z.array(customField).default([]), values: details,

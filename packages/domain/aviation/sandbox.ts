@@ -21,7 +21,8 @@ export function withAviationDemo(input: Scenario): Scenario {
     if (item.id === 'demo-scout' && item.kind === 'aircraft-type') return { ...item, notes: fictionalNote, specs: {
       ...item.specs, role: 'Carrier scout', cruisingKnots: 140, maximumKnots: 200, combatRadiusKm: 320, enduranceHours: 4.5, ferryKm: 1500,
       fuelCapacityLitres: 700, fuelProfile: [{ knots: 120, litresPerHour: 120 }, { knots: 140, litresPerHour: 140 }, { knots: 180, litresPerHour: 200 }],
-      minimumRunwayMeters: 450, carrierCapable: true, reconnaissanceRangeKm: 40, provisional: ['enduranceHours'],
+      carrierCapable: true, provisional: ['enduranceHours'], externalFuelConfiguration: 'One fictional 300 L drop tank', externalFuelCapacityLitres: 300,
+      externalFuelRangeKm: 2100, externalFuelCombatRadiusKm: 450,
       profiles: [{ label: 'Long-range search', radiusKm: 420, enduranceHours: 5.5, reserveMinutes: 30, cruisingKnots: 120, provisional: true,
         missionTypes: ['Search', 'Reconnaissance'], note: fictionalNote }] } };
     if (item.id === 'albatross' && item.kind === 'ship') return { ...item, overrides: { ...item.overrides, launchPerHour: 20, recoveryPerHour: 15 },
@@ -33,11 +34,10 @@ export function withAviationDemo(input: Scenario): Scenario {
   records.push(
     record('aircraft-type', 'demo-patrol-boat', 'Demonstration patrol aircraft', { notes: fictionalNote, specs: { role: 'Maritime reconnaissance',
       cruisingKnots: 110, maximumKnots: 160, combatRadiusKm: 600, enduranceHours: 9, ferryKm: 2400, fuelCapacityLitres: 4000,
-      fuelProfile: [{ knots: 100, litresPerHour: 330 }, { knots: 130, litresPerHour: 420 }], minimumRunwayMeters: 900, carrierCapable: false,
-      reconnaissanceRangeKm: 60 } }),
+      fuelProfile: [{ knots: 100, litresPerHour: 330 }, { knots: 130, litresPerHour: 420 }], carrierCapable: false } }),
     record('aircraft-type', 'demo-transport', 'Demonstration light transport', { notes: fictionalNote, specs: { role: 'Transport',
       cruisingKnots: 130, maximumKnots: 170, ferryKm: 1100, enduranceHours: 6, fuelCapacityLitres: 1800, fuelProfile: [{ knots: 110, litresPerHour: 240 }, { knots: 150, litresPerHour: 320 }],
-      minimumRunwayMeters: 700, carrierCapable: false } }),
+      carrierCapable: false, passengerCapacity: 12, cargoCapacityKg: 1500 } }),
     record('command', 'kestrel-air-wing', 'Kestrel Air Wing', { parentId: 'kestrel-command', classification: 'Wing' }),
     record('installation', 'kite-field', 'Kite Field', { condition: 'Operational', position: at(124.15, 17.25), notes: 'Fictional airfield.',
       capabilities: [airfield(1200)], inventories: [{ resourceId: 'aviation-fuel', resource: 'Aviation fuel', unit: 'L', quantity: 20000, capacity: 25000 }] }),

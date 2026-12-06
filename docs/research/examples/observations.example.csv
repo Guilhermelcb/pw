@@ -1,5 +1,6 @@
-catalogId,entityType,name,aliases,inventoryIds,identification,characteristic,value,unit,valueStatus,speedKnots,altitudeMeters,conditions,applicableFrom,sourceIds,confidence,note
-aircraft:example-trainer,aircraft,Example Trainer,EX-1;Example Trainers,inv:aircraft:example-trainers,Exact,maximumKnots,250,km/h,Reported,,1000,,,S1,High,
-aircraft:example-trainer,aircraft,Example Trainer,EX-1;Example Trainers,inv:aircraft:example-trainers,Exact,combatRadiusKm,,,Unknown,,,,,,Low,No documented radius
-aircraft:example-trainer,aircraft,Example Trainer,EX-1;Example Trainers,inv:aircraft:example-trainers,Exact,fuelConsumptionLitresPerHour,60,L/h,Reported,90,,,,S1,Medium,
-equipment:example-field-gun,equipment,Example 75 mm field gun,,inv:equipment:example-navy:artillery:75mm-guns,Probable,massKg,1100,kg,Estimate,,,travelling order,1941,S2,Low,Basis: comparable fictional design
+catalogId,entityType,name,aliases,inventoryIds,identification,characteristic,value,unit,valueStatus,speedKnots,altitudeMeters,externalFuel,conditions,applicableFrom,sourceIds,confidence,note
+aircraft:example-trainer,aircraft,Example Trainer,EX-1;Example Trainers,inv:aircraft:example-trainers,Exact,maximumKnots,250,km/h,Reported,,1000,,,,S1,High,
+aircraft:example-trainer,aircraft,Example Trainer,EX-1;Example Trainers,inv:aircraft:example-trainers,Exact,combatRadiusKm,,,Unknown,,,,,,,Low,No documented radius
+aircraft:example-trainer,aircraft,Example Trainer,EX-1;Example Trainers,inv:aircraft:example-trainers,Exact,fuelConsumptionLitresPerHour,60,L/h,Reported,90,,,,,S1,Medium,
+aircraft:example-transport,aircraft,Example Transport,,inv:aircraft:example-transports,Exact,externalFuelRangeKm,1900,km,Reported,,,One 300 L ventral tank,,,S1,Medium,Total range with the tank
+equipment:example-field-gun,equipment,Example 75 mm field gun,,inv:equipment:example-navy:artillery:75mm-guns,Probable,massKg,1100,kg,Estimate,,,,travelling order,1941,S2,Low,Basis: comparable fictional design

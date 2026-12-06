@@ -6,6 +6,12 @@ Air units and aircraft types are edited through the military workspace. A hosted
 
 Route and range overlays use the aviation layer toggle. Selected routes and active allocations can appear at strategic zoom. Each active symbol represents one mission. Range overlays distinguish ferry range, combat radius, a recorded profile's reach and remaining endurance. Provisional specifications remain labeled. The campaign sandbox uses fictional data.
 
+## Fuel configurations
+
+Each mission plans with internal fuel only (the default) or with the aircraft types' documented external fuel configuration. With external fuel, ferry missions use `externalFuelRangeKm` and other missions use `externalFuelCombatRadiusKm`. Both are absolute distances: they are never the internal figure plus an increment, and a radius is never derived from a range. Fuel capacity is internal plus external fuel and is checked against the consumption profile. The internal endurance figure does not describe a flight with external tanks, so endurance is unverified for that configuration unless a mission profile documents it. When a type has no external figure the limit is reported as unverified; internal values are never substituted. Mission profiles still take precedence over type values in both configurations.
+
+Aircraft have no runway requirement. Runway length is an airfield characteristic used for display and site research. Reconnaissance missions use the standard combat radius. Passenger capacity, cargo capacity and mission payload are separate characteristics and are never combined.
+
 ## Campaign advancement
 
 The campaign clock preview shows air missions alongside ground and naval movement. Flight phases include preparation, launch, outbound, on station, return and recovery. Ferry missions omit return and on-station activity. A flight waits at a regional boundary when the receiving clock has yet to reach its arrival time. Its flight time and fuel advance only for simulated activity. A scheduled mission enters preparation when its departure instant is reached exactly.

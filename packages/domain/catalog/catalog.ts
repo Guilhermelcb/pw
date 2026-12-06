@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { characteristicByKey, catalogEntityTypes } from './dictionary.js';
-import { catalogIdPattern, confidenceLevels, identificationStatuses, researchSourceSchema, valueStatuses, observationSchema,
+import { catalogIdPattern, conditionsSchema, confidenceLevels, identificationStatuses, researchSourceSchema, valueStatuses, observationSchema,
   type NormalizedObservation, type ValidatedDataset } from './research.js';
 
 /**
@@ -20,6 +20,8 @@ export const valueSchema = z.object({
   /** Speed curves (fuel consumption) are kept as points; `value` then holds the point count. */
   curve: z.array(z.object({ x: z.number().finite(), y: z.number().finite() })).optional(),
   observationIds: z.array(z.string()).default([]), version: z.number().int().nonnegative(), datasetId: z.string().optional(),
+  /** Conditions of the selected observation, for characteristics that describe one configuration (external fuel). */
+  conditions: conditionsSchema.optional(),
 }).strict();
 export type CatalogValue = z.infer<typeof valueSchema>;
 const storedObservation = observationSchema.extend({ id: z.string(), canonical: scalar, canonicalUnit: z.string().optional(), datasetId: z.string() });
@@ -88,7 +90,7 @@ const same = (a?: CatalogValue, b?: CatalogValue) => !!a && !!b && a.status === 
   JSON.stringify(a.curve ?? null) === JSON.stringify(b.curve ?? null);
 
 /** Pick the incoming value for one characteristic from a dataset's observations. All observations are retained regardless. */
-export function selectValue(key: string, observations: NormalizedObservation[], version: number, datasetId: string): { value?: CatalogValue; disagreement: boolean } {
+export function selectValue(key: string, observations: NormalizedObservation[], version: number, datasetId: string): { value?: CatalogValue; disagreement: boolean; configurations?: number } {
   const definition = characteristicByKey.get(key);
   const usable = observations.filter((item) => item.valueStatus === 'Reported' || item.valueStatus === 'Estimate');
   if (definition?.curve) {
@@ -108,9 +110,14 @@ export function selectValue(key: string, observations: NormalizedObservation[], 
   }
   if (!usable.length) return selectStatus(observations, version, datasetId);
   const best = rank(usable);
-  const disagreement = new Set(usable.map((item) => JSON.stringify(item.canonical))).size > 1;
-  return { disagreement, value: { value: best.canonical, unit: best.canonicalUnit, status: best.valueStatus, confidence: best.confidence,
-    observationIds: usable.filter((item) => JSON.stringify(item.canonical) === JSON.stringify(best.canonical)).map((item) => item.id), version, datasetId } };
+  // Configuration-specific characteristics: observations of other configurations are different facts, not disagreement.
+  const condition = definition?.condition;
+  const peers = condition ? usable.filter((item) => item.conditions?.[condition] === best.conditions?.[condition]) : usable;
+  const configurations = condition ? new Set(usable.map((item) => item.conditions?.[condition])).size : 1;
+  const disagreement = new Set(peers.map((item) => JSON.stringify(item.canonical))).size > 1;
+  return { disagreement, configurations, value: { value: best.canonical, unit: best.canonicalUnit, status: best.valueStatus, confidence: best.confidence,
+    observationIds: peers.filter((item) => JSON.stringify(item.canonical) === JSON.stringify(best.canonical)).map((item) => item.id), version, datasetId,
+    ...(condition && best.conditions?.[condition] ? { conditions: { [condition]: best.conditions[condition] } } : {}) } };
 }
 function selectStatus(observations: NormalizedObservation[], version: number, datasetId: string) {
   const item = observations.find((o) => o.valueStatus === 'Not applicable') ?? observations.find((o) => o.valueStatus === 'Unknown');
@@ -162,10 +169,11 @@ export function planImport(catalog: Catalog, validated: ValidatedDataset, decisi
       entryWarnings.push('variantOf names ' + entry.variantOf + ', which is not in the catalog or dataset.');
     const keys = [...new Set(entry.observations.map((item) => item.characteristic))];
     const values = keys.map((key): PlannedValue => {
-      const { value: after, disagreement } = selectValue(key, entry.observations.filter((item) => item.characteristic === key), version, datasetId);
+      const { value: after, disagreement, configurations } = selectValue(key, entry.observations.filter((item) => item.characteristic === key), version, datasetId);
       const before = target?.values[key];
       const choice = decisions.values?.[(targetId ?? entry.catalogId) + '|' + key];
-      const note = disagreement ? ' Sources disagree; the highest ranked observation is selected and all are kept.' : '';
+      const note = (disagreement ? ' Sources disagree; the highest ranked observation is selected and all are kept.' : '') +
+        ((configurations ?? 1) > 1 ? ' ' + configurations + ' configurations observed; ' + (after?.conditions?.externalFuel ?? 'one') + ' is selected and all are kept.' : '');
       if (!after) return { key, action: 'Evidence', before, reason: 'Observations kept as evidence only.' };
       if (decisions.strategy === 'evidence-only') return { key, action: 'Evidence', before, after, reason: 'Evidence-only import.' + note, disagreement };
       if (!before) return { key, action: 'Add', after, reason: 'No existing value.' + note, disagreement };

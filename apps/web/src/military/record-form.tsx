@@ -188,6 +188,13 @@ export function RecordForm({ kind, original, initial, records, location, resolve
       field('provisional', 'Provisional', 'boolean'), field('note', 'Note')], {})}
     {kind === 'aircraft-type' && rows('specs.fuelProfile', 'Aircraft fuel profile', [field('knots', 'Speed (kn)', 'number'),
       field('litresPerHour', 'Fuel per aircraft (L/h)', 'number')], {})}
+    {kind === 'aircraft-type' && (() => {
+      const archived = readPath(draft, 'specs.archivedCharacteristics') as Record<string, { value: unknown; provisional?: boolean }> | undefined;
+      return archived && Object.keys(archived).length ? <details className="mil-section"><summary>Retired characteristics (archival evidence)</summary>
+        <p className="hint">Kept from an older version. Not used by mission planning.</p>
+        <dl>{Object.entries(archived).map(([key, item]) => <React.Fragment key={key}><dt>{key}</dt>
+          <dd>{String(item.value)}{item.provisional ? ' (provisional gameplay value)' : ''}</dd></React.Fragment>)}</dl></details> : null;
+    })()}
     <details className="mil-section"><summary>Provenance and additional fields</summary>
       <Fields fields={commonFields.slice(1)} draft={draft} change={change} records={records} />
       <Json label="Additional fields (JSON object)" value={advanced} change={setAdvanced} />

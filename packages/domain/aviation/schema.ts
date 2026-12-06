@@ -76,6 +76,8 @@ export const missionSchema = z.object({
   alternateRecoveryId: id.optional(),
   /** Aircraft performance profile label (aircraft-type profiles). */
   profile: z.string().optional(),
+  /** Internal fuel only (default) or with the aircraft types' documented external fuel configuration. */
+  fuelConfiguration: z.enum(['Internal', 'External']).optional(),
   notes: z.string().optional(),
   flight: flightStateSchema.optional(),
   outcome: outcomeSchema.optional(),

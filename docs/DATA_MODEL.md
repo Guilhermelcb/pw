@@ -75,6 +75,20 @@ Version 7 adds resource tracking. It is a strict extension of version 6:
 
 The v0.7.0 aviation collection stores distinct air missions, aircraft allocations, status and flight phases, regional synchronization holds, onboard aviation fuel and recovery outcomes. Retained carrier movement intervals provide time-specific position fixes. Aircraft templates, airfield capabilities and organizational relationships remain in the existing military records. The repository stores the aviation collection with the scenario revision and commits it together with updated military records and journal events. No IndexedDB version change is required. See [Air operations](AIR_OPERATIONS.md).
 
+## Aircraft characteristics revision (version 7, no version change)
+
+Aircraft-type `specs` change within version 7:
+
+| Change | Contents |
+| --- | --- |
+| Removed | `minimumRunwayMeters` and `reconnaissanceRangeKm`. Runway length stays on airfield capabilities. Reconnaissance missions use the standard range and combat radius. |
+| Clarified | `fuelCapacityLitres` is internal fuel only. `ferryKm` and `combatRadiusKm` are internal-fuel figures. |
+| Added | `externalFuelConfiguration` (text), `externalFuelCapacityLitres` (the external tanks alone), `externalFuelRangeKm` and `externalFuelCombatRadiusKm` (absolute distances with that configuration), `passengerCapacity` (excluding crew) and `cargoCapacityKg`. |
+| Added | `archivedCharacteristics`: retired values kept as evidence, each `{ value, provisional? }`. Operational logic never reads it. |
+| Air missions | Optional `fuelConfiguration`: `Internal` (default when absent) or `External`. |
+
+**Migration.** Applied on every read, so files and IndexedDB rows upgrade without a version change. A stored `minimumRunwayMeters` or `reconnaissanceRangeKm` moves unchanged into `archivedCharacteristics`; when it was listed in `provisional`, the archive entry keeps `provisional: true` and the key leaves `provisional`. Gameplay packages that still name the retired fields load with those fields ignored. The shipped playable Japan scenario was updated directly: its 28 retired values were all provisional package values, so they were removed together with their package tags. Editors before this change drop the new fields and the archive when they save a file.
+
 ## Shared-campaign participation records (v0.9.0, server only)
 
 These collections exist only in shared campaigns, as `play.*` rows next to the scenario rows. They are never written to `.scenario.json`, so the portable format and its schema version are unchanged. Schemas are in `packages/shared-campaign/play.ts`, and `validate.ts` checks their invariants: unique IDs, one owner, grants that name members, and revisions numbered in order.

@@ -34,7 +34,7 @@ const change = (mission: AirMission, before?: AirMission): JournalEvent['changes
 };
 
 export type MissionInput = Pick<AirMission, 'name' | 'type' | 'allocations' | 'originId' | 'departureAt' | 'waypoints' | 'recoveryId'> &
-  Partial<Pick<AirMission, 'speedKnots' | 'timeOnStationMinutes' | 'preparationMinutes' | 'alternateRecoveryId' | 'profile' | 'areaRadiusKm' | 'notes'>>;
+  Partial<Pick<AirMission, 'speedKnots' | 'timeOnStationMinutes' | 'preparationMinutes' | 'alternateRecoveryId' | 'profile' | 'fuelConfiguration' | 'areaRadiusKm' | 'notes'>>;
 
 /**
  * Create a draft mission or revise one before departure. Revising a validated or scheduled mission returns it to draft:

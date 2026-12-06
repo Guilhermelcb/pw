@@ -29,7 +29,7 @@ function inventorySummary(inventories: Record<CatalogEntityType, Inventory>) {
 }
 
 const typeGuidance: Record<CatalogEntityType, string> = {
-  aircraft: 'Identify the exact type and variant in service with each listed faction on the campaign date. Where the source name is generic ("Misc. Aircraft") or plural ("Bristol Blenheim IVs"), record identification `Generic` or `Probable` and explain. Give separate entries for distinct variants and link them with `variantOf`. Never derive combat radius from range: report it as `Unknown` when no documented radius exists. Fuel consumption is a curve: one `fuelConsumptionLitresPerHour` observation per documented speed with `conditions.speedKnots`.',
+  aircraft: 'Identify the exact type and variant in service with each listed faction on the campaign date. Where the source name is generic ("Misc. Aircraft") or plural ("Bristol Blenheim IVs"), record identification `Generic` or `Probable` and explain. Give separate entries for distinct variants and link them with `variantOf`. Never derive combat radius from range: report it as `Unknown` when no documented radius exists. `fuelCapacityLitres` is internal fuel only. External tanks use `externalFuelCapacityLitres` (the tanks alone), `externalFuelRangeKm` and `externalFuelCombatRadiusKm` (absolute distances with the tanks, not increments), each with `conditions.externalFuel` naming the tank configuration; give one observation per configuration. `passengerCapacity` (excluding crew), `cargoCapacityKg` and `payloadKg` are separate figures: never combine or derive one from another. Reconnaissance types use the standard range and combat radius. Runway requirements are not requested for aircraft. Fuel consumption is a curve: one `fuelConsumptionLitresPerHour` observation per documented speed with `conditions.speedKnots`.',
   'ship-class': 'Items with scope `Class` are classes already used by the scenario. Items with scope `Unclassified ship` are individual ships without a class: identify the class of each ship, give that class an entry, and list the ship inventory IDs in the entry\'s `inventoryIds`. Fuel consumption is a curve: one `fuelConsumptionTonnesPerHour` observation per documented speed. Endurance figures (`enduranceNmi` at a speed) are kept as evidence.',
   'ground-formation': 'Items are groups of formations with the same faction, echelon, role and source type code (for Japan, the "Type" column of the source sheet). Define one entry per documented table of organization that applies, and list the groups it covers in `inventoryIds`. Authorized equipment uses one `authorizedEquipment` observation per equipment type with `conditions.equipmentId` naming an equipment entry. Do not adjust reported unit strengths: they are scenario data.',
   equipment: 'Items with scope `Source description` are the textual breakdowns in the order of battle ("x36 75mm Guns"). Identify the exact model where the source context allows and define one entry per model (for example `equipment:type-38-75mm-field-gun`), listing every description it identifies in `inventoryIds`. Spelling variants are listed separately on purpose and must be matched explicitly. Category items (Artillery, Armor, Vehicles, Animals) are aggregates and need no characteristics.',
@@ -40,7 +40,8 @@ const typeGuidance: Record<CatalogEntityType, string> = {
 
 export function researchSpecification(inventories: Record<CatalogEntityType, Inventory>) {
   const from = Object.values(inventories)[0].generatedFrom;
-  const gameplay = characteristics.filter((item) => !item.research);
+  const gameplay = characteristics.filter((item) => item.nature === 'Gameplay rule');
+  const retired = characteristics.filter((item) => item.retired);
   return `# Military characteristics research specification
 
 Generated from scenario **${from.scenarioName}** (\`${from.scenarioId}\`, campaign date ${from.campaignDate.slice(0, 10)}, ${from.records} military records, fingerprint \`${from.fingerprint}\`). Do not edit by hand: regenerate with \`pnpm research:pack\`.
@@ -59,7 +60,7 @@ Separate research sessions supply historical characteristics for the military ty
 6. \`Reported\` values cite at least one source by ID. \`Estimate\` values explain their basis in \`note\`. Confidence is one of ${confidenceLevels.map((v) => '`' + v + '`').join(', ')}.
 7. When sources disagree, give one observation per source. Do not average them. The administrator chooses during import.
 8. Give the unit for every numeric value. Accepted units are listed below; values are converted to the canonical unit on import and the original is preserved.
-9. State operating conditions (speed, altitude, load) in \`conditions\` and the period a value applies to in \`applicableFrom\` and \`applicableTo\`.
+9. State operating conditions (speed, altitude, load, external tank configuration) in \`conditions\` and the period a value applies to in \`applicableFrom\` and \`applicableTo\`. Give one observation per external tank configuration, payload or measurement condition; never merge them.
 10. Identification status is one of ${identificationStatuses.map((v) => '`' + v + '`').join(', ')}. Source kinds are ${sourceKinds.map((v) => '`' + v + '`').join(', ')}.
 11. Do not supply gameplay rules (listed at the end). They are configured by the project owner.
 12. Add notes explaining limitations of the evidence. Observations that are not simulation parameters are still preserved as evidence.
@@ -83,6 +84,12 @@ ${characteristicTable(characteristicsFor(type).filter((item) => item.research), 
 ## Gameplay rules (not requested from research)
 
 ${characteristicTable(gameplay)}
+
+## Retired characteristics (not requested)
+
+${retired.map((item) => '- `' + item.key + '`: ' + item.meaning).join('\n')}
+
+The importer still accepts observations of retired characteristics, with a warning, and keeps them as archival evidence. They are never applied to scenarios.
 
 ## Record format
 

@@ -11,33 +11,55 @@ const indexOf = (records: Records) => records instanceof Map ? records : new Map
 export const knotsToMps = 1852 / 3600;
 
 /** A characteristic value with where it came from. Undefined values are unknown, never assumed. */
-export type Value = { value?: number; source?: 'Profile' | 'Type'; provisional: boolean };
+export type Value = { value?: number; source?: 'Profile' | 'Type' | 'External fuel'; provisional: boolean; note?: string };
+/** Fuel configurations a mission can plan with. Absent means internal fuel only. */
+export const fuelConfigurations = ['Internal', 'External'] as const;
+export type FuelConfiguration = typeof fuelConfigurations[number];
 export type Performance = {
-  typeId: string; name: string; profile?: string;
+  typeId: string; name: string; profile?: string; fuelConfiguration: FuelConfiguration; externalFuelConfiguration?: string;
   cruisingKnots: Value; maximumKnots: Value; ferryKm: Value; radiusKm: Value; enduranceHours: Value; reserveMinutes: Value;
-  fuelCapacityLitres: Value; litresPerHour: Value; payloadKg: Value; minimumRunwayMeters: Value; reconnaissanceRangeKm: Value;
+  /** Fuel available per aircraft in the planned configuration: internal only, or internal plus external tanks. */
+  fuelCapacityLitres: Value; internalFuelLitres: Value; externalFuelLitres: Value; litresPerHour: Value; payloadKg: Value;
   carrierCapable?: boolean; fuelProfile?: { knots: number; litresPerHour: number }[];
 };
 
 /**
- * Effective performance of an aircraft type for a mission profile. Profile values replace type values. Ferry range,
- * combat radius and endurance stay separate: none is derived from another.
+ * Effective performance of an aircraft type for a mission profile and fuel configuration. Profile values replace type
+ * values. Ferry range, combat radius and endurance stay separate: none is derived from another.
+ *
+ * With external fuel, range and combat radius are the documented external-fuel figures (absolute distances, never the
+ * internal figure plus an increment, and never a radius derived from range). Internal-only endurance does not describe
+ * a flight with external tanks, so endurance is unknown for that configuration unless a profile documents it; fuel
+ * capacity is internal plus external fuel and still limits the flight through the fuel consumption profile.
  */
-export function performance(type: AircraftType, profileLabel?: string): Performance {
+export function performance(type: AircraftType, profileLabel?: string, configuration: FuelConfiguration = 'Internal'): Performance {
   const specs = type.specs, profile = profileLabel ? specs.profiles?.find((item) => item.label === profileLabel) : undefined;
   const provisional = new Set(specs.provisional ?? []);
-  const pick = (typeKey: keyof typeof specs | undefined, profileKey?: keyof NonNullable<typeof profile>): Value => {
+  const external = configuration === 'External';
+  const fromType = (typeKey: keyof typeof specs, source: Value['source'] = 'Type'): Value => {
+    const value = specs[typeKey] as number | undefined;
+    return value !== undefined ? { value, source, provisional: provisional.has(String(typeKey)) } : { provisional: false };
+  };
+  const pick = (typeKey: keyof typeof specs | undefined, profileKey?: keyof NonNullable<typeof profile>, externalKey?: keyof typeof specs | null): Value => {
     const fromProfile = profileKey && profile ? profile[profileKey] as number | undefined : undefined;
     if (fromProfile !== undefined) return { value: fromProfile, source: 'Profile', provisional: !!profile?.provisional };
-    const fromType = typeKey ? specs[typeKey] as number | undefined : undefined;
-    return fromType !== undefined ? { value: fromType, source: 'Type', provisional: provisional.has(String(typeKey)) } : { provisional: false };
+    // null: no external-fuel figure exists for this characteristic, so it is unknown with external tanks.
+    if (external && externalKey === null) return { provisional: false, note: 'not documented for external fuel' };
+    if (external && externalKey) return fromType(externalKey, 'External fuel');
+    return typeKey ? fromType(typeKey) : { provisional: false };
   };
+  const internalFuel = fromType('fuelCapacityLitres'), externalFuel = fromType('externalFuelCapacityLitres', 'External fuel');
+  const totalFuel: Value = !external ? internalFuel : internalFuel.value !== undefined && externalFuel.value !== undefined
+    ? { value: internalFuel.value + externalFuel.value, source: 'External fuel', provisional: internalFuel.provisional || externalFuel.provisional }
+    : { provisional: false };
   return {
-    typeId: type.id, name: type.name, profile: profile?.label,
-    cruisingKnots: pick('cruisingKnots', 'cruisingKnots'), maximumKnots: pick('maximumKnots'), ferryKm: pick('ferryKm', 'ferryKm'),
-    radiusKm: pick('combatRadiusKm', 'radiusKm'), enduranceHours: pick('enduranceHours', 'enduranceHours'), reserveMinutes: pick(undefined, 'reserveMinutes'),
-    fuelCapacityLitres: pick('fuelCapacityLitres'), litresPerHour: pick(undefined, 'litresPerHour'), payloadKg: pick('payloadKg', 'payloadKg'),
-    minimumRunwayMeters: pick('minimumRunwayMeters'), reconnaissanceRangeKm: pick('reconnaissanceRangeKm'),
+    typeId: type.id, name: type.name, profile: profile?.label, fuelConfiguration: configuration,
+    externalFuelConfiguration: external ? specs.externalFuelConfiguration : undefined,
+    cruisingKnots: pick('cruisingKnots', 'cruisingKnots'), maximumKnots: pick('maximumKnots'),
+    ferryKm: pick('ferryKm', 'ferryKm', 'externalFuelRangeKm'), radiusKm: pick('combatRadiusKm', 'radiusKm', 'externalFuelCombatRadiusKm'),
+    enduranceHours: pick('enduranceHours', 'enduranceHours', null), reserveMinutes: pick(undefined, 'reserveMinutes'),
+    fuelCapacityLitres: totalFuel, internalFuelLitres: internalFuel, externalFuelLitres: externalFuel,
+    litresPerHour: pick(undefined, 'litresPerHour'), payloadKg: pick('payloadKg', 'payloadKg'),
     carrierCapable: specs.carrierCapable, fuelProfile: specs.fuelProfile,
   };
 }
@@ -136,11 +158,7 @@ export function hostEligibility(host: MilitaryRecord | undefined, type: Aircraft
     else if (type.specs.carrierCapable === undefined) warnings.push(type.name + ': carrier compatibility is unknown.');
   } else {
     if (facility.supported && !facility.supported.has(type.id)) errors.push(host.name + ' does not support ' + type.name + '.');
-    const needed = type.specs.minimumRunwayMeters;
-    if (needed !== undefined && facility.runwayMeters !== undefined && needed > facility.runwayMeters)
-      errors.push(host.name + ': runway of ' + facility.runwayMeters + ' m is shorter than the ' + needed + ' m ' + type.name + ' requires.');
-    else if (needed === undefined || facility.runwayMeters === undefined)
-      warnings.push(host.name + ': runway suitability for ' + type.name + ' is unverified (' + (needed === undefined ? 'aircraft requirement' : 'runway length') + ' unknown).');
+    // Runway length is an airfield characteristic. Aircraft have no runway requirement in this model.
   }
   return { errors, warnings, facility };
 }

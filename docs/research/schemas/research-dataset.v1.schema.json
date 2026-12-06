@@ -208,10 +208,13 @@
                         "payloadKg",
                         "fuelCapacityLitres",
                         "fuelConsumptionLitresPerHour",
-                        "minimumRunwayMeters",
+                        "externalFuelCapacityLitres",
+                        "externalFuelRangeKm",
+                        "externalFuelCombatRadiusKm",
+                        "passengerCapacity",
+                        "cargoCapacityKg",
                         "carrierCapable",
                         "serviceCeilingMeters",
-                        "reconnaissanceRangeKm",
                         "armamentNotes",
                         "availableOn"
                       ]
@@ -435,10 +438,13 @@
             "payloadKg",
             "fuelCapacityLitres",
             "fuelConsumptionLitresPerHour",
-            "minimumRunwayMeters",
+            "externalFuelCapacityLitres",
+            "externalFuelRangeKm",
+            "externalFuelCombatRadiusKm",
+            "passengerCapacity",
+            "cargoCapacityKg",
             "carrierCapable",
             "serviceCeilingMeters",
-            "reconnaissanceRangeKm",
             "armamentNotes",
             "availableOn",
             "category",
@@ -530,6 +536,10 @@
               "pattern": "^[a-z0-9][a-z0-9._-]*(:[a-z0-9][a-z0-9._-]*)+$"
             },
             "activity": {
+              "type": "string",
+              "minLength": 1
+            },
+            "externalFuel": {
               "type": "string",
               "minLength": 1
             },
@@ -984,7 +994,7 @@
           "if": {
             "properties": {
               "characteristic": {
-                "const": "minimumRunwayMeters"
+                "const": "externalFuelCapacityLitres"
               },
               "valueStatus": {
                 "enum": [
@@ -1006,10 +1016,157 @@
             "properties": {
               "unit": {
                 "enum": [
-                  "m",
-                  "ft",
-                  "yd",
-                  "km"
+                  "L",
+                  "US gal",
+                  "imp gal"
+                ]
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "characteristic": {
+                "const": "externalFuelRangeKm"
+              },
+              "valueStatus": {
+                "enum": [
+                  "Reported",
+                  "Estimate"
+                ]
+              }
+            },
+            "required": [
+              "characteristic",
+              "valueStatus"
+            ]
+          },
+          "then": {
+            "required": [
+              "unit",
+              "value"
+            ],
+            "properties": {
+              "unit": {
+                "enum": [
+                  "km",
+                  "nmi",
+                  "mi",
+                  "m"
+                ]
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "characteristic": {
+                "const": "externalFuelCombatRadiusKm"
+              },
+              "valueStatus": {
+                "enum": [
+                  "Reported",
+                  "Estimate"
+                ]
+              }
+            },
+            "required": [
+              "characteristic",
+              "valueStatus"
+            ]
+          },
+          "then": {
+            "required": [
+              "unit",
+              "value"
+            ],
+            "properties": {
+              "unit": {
+                "enum": [
+                  "km",
+                  "nmi",
+                  "mi",
+                  "m"
+                ]
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "characteristic": {
+                "const": "passengerCapacity"
+              },
+              "valueStatus": {
+                "enum": [
+                  "Reported",
+                  "Estimate"
+                ]
+              }
+            },
+            "required": [
+              "characteristic",
+              "valueStatus"
+            ]
+          },
+          "then": {
+            "required": [
+              "unit",
+              "value"
+            ],
+            "properties": {
+              "unit": {
+                "enum": [
+                  "persons"
+                ]
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "characteristic": {
+                "const": "cargoCapacityKg"
+              },
+              "valueStatus": {
+                "enum": [
+                  "Reported",
+                  "Estimate"
+                ]
+              }
+            },
+            "required": [
+              "characteristic",
+              "valueStatus"
+            ]
+          },
+          "then": {
+            "required": [
+              "unit",
+              "value"
+            ],
+            "properties": {
+              "unit": {
+                "enum": [
+                  "kg",
+                  "t",
+                  "lb"
                 ]
               },
               "value": {
@@ -1048,44 +1205,6 @@
                   "ft",
                   "yd",
                   "km"
-                ]
-              },
-              "value": {
-                "type": "number"
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "characteristic": {
-                "const": "reconnaissanceRangeKm"
-              },
-              "valueStatus": {
-                "enum": [
-                  "Reported",
-                  "Estimate"
-                ]
-              }
-            },
-            "required": [
-              "characteristic",
-              "valueStatus"
-            ]
-          },
-          "then": {
-            "required": [
-              "unit",
-              "value"
-            ],
-            "properties": {
-              "unit": {
-                "enum": [
-                  "km",
-                  "nmi",
-                  "mi",
-                  "m"
                 ]
               },
               "value": {
@@ -2040,6 +2159,99 @@
               },
               "value": {
                 "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "characteristic": {
+                "const": "externalFuelCapacityLitres"
+              },
+              "valueStatus": {
+                "enum": [
+                  "Reported",
+                  "Estimate"
+                ]
+              }
+            },
+            "required": [
+              "characteristic",
+              "valueStatus"
+            ]
+          },
+          "then": {
+            "required": [
+              "conditions"
+            ],
+            "properties": {
+              "conditions": {
+                "required": [
+                  "externalFuel"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "characteristic": {
+                "const": "externalFuelRangeKm"
+              },
+              "valueStatus": {
+                "enum": [
+                  "Reported",
+                  "Estimate"
+                ]
+              }
+            },
+            "required": [
+              "characteristic",
+              "valueStatus"
+            ]
+          },
+          "then": {
+            "required": [
+              "conditions"
+            ],
+            "properties": {
+              "conditions": {
+                "required": [
+                  "externalFuel"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "characteristic": {
+                "const": "externalFuelCombatRadiusKm"
+              },
+              "valueStatus": {
+                "enum": [
+                  "Reported",
+                  "Estimate"
+                ]
+              }
+            },
+            "required": [
+              "characteristic",
+              "valueStatus"
+            ]
+          },
+          "then": {
+            "required": [
+              "conditions"
+            ],
+            "properties": {
+              "conditions": {
+                "required": [
+                  "externalFuel"
+                ]
               }
             }
           }

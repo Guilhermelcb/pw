@@ -97,7 +97,8 @@ describe('Japan 1941 scenario acceptance', () => {
     const blocked = validateMission(scenario, mission.id).review;
     expect(blocked.errors).toEqual(['Enter a mission speed: the cruise speed of the aircraft is unknown.']);
     expect(blocked.warnings.some((item) => /operational aircraft of this type are unknown/.test(item))).toBe(true);
-    expect(blocked.warnings.some((item) => /runway suitability .* unverified/.test(item))).toBe(true);
+    // Aircraft carry no runway requirement; runway length stays an airfield characteristic.
+    expect(blocked.warnings.some((item) => /runway/i.test(item))).toBe(false);
     // An administrator-entered speed is a mission assumption, not a template characteristic.
     const assumed = saveMission(s, { ...input, speedKnots: 180 });
     const review = validateMission(assumed.scenario, assumed.mission.id).review;
