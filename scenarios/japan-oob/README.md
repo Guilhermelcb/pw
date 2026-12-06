@@ -89,6 +89,14 @@ The Navy workbook gives station assignments. Ships inherit representative harbou
 
 Use the [Commonwealth and Dutch military import](commonwealth-dutch-1941-12-08.military.json) to add those factions to an existing save through **Military → Import military data**.
 
+## United States import
+
+The [U.S. Armed Forces workbook](https://docs.google.com/spreadsheets/d/1aEgLAyNEQ6_qKkkhNJ2r80fjIi74vQFKk_Tw7BtkoOs/edit) adds the United States to the same scenario. The four source tabs contribute 110 Army and Marine ground units, 43 air units, 25 naval formations, and 205 ship records. The ship roster distinguishes 42 named vessels from 163 unnamed hulls recorded by class or role and count. The latter keep their source count and an ordinal in place of a ship name. Rows marked for 1942 and their subordinate rows, plus the Navy reinforcement columns, remain in the source snapshot and review.
+
+Blank locations inherit the nearest named ancestor. Ground subunits and ships at a common inferred anchor receive small geographic offsets. Land-based aviation uses 15 installations, and the three carrier air groups are hosted aboard Lexington, Saratoga, and Enterprise. For those carriers and identified escorts, the [Naval History and Heritage Command's carrier locations](https://www.history.navy.mil/content/history/nhhc/research/library/online-reading-room/title-list-alphabetically/c/carrier-locations.html) inform regional anchors. Other Navy formations use representative Pacific Fleet or Asiatic Fleet stations where the spreadsheet supplies no deployment. The [U.S. location crosswalk](source/united-states-locations.json) records the anchors and their precision. The [review](review.json) preserves differences between listed aircraft totals and type counts. Lexington's transit aircraft remain in the source cell outside its carrier group count.
+
+Use the [United States military import](united-states-1941-12-08.military.json) through **Military → Import military data** to add the U.S. roster to an existing save. New instances of the built-in scenario include it automatically.
+
 ## Rebuild and review
 
 Update `source/locations.json`, `source/airbases.json` and the research evidence when a location or field is resolved, including coordinate precision, then run:
@@ -97,6 +105,6 @@ Update `source/locations.json`, `source/airbases.json` and the research evidence
 pnpm oob:japan
 ```
 
-The rebuild reads the historical Japanese aircraft catalogue and ground mobility profiles alongside the captured source snapshots. The command regenerates the built-in scenario, both military imports, review report, place-name crosswalk, airbase inventory and full unresolved-unit lists in Markdown and JSON. It validates all records, reference integrity, source-row coverage and the complete version 7 scenario. It does not read or write IndexedDB, modify the Google Sheet, or change the editor's default scenario.
+The rebuild reads the historical Japanese aircraft catalogue and ground mobility profiles alongside the captured source snapshots. The command regenerates the built-in scenario, military imports, review report, place-name crosswalk, airbase inventory and full unresolved-unit lists in Markdown and JSON. It validates all records, reference integrity, source-row coverage and the complete version 7 scenario. It does not read or write IndexedDB, modify the Google Sheet, or change the editor's default scenario.
 
 Domain conversion logic is in `packages/domain/military/oob-sheet.ts`. Unit and browser tests use fictional OOBs. The browser test verifies conversion followed by the existing import, repository save, reload and export workflow. Verify historical deployment interpretations and reconcile the aircraft discrepancy before treating this draft as an authoritative campaign OOB.

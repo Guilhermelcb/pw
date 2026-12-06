@@ -1,0 +1,839 @@
+{
+  "places": {
+    "Manila, Luzon": {
+      "coordinates": [
+        120.9842,
+        14.5995
+      ],
+      "gazetteerName": "Manila",
+      "precision": "city or locality"
+    },
+    "Corregidor Island": {
+      "coordinates": [
+        120.583,
+        14.3909
+      ],
+      "gazetteerName": "Corregidor Island",
+      "precision": "island",
+      "evidence": [
+        "https://maritimereview.ph/past-issues/MR-2022-2.pdf#page=12"
+      ]
+    },
+    "Fort Mills": {
+      "coordinates": [
+        120.583,
+        14.3909
+      ],
+      "gazetteerName": "Fort Mills, Corregidor",
+      "precision": "island",
+      "evidence": [
+        "https://maritimereview.ph/past-issues/MR-2022-2.pdf#page=12"
+      ]
+    },
+    "Fort Stotsenberg": {
+      "coordinates": [
+        120.5481,
+        15.1798
+      ],
+      "gazetteerName": "Fort Stotsenberg",
+      "precision": "former post vicinity",
+      "evidence": [
+        "https://history.army.mil/Portals/143/Images/Publications/ArmyHistoryMag/pdf/20102019/AH104%28W%29.pdf#page=18"
+      ]
+    },
+    "El Fraile Island": {
+      "coordinates": [
+        120.6309,
+        14.3058
+      ],
+      "gazetteerName": "El Fraile Island (Fort Drum)",
+      "precision": "fort island",
+      "evidence": [
+        "https://maritimereview.ph/past-issues/MR-2022-2.pdf#page=12"
+      ]
+    },
+    "Caraboa Island": {
+      "coordinates": [
+        120.6196,
+        14.2567
+      ],
+      "gazetteerName": "Carabao Island (Fort Frank)",
+      "precision": "fort island",
+      "evidence": [
+        "https://maritimereview.ph/past-issues/MR-2022-2.pdf#page=12"
+      ]
+    },
+    "Caballo Island": {
+      "coordinates": [
+        120.6176,
+        14.3669
+      ],
+      "gazetteerName": "Caballo Island (Fort Hughes)",
+      "precision": "fort island",
+      "evidence": [
+        "https://maritimereview.ph/past-issues/MR-2022-2.pdf#page=12"
+      ]
+    },
+    "Grande Island": {
+      "coordinates": [
+        120.2279,
+        14.7697
+      ],
+      "gazetteerName": "Grande Island, Subic Bay (Fort Wint)",
+      "precision": "fort island",
+      "evidence": [
+        "https://maritimereview.ph/past-issues/MR-2022-2.pdf#page=12"
+      ]
+    },
+    "Fort Santiago": {
+      "coordinates": [
+        120.9696,
+        14.5943
+      ],
+      "gazetteerName": "Fort Santiago, Manila",
+      "precision": "fort vicinity",
+      "evidence": [
+        "https://www.armyupress.army.mil/Portals/7/combat-studies-institute/csi-books/OrderofBattle1.pdf#page=118"
+      ]
+    },
+    "Pozorrubio": {
+      "coordinates": [
+        120.5435,
+        16.1111
+      ],
+      "gazetteerName": "Pozorrubio",
+      "precision": "city or locality"
+    },
+    "San Mateo": {
+      "coordinates": [
+        121.1222,
+        14.6967
+      ],
+      "gazetteerName": "San Mateo, Rizal",
+      "precision": "city or locality"
+    },
+    "North Luzon": {
+      "coordinates": [
+        120.602,
+        16.414
+      ],
+      "gazetteerName": "Northern Luzon (Baguio area)",
+      "precision": "regional"
+    },
+    "Negros": {
+      "coordinates": [
+        123.013,
+        10.279
+      ],
+      "gazetteerName": "Negros",
+      "precision": "island"
+    },
+    "Fort William Mckinley": {
+      "coordinates": [
+        121.055,
+        14.532
+      ],
+      "gazetteerName": "Former Fort William McKinley, Taguig",
+      "precision": "former post vicinity"
+    },
+    "Mindanao": {
+      "coordinates": [
+        124.96,
+        7.911
+      ],
+      "gazetteerName": "Mindanao (central island)",
+      "precision": "island"
+    },
+    "Cebu": {
+      "coordinates": [
+        123.897,
+        10.31
+      ],
+      "gazetteerName": "Cebu City",
+      "precision": "city or locality"
+    },
+    "Embarked": {
+      "coordinates": [
+        123.945,
+        10.293
+      ],
+      "gazetteerName": "Waters off Cebu",
+      "precision": "representative offshore",
+      "interpretation": "Embarked under a Visayan-Mindanao formation. Exact vessel and position are unknown."
+    },
+    "Samar & Leyte Islands": {
+      "coordinates": [
+        125.003,
+        11.244
+      ],
+      "gazetteerName": "Tacloban, near the Samar–Leyte crossing",
+      "precision": "regional"
+    },
+    "Leyte": {
+      "coordinates": [
+        124.682,
+        10.986
+      ],
+      "gazetteerName": "Leyte",
+      "precision": "island"
+    },
+    "Oahu": {
+      "coordinates": [
+        -157.97,
+        21.465
+      ],
+      "gazetteerName": "Oahu",
+      "precision": "island"
+    },
+    "Bora Bora": {
+      "coordinates": [
+        -151.741,
+        -16.502
+      ],
+      "gazetteerName": "Bora Bora",
+      "precision": "island"
+    },
+    "Bora Bora Bora": {
+      "coordinates": [
+        -151.741,
+        -16.502
+      ],
+      "gazetteerName": "Bora Bora",
+      "precision": "island"
+    },
+    "New Caledonia": {
+      "coordinates": [
+        166.4416,
+        -22.2758
+      ],
+      "gazetteerName": "Nouméa, New Caledonia",
+      "precision": "regional"
+    },
+    "Pearl Harbor": {
+      "coordinates": [
+        -157.9621,
+        21.3513
+      ],
+      "gazetteerName": "Pearl Harbor",
+      "precision": "harbour",
+      "evidence": [
+        "https://www.history.navy.mil/our-collections/photography/wars-and-events/world-war-ii/pearl-harbor-raid/battleship-row-during-the-pearl-harbor-attack.html"
+      ]
+    },
+    "Hawaii": {
+      "coordinates": [
+        -157.97,
+        21.465
+      ],
+      "gazetteerName": "Hawaii (Oahu reference)",
+      "precision": "regional"
+    },
+    "Quantico": {
+      "coordinates": [
+        -77.305,
+        38.502
+      ],
+      "gazetteerName": "Quantico, Virginia",
+      "precision": "city or locality"
+    },
+    "Wake Island": {
+      "coordinates": [
+        166.636,
+        19.288
+      ],
+      "gazetteerName": "Wake Island",
+      "precision": "atoll",
+      "evidence": [
+        "https://www.archives.gov/files/research/military/navy/navy-filing-manual-1941.pdf#page=275"
+      ]
+    },
+    "Johnston Island": {
+      "coordinates": [
+        -169.535,
+        16.728
+      ],
+      "gazetteerName": "Johnston Island",
+      "precision": "atoll"
+    },
+    "Palmyra Island": {
+      "coordinates": [
+        -162.078,
+        5.884
+      ],
+      "gazetteerName": "Palmyra Atoll",
+      "precision": "atoll"
+    },
+    "Midway/Guam": {
+      "coordinates": [
+        -177.365,
+        28.207
+      ],
+      "gazetteerName": "Midway Atoll",
+      "precision": "split-deployment representative",
+      "interpretation": "One representative anchor for a source row listing both Midway and Guam."
+    },
+    "Samoa": {
+      "coordinates": [
+        -170.702,
+        -14.275
+      ],
+      "gazetteerName": "Pago Pago, American Samoa",
+      "precision": "regional"
+    },
+    "Vanuatu": {
+      "coordinates": [
+        168.321,
+        -17.733
+      ],
+      "gazetteerName": "Port Vila, New Hebrides (Vanuatu)",
+      "precision": "regional"
+    },
+    "Fiji": {
+      "coordinates": [
+        178.442,
+        -18.141
+      ],
+      "gazetteerName": "Suva, Fiji",
+      "precision": "regional"
+    },
+    "Noumea": {
+      "coordinates": [
+        166.4416,
+        -22.2758
+      ],
+      "gazetteerName": "Nouméa, New Caledonia",
+      "precision": "city or locality"
+    },
+    "Clark Field": {
+      "coordinates": [
+        120.56,
+        15.186
+      ],
+      "gazetteerName": "Clark Field, Luzon",
+      "precision": "airfield vicinity",
+      "evidence": [
+        "https://history.army.mil/Portals/143/Images/Publications/ArmyHistoryMag/pdf/20102019/AH104%28W%29.pdf#page=18"
+      ]
+    },
+    "Clark Field, Lz": {
+      "coordinates": [
+        120.56,
+        15.186
+      ],
+      "gazetteerName": "Clark Field, Luzon",
+      "precision": "airfield vicinity",
+      "evidence": [
+        "https://history.army.mil/Portals/143/Images/Publications/ArmyHistoryMag/pdf/20102019/AH104%28W%29.pdf#page=18"
+      ]
+    },
+    "Del Monte": {
+      "coordinates": [
+        124.815,
+        8.365
+      ],
+      "gazetteerName": "Del Monte Field, Mindanao",
+      "precision": "historic airfield vicinity",
+      "evidence": [
+        "https://history.army.mil/Portals/143/Images/Publications/ArmyHistoryMag/pdf/20102019/AH104%28W%29.pdf#page=18"
+      ]
+    },
+    "Manila Bay": {
+      "coordinates": [
+        120.897,
+        14.486
+      ],
+      "gazetteerName": "Cavite, Manila Bay",
+      "precision": "harbour vicinity"
+    },
+    "Brisbane": {
+      "coordinates": [
+        153.026,
+        -27.47
+      ],
+      "gazetteerName": "Brisbane",
+      "precision": "city or locality"
+    },
+    "San Diego": {
+      "coordinates": [
+        -117.184,
+        32.699
+      ],
+      "gazetteerName": "San Diego (North Island)",
+      "precision": "air station vicinity",
+      "evidence": [
+        "https://www.archives.gov/files/research/military/navy/navy-filing-manual-1941.pdf#page=275"
+      ]
+    },
+    "NAS San Diego": {
+      "coordinates": [
+        -117.184,
+        32.699
+      ],
+      "gazetteerName": "San Diego (North Island)",
+      "precision": "air station vicinity",
+      "evidence": [
+        "https://www.archives.gov/files/research/military/navy/navy-filing-manual-1941.pdf#page=275"
+      ]
+    },
+    "NAS Pearl Harbor": {
+      "coordinates": [
+        -157.963,
+        21.365
+      ],
+      "gazetteerName": "NAS Pearl Harbor (Ford Island)",
+      "precision": "air station vicinity",
+      "evidence": [
+        "https://aviation.hawaii.gov/world-war-ii/december-7-1941/"
+      ]
+    },
+    "Midway": {
+      "coordinates": [
+        -177.365,
+        28.207
+      ],
+      "gazetteerName": "Midway Atoll",
+      "precision": "atoll",
+      "evidence": [
+        "https://www.archives.gov/files/research/military/navy/navy-filing-manual-1941.pdf#page=275"
+      ]
+    },
+    "Hickam Field": {
+      "coordinates": [
+        -157.938,
+        21.328
+      ],
+      "gazetteerName": "Hickam Field",
+      "precision": "airfield vicinity",
+      "evidence": [
+        "https://aviation.hawaii.gov/world-war-ii/december-7-1941/"
+      ]
+    },
+    "Java": {
+      "coordinates": [
+        112.729,
+        -7.375
+      ],
+      "gazetteerName": "Surabaya area, Java",
+      "precision": "regional"
+    },
+    "Sitka": {
+      "coordinates": [
+        -135.369,
+        57.053
+      ],
+      "gazetteerName": "Sitka Naval Air Station vicinity",
+      "precision": "air station vicinity",
+      "evidence": [
+        "https://www.archives.gov/files/research/military/navy/navy-filing-manual-1941.pdf#page=275"
+      ]
+    },
+    "Ewa Field": {
+      "coordinates": [
+        -158.052,
+        21.321
+      ],
+      "gazetteerName": "Marine Corps Air Station Ewa",
+      "precision": "historic airfield vicinity",
+      "evidence": [
+        "https://aviation.hawaii.gov/world-war-ii/december-7-1941/"
+      ]
+    }
+  },
+  "airbases": {
+    "Oahu": {
+      "key": "ford-island",
+      "name": "NAS Pearl Harbor (Ford Island)",
+      "coordinates": [
+        -157.963,
+        21.365
+      ],
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "Representative locality or air station reference",
+      "evidence": [
+        "https://aviation.hawaii.gov/world-war-ii/december-7-1941/"
+      ],
+      "notes": "The source gives Oahu without a field. Ford Island provides one representative host for those entries."
+    },
+    "NAS Pearl Harbor": {
+      "key": "ford-island",
+      "name": "NAS Pearl Harbor (Ford Island)",
+      "coordinates": [
+        -157.963,
+        21.365
+      ],
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "Representative locality or air station reference",
+      "evidence": [
+        "https://aviation.hawaii.gov/world-war-ii/december-7-1941/"
+      ]
+    },
+    "Clark Field": {
+      "key": "clark",
+      "name": "Clark Field",
+      "coordinates": [
+        120.56,
+        15.186
+      ],
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "Representative locality or air station reference",
+      "evidence": [
+        "https://history.army.mil/Portals/143/Images/Publications/ArmyHistoryMag/pdf/20102019/AH104%28W%29.pdf#page=18"
+      ]
+    },
+    "Clark Field, Lz": {
+      "key": "clark",
+      "name": "Clark Field",
+      "coordinates": [
+        120.56,
+        15.186
+      ],
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "Representative locality or air station reference",
+      "evidence": [
+        "https://history.army.mil/Portals/143/Images/Publications/ArmyHistoryMag/pdf/20102019/AH104%28W%29.pdf#page=18"
+      ]
+    },
+    "San Diego": {
+      "key": "north-island",
+      "name": "NAS San Diego (North Island)",
+      "coordinates": [
+        -117.184,
+        32.699
+      ],
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "Representative locality or air station reference",
+      "evidence": [
+        "https://www.archives.gov/files/research/military/navy/navy-filing-manual-1941.pdf#page=275"
+      ]
+    },
+    "NAS San Diego": {
+      "key": "north-island",
+      "name": "NAS San Diego (North Island)",
+      "coordinates": [
+        -117.184,
+        32.699
+      ],
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "Representative locality or air station reference",
+      "evidence": [
+        "https://www.archives.gov/files/research/military/navy/navy-filing-manual-1941.pdf#page=275"
+      ]
+    },
+    "Del Monte": {
+      "key": "del-monte",
+      "name": "Del Monte Field, Mindanao",
+      "coordinates": [
+        124.815,
+        8.365
+      ],
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "Representative locality or air station reference",
+      "evidence": [
+        "https://history.army.mil/Portals/143/Images/Publications/ArmyHistoryMag/pdf/20102019/AH104%28W%29.pdf#page=18"
+      ]
+    },
+    "Midway": {
+      "key": "midway",
+      "name": "Midway Atoll",
+      "coordinates": [
+        -177.365,
+        28.207
+      ],
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "Representative locality or air station reference",
+      "evidence": [
+        "https://www.archives.gov/files/research/military/navy/navy-filing-manual-1941.pdf#page=275"
+      ]
+    },
+    "Wake Island": {
+      "key": "wake",
+      "name": "Wake Island",
+      "coordinates": [
+        166.636,
+        19.288
+      ],
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "Representative locality or air station reference",
+      "evidence": [
+        "https://www.archives.gov/files/research/military/navy/navy-filing-manual-1941.pdf#page=275"
+      ]
+    },
+    "Hickam Field": {
+      "key": "hickam",
+      "name": "Hickam Field",
+      "coordinates": [
+        -157.938,
+        21.328
+      ],
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "Representative locality or air station reference",
+      "evidence": [
+        "https://aviation.hawaii.gov/world-war-ii/december-7-1941/"
+      ]
+    },
+    "Ewa Field": {
+      "key": "ewa",
+      "name": "Marine Corps Air Station Ewa",
+      "coordinates": [
+        -158.052,
+        21.321
+      ],
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "Representative locality or air station reference",
+      "evidence": [
+        "https://aviation.hawaii.gov/world-war-ii/december-7-1941/"
+      ]
+    },
+    "Sitka": {
+      "key": "sitka",
+      "name": "Sitka Naval Air Station vicinity",
+      "coordinates": [
+        -135.369,
+        57.053
+      ],
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "Representative locality or air station reference",
+      "evidence": [
+        "https://www.archives.gov/files/research/military/navy/navy-filing-manual-1941.pdf#page=275"
+      ]
+    },
+    "Java": {
+      "key": "java",
+      "name": "Surabaya-area airbase",
+      "coordinates": [
+        112.729,
+        -7.375
+      ],
+      "coordinatePrecision": "Representative locality",
+      "historicalExistence": "Inferred",
+      "notes": "The source gives a locality. The specific wartime airfield or pier is unverified."
+    },
+    "Manila Bay": {
+      "key": "manila-bay",
+      "name": "Cavite, Manila Bay aviation base",
+      "coordinates": [
+        120.897,
+        14.486
+      ],
+      "coordinatePrecision": "Representative locality",
+      "historicalExistence": "Inferred",
+      "notes": "The source gives a locality. The specific wartime airfield or pier is unverified."
+    },
+    "Noumea": {
+      "key": "noumea",
+      "name": "Nouméa airbase",
+      "coordinates": [
+        166.4416,
+        -22.2758
+      ],
+      "coordinatePrecision": "Representative locality",
+      "historicalExistence": "Inferred",
+      "notes": "The source gives a locality. The specific wartime airfield or pier is unverified."
+    },
+    "Quantico": {
+      "key": "quantico",
+      "name": "Quantico airbase",
+      "coordinates": [
+        -77.305,
+        38.502
+      ],
+      "coordinatePrecision": "Representative locality",
+      "historicalExistence": "Inferred",
+      "notes": "The source gives a locality. The specific wartime airfield or pier is unverified."
+    },
+    "Brisbane": {
+      "key": "brisbane",
+      "name": "Brisbane airbase",
+      "coordinates": [
+        153.026,
+        -27.47
+      ],
+      "coordinatePrecision": "Representative locality",
+      "historicalExistence": "Inferred",
+      "notes": "The source gives a locality. The specific wartime airfield or pier is unverified."
+    },
+    "Hawaii": {
+      "key": "wheeler",
+      "name": "Wheeler Field",
+      "coordinates": [
+        -158.038,
+        21.482
+      ],
+      "historicalExistence": "Documented",
+      "coordinatePrecision": "Representative airfield vicinity",
+      "evidence": [
+        "https://aviation.hawaii.gov/world-war-ii/december-7-1941/"
+      ],
+      "notes": "The source gives Hawaii without a field. Wheeler provides a representative Army air host on Oahu."
+    }
+  },
+  "naval": {
+    "Pearl Harbor": {
+      "name": "Pearl Harbor",
+      "coordinates": [
+        -157.966,
+        21.357
+      ],
+      "source": "https://www.history.navy.mil/our-collections/photography/wars-and-events/world-war-ii/pearl-harbor-raid/battleship-row-during-the-pearl-harbor-attack.html"
+    },
+    "Cavite": {
+      "name": "Cavite naval yard, Manila Bay",
+      "coordinates": [
+        120.9065,
+        14.4882
+      ]
+    },
+    "Carrier Division 1": {
+      "name": "Southeast of Midway Atoll",
+      "coordinates": [
+        -177.365,
+        28.207
+      ],
+      "source": "https://www.history.navy.mil/content/history/nhhc/research/library/online-reading-room/title-list-alphabetically/c/carrier-locations.html",
+      "offset": [
+        602000,
+        -602000
+      ]
+    },
+    "Lexington": {
+      "name": "Southeast of Midway Atoll",
+      "coordinates": [
+        -177.365,
+        28.207
+      ],
+      "source": "https://www.history.navy.mil/content/history/nhhc/research/library/online-reading-room/title-list-alphabetically/c/carrier-locations.html",
+      "offset": [
+        602000,
+        -602000
+      ]
+    },
+    "Carrier Division 2": {
+      "name": "West of Oahu",
+      "coordinates": [
+        -158.08,
+        21.48
+      ],
+      "source": "https://www.history.navy.mil/content/history/nhhc/research/library/online-reading-room/title-list-alphabetically/c/carrier-locations.html",
+      "offset": [
+        -346000,
+        0
+      ]
+    },
+    "Enterprise": {
+      "name": "West of Oahu",
+      "coordinates": [
+        -158.08,
+        21.48
+      ],
+      "source": "https://www.history.navy.mil/content/history/nhhc/research/library/online-reading-room/title-list-alphabetically/c/carrier-locations.html",
+      "offset": [
+        -346000,
+        0
+      ]
+    },
+    "Saratoga": {
+      "name": "North Island, San Diego",
+      "coordinates": [
+        -117.198,
+        32.71
+      ],
+      "source": "https://www.history.navy.mil/content/history/nhhc/research/library/online-reading-room/title-list-alphabetically/c/carrier-locations.html"
+    },
+    "Colorado": {
+      "name": "Puget Sound Navy Yard, Bremerton",
+      "coordinates": [
+        -122.644,
+        47.551
+      ],
+      "source": "https://www.history.navy.mil/our-collections/photography/wars-and-events/world-war-ii/pearl-harbor-raid/battleship-row-during-the-pearl-harbor-attack.html"
+    },
+    "Houston": {
+      "name": "Iloilo harbour",
+      "coordinates": [
+        122.586,
+        10.681
+      ],
+      "source": "https://www.history.navy.mil/research/histories/ship-histories/danfs/h/houston-ii.html"
+    },
+    "Boise": {
+      "name": "Off Cebu",
+      "coordinates": [
+        123.959,
+        10.289
+      ],
+      "source": "https://www.history.navy.mil/research/histories/ship-histories/danfs/b/boise-i.html"
+    },
+    "Chicago": {
+      "name": "Southeast of Midway Atoll",
+      "coordinates": [
+        -177.365,
+        28.207
+      ],
+      "source": "https://www.history.navy.mil/content/history/nhhc/research/library/online-reading-room/title-list-alphabetically/c/carrier-locations.html",
+      "offset": [
+        602000,
+        -602000
+      ]
+    },
+    "Portland": {
+      "name": "Southeast of Midway Atoll",
+      "coordinates": [
+        -177.365,
+        28.207
+      ],
+      "source": "https://www.history.navy.mil/content/history/nhhc/research/library/online-reading-room/title-list-alphabetically/c/carrier-locations.html",
+      "offset": [
+        602000,
+        -602000
+      ]
+    },
+    "Astoria": {
+      "name": "Southeast of Midway Atoll",
+      "coordinates": [
+        -177.365,
+        28.207
+      ],
+      "source": "https://www.history.navy.mil/content/history/nhhc/research/library/online-reading-room/title-list-alphabetically/c/carrier-locations.html",
+      "offset": [
+        602000,
+        -602000
+      ]
+    },
+    "Northampton": {
+      "name": "West of Oahu",
+      "coordinates": [
+        -158.08,
+        21.48
+      ],
+      "source": "https://www.history.navy.mil/content/history/nhhc/research/library/online-reading-room/title-list-alphabetically/c/carrier-locations.html",
+      "offset": [
+        -346000,
+        0
+      ]
+    },
+    "Salt Lake City": {
+      "name": "West of Oahu",
+      "coordinates": [
+        -158.08,
+        21.48
+      ],
+      "source": "https://www.history.navy.mil/content/history/nhhc/research/library/online-reading-room/title-list-alphabetically/c/carrier-locations.html",
+      "offset": [
+        -346000,
+        0
+      ]
+    },
+    "Chester": {
+      "name": "West of Oahu",
+      "coordinates": [
+        -158.08,
+        21.48
+      ],
+      "source": "https://www.history.navy.mil/content/history/nhhc/research/library/online-reading-room/title-list-alphabetically/c/carrier-locations.html",
+      "offset": [
+        -346000,
+        0
+      ]
+    }
+  }
+}

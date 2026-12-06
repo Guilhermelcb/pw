@@ -12,17 +12,21 @@ describe('source OOB conversion', () => {
   it('keeps zero, unknown and malformed counts distinct', () => {
     expect(oobCount('0')).toBe(0); expect(oobCount('1,234')).toBe(1234);
     for (const value of ['', null, 'x9', '1,23', '-1', '1.5']) expect(oobCount(value)).toBeUndefined();
-    expect(oobAircraft('[x2] Aster I, [x1] Aster II')).toEqual([{ name: 'Aster I', present: 2 }, { name: 'Aster II', present: 1 }]);
+    expect(oobAircraft('[x2] Aster I, [1x] Aster II')).toEqual([{ name: 'Aster I', present: 2 }, { name: 'Aster II', present: 1 }]);
     expect(() => oobAircraft('2 Aster')).toThrow();
   });
   it('retains aggregate reports and never uses OG strength as authorization', () => {
     const tab = army([['Meridian'], ['General staff', null, 'Harbor'], ['Kestrel Division', null, 'Harbor', null, null, '20', '25'],
-      ['HQ', null, null, null, null, '0'], ['1st Regiment', null, null, null, null, '18']],
-    ['4c1130', '741b47', 'd5a6bd', 'ead1dc', 'ead1dc']);
+      ['HQ', null, null, null, null, '0'], ['1st Regiment', null, null, null, null, '18'], ['Divisional Artillery']],
+    ['4c1130', '741b47', 'd5a6bd', 'ead1dc', 'ead1dc', 'ead1dc']);
     const result = convertOobSheets({ ...options, tabs: [tab], places: { Harbor: { coordinates: [180, 12], precision: 'city', gazetteerName: 'Harbor' } } });
     const division = result.records.find((row) => row.name === 'Kestrel Division')!;
     expect(division.kind === 'ground' && division.strength).toEqual({ basis: 'Aggregate', present: 20, coverage: 'Unknown' });
     expect(division.additional.originalStrength).toBe(25);
+    expect(division).toMatchObject({ echelon: 'Division' });
+    expect(result.records.find((row) => row.name === 'Divisional Artillery')).toMatchObject({
+      kind: 'ground', echelon: 'Group', role: 'Artillery', parentId: division.id,
+    });
     const regiment = result.records.find((row) => row.name === '1st Regiment')!;
     expect('parentId' in regiment && regiment.parentId).toBe(division.id);
     expect('position' in regiment && regiment.position).toEqual({ mode: 'formation-relative', formationId: division.id,

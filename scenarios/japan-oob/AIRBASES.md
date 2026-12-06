@@ -93,3 +93,18 @@ Each aviation location has a base installation or an unresolved base review reco
 | Wenchun, Mudanjiang airbase | Placed | Documented | town reference point | Wenchung | 2 |
 | Wuhan airbase | Placed | Inferred | city | Hankow | 4 |
 | Yokaichi, Higashiomi airbase | Placed | Inferred | town reference point | Yohkaichi | 0 |
+| Brisbane airbase | Placed | Inferred | Representative locality | Brisbane | 1 |
+| Clark Field | Placed | Documented | Representative locality or air station reference | Clark Field, Clark Field, Lz | 2 |
+| Del Monte Field, Mindanao | Placed | Documented | Representative locality or air station reference | Del Monte | 2 |
+| Marine Corps Air Station Ewa | Placed | Documented | Representative locality or air station reference | Ewa Field | 1 |
+| NAS Pearl Harbor (Ford Island) | Placed | Documented | Representative locality or air station reference | NAS Pearl Harbor, Oahu | 10 |
+| Hickam Field | Placed | Documented | Representative locality or air station reference | Hickam Field | 3 |
+| Surabaya-area airbase | Placed | Inferred | Representative locality | Java | 3 |
+| Cavite, Manila Bay aviation base | Placed | Inferred | Representative locality | Manila Bay | 2 |
+| Midway Atoll | Placed | Documented | Representative locality or air station reference | Midway | 2 |
+| NAS San Diego (North Island) | Placed | Documented | Representative locality or air station reference | NAS San Diego, San Diego | 3 |
+| Nouméa airbase | Placed | Inferred | Representative locality | Noumea | 5 |
+| Quantico airbase | Placed | Inferred | Representative locality | Quantico | 0 |
+| Sitka Naval Air Station vicinity | Placed | Documented | Representative locality or air station reference | Sitka | 1 |
+| Wake Island | Placed | Documented | Representative locality or air station reference | Wake Island | 2 |
+| Wheeler Field | Placed | Documented | Representative airfield vicinity | Hawaii | 3 |

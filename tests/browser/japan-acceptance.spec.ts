@@ -97,7 +97,11 @@ test('Japan 1941 accepts dense counter selection and preserves a disposable scen
   const scenario = JSON.parse(exported.toString()) as Scenario;
   expect(scenario.name).toBe(copyName);
   expect(scenario.military.records).toHaveLength(jointScenario.military.records.length);
-  expect(scenario.military.records.filter((item) => item.kind === 'faction')).toHaveLength(4);
+  const factionNames = (value: Scenario) => value.military.records.filter((item) => item.kind === 'faction').map((item) => item.name).sort();
+  expect(factionNames(scenario)).toEqual(factionNames(jointScenario));
+  expect(scenario.military.records.find((item) => item.name === 'Enterprise carrier air group')).toMatchObject({
+    position: { mode: 'hosted', hostId: 'united-states-1941:1084278475:row:3:column:4' },
+  });
   expect(scenario.campaignDate).toBe('1941-12-08T01:00:00.000Z');
   expect(scenario.provenance.type).toBe('Duplicated');
   expect(scenario.military.records.find((record) => record.name === 'Shenyeng airbase')).toMatchObject({
