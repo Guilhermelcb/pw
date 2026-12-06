@@ -100,7 +100,7 @@ Ship-class `specs` and per-ship `overrides` share one schema:
 | Added | `lengthOverallMeters`, `seaplaneCapacity`, `troopCapacity` (excluding crew), `cargoVolumeM3` (independent of `cargoTonnes`), `aviationFuelCapacityLitres`, `tankerCapacityTonnes` (transferable fuel cargo) and `commissioningDate` (class: first vessel; a ship override sets that vessel's own date). |
 | Added | `archivedCharacteristics`, as for aircraft. |
 
-All capacities describe the design. Current loads stay in inventories, which are unchanged. **Migration** works like the aircraft revision: on every read, a stored `fullLoadTonnes` or `fuelType`, on a class or a ship override, moves unchanged into `archivedCharacteristics`. No shipped scenario contained either field.
+All capacities describe the design. Current loads stay in inventories, which are unchanged. Validation warns, never blocks, when a ship's inventory exceeds a known design capacity: ship fuel against propulsion plus tanker capacity, aviation fuel against `aviationFuelCapacityLitres`, and general supplies against `cargoTonnes`. Unknown capacities set no limit. Seaplane hosting, troop embarkation and cargo volume are not modeled yet. **Migration** works like the aircraft revision: on every read, a stored `fullLoadTonnes` or `fuelType`, on a class or a ship override, moves unchanged into `archivedCharacteristics`. No shipped scenario contained either field.
 
 ## Shared-campaign participation records (v0.9.0, server only)
 

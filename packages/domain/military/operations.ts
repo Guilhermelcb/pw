@@ -144,8 +144,18 @@ export function validateMilitary(state: Military): string[] {
       const template = effectiveShip(item, index.get(item.templateId ?? ''));
       const fuel = item.inventories.find((row) => row.resourceId === shipFuelResource);
       if (item.fuelReview) warnings.push(item.name + ': former ship fuel and inventory require review. The designated inventory row is authoritative.');
-      if (fuel && !fuel.capacityException && template.fuelCapacityTonnes !== undefined && fuelQuantity(fuel)! > template.fuelCapacityTonnes)
-        warnings.push(item.name + ': fuel exceeds the class capacity.');
+      // Design capacities are checked only when known, and only as warnings. Oilers may carry transferable fuel cargo in
+      // the unified ship fuel inventory on top of their propulsion bunkers.
+      const fuelLimit = template.fuelCapacityTonnes === undefined ? undefined : template.fuelCapacityTonnes + (template.tankerCapacityTonnes ?? 0);
+      if (fuel && !fuel.capacityException && fuelLimit !== undefined && fuelQuantity(fuel)! > fuelLimit)
+        warnings.push(item.name + ': fuel exceeds the class ' + (template.tankerCapacityTonnes ? 'propulsion and tanker capacity' : 'capacity') + '.');
+      const stowed = (resourceId: string) => { const row = item.inventories.find((entry) => entry.resourceId === resourceId);
+        return row && !row.capacityException ? inventoryBasis(row, resources)?.quantity : undefined; };
+      const aviationFuel = stowed('aviation-fuel'), supplies = stowed('general-supplies');
+      if (aviationFuel !== undefined && template.aviationFuelCapacityLitres !== undefined && aviationFuel > template.aviationFuelCapacityLitres)
+        warnings.push(item.name + ': aviation fuel exceeds the class aviation fuel capacity.');
+      if (supplies !== undefined && template.cargoTonnes !== undefined && supplies > template.cargoTonnes)
+        warnings.push(item.name + ': general supplies exceed the class cargo capacity.');
       if (item.crewPresent !== undefined && template.crew !== undefined && item.crewPresent > template.crew)
         warnings.push(item.name + ': crew present exceeds the class complement.');
       if (template.cruisingKnots !== undefined && template.maximumKnots !== undefined && template.cruisingKnots > template.maximumKnots)

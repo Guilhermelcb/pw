@@ -92,3 +92,21 @@ describe('naval research import and catalog application', () => {
     expect(issues(validateResearch(dataset([], { dictionaryRevision: 9 })), 'error').join(' ')).toMatch(/newer than this application/);
   });
 });
+
+describe('naval capacity checks', () => {
+  const military = (overrides: object, inventories: object[]) => ({ capacityPolicy: 'Warn' as const, records: [
+    record('ship-class', 'oiler', { specs: { fuelCapacityTonnes: 1000, tankerCapacityTonnes: 8000, aviationFuelCapacityLitres: 20000, cargoTonnes: 500, ...overrides } }),
+    record('ship', 'fictional-oiler', { templateId: 'oiler', position: { mode: 'independent', coordinates: [0, 0] }, inventories }),
+  ] });
+  it('counts tanker cargo with propulsion fuel and warns only above known design capacities', async () => {
+    const { validateMilitary } = await import('../../packages/domain/military/operations.js');
+    const row = (resourceId: string, unit: string, quantity: number) => ({ resourceId, resource: resourceId, unit, quantity });
+    expect(validateMilitary(military({}, [row('ship-fuel', 't', 8500), row('aviation-fuel', 'L', 15000), row('general-supplies', 't', 400)]))).toEqual([]);
+    const over = validateMilitary(military({}, [row('ship-fuel', 't', 9500), row('aviation-fuel', 'L', 25000), row('general-supplies', 't', 600)]));
+    expect(over.join(' ')).toMatch(/fuel exceeds the class propulsion and tanker capacity/);
+    expect(over.join(' ')).toMatch(/aviation fuel exceeds/);
+    expect(over.join(' ')).toMatch(/general supplies exceed/);
+    // Unknown capacities never produce a limit.
+    expect(validateMilitary(military({ aviationFuelCapacityLitres: undefined, cargoTonnes: undefined }, [row('aviation-fuel', 'L', 99999), row('general-supplies', 't', 9999)]))).toEqual([]);
+  });
+});
