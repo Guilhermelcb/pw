@@ -182544,7 +182544,7 @@
     },
     "inventories": [],
     "kind": "ground",
-    "echelon": "Division",
+    "echelon": "Group",
     "role": "Artillery",
     "strength": {
       "basis": "Direct",
@@ -184064,7 +184064,7 @@
     },
     "inventories": [],
     "kind": "ground",
-    "echelon": "Division",
+    "echelon": "Group",
     "role": "Artillery",
     "strength": {
       "basis": "Direct",
@@ -184556,7 +184556,7 @@
     },
     "inventories": [],
     "kind": "ground",
-    "echelon": "Division",
+    "echelon": "Group",
     "role": "Artillery",
     "strength": {
       "basis": "Direct",

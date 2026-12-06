@@ -149,7 +149,7 @@ export function convertOobSheets(input: {
           text(source.cells.Notes ?? source.cells.Note)].filter(Boolean).join('\n');
         if (kind === 'ground') {
           const modeledChildren = depth === 5 && tab.hierarchy.some((row) => row.row === i + 2 && rowDepths[row.color] > depth);
-          draft.echelon = /Division/.test(name) ? 'Division' : /Brigade/.test(name) ? 'Brigade'
+          draft.echelon = /\bDivision\b/.test(name) ? 'Division' : /Brigade/.test(name) ? 'Brigade'
             : /Battalion|^[IVX]+\//.test(name) ? 'Battalion' : /Regiment/.test(name) ? 'Regiment' : 'Group';
           draft.role = /Anti-Air/.test(name) ? 'Anti-aircraft' : /Artillery/.test(name) ? 'Artillery'
             : /Engineer/.test(name) ? 'Engineer' : /Tank/.test(name) ? 'Armor' : 'Ground';
