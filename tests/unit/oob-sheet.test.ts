@@ -12,7 +12,7 @@ describe('source OOB conversion', () => {
   it('keeps zero, unknown and malformed counts distinct', () => {
     expect(oobCount('0')).toBe(0); expect(oobCount('1,234')).toBe(1234);
     for (const value of ['', null, 'x9', '1,23', '-1', '1.5']) expect(oobCount(value)).toBeUndefined();
-    expect(oobAircraft('[x2] Aster I, [x1] Aster II')).toEqual([{ name: 'Aster I', present: 2 }, { name: 'Aster II', present: 1 }]);
+    expect(oobAircraft('[x2] Aster I, [1x] Aster II')).toEqual([{ name: 'Aster I', present: 2 }, { name: 'Aster II', present: 1 }]);
     expect(() => oobAircraft('2 Aster')).toThrow();
   });
   it('retains aggregate reports and never uses OG strength as authorization', () => {

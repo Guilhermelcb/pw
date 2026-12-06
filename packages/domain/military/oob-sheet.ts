@@ -43,11 +43,11 @@ export function oobAircraft(value: unknown, allowBareCount = false) {
   if (!text(value)) return [];
   return text(value).split(',').map((part) => {
     const tokens = allowBareCount ? part.replace(/^\s*(\d+)(?=\s)/, 'x$1') : part;
-    const match = /^\s*(?:\[x(\d+)\]|x(\d+))\s+(.+?)\s*$/i.exec(tokens);
+    const match = /^\s*(?:\[x(\d+)\]|x(\d+)|\[(\d+)x\])\s+(.+?)\s*$/i.exec(tokens);
     if (!match) throw Error('Unrecognized aircraft composition: ' + part);
-    const present = oobCount(match[1] ?? match[2]);
+    const present = oobCount(match[1] ?? match[2] ?? match[3]);
     if (present === undefined) throw Error('Invalid aircraft count: ' + part);
-    return { name: match[3], present };
+    return { name: match[4], present };
   });
 }
 
@@ -215,7 +215,7 @@ export function convertOobSheets(input: {
       const assignmentAnnotation = /^on loan$/i.test(sourcePlace) || /^\d+\s+btn\s+with\s+/i.test(sourcePlace);
       const override = tab.locationOverrides?.[source.row];
       const rawPlace = override ?? (assignmentAnnotation ? '' : sourcePlace);
-      if (override) draft.additional.locationOverride = { original: sourcePlace, scenarioLocation: override };
+      if (override !== undefined) draft.additional.locationOverride = { original: sourcePlace, scenarioLocation: override };
       if (assignmentAnnotation) draft.additional.locationAnnotation = sourcePlace;
       const deployment = rawPlace ? { label: rawPlace, sourceRow: source } : parent ? deployments.get(parent.id) : undefined;
       if (deployment && !deployments.has(draft.id)) deployments.set(draft.id, deployment);

@@ -4,6 +4,7 @@ import { test, expect } from 'vitest';
 import { convertOobSheets, type OobPlace } from '../packages/domain/military/oob-sheet.js';
 import { convertIjnWorkbook } from '../packages/domain/military/ijn-sheet.js';
 import { convertCommonwealthDutch } from '../packages/domain/military/commonwealth-sheet.js';
+import { convertUnitedStates } from '../packages/domain/military/united-states-sheet.js';
 import { militaryRecordSchema } from '../packages/domain/military/schema.js';
 import { validateMilitary } from '../packages/domain/military/operations.js';
 import { prepareMilitaryImport } from '../packages/domain/military/interchange.js';
@@ -21,12 +22,13 @@ async function writeFile(path: URL, content: string) {
   if (previous !== content) await writeText(path, content);
 }
 test('convert the captured Japan OOB into portable scenario and military imports', async () => {
-  const [army, air, hierarchy, locations, airbaseData, nameResearch, navySource, navyPlaces, navyFleets, nra, chinaPlaces, alliedSource, alliedPlaces, aircraftResearch, groundResearch] = await Promise.all([
+  const [army, air, hierarchy, locations, airbaseData, nameResearch, navySource, navyPlaces, navyFleets, nra, chinaPlaces, alliedSource, alliedPlaces, aircraftResearch, groundResearch, usSource, usPlaces] = await Promise.all([
     read('source/ija.json'), read('source/ijaas.json'), read('source/hierarchy.json'), read('source/locations.json'),
     read('source/airbases.json'), read('source/place-name-research.json'), read('source/ijn.json'), read('source/ijn-locations.json'), read('source/ijn-fleets.json'),
     read('source/nra.json'), read('source/nra-locations.json'),
     read('source/commonwealth-dutch.json'), read('source/commonwealth-dutch-locations.json'),
     read('source/aircraft-characteristics.json'), read('source/ground-mobility.json'),
+    read('source/united-states.json'), read('source/united-states-locations.json'),
   ]);
   for (const place of Object.values(locations.places) as (OobPlace & { corridorEndpoints?: [[number, number], [number, number]] })[]) {
     if (!place.corridorEndpoints) continue;
@@ -100,10 +102,37 @@ test('convert the captured Japan OOB into portable scenario and military imports
   const alliedGround = allies.records.filter((record) => record.kind === 'ground').length;
   const alliedAir = allies.records.filter((record) => record.kind === 'air').length;
   const alliedShips = allies.records.filter((record) => record.kind === 'ship').length;
+  const unitedStates = convertUnitedStates(usSource, usPlaces);
+  const joint = [...prior, ...allies.records];
+  const usPreview = prepareMilitaryImport({ records: joint, capacityPolicy: 'Warn' }, unitedStates.records, true);
+  expect(usPreview.created).toBe(unitedStates.records.length);
+  expect(usPreview.skipped).toBe(0);
+  expect(unitedStates.unplaced).toBe(0);
+  expect(unitedStates.airbases?.unresolved).toBe(0);
+  expect(unitedStates.unmappedOpeningCells.map((entry) => entry.cells.Unit)).toEqual(['Mine Squadron 1']);
+  const usCount = (kind: string) => unitedStates.records.filter((record) => record.kind === kind).length;
+  const usRows = new Set(unitedStates.records.flatMap((record) => (record.additional.sourceRows as { sheetId: number; row: number; column?: number }[] | undefined) ?? [])
+    .filter((row) => row.column === undefined).map((row) => row.sheetId + ':' + row.row));
+  expect(usRows.size).toBe(unitedStates.sourceRows);
+  for (const entry of unitedStates.omittedRows) {
+    const sheet = usSource.tabs.find((tab: { title: string }) => tab.title === entry.sheet);
+    expect(usRows.has(sheet.id + ':' + entry.row)).toBe(false);
+  }
+  expect(unitedStates.records.find((record) => record.id === 'united-states-1941:0:row:14')).toMatchObject({
+    kind: 'ground', position: { mode: 'formation-relative', formationId: 'united-states-1941:0:row:13' },
+  });
+  const usCarriers = unitedStates.records.filter((record) => record.kind === 'ship' && record.overrides.carrierCapable);
+  expect(usCarriers.map((record) => record.name)).toEqual(['Lexington', 'Saratoga', 'Enterprise']);
+  const usPoses = resolvePoses(unitedStates.records);
+  for (const carrier of usCarriers) {
+    const group = unitedStates.records.find((record) => record.kind === 'air' && record.position.mode === 'hosted' && record.position.hostId === carrier.id);
+    expect(group).toBeDefined();
+    expect(usPoses.get(group!.id)?.coordinates).toEqual(usPoses.get(carrier.id)?.coordinates);
+  }
   const scenario = parseScenario({ ...newScenario('Japan OOB — December 8, 1941 (source draft)'),
     id: 'japan-oob-1941-12-08', createdAt: capturedAt, updatedAt: capturedAt, campaignDate,
     camera: { center: [125, 30], zoom: 3 }, layers: [],
-    description: 'December 1941 opening orders of battle for Japan, China, the British Commonwealth and the Netherlands. '
+    description: 'December 1941 opening orders of battle for Japan, China, the British Commonwealth, the Netherlands and the United States. '
       + (converted.unplaced ? converted.unplaced + ' unplaced units are review commands with full data in additional.pendingEntity. '
         : 'Japanese units have scenario positions. ')
       + china.unplaced + ' Chinese records await location review. '
@@ -111,7 +140,7 @@ test('convert the captured Japan OOB into portable scenario and military imports
       + 'Map symbols use approximate city and marine-region reference anchors, including inherited parent locations, not verified historical deployments. '
       + 'Source colors imply organization. Category totals and textual equipment breakdowns require reconciliation. '
       + 'No reinforcements or template tabs included. Date selected by the project owner. Source: ' + source,
-    military: { records: [...prior, ...allies.records], capacityPolicy: 'Warn' },
+    military: { records: [...joint, ...unitedStates.records], capacityPolicy: 'Warn' },
     campaign: defaultCampaign(campaignDate, capturedAt),
     mobility: { profiles: groundResearch.profiles.map((profile: object) => ({ ...profile, updatedAt: capturedAt })) },
   });
@@ -123,13 +152,18 @@ test('convert the captured Japan OOB into portable scenario and military imports
   for (const clock of scenario.campaign.subjects) clock.regionId = scenario.campaign.regions[0].id;
   const checked = parseScenario(scenario);
   expect(new Set(checked.military.records.filter((record) => record.kind === 'faction').map((record) => record.name)))
-    .toEqual(new Set([faction.name, 'Republic of China', 'British Commonwealth', 'Netherlands']));
+    .toEqual(new Set([faction.name, 'Republic of China', 'British Commonwealth', 'Netherlands', 'United States']));
   const counts = Object.fromEntries([...new Set(checked.military.records.map((row) => row.kind))]
     .map((kind) => [kind, checked.military.records.filter((row) => row.kind === kind).length]));
   const entityDrafts = converted.records.map((record) => record.additional.pendingEntity ?? record) as typeof checked.military.records;
   const ground = entityDrafts.filter((record) => record.kind === 'ground');
   const aircraft = entityDrafts.filter((record) => record.kind === 'air');
   const review = { source, capturedAt, campaignDate, counts, sourceRows: converted.sourceRows,
+    unitedStates: { source: usSource.url, sourceRows: unitedStates.sourceRows, placedGround: usCount('ground'),
+      placedAir: usCount('air'), placedShips: usCount('ship'), namedShips: unitedStates.records.filter((record) =>
+        record.kind === 'ship' && !record.additional.unnamedHull).length, navalFormations: usCount('naval'),
+      pending: unitedStates.unplaced, airbases: unitedStates.airbases, omittedRows: unitedStates.omittedRows,
+      navalReinforcements: unitedStates.navalReinforcements, issues: unitedStates.issues },
     commonwealthDutch: { source: alliedSource.url, placedGround: alliedGround, placedAir: alliedAir, placedShips: alliedShips,
       pending: allies.commonwealth.unplaced + allies.netherlands.unplaced, issues: [...allies.commonwealth.issues, ...allies.netherlands.issues] },
     china: { source: nra.url, sourceRows: china.sourceRows, placedGround: chinaGround, pending: china.unplaced,
@@ -167,7 +201,8 @@ test('convert the captured Japan OOB into portable scenario and military imports
   for (const [name, value] of Object.entries({ 'japan-1941-12-08.scenario.json': checked,
     'japan-1941-12-08.military.json': checked.military.records,
     'japan-1941-12-08.navy.json': navyImport, 'china-1941-12-08.military.json': china.records,
-    'commonwealth-dutch-1941-12-08.military.json': allies.records, 'review.json': review })) {
+    'commonwealth-dutch-1941-12-08.military.json': allies.records,
+    'united-states-1941-12-08.military.json': unitedStates.records, 'review.json': review })) {
     await writeFile(new URL(name, directory), JSON.stringify(value, null, 2) + '\n');
   }
   await writeFile(new URL('../apps/web/public/scenarios/japan-1941-12-08.scenario.json', import.meta.url), JSON.stringify(checked, null, 2) + '\n');
@@ -190,8 +225,8 @@ test('convert the captured Japan OOB into portable scenario and military imports
     expect(unresolved.some((unit) => unit.location === label)).toBe(false);
   expect(converted.unplaced).toBe(0);
   expect(converted.airbases?.unresolved).toBe(0);
-  expect(counts.ground).toBe(618 + review.navy.placedGround + chinaGround + alliedGround);
-  expect(counts.air).toBe(90 + review.navy.placedAir + alliedAir);
+  expect(counts.ground).toBe(618 + review.navy.placedGround + chinaGround + alliedGround + usCount('ground'));
+  expect(counts.air).toBe(90 + review.navy.placedAir + alliedAir + usCount('air'));
   expect(navy.records.filter((record) => record.kind === 'ship' ||
     (record.additional.pendingEntity as { kind?: string } | undefined)?.kind === 'ship')).toHaveLength(navy.shipCount);
   const poses = resolvePoses(checked.military.records);

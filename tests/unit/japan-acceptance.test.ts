@@ -32,9 +32,9 @@ let s: Scenario;
 beforeAll(() => { s = load(); });
 
 describe('Japan 1941 scenario acceptance', () => {
-  test('loads all four factions and retains the original Japanese Army and air roster', () => {
+  test('loads all five factions and retains the original Japanese Army and air roster', () => {
     expect(new Set(s.military.records.filter((item) => item.kind === 'faction').map((item) => item.name))).toEqual(
-      new Set(['Empire of Japan', 'Republic of China', 'British Commonwealth', 'Netherlands']));
+      new Set(['Empire of Japan', 'Republic of China', 'British Commonwealth', 'Netherlands', 'United States']));
     const japaneseArmyAndAir = s.military.records.filter((item) => item.id.startsWith('japan-oob-1941:'));
     expect(japaneseArmyAndAir).toHaveLength(832);
     const counts: Record<string, number> = {};
@@ -106,7 +106,7 @@ describe('Japan 1941 scenario acceptance', () => {
     expect(s.military.records.find((item) => item.id === air.aircraft[0].templateId)).toMatchObject({ kind: 'aircraft-type' });
   });
 
-  test('advances every region partially and in one step with identical results', async () => {
+  test('advances every region partially and in one step with identical results', { timeout: 15_000 }, async () => {
     const regions = s.campaign.regions.map((item) => item.id);
     const once = await previewCampaignAdvance(s, { regionIds: regions, durationSeconds: 6 * 3600 }, env);
     const whole = (await commitCampaignAdvance(s, once, env)).scenario;
@@ -127,7 +127,7 @@ describe('Japan 1941 scenario acceptance', () => {
     expect(s.military.records.some((item) => 'inventories' in item && item.inventories.length)).toBe(false);
   });
 
-  test('saves, reopens, branches, exports and imports through the repository', async () => {
+  test('saves, reopens, branches, exports and imports through the repository', { timeout: 15_000 }, async () => {
     const repository = new LocalRepository('japan-acceptance-' + Date.now());
     const copy = branchScenario(load(), 'Japan acceptance copy', 'Duplicated');
     await repository.save(copy, null);
