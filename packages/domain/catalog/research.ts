@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { parseCsv } from '../military/interchange.js';
-import { catalogEntityTypes, characteristicByKey, characteristics, researchCharacteristicsFor, toCanonical, type CatalogEntityType } from './dictionary.js';
+import { catalogEntityTypes, characteristicByKey, dictionaryRevision, characteristics, characteristicsFor, researchCharacteristicsFor, toCanonical, type CatalogEntityType } from './dictionary.js';
 
 /**
  * The research interchange format (`pacific-atlas-research`, version 1). Research sessions return one dataset per
@@ -27,6 +27,8 @@ export const conditionsSchema = z.object({
   speedKnots: z.number().finite().nonnegative().optional(), altitudeMeters: z.number().finite().optional(), load: text.optional(),
   equipmentId: catalogId.optional(), resourceId: z.string().trim().min(1).optional(), formationId: catalogId.optional(),
   activity: z.string().trim().min(1).optional(), text: text.optional(),
+  /** External tank configuration an external fuel observation describes, e.g. "1 x 200 L ventral drop tank". */
+  externalFuel: text.optional(),
 }).strict();
 export const observationSchema = z.object({
   id: z.string().trim().min(1).max(120).optional(),
@@ -55,6 +57,8 @@ export const researchDatasetSchema = z.object({
   format: z.literal(researchFormat), formatVersion: z.literal(researchFormatVersion),
   datasetId: z.string().regex(/^[a-z0-9][a-z0-9._-]{0,119}$/, 'Use lowercase letters, digits, dots, underscores and hyphens.'),
   title: text, preparedBy: text.optional(), preparedAt: day.optional(), inventoryVersion: text.optional(),
+  /** Characteristic dictionary revision the dataset was prepared against (see `dictionaryRevision`). */
+  dictionaryRevision: z.number().int().positive().optional(),
   sources: z.array(researchSourceSchema).default([]),
   entries: z.array(researchEntrySchema).min(1),
   notes: text.optional(),
@@ -74,6 +78,11 @@ export function validateResearch(input: unknown): ValidatedDataset {
   const parsed = researchDatasetSchema.safeParse(input);
   if (!parsed.success) return { entries: [], issues: parsed.error.issues.map((item) => ({ level: 'error', path: item.path.join('.'), message: item.message })) };
   const dataset = parsed.data, issues: Issue[] = [];
+  if (dataset.dictionaryRevision !== undefined && dataset.dictionaryRevision < dictionaryRevision)
+    issues.push({ level: 'warning', path: 'dictionaryRevision', message: 'Prepared against characteristic dictionary revision ' + dataset.dictionaryRevision +
+      '; the current revision is ' + dictionaryRevision + '. Retired characteristics are kept as evidence only.' });
+  if (dataset.dictionaryRevision !== undefined && dataset.dictionaryRevision > dictionaryRevision)
+    issues.push({ level: 'error', path: 'dictionaryRevision', message: 'Prepared against characteristic dictionary revision ' + dataset.dictionaryRevision + ', newer than this application (' + dictionaryRevision + ').' });
   const sourceIds = new Set<string>();
   for (const [i, source] of dataset.sources.entries()) {
     if (sourceIds.has(source.id)) issues.push({ level: 'error', path: 'sources.' + i, message: 'Duplicate source ID ' + source.id + '.' });
@@ -86,7 +95,7 @@ export function validateResearch(input: unknown): ValidatedDataset {
     ids.add(entry.catalogId);
     if (!entry.catalogId.startsWith(entry.entityType + ':')) issues.push({ level: 'error', path: at + '.catalogId', message: entry.catalogId + ' must start with "' + entry.entityType + ':".' });
     if (entry.variantOf === entry.catalogId) issues.push({ level: 'error', path: at + '.variantOf', message: 'An entry cannot be a variant of itself.' });
-    const allowed = new Set(researchCharacteristicsFor(entry.entityType).map((item) => item.key));
+    const allowed = new Set(characteristicsFor(entry.entityType).filter((item) => item.research || item.retired).map((item) => item.key));
     const observations = entry.observations.map((obs, o): NormalizedObservation => {
       const path = at + '.observations.' + o;
       const error = (message: string) => issues.push({ level: 'error', path, message });
@@ -96,6 +105,7 @@ export function validateResearch(input: unknown): ValidatedDataset {
       const base = { ...obs, id, canonical: null as NormalizedObservation['canonical'], canonicalUnit: definition?.unit };
       if (!definition) { error('Unknown characteristic "' + obs.characteristic + '".'); return base; }
       if (definition.nature === 'Gameplay rule') { error(obs.characteristic + ' is a gameplay rule and is not accepted from research.'); return base; }
+      if (definition.retired) warn(obs.characteristic + ' is retired. The observation is kept as archival evidence and is not applied to scenarios.');
       if (!allowed.has(obs.characteristic)) { error(obs.characteristic + ' does not apply to ' + entry.entityType + '.'); return base; }
       for (const ref of obs.sourceIds) if (!sourceIds.has(ref)) error('Unknown source ID ' + ref + '.');
       if (obs.applicableFrom && obs.applicableTo && obs.applicableFrom > obs.applicableTo) error('applicableFrom is after applicableTo.');
@@ -108,6 +118,7 @@ export function validateResearch(input: unknown): ValidatedDataset {
       if (obs.valueStatus === 'Estimate' && !obs.note) warn('Explain the basis of the estimate in note.');
       if (definition.curve && obs.conditions?.speedKnots === undefined) error(obs.characteristic + ' needs conditions.speedKnots.');
       if (obs.characteristic === 'authorizedEquipment' && !obs.conditions?.equipmentId) error('authorizedEquipment needs conditions.equipmentId.');
+      if (definition.condition === 'externalFuel' && !obs.conditions?.externalFuel) error(obs.characteristic + ' needs conditions.externalFuel naming the external tank configuration.');
       switch (definition.type) {
         case 'number': case 'integer': {
           if (typeof obs.value !== 'number') { error(obs.characteristic + ' must be a number.'); return base; }
@@ -147,7 +158,7 @@ const num = (value: string | undefined) => value === undefined || value.trim() =
 /** CSV columns for observation rows. Lists use semicolons. */
 export const csvColumns = ['catalogId', 'entityType', 'name', 'variant', 'variantOf', 'nationality', 'aliases', 'inventoryIds', 'identification',
   'characteristic', 'value', 'unit', 'valueStatus', 'minimum', 'maximum', 'speedKnots', 'altitudeMeters', 'load', 'equipmentId', 'resourceId',
-  'formationId', 'activity', 'conditions', 'applicableFrom', 'applicableTo', 'sourceIds', 'confidence', 'note'] as const;
+  'formationId', 'activity', 'externalFuel', 'conditions', 'applicableFrom', 'applicableTo', 'sourceIds', 'confidence', 'note'] as const;
 
 /**
  * Convert a CSV observation table (and an optional source table with id, citation, url, kind, accessed, note) into a
@@ -174,7 +185,7 @@ export function researchFromCsv(observationsCsv: string, meta: { datasetId: stri
     const value = raw === undefined ? null : definition?.type === 'number' || definition?.type === 'integer' ? Number(raw)
       : definition?.type === 'boolean' ? (raw.toLowerCase() === 'true' ? true : raw.toLowerCase() === 'false' ? false : raw) : raw;
     const conditions = Object.fromEntries(Object.entries({ speedKnots: num(row.speedKnots), altitudeMeters: num(row.altitudeMeters), load: row.load,
-      equipmentId: row.equipmentId, resourceId: row.resourceId, formationId: row.formationId, activity: row.activity, text: row.conditions })
+      equipmentId: row.equipmentId, resourceId: row.resourceId, formationId: row.formationId, activity: row.activity, externalFuel: row.externalFuel, text: row.conditions })
       .filter(([, v]) => v !== undefined));
     entry.observations.push({ characteristic: row.characteristic, value, unit: row.unit, valueStatus: row.valueStatus,
       minimum: num(row.minimum), maximum: num(row.maximum), conditions: Object.keys(conditions).length ? conditions : undefined,
@@ -212,18 +223,22 @@ export function researchJsonSchema() {
     if: { properties: { characteristic: { const: item.key }, valueStatus: { enum: ['Reported', 'Estimate'] } }, required: ['characteristic', 'valueStatus'] },
     then: { required: ['unit', 'value'], properties: { unit: { enum: [...new Set([item.unit!, ...Object.keys(item.units ?? {})])] }, value: { type: 'number' } } },
   }));
+  const configured = researchable.filter((item) => item.condition).map((item) => ({
+    if: { properties: { characteristic: { const: item.key }, valueStatus: { enum: ['Reported', 'Estimate'] } }, required: ['characteristic', 'valueStatus'] },
+    then: { required: ['conditions'], properties: { conditions: { required: [item.condition!] } } },
+  }));
   const str = { type: 'string', minLength: 1 };
   const dayPattern = '^\\d{4}(-\\d{2}(-\\d{2})?)?$';
   return {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://pacific-atlas.invalid/schemas/research-dataset.v1.json',
-    title: 'Pacific Atlas research dataset, version 1',
+    title: 'Pacific Atlas research dataset, version 1 (characteristic dictionary revision ' + dictionaryRevision + ')',
     type: 'object', additionalProperties: false,
     required: ['format', 'formatVersion', 'datasetId', 'title', 'entries'],
     properties: {
       format: { const: researchFormat }, formatVersion: { const: researchFormatVersion },
       datasetId: { type: 'string', pattern: '^[a-z0-9][a-z0-9._-]{0,119}$' }, title: str, preparedBy: str,
-      preparedAt: { type: 'string', pattern: dayPattern }, inventoryVersion: str, notes: str,
+      preparedAt: { type: 'string', pattern: dayPattern }, inventoryVersion: str, dictionaryRevision: { type: 'integer', minimum: 1, maximum: dictionaryRevision }, notes: str,
       sources: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['id', 'citation'], properties: {
         id: str, citation: str, url: { type: 'string', format: 'uri' }, kind: { enum: [...sourceKinds] }, accessed: { type: 'string', pattern: dayPattern }, note: str } } },
       entries: { type: 'array', minItems: 1, items: { $ref: '#/$defs/entry' } },
@@ -247,14 +262,14 @@ export function researchJsonSchema() {
           value: { type: ['number', 'string', 'boolean', 'null'] }, unit: str, valueStatus: { enum: [...valueStatuses] },
           minimum: { type: 'number' }, maximum: { type: 'number' },
           conditions: { type: 'object', additionalProperties: false, properties: { speedKnots: { type: 'number', minimum: 0 }, altitudeMeters: { type: 'number' },
-            load: str, equipmentId: { type: 'string', pattern: catalogIdPattern.source }, resourceId: str, formationId: { type: 'string', pattern: catalogIdPattern.source }, activity: str, text: str } },
+            load: str, equipmentId: { type: 'string', pattern: catalogIdPattern.source }, resourceId: str, formationId: { type: 'string', pattern: catalogIdPattern.source }, activity: str, externalFuel: str, text: str } },
           applicableFrom: { type: 'string', pattern: dayPattern }, applicableTo: { type: 'string', pattern: dayPattern },
           sourceIds: { type: 'array', items: str }, confidence: { enum: [...confidenceLevels] }, note: str,
         },
         allOf: [
           { if: { properties: { valueStatus: { enum: ['Unknown', 'Not applicable'] } } }, then: { properties: { value: { type: 'null' } } } },
           { if: { properties: { valueStatus: { const: 'Reported' } } }, then: { properties: { sourceIds: { minItems: 1 }, value: { not: { type: 'null' } } }, required: ['sourceIds'] } },
-          ...units,
+          ...units, ...configured,
         ],
       },
     },

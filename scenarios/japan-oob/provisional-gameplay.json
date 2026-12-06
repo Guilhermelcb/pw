@@ -93,24 +93,24 @@
       "launchPerHour": 24, "recoveryPerHour": 20 }
   ],
   "aircraft": {
-    "default": { "minimumRunwayMeters": 600 },
+    "default": {},
     "types": [
-      { "match": "Ki-27", "cruisingKnots": 190, "maximumKnots": 250, "combatRadiusKm": 300, "ferryKm": 1100, "enduranceHours": 3.5, "fuelCapacityLitres": 330, "litresPerHour": 90, "payloadKg": 100, "minimumRunwayMeters": 500 },
-      { "match": "Ki-43", "cruisingKnots": 200, "maximumKnots": 270, "combatRadiusKm": 500, "ferryKm": 2000, "enduranceHours": 5, "fuelCapacityLitres": 560, "litresPerHour": 110, "payloadKg": 250, "minimumRunwayMeters": 600 },
-      { "match": "Ki-15", "cruisingKnots": 170, "maximumKnots": 260, "combatRadiusKm": 700, "reconnaissanceRangeKm": 1400, "ferryKm": 2300, "enduranceHours": 6, "fuelCapacityLitres": 700, "litresPerHour": 110, "minimumRunwayMeters": 600 },
-      { "match": "Ki-46", "cruisingKnots": 220, "maximumKnots": 320, "combatRadiusKm": 1000, "reconnaissanceRangeKm": 2000, "ferryKm": 2400, "enduranceHours": 6, "fuelCapacityLitres": 1100, "litresPerHour": 180, "minimumRunwayMeters": 800 },
-      { "match": "Ki-36", "cruisingKnots": 130, "maximumKnots": 190, "combatRadiusKm": 350, "reconnaissanceRangeKm": 700, "ferryKm": 1200, "enduranceHours": 4.5, "fuelCapacityLitres": 400, "litresPerHour": 85, "payloadKg": 150, "minimumRunwayMeters": 400 },
-      { "match": "Ki-51", "cruisingKnots": 150, "maximumKnots": 230, "combatRadiusKm": 400, "ferryKm": 1000, "enduranceHours": 4, "fuelCapacityLitres": 460, "litresPerHour": 110, "payloadKg": 200, "minimumRunwayMeters": 400 },
-      { "match": "Ki-30", "cruisingKnots": 160, "maximumKnots": 230, "combatRadiusKm": 500, "ferryKm": 1700, "enduranceHours": 4.5, "fuelCapacityLitres": 600, "litresPerHour": 130, "payloadKg": 400, "minimumRunwayMeters": 600 },
-      { "match": "Ki-32", "cruisingKnots": 160, "maximumKnots": 230, "combatRadiusKm": 500, "ferryKm": 1900, "enduranceHours": 5, "fuelCapacityLitres": 700, "litresPerHour": 140, "payloadKg": 450, "minimumRunwayMeters": 600 },
-      { "match": "Ki-48", "cruisingKnots": 190, "maximumKnots": 260, "combatRadiusKm": 600, "ferryKm": 2400, "enduranceHours": 5.5, "fuelCapacityLitres": 1300, "litresPerHour": 230, "payloadKg": 400, "minimumRunwayMeters": 800 },
-      { "match": "Ki-21", "cruisingKnots": 200, "maximumKnots": 260, "combatRadiusKm": 900, "ferryKm": 2700, "enduranceHours": 7, "fuelCapacityLitres": 2600, "litresPerHour": 360, "payloadKg": 1000, "minimumRunwayMeters": 1000 },
-      { "match": "Ki-49", "cruisingKnots": 200, "maximumKnots": 270, "combatRadiusKm": 900, "ferryKm": 2900, "enduranceHours": 7, "fuelCapacityLitres": 2800, "litresPerHour": 380, "payloadKg": 1000, "minimumRunwayMeters": 1100 },
-      { "match": "Ki-57", "cruisingKnots": 170, "maximumKnots": 250, "ferryKm": 2900, "combatRadiusKm": 1200, "enduranceHours": 8, "fuelCapacityLitres": 2500, "litresPerHour": 300, "payloadKg": 1200, "minimumRunwayMeters": 900 },
-      { "match": "MC-21", "cruisingKnots": 170, "maximumKnots": 250, "ferryKm": 2900, "combatRadiusKm": 1200, "enduranceHours": 8, "fuelCapacityLitres": 2500, "litresPerHour": 300, "payloadKg": 1000, "minimumRunwayMeters": 900 },
-      { "match": "Ki-59", "cruisingKnots": 130, "maximumKnots": 190, "ferryKm": 1200, "combatRadiusKm": 500, "enduranceHours": 5, "fuelCapacityLitres": 650, "litresPerHour": 120, "payloadKg": 500, "minimumRunwayMeters": 500 },
-      { "match": "Ki-55", "cruisingKnots": 130, "maximumKnots": 190, "ferryKm": 1000, "combatRadiusKm": 350, "enduranceHours": 4, "fuelCapacityLitres": 400, "litresPerHour": 85, "minimumRunwayMeters": 400 },
-      { "match": "Ki-9", "cruisingKnots": 80, "maximumKnots": 130, "ferryKm": 600, "combatRadiusKm": 200, "enduranceHours": 3, "fuelCapacityLitres": 150, "litresPerHour": 40, "minimumRunwayMeters": 300 }
+      { "match": "Ki-27", "cruisingKnots": 190, "maximumKnots": 250, "combatRadiusKm": 300, "ferryKm": 1100, "enduranceHours": 3.5, "fuelCapacityLitres": 330, "litresPerHour": 90, "payloadKg": 100 },
+      { "match": "Ki-43", "cruisingKnots": 200, "maximumKnots": 270, "combatRadiusKm": 500, "ferryKm": 2000, "enduranceHours": 5, "fuelCapacityLitres": 560, "litresPerHour": 110, "payloadKg": 250 },
+      { "match": "Ki-15", "cruisingKnots": 170, "maximumKnots": 260, "combatRadiusKm": 700, "ferryKm": 2300, "enduranceHours": 6, "fuelCapacityLitres": 700, "litresPerHour": 110 },
+      { "match": "Ki-46", "cruisingKnots": 220, "maximumKnots": 320, "combatRadiusKm": 1000, "ferryKm": 2400, "enduranceHours": 6, "fuelCapacityLitres": 1100, "litresPerHour": 180 },
+      { "match": "Ki-36", "cruisingKnots": 130, "maximumKnots": 190, "combatRadiusKm": 350, "ferryKm": 1200, "enduranceHours": 4.5, "fuelCapacityLitres": 400, "litresPerHour": 85, "payloadKg": 150 },
+      { "match": "Ki-51", "cruisingKnots": 150, "maximumKnots": 230, "combatRadiusKm": 400, "ferryKm": 1000, "enduranceHours": 4, "fuelCapacityLitres": 460, "litresPerHour": 110, "payloadKg": 200 },
+      { "match": "Ki-30", "cruisingKnots": 160, "maximumKnots": 230, "combatRadiusKm": 500, "ferryKm": 1700, "enduranceHours": 4.5, "fuelCapacityLitres": 600, "litresPerHour": 130, "payloadKg": 400 },
+      { "match": "Ki-32", "cruisingKnots": 160, "maximumKnots": 230, "combatRadiusKm": 500, "ferryKm": 1900, "enduranceHours": 5, "fuelCapacityLitres": 700, "litresPerHour": 140, "payloadKg": 450 },
+      { "match": "Ki-48", "cruisingKnots": 190, "maximumKnots": 260, "combatRadiusKm": 600, "ferryKm": 2400, "enduranceHours": 5.5, "fuelCapacityLitres": 1300, "litresPerHour": 230, "payloadKg": 400 },
+      { "match": "Ki-21", "cruisingKnots": 200, "maximumKnots": 260, "combatRadiusKm": 900, "ferryKm": 2700, "enduranceHours": 7, "fuelCapacityLitres": 2600, "litresPerHour": 360, "payloadKg": 1000 },
+      { "match": "Ki-49", "cruisingKnots": 200, "maximumKnots": 270, "combatRadiusKm": 900, "ferryKm": 2900, "enduranceHours": 7, "fuelCapacityLitres": 2800, "litresPerHour": 380, "payloadKg": 1000 },
+      { "match": "Ki-57", "cruisingKnots": 170, "maximumKnots": 250, "ferryKm": 2900, "combatRadiusKm": 1200, "enduranceHours": 8, "fuelCapacityLitres": 2500, "litresPerHour": 300, "payloadKg": 1200 },
+      { "match": "MC-21", "cruisingKnots": 170, "maximumKnots": 250, "ferryKm": 2900, "combatRadiusKm": 1200, "enduranceHours": 8, "fuelCapacityLitres": 2500, "litresPerHour": 300, "payloadKg": 1000 },
+      { "match": "Ki-59", "cruisingKnots": 130, "maximumKnots": 190, "ferryKm": 1200, "combatRadiusKm": 500, "enduranceHours": 5, "fuelCapacityLitres": 650, "litresPerHour": 120, "payloadKg": 500 },
+      { "match": "Ki-55", "cruisingKnots": 130, "maximumKnots": 190, "ferryKm": 1000, "combatRadiusKm": 350, "enduranceHours": 4, "fuelCapacityLitres": 400, "litresPerHour": 85 },
+      { "match": "Ki-9", "cruisingKnots": 80, "maximumKnots": 130, "ferryKm": 600, "combatRadiusKm": 200, "enduranceHours": 3, "fuelCapacityLitres": 150, "litresPerHour": 40 }
     ]
   },
   "assignments": [

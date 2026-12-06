@@ -1,6 +1,7 @@
 {
   "format": "pacific-atlas-research",
   "formatVersion": 1,
+  "dictionaryRevision": 3,
   "datasetId": "example-fictional-aircraft",
   "title": "Fictional example dataset (format illustration only)",
   "preparedBy": "Example",
@@ -161,6 +162,123 @@
       ]
     },
     {
+      "catalogId": "aircraft:example-transport",
+      "entityType": "aircraft",
+      "name": "Example Transport",
+      "inventoryIds": [
+        "inv:aircraft:example-transports"
+      ],
+      "identification": {
+        "status": "Exact"
+      },
+      "observations": [
+        {
+          "characteristic": "fuelCapacityLitres",
+          "value": 900,
+          "unit": "L",
+          "valueStatus": "Reported",
+          "sourceIds": [
+            "S1"
+          ],
+          "confidence": "High",
+          "note": "Internal tanks only."
+        },
+        {
+          "characteristic": "ferryKm",
+          "value": 1400,
+          "unit": "km",
+          "valueStatus": "Reported",
+          "sourceIds": [
+            "S1"
+          ],
+          "confidence": "Medium",
+          "note": "Internal fuel only."
+        },
+        {
+          "characteristic": "externalFuelCapacityLitres",
+          "value": 300,
+          "unit": "L",
+          "valueStatus": "Reported",
+          "conditions": {
+            "externalFuel": "One 300 L ventral tank"
+          },
+          "sourceIds": [
+            "S1"
+          ],
+          "confidence": "Medium"
+        },
+        {
+          "characteristic": "externalFuelRangeKm",
+          "value": 1900,
+          "unit": "km",
+          "valueStatus": "Reported",
+          "conditions": {
+            "externalFuel": "One 300 L ventral tank"
+          },
+          "sourceIds": [
+            "S1"
+          ],
+          "confidence": "Medium",
+          "note": "Total range with the tank, not an increment."
+        },
+        {
+          "characteristic": "externalFuelCapacityLitres",
+          "value": 600,
+          "unit": "L",
+          "valueStatus": "Reported",
+          "conditions": {
+            "externalFuel": "Two 300 L wing tanks"
+          },
+          "sourceIds": [
+            "S2"
+          ],
+          "confidence": "Low",
+          "note": "A second configuration is a separate observation."
+        },
+        {
+          "characteristic": "externalFuelCombatRadiusKm",
+          "value": null,
+          "valueStatus": "Unknown",
+          "conditions": {
+            "externalFuel": "One 300 L ventral tank"
+          },
+          "sourceIds": [],
+          "confidence": "Low",
+          "note": "No documented radius; not derived from range."
+        },
+        {
+          "characteristic": "passengerCapacity",
+          "value": 12,
+          "unit": "persons",
+          "valueStatus": "Reported",
+          "sourceIds": [
+            "S1"
+          ],
+          "confidence": "High",
+          "note": "Seated troops, excluding crew."
+        },
+        {
+          "characteristic": "cargoCapacityKg",
+          "value": 1500,
+          "unit": "kg",
+          "valueStatus": "Reported",
+          "sourceIds": [
+            "S1"
+          ],
+          "confidence": "Medium",
+          "note": "Freight only; not combined with passengers."
+        },
+        {
+          "characteristic": "payloadKg",
+          "value": null,
+          "valueStatus": "Not applicable",
+          "sourceIds": [],
+          "confidence": "High",
+          "note": "Unarmed transport: no bomb load."
+        }
+      ]
+    },
+    {
       "catalogId": "ship-class:example-navy:example-class",
       "entityType": "ship-class",
       "name": "Example class",
@@ -216,6 +334,42 @@
             "S2"
           ],
           "confidence": "Medium"
+        },
+        {
+          "characteristic": "lengthOverallMeters",
+          "value": 360,
+          "unit": "ft",
+          "valueStatus": "Reported",
+          "sourceIds": [
+            "S2"
+          ],
+          "confidence": "High"
+        },
+        {
+          "characteristic": "commissioningDate",
+          "value": "1936-02-01",
+          "valueStatus": "Reported",
+          "sourceIds": [
+            "S2"
+          ],
+          "confidence": "Medium",
+          "note": "First vessel of the class."
+        },
+        {
+          "characteristic": "seaplaneCapacity",
+          "value": null,
+          "valueStatus": "Not applicable",
+          "sourceIds": [],
+          "confidence": "High",
+          "note": "No aircraft facilities."
+        },
+        {
+          "characteristic": "troopCapacity",
+          "value": null,
+          "valueStatus": "Unknown",
+          "sourceIds": [],
+          "confidence": "Low",
+          "note": "No documented troop lift; never 0."
         }
       ]
     },

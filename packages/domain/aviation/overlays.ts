@@ -45,6 +45,8 @@ export function rangeRings(s: Pick<Scenario, 'military'>, recordId: string): Ran
     const perf = performance(type);
     add('Ferry range', type, perf.ferryKm.value, perf.ferryKm.provisional, 'One-way ferry range');
     add('Combat radius', type, perf.radiusKm.value, perf.radiusKm.provisional);
+    const external = performance(type, undefined, 'External');
+    add('Combat radius', type, external.radiusKm.value, external.radiusKm.provisional, 'Combat radius with external fuel');
     for (const profile of type.specs.profiles ?? []) add('Mission reach', type, profile.radiusKm, !!profile.provisional, 'Profile ' + profile.label);
   }
   return rings;

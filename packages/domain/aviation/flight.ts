@@ -73,11 +73,11 @@ export function estimatedHostPosition(s: FlightScenario, hostId: string, at: num
 }
 
 /** Group performance of all aircraft types in a mission: the most restrictive known value, or unknown if any is unknown. */
-export function missionPerformance(records: MilitaryRecord[], mission: Pick<AirMission, 'allocations' | 'profile'>) {
+export function missionPerformance(records: MilitaryRecord[], mission: Pick<AirMission, 'allocations' | 'profile' | 'fuelConfiguration'>) {
   const index = new Map(records.map((item) => [item.id, item]));
   const types = [...new Set(mission.allocations.map((item) => item.templateId))].map((id) => index.get(id))
     .filter((item): item is Extract<MilitaryRecord, { kind: 'aircraft-type' }> => item?.kind === 'aircraft-type');
-  const perfs = types.map((type) => performance(type, mission.profile));
+  const perfs = types.map((type) => performance(type, mission.profile, mission.fuelConfiguration ?? 'Internal'));
   const least = (key: keyof Performance): Value => {
     const values = perfs.map((item) => item[key] as Value);
     if (!values.length || values.some((item) => item.value === undefined)) return { provisional: false };
@@ -445,15 +445,23 @@ export function planMission(s: FlightScenario, mission: AirMission, hostAt: Host
   }
   // Range and endurance: each characteristic is checked on its own terms.
   const g = ctx.group, km = (metres: number) => Math.round(metres / 100) / 10;
-  const unverified = (what: string) => add('warning', 'unverified', what + ' is unknown for the allocated aircraft; this limit is unverified.');
+  const external = mission.fuelConfiguration === 'External';
+  const unverified = (what: string) => add('warning', 'unverified', what + (external ? ' with external fuel' : '') + ' is unknown for the allocated aircraft; this limit is unverified.');
+  if (external) for (const perf of g.perfs) {
+    if (perf.externalFuelLitres.value === undefined && !perf.externalFuelConfiguration)
+      add('warning', 'unverified', perf.name + ' has no documented external fuel configuration.');
+    else add('info', 'fuel-configuration', perf.name + ' with external fuel' + (perf.externalFuelConfiguration ? ' (' + perf.externalFuelConfiguration + ')' : '') +
+      ': ' + (perf.fuelCapacityLitres.value !== undefined ? perf.fuelCapacityLitres.value + ' L in total' : 'total fuel unknown') + '.');
+  }
   if (step) {
     if (ctx.ferry) {
       if (g.ferryKm.value === undefined) unverified('Ferry range');
-      else if (totalMeters / 1000 > g.ferryKm.value + 1e-6) add('error', 'ferry', 'Ferry distance ' + km(totalMeters) + ' km exceeds the ferry range of ' + g.ferryKm.value + ' km.');
+      else if (totalMeters / 1000 > g.ferryKm.value + 1e-6) add('error', 'ferry', 'Ferry distance ' + km(totalMeters) + ' km exceeds the ' +
+        (g.ferryKm.source === 'External fuel' ? 'external-fuel range' : 'ferry range') + ' of ' + g.ferryKm.value + ' km.');
     } else {
       if (g.radiusKm.value === undefined) unverified('Combat radius' + (mission.profile ? ' for profile ' + mission.profile : ''));
       else if (farthest / 1000 > g.radiusKm.value + 1e-6) add('error', 'radius', 'The farthest point is ' + km(farthest) + ' km from the launch point, beyond the ' +
-        (g.radiusKm.source === 'Profile' ? 'profile' : 'combat') + ' radius of ' + g.radiusKm.value + ' km.');
+        (g.radiusKm.source === 'Profile' ? 'profile' : g.radiusKm.source === 'External fuel' ? 'external-fuel combat' : 'combat') + ' radius of ' + g.radiusKm.value + ' km.');
     }
     if (g.enduranceHours.value === undefined) unverified('Endurance');
     else {
@@ -465,11 +473,12 @@ export function planMission(s: FlightScenario, mission: AirMission, hostAt: Host
       if (rate.litresPerHour === undefined || perf.fuelCapacityLitres.value === undefined) continue;
       const needed = rate.litresPerHour * (airborneSeconds + ctx.reserveSeconds) / 3600;
       if (needed > perf.fuelCapacityLitres.value + 1e-6)
-        add('error', 'fuel', perf.name + ' needs ' + Math.round(needed) + ' L per aircraft including reserve; capacity is ' + perf.fuelCapacityLitres.value + ' L.');
+        add('error', 'fuel', perf.name + ' needs ' + Math.round(needed) + ' L per aircraft including reserve; ' + (external ? 'internal and external fuel total ' : 'internal fuel capacity is ') +
+          perf.fuelCapacityLitres.value + ' L.');
     }
     const labels: Record<string, string> = { cruisingKnots: 'cruise speed', maximumKnots: 'maximum speed', ferryKm: 'ferry range', radiusKm: 'radius',
-      enduranceHours: 'endurance', reserveMinutes: 'reserve', fuelCapacityLitres: 'fuel capacity', litresPerHour: 'fuel use', payloadKg: 'payload',
-      minimumRunwayMeters: 'runway requirement', reconnaissanceRangeKm: 'reconnaissance range' };
+      enduranceHours: 'endurance', reserveMinutes: 'reserve', fuelCapacityLitres: 'fuel capacity', internalFuelLitres: 'internal fuel', externalFuelLitres: 'external fuel',
+      litresPerHour: 'fuel use', payloadKg: 'payload' };
     const provisional = [...new Set(g.perfs.flatMap((perf) => (Object.entries(perf) as [string, unknown][])
       .filter(([, value]) => value && typeof value === 'object' && (value as Value).provisional && (value as Value).value !== undefined)
       .map(([key]) => perf.name + ' ' + (labels[key] ?? key))))];

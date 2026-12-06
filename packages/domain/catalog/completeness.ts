@@ -112,7 +112,7 @@ export function scenarioCompleteness(s: Pick<Scenario, 'military' | 'mobility'>)
           p(perf.enduranceHours, 'endurance'));
         fuel.push(p(perf.fuelCapacityLitres, 'fuel capacity'), { label: type.name + ': fuel consumption', known: perf.litresPerHour.value !== undefined || !!perf.fuelProfile?.length,
           provisional: (type.specs.provisional ?? []).includes('fuelProfile') });
-        field.push(p(perf.minimumRunwayMeters, 'minimum runway'), { label: type.name + ': carrier compatibility', known: type.specs.carrierCapable !== undefined });
+        field.push({ label: type.name + ': carrier compatibility', known: type.specs.carrierCapable !== undefined });
       }
       checks.push(judge('Air mission planning', needs));
       if (fuel.length) checks.push(judge('Fuel consumption', fuel));

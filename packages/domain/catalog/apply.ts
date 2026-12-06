@@ -3,7 +3,7 @@ import { describeTransaction } from '../military/journal.js';
 import { validateMilitary } from '../military/operations.js';
 import { militaryRecordSchema, isEntity, type MilitaryRecord } from '../military/schema.js';
 import type { Catalog, CatalogEntry, CatalogValue } from './catalog.js';
-import { characteristicsFor, targetOf, type Characteristic } from './dictionary.js';
+import { characteristicByKey, characteristicsFor, targetOf, type Characteristic } from './dictionary.js';
 import { researchInventories, shipInventoryIds } from './inventory.js';
 
 /**
@@ -21,7 +21,7 @@ export type CatalogLink = { catalogId: string; entryId: string; version: number;
 export const linkOf = (record: MilitaryRecord) => record.additional.catalog as CatalogLink | undefined;
 
 export type ApplyAction = 'Set' | 'Replace provisional' | 'Update' | 'Unchanged' | 'Keep override' | 'Keep scenario value' | 'Not applicable';
-export type ApplyChange = { key: string; path: string; before: unknown; after: unknown; action: ApplyAction; status: CatalogValue['status'] };
+export type ApplyChange = { key: string; path: string; before: unknown; after: unknown; action: ApplyAction; status: CatalogValue['status']; note?: string };
 export type ApplyTarget = { recordId: string; name: string; kind: MilitaryRecord['kind']; entryId: string; created?: boolean;
   changes: ApplyChange[]; assignShips?: string[]; affectedUnits: string[] };
 export type AffectedOperation = { type: 'Movement order' | 'Movement execution' | 'Air mission'; id: string; name: string; status: string; reason: string };
@@ -77,7 +77,6 @@ function write(record: Record<string, unknown>, path: string, value: unknown) {
 /** Catalog value in the shape the template stores. */
 function templateValue(record: MilitaryRecord, item: Characteristic, value: CatalogValue): unknown {
   if (item.curve) return value.curve?.map((point) => ({ knots: point.x, [item.curve!.y]: point.y }));
-  if (record.kind === 'ship-class' && item.key === 'fuelType' && typeof value.value === 'string') return value.value;
   return value.value;
 }
 /** Characteristics a record holds as provisional gameplay or test values rather than researched facts. */
@@ -88,6 +87,29 @@ export function provisionalKeys(record: MilitaryRecord) {
   if (tag?.fuelProfile) keys.add('fuelProfile');
   if (tag?.created && record.kind === 'capability-template') for (const key of ['runwayMeters', 'runwaySurface', 'aircraftCapacity']) keys.add(key);
   return keys;
+}
+
+/**
+ * External fuel values describe one tank configuration. The template records that configuration, and values selected
+ * from a different configuration than the external fuel capacity are not applied, so a mission never mixes them.
+ */
+function externalFuelConfiguration(record: Extract<MilitaryRecord, { kind: 'aircraft-type' }>, entry: CatalogEntry, changes: ApplyChange[]) {
+  const configured = changes.filter((change) => characteristicByKey.get(change.key)?.condition === 'externalFuel' && change.action !== 'Not applicable');
+  if (!configured.length) return;
+  const configurationOf = (key: string) => entry.values[key]?.conditions?.externalFuel;
+  const reference = configurationOf('externalFuelCapacityLitres') ?? configurationOf(configured[0].key);
+  for (const change of configured) {
+    const own = configurationOf(change.key);
+    if (own === reference) continue;
+    change.action = 'Not applicable';
+    change.after = change.before;
+    change.note = 'Selected for a different external fuel configuration (' + (own ?? 'unspecified') + ') than ' + (reference ?? 'the other external fuel values') + '.';
+  }
+  if (!reference || !configured.some((change) => change.action !== 'Not applicable')) return;
+  const before = record.specs.externalFuelConfiguration;
+  const keep = before !== undefined && before !== reference && configured.every((change) => change.action === 'Keep override' || change.action === 'Keep scenario value');
+  changes.push({ key: 'externalFuelConfiguration', path: 'specs.externalFuelConfiguration', before, after: keep ? before : reference,
+    action: before === reference ? 'Unchanged' : keep ? 'Keep scenario value' : before === undefined ? 'Set' : 'Update', status: entry.values.externalFuelCapacityLitres?.status ?? 'Reported' });
 }
 
 /** Scenario records an entry applies to: explicit links, then inventory references. Never by name similarity. */
@@ -148,6 +170,7 @@ export function planCatalogApplication(s: Scenario, catalog: Catalog, options: A
         else action = options.replaceScenarioValues ? 'Update' : link && marker in link.values ? 'Keep override' : 'Keep scenario value';
         changes.push({ key: item.key, path, before, after, action, status: value.status });
       }
+      if (record.kind === 'aircraft-type') externalFuelConfiguration(record, entry, changes);
       const assignShips = record.kind === 'ship-class' ? ships.filter((id) => { const ship = byId.get(id); return ship?.kind === 'ship' && ship.templateId !== record.id && !ship.templateId; }) : undefined;
       const affected = records.filter((unit) => isEntity(unit) && (('templateId' in unit && unit.templateId === record.id) || unit.id === record.id ||
         (unit.kind === 'air' && unit.aircraft.some((row) => row.templateId === record.id)) ||

@@ -27,19 +27,20 @@ type Resolution = NonNullable<NonNullable<AirMission['outcome']>['resolution']>[
 type Draft = {
   id?: string; revision?: string; name: string; type: MissionType; originId: string; departureAt: string; recoveryId: string; alternateRecoveryId: string;
   allocations: { unitId: string; templateId: string; quantity: number }[]; waypoints: Location[]; speedKnots: string; timeOnStationMinutes: string;
-  preparationMinutes: string; areaRadiusKm: string; profile: string; notes: string;
+  preparationMinutes: string; areaRadiusKm: string; profile: string; fuelConfiguration: 'Internal' | 'External'; notes: string;
 };
 const optional = (value: string) => value.trim() === '' ? undefined : Number(value);
 const toDraft = (mission: AirMission): Draft => ({ id: mission.id, revision: mission.revision, name: mission.name, type: mission.type, originId: mission.originId, departureAt: toInput(mission.departureAt),
   recoveryId: mission.recoveryId, alternateRecoveryId: mission.alternateRecoveryId ?? '', allocations: mission.allocations.map((item) => ({ ...item })),
   waypoints: mission.waypoints.map((point) => [...point] as Location), speedKnots: mission.speedKnots?.toString() ?? '',
   timeOnStationMinutes: mission.timeOnStationMinutes?.toString() ?? '', preparationMinutes: mission.preparationMinutes?.toString() ?? '',
-  areaRadiusKm: mission.areaRadiusKm?.toString() ?? '', profile: mission.profile ?? '', notes: mission.notes ?? '' });
+  areaRadiusKm: mission.areaRadiusKm?.toString() ?? '', profile: mission.profile ?? '', fuelConfiguration: mission.fuelConfiguration ?? 'Internal', notes: mission.notes ?? '' });
 const fromDraft = (draft: Draft) => ({ id: draft.id, name: draft.name.trim() || 'Untitled mission', type: draft.type, originId: draft.originId,
   departureAt: fromInput(draft.departureAt), recoveryId: draft.recoveryId, alternateRecoveryId: draft.alternateRecoveryId || undefined,
   allocations: draft.allocations.filter((item) => item.unitId && item.templateId && item.quantity > 0), waypoints: draft.waypoints,
   speedKnots: optional(draft.speedKnots), timeOnStationMinutes: optional(draft.timeOnStationMinutes), preparationMinutes: optional(draft.preparationMinutes),
-  areaRadiusKm: optional(draft.areaRadiusKm), profile: draft.profile || undefined, notes: draft.notes.trim() || undefined });
+  areaRadiusKm: optional(draft.areaRadiusKm), profile: draft.profile || undefined,
+  fuelConfiguration: draft.fuelConfiguration === 'External' ? 'External' as const : undefined, notes: draft.notes.trim() || undefined });
 
 /** Mission plans for display, recomputed when the scenario changes. */
 export function useMissionPlans(s: Scenario) {
@@ -130,7 +131,7 @@ export function AirOperationsPanel({ s, selected, select, setPlotting, setDraftP
     selectMission(undefined); setNotice('');
     setDraft({ name: 'New air mission', type: 'Patrol', originId: origin, departureAt: toInput(origin ? subjectTime(s, origin) : s.campaignDate), recoveryId: origin,
       alternateRecoveryId: '', allocations: unit?.aircraft[0] ? [{ unitId: unit.id, templateId: unit.aircraft[0].templateId, quantity: 1 }] : [],
-      waypoints: [], speedKnots: '', timeOnStationMinutes: '60', preparationMinutes: '', areaRadiusKm: '', profile: '', notes: '' });
+      waypoints: [], speedKnots: '', timeOnStationMinutes: '60', preparationMinutes: '', areaRadiusKm: '', profile: '', fuelConfiguration: 'Internal', notes: '' });
     setPlot(true);
   };
   const missions = [...s.aviation.missions].filter((item) => statusFilter === 'All' || !['Completed', 'Cancelled'].includes(item.status) ||
@@ -182,6 +183,8 @@ export function AirOperationsPanel({ s, selected, select, setPlotting, setDraftP
           <option value="">None</option>{hosts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
         <label>Performance profile<select value={draft.profile} onChange={(event) => set({ profile: event.target.value })}>
           <option value="">Aircraft type values</option>{profiles.map((item) => <option key={item}>{item}</option>)}</select></label>
+        <label>Fuel configuration<select value={draft.fuelConfiguration} onChange={(event) => set({ fuelConfiguration: event.target.value as Draft['fuelConfiguration'] })}>
+          <option value="Internal">Internal fuel only</option><option value="External">With external fuel tanks</option></select></label>
         <label>Mission speed (kn)<input type="number" min="1" placeholder="Cruise" value={draft.speedKnots} onChange={(event) => set({ speedKnots: event.target.value })} /></label>
         {stationMissions.has(draft.type) && <label>Time on station (min)<input type="number" min="0" value={draft.timeOnStationMinutes} onChange={(event) => set({ timeOnStationMinutes: event.target.value })} /></label>}
         <label>Preparation (min)<input type="number" min="0" placeholder="0" value={draft.preparationMinutes} onChange={(event) => set({ preparationMinutes: event.target.value })} /></label>

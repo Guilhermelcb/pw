@@ -1,6 +1,7 @@
 {
   "format": "pacific-atlas-characteristics",
   "formatVersion": 1,
+  "dictionaryRevision": 3,
   "characteristics": [
     {
       "key": "manufacturer",
@@ -102,7 +103,7 @@
     {
       "key": "ferryKm",
       "label": "Ferry range",
-      "meaning": "Maximum one-way range without combat load, with any documented drop tanks stated in conditions.",
+      "meaning": "Maximum one-way range without combat load on internal fuel only. Ranges with external tanks are externalFuelRangeKm.",
       "entityTypes": [
         "aircraft"
       ],
@@ -149,7 +150,7 @@
     {
       "key": "combatRadiusKm",
       "label": "Combat radius",
-      "meaning": "Documented operational radius for a typical mission. Never derive it from range; report Unknown instead.",
+      "meaning": "Documented operational radius for a typical mission on internal fuel. Never derive it from range; report Unknown instead. Reconnaissance missions also use this radius.",
       "entityTypes": [
         "aircraft"
       ],
@@ -196,8 +197,8 @@
     },
     {
       "key": "payloadKg",
-      "label": "Payload",
-      "meaning": "Normal bomb or cargo load. State maximum overload loads as a separate observation with conditions.",
+      "label": "Mission payload",
+      "meaning": "Normal bomb or mission load. State maximum overload loads as a separate observation with conditions. Freight and passengers are separate characteristics and are never combined with payload.",
       "entityTypes": [
         "aircraft"
       ],
@@ -219,7 +220,7 @@
     {
       "key": "fuelCapacityLitres",
       "label": "Internal fuel capacity",
-      "meaning": "Internal fuel capacity per aircraft. External tanks as a separate observation with conditions.",
+      "meaning": "Internal fuel only, per aircraft. Never include external tanks: report them as externalFuelCapacityLitres.",
       "entityTypes": [
         "aircraft"
       ],
@@ -269,34 +270,119 @@
       }
     },
     {
-      "key": "minimumRunwayMeters",
-      "label": "Minimum runway length",
-      "meaning": "Documented take-off run or minimum field length at normal load.",
+      "key": "externalFuelCapacityLitres",
+      "label": "External fuel capacity",
+      "meaning": "Total additional fuel carried in external tanks, excluding internal fuel, for the configuration named in conditions.externalFuel. One observation per configuration.",
       "entityTypes": [
         "aircraft"
       ],
       "type": "number",
-      "unit": "m",
+      "unit": "L",
       "units": {
-        "m": 1,
-        "ft": 0.3048,
-        "yd": 0.9144,
-        "km": 1000
+        "L": 1,
+        "US gal": 3.785411784,
+        "imp gal": 4.54609
       },
       "minimum": 0,
-      "maximum": 5000,
+      "maximum": 50000,
       "nature": "Historical characteristic",
       "research": true,
-      "requiredFor": [
-        "Airfield and carrier operations"
-      ],
+      "requiredFor": [],
       "simulation": true,
-      "target": "specs.minimumRunwayMeters"
+      "target": "specs.externalFuelCapacityLitres",
+      "condition": "externalFuel"
+    },
+    {
+      "key": "externalFuelRangeKm",
+      "label": "Range with external fuel",
+      "meaning": "Total published flight range with the external fuel configuration named in conditions.externalFuel. An absolute distance, not an increment over the internal range.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "number",
+      "unit": "km",
+      "units": {
+        "km": 1,
+        "nmi": 1.852,
+        "mi": 1.609344,
+        "m": 0.001
+      },
+      "minimum": 0,
+      "maximum": 20000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": true,
+      "target": "specs.externalFuelRangeKm",
+      "condition": "externalFuel"
+    },
+    {
+      "key": "externalFuelCombatRadiusKm",
+      "label": "Combat radius with external fuel",
+      "meaning": "Documented combat radius with the external fuel configuration named in conditions.externalFuel. An absolute distance. Never derive it from a range; report Unknown instead.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "number",
+      "unit": "km",
+      "units": {
+        "km": 1,
+        "nmi": 1.852,
+        "mi": 1.609344,
+        "m": 0.001
+      },
+      "minimum": 0,
+      "maximum": 10000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": true,
+      "target": "specs.externalFuelCombatRadiusKm",
+      "condition": "externalFuel"
+    },
+    {
+      "key": "passengerCapacity",
+      "label": "Passenger capacity",
+      "meaning": "Passengers or troops carried, excluding crew. Not combined with cargo capacity or payload.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "integer",
+      "unit": "persons",
+      "minimum": 0,
+      "maximum": 500,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.passengerCapacity"
+    },
+    {
+      "key": "cargoCapacityKg",
+      "label": "Cargo capacity",
+      "meaning": "Documented freight carrying capacity. Not combined with passenger capacity or payload.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "number",
+      "unit": "kg",
+      "units": {
+        "kg": 1,
+        "t": 1000,
+        "lb": 0.45359237
+      },
+      "minimum": 0,
+      "maximum": 50000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.cargoCapacityKg"
     },
     {
       "key": "carrierCapable",
       "label": "Carrier capable",
-      "meaning": "Aircraft: can operate from aircraft carriers. Ship class: can launch and recover aircraft.",
+      "meaning": "Aircraft: can operate from aircraft carriers. Ship class: conventional flight-deck launch and recovery. Seaplane capacity does not imply it.",
       "entityTypes": [
         "aircraft",
         "ship-class"
@@ -333,29 +419,6 @@
       "simulation": false
     },
     {
-      "key": "reconnaissanceRangeKm",
-      "label": "Reconnaissance range",
-      "meaning": "Documented reconnaissance radius or search range.",
-      "entityTypes": [
-        "aircraft"
-      ],
-      "type": "number",
-      "unit": "km",
-      "units": {
-        "km": 1,
-        "nmi": 1.852,
-        "mi": 1.609344,
-        "m": 0.001
-      },
-      "minimum": 0,
-      "maximum": 10000,
-      "nature": "Historical characteristic",
-      "research": true,
-      "requiredFor": [],
-      "simulation": true,
-      "target": "specs.reconnaissanceRangeKm"
-    },
-    {
       "key": "armamentNotes",
       "label": "Armament",
       "meaning": "Defensive and offensive armament, as text.",
@@ -383,6 +446,52 @@
       "requiredFor": [],
       "simulation": true,
       "target": "specs.availableOn"
+    },
+    {
+      "key": "minimumRunwayMeters",
+      "label": "Minimum runway length (retired)",
+      "meaning": "Retired: aircraft have no runway requirement in this model. Runway length is an installation characteristic. Older observations are kept as evidence.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "number",
+      "unit": "m",
+      "units": {
+        "m": 1,
+        "ft": 0.3048,
+        "yd": 0.9144,
+        "km": 1000
+      },
+      "minimum": 0,
+      "maximum": 5000,
+      "nature": "Historical characteristic",
+      "research": false,
+      "requiredFor": [],
+      "simulation": false,
+      "retired": true
+    },
+    {
+      "key": "reconnaissanceRangeKm",
+      "label": "Reconnaissance range (retired)",
+      "meaning": "Retired: reconnaissance missions use the standard range and combat radius. Older observations are kept as evidence.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "number",
+      "unit": "km",
+      "units": {
+        "km": 1,
+        "nmi": 1.852,
+        "mi": 1.609344,
+        "m": 0.001
+      },
+      "minimum": 0,
+      "maximum": 10000,
+      "nature": "Historical characteristic",
+      "research": false,
+      "requiredFor": [],
+      "simulation": false,
+      "retired": true
     },
     {
       "key": "reserveMinutes",
@@ -434,7 +543,7 @@
     {
       "key": "standardTonnes",
       "label": "Standard displacement",
-      "meaning": "Standard displacement.",
+      "meaning": "Standard displacement in its historical (Washington Treaty) definition: fully manned and equipped, without fuel and reserve feed water. Give other loadings only in notes.",
       "entityTypes": [
         "ship-class"
       ],
@@ -455,53 +564,9 @@
       "target": "specs.standardTonnes"
     },
     {
-      "key": "fullLoadTonnes",
-      "label": "Full load displacement",
-      "meaning": "Full load displacement.",
-      "entityTypes": [
-        "ship-class"
-      ],
-      "type": "number",
-      "unit": "t",
-      "units": {
-        "t": 1,
-        "long ton": 1.0160469088,
-        "short ton": 0.90718474,
-        "kg": 0.001
-      },
-      "minimum": 0,
-      "maximum": 100000,
-      "nature": "Historical characteristic",
-      "research": true,
-      "requiredFor": [],
-      "simulation": false,
-      "target": "specs.fullLoadTonnes"
-    },
-    {
-      "key": "fuelType",
-      "label": "Fuel type",
-      "meaning": "Fuel burned: oil, coal, mixed or diesel.",
-      "entityTypes": [
-        "ship-class"
-      ],
-      "type": "enum",
-      "enum": [
-        "Oil",
-        "Coal",
-        "Mixed",
-        "Diesel",
-        "Other"
-      ],
-      "nature": "Historical characteristic",
-      "research": true,
-      "requiredFor": [],
-      "simulation": false,
-      "target": "specs.fuelType"
-    },
-    {
       "key": "fuelCapacityTonnes",
       "label": "Fuel capacity",
-      "meaning": "Bunker capacity at full load.",
+      "meaning": "Propulsion fuel (bunker) capacity at full load. Not tanker cargo and not aviation fuel.",
       "entityTypes": [
         "ship-class"
       ],
@@ -573,7 +638,7 @@
     {
       "key": "aircraftCapacity",
       "label": "Aircraft capacity",
-      "meaning": "Aircraft normally embarked (ship) or accommodated (installation).",
+      "meaning": "Aircraft normally embarked (ship) or accommodated (installation). For ships, conventional aircraft only: seaplanes are seaplaneCapacity.",
       "entityTypes": [
         "ship-class",
         "installation"
@@ -593,7 +658,7 @@
     {
       "key": "cargoTonnes",
       "label": "Cargo capacity",
-      "meaning": "Cargo or troop-lift capacity in tonnes.",
+      "meaning": "Cargo mass capacity. Independent of cargo volume; troops are troopCapacity.",
       "entityTypes": [
         "ship-class"
       ],
@@ -612,6 +677,143 @@
       "requiredFor": [],
       "simulation": false,
       "target": "specs.cargoTonnes"
+    },
+    {
+      "key": "lengthOverallMeters",
+      "label": "Length overall",
+      "meaning": "Length overall.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "number",
+      "unit": "m",
+      "units": {
+        "m": 1,
+        "ft": 0.3048,
+        "yd": 0.9144,
+        "km": 1000
+      },
+      "minimum": 0,
+      "maximum": 500,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.lengthOverallMeters"
+    },
+    {
+      "key": "seaplaneCapacity",
+      "label": "Seaplane capacity",
+      "meaning": "Seaplanes carried. Independent of aircraftCapacity and of carrierCapable.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "integer",
+      "unit": "aircraft",
+      "minimum": 0,
+      "maximum": 100,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.seaplaneCapacity"
+    },
+    {
+      "key": "aviationFuelCapacityLitres",
+      "label": "Aviation fuel capacity",
+      "meaning": "Aviation fuel stowage for embarked aircraft. Not propulsion fuel. A capacity, not the current inventory.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "number",
+      "unit": "L",
+      "units": {
+        "L": 1,
+        "US gal": 3.785411784,
+        "imp gal": 4.54609
+      },
+      "minimum": 0,
+      "maximum": 5000000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.aviationFuelCapacityLitres"
+    },
+    {
+      "key": "troopCapacity",
+      "label": "Troop capacity",
+      "meaning": "Troops carried, excluding the ship's own crew.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "integer",
+      "unit": "persons",
+      "minimum": 0,
+      "maximum": 20000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.troopCapacity"
+    },
+    {
+      "key": "cargoVolumeM3",
+      "label": "Cargo volume",
+      "meaning": "Cargo volume capacity. Independent of cargo mass.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "number",
+      "unit": "m3",
+      "units": {
+        "m3": 1,
+        "cu ft": 0.028316846592
+      },
+      "minimum": 0,
+      "maximum": 200000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.cargoVolumeM3"
+    },
+    {
+      "key": "tankerCapacityTonnes",
+      "label": "Tanker capacity",
+      "meaning": "Transferable fuel cargo (oilers and tankers). Not propulsion fuel. A capacity, not the current inventory.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "number",
+      "unit": "t",
+      "units": {
+        "t": 1,
+        "long ton": 1.0160469088,
+        "short ton": 0.90718474,
+        "kg": 0.001
+      },
+      "minimum": 0,
+      "maximum": 100000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.tankerCapacityTonnes"
+    },
+    {
+      "key": "commissioningDate",
+      "label": "Commissioning date",
+      "meaning": "Class: commissioning date of the first vessel of the class. Individual ships may override it in the scenario.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "date",
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.commissioningDate"
     },
     {
       "key": "armor",
@@ -640,6 +842,50 @@
       "requiredFor": [],
       "simulation": false,
       "target": "specs.sensors"
+    },
+    {
+      "key": "fullLoadTonnes",
+      "label": "Full load displacement (retired)",
+      "meaning": "Retired: standard displacement is sufficient. Older observations are kept as evidence.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "number",
+      "unit": "t",
+      "units": {
+        "t": 1,
+        "long ton": 1.0160469088,
+        "short ton": 0.90718474,
+        "kg": 0.001
+      },
+      "minimum": 0,
+      "maximum": 100000,
+      "nature": "Historical characteristic",
+      "research": false,
+      "requiredFor": [],
+      "simulation": false,
+      "retired": true
+    },
+    {
+      "key": "fuelType",
+      "label": "Fuel type (retired)",
+      "meaning": "Retired: naval propulsion uses one unified ship fuel resource. Older observations are kept as evidence.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "enum",
+      "enum": [
+        "Oil",
+        "Coal",
+        "Mixed",
+        "Diesel",
+        "Other"
+      ],
+      "nature": "Historical characteristic",
+      "research": false,
+      "requiredFor": [],
+      "simulation": false,
+      "retired": true
     },
     {
       "key": "launchPerHour",

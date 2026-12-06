@@ -4,7 +4,7 @@
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { expect, test } from 'vitest';
-import { catalogEntityTypes, characteristics } from '../../packages/domain/catalog/dictionary.js';
+import { catalogEntityTypes, characteristics, dictionaryRevision } from '../../packages/domain/catalog/dictionary.js';
 import { exampleDataset, exampleObservationsCsv, exampleSourcesCsv } from '../../packages/domain/catalog/examples.js';
 import { researchInventories, type Inventory } from '../../packages/domain/catalog/inventory.js';
 import { readResearchFile, researchJsonSchema, validateResearch } from '../../packages/domain/catalog/research.js';
@@ -35,7 +35,7 @@ test('generate the research pack from the joint scenario', async () => {
   }
   await writeFile(new URL('RESEARCH_SPECIFICATION.md', out), researchSpecification(inventories));
   await writeFile(new URL('schemas/research-dataset.v1.schema.json', out), json(researchJsonSchema()));
-  await writeFile(new URL('schemas/characteristics.json', out), json({ format: 'pacific-atlas-characteristics', formatVersion: 1, characteristics }));
+  await writeFile(new URL('schemas/characteristics.json', out), json({ format: 'pacific-atlas-characteristics', formatVersion: 1, dictionaryRevision, characteristics }));
   await writeFile(new URL('examples/dataset.example.json', out), json(exampleDataset));
   await writeFile(new URL('examples/observations.example.csv', out), exampleObservationsCsv);
   await writeFile(new URL('examples/sources.example.csv', out), exampleSourcesCsv);

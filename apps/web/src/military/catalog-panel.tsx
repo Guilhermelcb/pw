@@ -275,7 +275,7 @@ function ApplyView({ catalog, scenario, apply }: { catalog: Catalog; scenario: S
         <strong>{target.name}</strong> {target.created ? '(new ship class)' : ''} ← <code>{target.entryId}</code> · {target.affectedUnits.length} units
         {target.assignShips && <> · assigns {target.assignShips.length} unclassified ships</>}
         <table><tbody>{target.changes.filter((change) => change.action !== 'Unchanged').map((change) => <tr key={change.key}>
-          <td>{characteristicByKey.get(change.key)?.label ?? change.key}</td><td>{change.action}</td><td>{show(change.before)}</td><td>→ {show(change.after)}</td><td>{change.status}</td></tr>)}</tbody></table>
+          <td>{characteristicByKey.get(change.key)?.label ?? change.key}</td><td>{change.action}</td><td>{show(change.before)}</td><td>→ {show(change.after)}</td><td>{change.status}{change.note && <span className="hint"> · {change.note}</span>}</td></tr>)}</tbody></table>
       </li>)}</ul>
       <label>Reason<input value={reason} onChange={(event) => setReason(event.target.value)} placeholder="Recorded in the event journal" /></label>
       <div className="actions"><button type="button" className="primary" disabled={busy || !preview.targets.length} onClick={async () => {

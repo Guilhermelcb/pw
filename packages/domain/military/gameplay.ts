@@ -19,12 +19,22 @@ import { isEntity, militaryRecordSchema, recordMetadata, resourceProfile, type M
 const id = z.string().trim().regex(/^[a-z0-9][a-z0-9.-]{0,80}$/, 'Use lowercase letters, digits, dots and hyphens.');
 const text = z.string().trim().min(1).max(240);
 const numeric = z.number().finite().nonnegative();
-const aircraftValues = z.object({
+/** Retired aircraft characteristics are ignored in older packages: aircraft carry no runway requirement or reconnaissance range. */
+const withoutRetired = (value: unknown) => {
+  if (!value || typeof value !== 'object') return value;
+  const rest = { ...value as Record<string, unknown> };
+  delete rest.minimumRunwayMeters;
+  delete rest.reconnaissanceRangeKm;
+  return rest;
+};
+const aircraftFields = z.object({
   cruisingKnots: numeric, maximumKnots: numeric, ferryKm: numeric, combatRadiusKm: numeric, enduranceHours: numeric,
-  payloadKg: numeric, minimumRunwayMeters: numeric, fuelCapacityLitres: numeric, reconnaissanceRangeKm: numeric,
+  payloadKg: numeric, fuelCapacityLitres: numeric, externalFuelCapacityLitres: numeric, externalFuelRangeKm: numeric,
+  externalFuelCombatRadiusKm: numeric,
   /** Litres per hour per aircraft at cruise. Expanded into a two-point fuel profile around cruise speed. */
   litresPerHour: numeric,
 }).partial().strict();
+const aircraftValues = z.preprocess(withoutRetired, aircraftFields);
 const inventory = z.object({ resourceId: text, quantity: numeric.optional(), capacity: numeric.optional(), reserve: numeric.optional() }).strict();
 export const gameplayPackageSchema = z.object({
   id, name: text, version: text, status: z.enum(profileStatuses).default('Provisional'), description: z.string().max(4000).default(''),
@@ -36,7 +46,7 @@ export const gameplayPackageSchema = z.object({
     aircraftCapacity: numeric.int().optional(), launchPerHour: numeric.optional(), recoveryPerHour: numeric.optional(),
     capacity: numeric.optional(), unit: z.string().optional() }).strict()).default([]),
   /** Aircraft values by type name prefix; the longest matching prefix wins, then `default`. Known values are kept. */
-  aircraft: z.object({ default: aircraftValues.optional(), types: z.array(aircraftValues.extend({ match: text })).default([]) }).strict().default({}),
+  aircraft: z.object({ default: aircraftValues.optional(), types: z.array(z.preprocess(withoutRetired, aircraftFields.extend({ match: text }))).default([]) }).strict().default({}),
   /** The first matching rule configures an entity. A rule matches kind, then optional echelons and airbase installations. */
   assignments: z.array(z.object({
     match: z.object({ kinds: z.array(z.enum(['ground', 'naval', 'ship', 'air', 'installation'])).min(1),

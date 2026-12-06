@@ -48,7 +48,7 @@ pnpm exec vitest run tools/build-playable-japan.test.ts
 | Ground templates | Infantry division, brigade or group, regiment or battalion, artillery or anti-aircraft, armored or mechanized, engineer or support. Each sets a mobility profile, supply and fuel capacities with reserves, and stationary and moving consumption |
 | Assignment | By role first (Armor, Artillery and Anti-aircraft, Engineer), then by echelon (Division; Brigade and Group; everything else as regiment) |
 | Initial inventories | Full capacity: for example 900 t of general supplies and 60,000 L of ground fuel for a division |
-| Aircraft | Cruise and maximum speed, combat radius, ferry range, endurance, fuel capacity and consumption, payload and minimum runway for each Ki-series type, filled only where the template has no value |
+| Aircraft | Cruise and maximum speed, combat radius, ferry range, endurance, internal fuel capacity and consumption, and payload for each Ki-series type, filled only where the template has no value |
 | Aircraft availability | 80% of aircraft present are operational, rounded down |
 | Airfields | One "Army airfield" capability for every airbase: 1,200 m unpaved runway, 60 aircraft, 24 launches and 20 recoveries per hour; 400,000 L of aviation fuel (capacity 500,000 L, reserve 40,000 L) and general supplies |
 

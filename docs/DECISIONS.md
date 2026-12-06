@@ -53,3 +53,25 @@ These defaults were chosen without explicit project-owner guidance. Each is reve
 - **Mobility categories and resources are reference-only.** They have inventories and research briefs but are not yet applied to scenario profiles or resource definitions.
 - **`authorizedEquipment` is recorded but not applied** to ground templates, because equipment allocation is campaign state.
 - **The joint acceptance test applies the provisional Japan gameplay package to every faction** of a disposable copy, and adds three labeled test regions and one labeled naval test fixture, because the joint scenario has no Allied gameplay values or regional clocks yet.
+
+## Aircraft characteristics revision
+
+These defaults were chosen without explicit project-owner guidance. Each is reversible.
+
+- **No scenario schema version change.** The retired fields migrate on read into `archivedCharacteristics`, so nothing is lost and older files open unchanged. Rationale: the change is additive except for two fields that are preserved as evidence.
+- **External-fuel endurance is unknown.** The internal endurance figure is not used with external tanks; fuel capacity and the consumption profile still limit the flight. Rationale: using the internal figure would under-state the flight and inventing a figure would be a derivation.
+- **One external configuration per template.** Catalog application writes the configuration of the selected external fuel capacity and skips external values selected from a different configuration, with a note in the preview. Every configuration stays in the catalog as an observation. Rationale: a mission must never mix figures from different tank fits.
+- **Different external configurations are not a source disagreement.** The import preview reports how many configurations were observed instead.
+- **The research inventory fingerprint is unchanged** (`2tw8-hnytc`), because it fingerprints the scenario records, not the dictionary. The requested characteristic list in the aircraft inventory changed.
+- **Retired characteristics are still accepted on import** with a warning, as archival evidence, but are excluded from the JSON Schema for new research and are never applied.
+- **Provisional retired values in the shipped playable scenario were removed**, not archived, because they were package assumptions, not historical evidence.
+
+## Naval characteristics revision
+
+These defaults were chosen without explicit project-owner guidance. Each is reversible.
+
+- **A characteristic dictionary revision number** (`dictionaryRevision`, now 3) identifies the characteristic set. The research format stays `pacific-atlas-research` version 1 because older datasets still import: retired characteristics are accepted with a warning and kept as evidence with their sources. Datasets may declare the revision they were prepared against; an older revision warns and a newer one is refused.
+- **No new simulation behavior.** The seven new ship characteristics are stored, researched, applied and shown, but no movement, aviation or logistics rule reads them yet. Seaplane capacity does not make a ship an aviation host.
+- **The commissioning date override uses the existing ship `overrides`**, the same mechanism as other class characteristics.
+- **Cargo volume uses `m3` as the canonical unit symbol** (cubic feet accepted).
+- **Research inventory fingerprint unchanged** (`2tw8-hnytc`); only the requested characteristics of the ship-class inventory changed.
