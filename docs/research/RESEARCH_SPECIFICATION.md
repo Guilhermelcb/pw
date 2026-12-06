@@ -1,6 +1,6 @@
 # Military characteristics research specification
 
-Generated from scenario **Japan OOB — December 8, 1941 (source draft)** (`japan-oob-1941-12-08`, campaign date 1941-12-08, 2202 military records, fingerprint `2tw8-hnytc`, characteristic dictionary revision 3). Do not edit by hand: regenerate with `pnpm research:pack`.
+Generated from scenario **Japan OOB — December 8, 1941 (source draft)** (`japan-oob-1941-12-08`, campaign date 1941-12-08, 2202 military records, fingerprint `2tw8-hnytc`, characteristic dictionary revision 4). Do not edit by hand: regenerate with `pnpm research:pack`.
 
 ## Purpose
 
@@ -9,7 +9,7 @@ Separate research sessions supply historical characteristics for the military ty
 ## Rules for research sessions
 
 1. Work from one inventory file. Each item names an existing scenario type, class, group or site, with a stable `inventoryId` and a suggested `catalogId`.
-2. Return one dataset file in the `pacific-atlas-research` format, version 1, with `"dictionaryRevision": 3`, as JSON (`schemas/research-dataset.v1.schema.json`) or as CSV observation rows (`examples/observations.example.csv`) plus a source table (`examples/sources.example.csv`).
+2. Return one dataset file in the `pacific-atlas-research` format, version 1, with `"dictionaryRevision": 4`, as JSON (`schemas/research-dataset.v1.schema.json`) or as CSV observation rows (`examples/observations.example.csv`) plus a source table (`examples/sources.example.csv`).
 3. Keep the suggested `catalogId` when the item is one exact type. Define a more exact ID when it is not, and list the inventory items it identifies in `inventoryIds`. Catalog IDs are lowercase segments separated by colons and start with the entity type, for example `aircraft:ki-43-i`.
 4. Never merge distinct variants or classes because their names are similar. Use a separate entry with `variantOf`.
 5. Every value is an observation with a `valueStatus`: `Reported`, `Estimate`, `Unknown`, `Not applicable`. Unknown values use `"valueStatus": "Unknown"` and `"value": null`. Never write 0 for an unknown value. Omit characteristics you did not research.
@@ -62,6 +62,7 @@ Identify the exact type and variant in service with each listed faction on the c
 | `externalFuelCombatRadiusKm` | Documented combat radius with the external fuel configuration named in conditions.externalFuel. An absolute distance. Never derive it from a range; report Unknown instead. | number | km, nmi, mi, m | Optional | 0 to 10000 km | aircraft | Yes (`specs.externalFuelCombatRadiusKm`) | valueStatus `Unknown`, value `null` | Historical characteristic |
 | `passengerCapacity` | Passengers or troops carried, excluding crew. Not combined with cargo capacity or payload. | integer | persons | Optional | 0 to 500 persons | aircraft | No — evidence only | valueStatus `Unknown`, value `null` | Historical characteristic |
 | `cargoCapacityKg` | Documented freight carrying capacity. Not combined with passenger capacity or payload. | number | kg, t, lb | Optional | 0 to 50000 kg | aircraft | No — evidence only | valueStatus `Unknown`, value `null` | Historical characteristic |
+| `seaplane` | Floatplane or flying boat. Seaplanes operate from ships with seaplane capacity; carrierCapable describes flight-deck operation. | boolean | — | Required for airfield and carrier operations | true or false | aircraft | Yes (`specs.seaplane`) | valueStatus `Unknown`, value `null` | Historical characteristic |
 | `carrierCapable` | Aircraft: can operate from aircraft carriers. Ship class: conventional flight-deck launch and recovery. Seaplane capacity does not imply it. | boolean | — | Required for airfield and carrier operations | true or false | aircraft, ship-class | Yes (`specs.carrierCapable`) | valueStatus `Unknown`, value `null` | Historical characteristic |
 | `serviceCeilingMeters` | Service ceiling. Evidence only. | number | m, ft, yd, km | Optional | 0 to 20000 m | aircraft | No — evidence only | valueStatus `Unknown`, value `null` | Historical characteristic |
 | `armamentNotes` | Defensive and offensive armament, as text. | text | — | Optional | Non-empty text | aircraft, ship-class | No — evidence only | valueStatus `Unknown`, value `null` | Historical characteristic |

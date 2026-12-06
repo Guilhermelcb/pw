@@ -70,8 +70,17 @@ These defaults were chosen without explicit project-owner guidance. Each is reve
 
 These defaults were chosen without explicit project-owner guidance. Each is reversible.
 
-- **A characteristic dictionary revision number** (`dictionaryRevision`, now 3) identifies the characteristic set. The research format stays `pacific-atlas-research` version 1 because older datasets still import: retired characteristics are accepted with a warning and kept as evidence with their sources. Datasets may declare the revision they were prepared against; an older revision warns and a newer one is refused.
+- **A characteristic dictionary revision number** (`dictionaryRevision`, now 4) identifies the characteristic set. The research format stays `pacific-atlas-research` version 1 because older datasets still import: retired characteristics are accepted with a warning and kept as evidence with their sources. Datasets may declare the revision they were prepared against; an older revision warns and a newer one is refused.
 - **No new simulation behavior.** The seven new ship characteristics are stored, researched, applied and shown, but no movement, aviation or logistics rule reads them yet. Seaplane capacity does not make a ship an aviation host.
 - **The commissioning date override uses the existing ship `overrides`**, the same mechanism as other class characteristics.
 - **Cargo volume uses `m3` as the canonical unit symbol** (cubic feet accepted).
 - **Research inventory fingerprint unchanged** (`2tw8-hnytc`); only the requested characteristics of the ship-class inventory changed.
+
+## Naval logistics rules (2026-12-06)
+
+- **Seaplane eligibility uses a new aircraft-type flag `seaplane`** (dictionary revision 4). Seaplane capacity makes a ship an aviation host for seaplanes only; it does not make it a carrier.
+- **Air units on a non-aviation ship or formation are carried as cargo**, not operated, and are not checked against cargo tonnage or volume.
+- **Embarked troops are checked against summed ship `troopCapacity`** under the existing capacity policy. Unknown values warn as unverified.
+- **Convoy speed is a gameplay value set by the administrator.** Nothing is assumed when it is empty.
+- **Fuel transfer distance is reported, not limited**, and no transfer rate, loading time or replenishment speed is assumed.
+- **An emptied convoy is removed** unless ships were attached to it.

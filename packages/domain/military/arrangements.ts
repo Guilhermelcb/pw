@@ -17,6 +17,10 @@ export function attachPhysical(state: Military, id: string, destination: string,
   const { byId } = organizationIndex(state.records);
   const item = byId.get(id), formation = byId.get(destination);
   if (!item || !isEntity(item) || !formation || !isEntity(formation)) throw Error('Choose a positioned member and formation.');
+  // Air units are hosted by airfields, carriers and transports; ground units embark on ships and naval formations.
+  const hosting = (item.kind === 'air' && ['installation', 'ship', 'naval'].includes(formation.kind)) ||
+    (item.kind === 'ground' && (formation.kind === 'ship' || formation.kind === 'naval'));
+  if (hosting) return updateRecords(state, new Map([[id, { position: { mode: 'hosted', hostId: destination } }]]));
   const poses = resolvePoses(state.records);
   const member = poses.get(id), parent = poses.get(destination);
   if (!member || !parent) throw Error('Both positions must resolve.');

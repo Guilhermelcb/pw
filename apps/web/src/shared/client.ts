@@ -50,7 +50,13 @@ export type Operation =
   | { kind: 'air.outcome'; missionId: string; expected: string; reason: string; hostId?: string;
     action: 'Returned to unit' | 'Unit rehosted' | 'Aircraft written off' | 'Recovered administratively' }
   | { kind: 'airfield.condition'; installationId: string; expected: string; condition: 'Operational' | 'Damaged' | 'Closed'; note?: string; reason: string }
-  | { kind: 'resource.replenish'; entityId: string; resourceId: string; mode: 'set' | 'add' | 'fill'; quantity?: number; reason: string; expected: string };
+  | { kind: 'resource.replenish'; entityId: string; resourceId: string; mode: 'set' | 'add' | 'fill'; quantity?: number; reason: string; expected: string }
+  | { kind: 'fuel.transfer'; oilerId: string; targetIds: string[]; totalTonnes?: number; perShip?: Record<string, number>;
+    expected: Record<string, string>; reason?: string }
+  | { kind: 'transport.embark'; unitIds: string[]; hostId: string; expected: Record<string, string>; reason?: string }
+  | { kind: 'transport.disembark'; unitIds: string[]; coordinates?: [number, number]; expected: Record<string, string>; reason?: string }
+  | { kind: 'transport.convoy'; unitIds: string[]; name: string; cruisingKnots?: number; coordinates?: [number, number];
+    expected: Record<string, string>; reason?: string };
 export type ChangeSummary = { revision: number; actor: string; summary: string; at: string; revertedBy?: number; reversible: boolean };
 
 /** Participation operations: administrators only, checked again on the server. */

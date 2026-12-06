@@ -21,7 +21,7 @@ export function AviationSummary({ s, record, rings, setRings, openMission, readO
   const missions = s.aviation.missions.filter((item) => item.originId === record.id || item.recoveryId === record.id ||
     item.allocations.some((allocation) => allocation.unitId === record.id)).filter((item) => !['Cancelled'].includes(item.status));
   return <details className="mil-section aviation-summary" open>
-    <summary>{facility ? facility.kind === 'Carrier' ? 'Carrier aviation' : 'Airfield' : 'Aircraft availability'}</summary>
+    <summary>{facility ? facility.kind === 'Carrier' ? (facility.flightDeck ? 'Carrier aviation' : 'Seaplane aviation') + (facility.seaplanes !== undefined ? ' · ' + facility.seaplanes + ' seaplanes' : '') : 'Airfield' : 'Aircraft availability'}</summary>
     {facility && <>
       <p>Condition <strong className={'condition ' + facility.condition.toLowerCase()}>{facility.condition}</strong>{facility.note ? ' · ' + facility.note : ''}</p>
       <p>Aircraft {hosted!.present}{hosted!.unknown ? '+ (some unknown)' : ''} of capacity {value(facility.capacity === Infinity ? undefined : facility.capacity)}

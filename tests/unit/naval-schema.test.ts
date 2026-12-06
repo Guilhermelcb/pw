@@ -15,7 +15,7 @@ const issues = (result: ReturnType<typeof validateResearch>, level: 'error' | 'w
 
 describe('naval characteristic set', () => {
   it('requests exactly the 21 revised ship-class characteristics', () => {
-    expect(dictionaryRevision).toBe(3);
+    expect(dictionaryRevision).toBe(4);
     expect(researchCharacteristicsFor('ship-class').map((item) => item.key).sort()).toEqual([
       'category', 'crew', 'standardTonnes', 'lengthOverallMeters', 'maximumKnots', 'cruisingKnots', 'fuelCapacityTonnes', 'enduranceNmi',
       'fuelConsumptionTonnesPerHour', 'carrierCapable', 'aircraftCapacity', 'seaplaneCapacity', 'aviationFuelCapacityLitres', 'troopCapacity',
@@ -46,7 +46,8 @@ describe('ship migration', () => {
     const second = record('ship', 'second', { templateId: 'tender', position: { mode: 'independent', coordinates: [1, 0] }, overrides: { commissioningDate: '1936-07-15' } }) as Ship;
     expect(effectiveShip(first, tender).commissioningDate).toBe('1934-03-01');
     expect(effectiveShip(second, tender).commissioningDate).toBe('1936-07-15');
-    expect(aviationCapacity(first, new Map([['tender', tender]]))).toBeUndefined();
+    // Seaplane slots only: no flight deck, so the capacity is the seaplane capacity.
+    expect(aviationCapacity(first, new Map([['tender', tender]]))).toBe(12);
     expect(() => record('ship-class', 'bad', { specs: { commissioningDate: '1934' } })).toThrow();
   });
 });
@@ -77,7 +78,7 @@ describe('naval research import and catalog application', () => {
   it('keeps older datasets recoverable: retired observations import as evidence with provenance and are never applied', () => {
     const old = validateResearch(dataset([reported('fullLoadTonnes', 12000, 't'), reported('fuelType', 'Oil'), reported('standardTonnes', 7000, 't')], { dictionaryRevision: 1 }));
     expect(issues(old, 'error')).toEqual([]);
-    expect(issues(old, 'warning').join(' ')).toMatch(/revision 1; the current revision is 3/);
+    expect(issues(old, 'warning').join(' ')).toMatch(/revision 1; the current revision is 4/);
     expect(issues(old, 'warning').join(' ')).toMatch(/fullLoadTonnes is retired/);
     const catalog = commitImport(emptyCatalog(), old, { strategy: 'upgrade' }, { actor: 'Fictional administrator', at: '1941-12-01T00:00:00.000Z' });
     const entry = catalog.entries[0];

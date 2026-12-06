@@ -27,6 +27,7 @@
     "externalFuelCombatRadiusKm",
     "passengerCapacity",
     "cargoCapacityKg",
+    "seaplane",
     "carrierCapable",
     "serviceCeilingMeters",
     "armamentNotes",

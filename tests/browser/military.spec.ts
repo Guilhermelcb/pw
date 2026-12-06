@@ -145,7 +145,7 @@ test('Creates an installation from geography and authors an aviation host and un
   await save('Fictional Ship');
   await create('air', 'Airfield Squadron');
   await dialog.getByLabel('Position mode').selectOption('hosted');
-  await dialog.getByLabel('Aviation host').selectOption({ label: 'Harbor Echo' });
+  await dialog.getByLabel('Aviation host or transport').selectOption({ label: 'Harbor Echo' });
   await dialog.getByText('Aircraft composition (0)', { exact: true }).click();
   await dialog.getByRole('button', { name: 'Add aircraft composition row', exact: true }).click();
   await dialog.getByLabel('Aircraft type', { exact: true }).selectOption({ label: 'Fictional Survey Aircraft' });

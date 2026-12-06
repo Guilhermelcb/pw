@@ -2,7 +2,7 @@
  * Fictional example research data. Every value is invented to show the format; none is a historical claim.
  */
 export const exampleDataset = {
-  format: 'pacific-atlas-research', formatVersion: 1, dictionaryRevision: 3, datasetId: 'example-fictional-aircraft',
+  format: 'pacific-atlas-research', formatVersion: 1, dictionaryRevision: 4, datasetId: 'example-fictional-aircraft',
   title: 'Fictional example dataset (format illustration only)', preparedBy: 'Example', preparedAt: '2026-12-05',
   inventoryVersion: 'example',
   sources: [

@@ -27,6 +27,7 @@ import { applyCatalog } from '../../../packages/domain/catalog/apply.js';
 import { Dialog, download, message, type Screen } from './forms.js';
 import { MilitaryCounterList, MilitaryInspector, MilitaryWorkspace } from './military/workspace.js';
 import { ResourcePanel } from './military/resource-panel.js';
+import { applyLogistics, LogisticsPanel } from './military/logistics-panel.js';
 import { defaultMilitaryMapPrefs, groupLabel, militaryGroups, militaryStackHits, renderMilitary } from './military/map.js';
 import { nextMilitaryHit } from './military/hit-cycle.js';
 import { reposition, resolvePositions, type Location } from '../../../packages/domain/military/operations.js';
@@ -744,6 +745,8 @@ function Editor({ s, openShared }: { s: Scenario; openShared?: () => void }) {
               <AviationSummary key={militaryId} s={s} record={militaryRecord} rings={ringsFor === militaryId} setRings={(on) => { setRingsFor(on ? militaryId : undefined); if (on) setShowAir(true); }}
                 openMission={(id) => { setAirMission(id); setAirOpen(true); }} />
               {isEntity(militaryRecord) && <section><ResourcePanel key={militaryId} military={s.military} id={militaryId} commit={changeMilitary} /></section>}
+              {isEntity(militaryRecord) && <section><LogisticsPanel key={'logistics:' + militaryId} military={s.military} id={militaryId}
+                act={(action) => applyLogistics(s.military, action, changeMilitary)} /></section>}
               <section>
                 <button type="button" onClick={() => openMilitary()}>Open in order of battle</button>
                 {(militaryRecord.kind === 'ground' || militaryRecord.kind === 'naval' || militaryRecord.kind === 'ship') &&

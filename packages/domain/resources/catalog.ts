@@ -38,7 +38,9 @@ export function resourceState(entity: MilitaryEntity, resourceId: string, index:
   else if (own?.capacity !== undefined) { capacity = convert(own.capacity, own.unit); capacitySource = 'Entity'; }
   else if (inherited?.capacity !== undefined) { capacity = convert(inherited.capacity, inherited.unit); capacitySource = 'Template'; }
   else if (resourceId === shipFuelResource && entity.kind === 'ship') {
-    capacity = effectiveShip(entity, template).fuelCapacityTonnes;
+    // Propulsion bunkers plus, for oilers, transferable fuel cargo: both live in the unified ship fuel inventory.
+    const spec = effectiveShip(entity, template);
+    capacity = spec.fuelCapacityTonnes === undefined ? undefined : spec.fuelCapacityTonnes + (spec.tankerCapacityTonnes ?? 0);
     if (capacity !== undefined) capacitySource = 'Ship class';
   }
   const reserve = (row?.reserve !== undefined && factor !== undefined ? row.reserve * factor : undefined) ??

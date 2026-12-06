@@ -1,7 +1,7 @@
 {
   "format": "pacific-atlas-research",
   "formatVersion": 1,
-  "dictionaryRevision": 3,
+  "dictionaryRevision": 4,
   "datasetId": "example-fictional-aircraft",
   "title": "Fictional example dataset (format illustration only)",
   "preparedBy": "Example",

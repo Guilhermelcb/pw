@@ -76,7 +76,7 @@ export const byKind: Record<RecordKind, Field[]> = {
     num('specs.maximumKnots', 'Maximum speed (kn)'), num('specs.cruisingKnots', 'Cruising speed (kn)'),
     num('specs.ferryKm', 'Ferry range (km)'), num('specs.combatRadiusKm', 'Combat radius (km)'),
     num('specs.enduranceHours', 'Endurance (h)'), num('specs.payloadKg', 'Payload (kg)'),
-    field('specs.armamentNotes', 'Armament notes', 'notes'), field('specs.carrierCapable', 'Carrier capable', 'boolean'),
+    field('specs.armamentNotes', 'Armament notes', 'notes'), field('specs.carrierCapable', 'Carrier capable', 'boolean'), field('specs.seaplane', 'Seaplane (floatplane or flying boat)', 'boolean'),
     field('specs.availableOn', 'Availability date', 'date'),
     num('specs.fuelCapacityLitres', 'Internal fuel per aircraft (L)'),
     field('specs.externalFuelConfiguration', 'External fuel configuration'), num('specs.externalFuelCapacityLitres', 'External fuel per aircraft (L)'),

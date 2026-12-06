@@ -153,6 +153,8 @@ const aircraftCharacteristics = z.preprocess(archiveRetiredAircraftCharacteristi
   variant: optionalText, manufacturer: optionalText, role: optionalText, crew: count.optional(), maximumKnots: numeric.optional(),
   cruisingKnots: numeric.optional(), ferryKm: numeric.optional(), combatRadiusKm: numeric.optional(), enduranceHours: numeric.optional(),
   payloadKg: numeric.optional(), armamentNotes: optionalText, carrierCapable: z.boolean().optional(), availableOn: date.optional(),
+  /** Floatplane or flying boat: operates from ships with seaplane capacity, not from flight decks. */
+  seaplane: z.boolean().optional(),
   /** v7: mission-specific performance. Profile values replace type values for missions that use the profile. */
   profiles: z.array(aircraftProfile).optional(),
   /** Internal fuel only. External tanks are described by the external fuel characteristics below. */

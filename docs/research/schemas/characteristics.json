@@ -1,7 +1,7 @@
 {
   "format": "pacific-atlas-characteristics",
   "formatVersion": 1,
-  "dictionaryRevision": 3,
+  "dictionaryRevision": 4,
   "characteristics": [
     {
       "key": "manufacturer",
@@ -378,6 +378,22 @@
       "requiredFor": [],
       "simulation": false,
       "target": "specs.cargoCapacityKg"
+    },
+    {
+      "key": "seaplane",
+      "label": "Seaplane",
+      "meaning": "Floatplane or flying boat. Seaplanes operate from ships with seaplane capacity; carrierCapable describes flight-deck operation.",
+      "entityTypes": [
+        "aircraft"
+      ],
+      "type": "boolean",
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [
+        "Airfield and carrier operations"
+      ],
+      "simulation": true,
+      "target": "specs.seaplane"
     },
     {
       "key": "carrierCapable",
