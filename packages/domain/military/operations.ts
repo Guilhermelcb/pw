@@ -9,10 +9,19 @@ export function effectiveShip(ship: Extract<MilitaryRecord, { kind: 'ship' }>, t
   return { ...(template?.kind === 'ship-class' ? template.specs : {}), ...ship.overrides };
 }
 
+/**
+ * Aviation slots of a ship. Conventional flight-deck aircraft need a carrier-capable class and count against
+ * `aircraftCapacity`; seaplanes count against `seaplaneCapacity`. Neither implies the other.
+ */
+export function shipAviation(ship: Extract<MilitaryRecord, { kind: 'ship' }>, index: Map<string, MilitaryRecord>) {
+  const spec = effectiveShip(ship, index.get(ship.templateId ?? ''));
+  return { conventional: spec.carrierCapable ? (spec.aircraftCapacity ?? Infinity) : undefined,
+    seaplanes: spec.seaplaneCapacity ? spec.seaplaneCapacity : undefined };
+}
 export function aviationCapacity(host: MilitaryRecord, index: Map<string, MilitaryRecord>) {
   if (host.kind === 'ship') {
-    const spec = effectiveShip(host, index.get(host.templateId ?? ''));
-    return spec.carrierCapable ? (spec.aircraftCapacity ?? Infinity) : undefined;
+    const slots = shipAviation(host, index);
+    return slots.conventional === undefined && slots.seaplanes === undefined ? undefined : (slots.conventional ?? 0) + (slots.seaplanes ?? 0);
   }
   if (host.kind !== 'installation') return undefined;
   const compatible = host.capabilities.map((item) => {
@@ -22,10 +31,30 @@ export function aviationCapacity(host: MilitaryRecord, index: Map<string, Milita
   return compatible.length ? compatible.reduce((sum, item) => sum + (item.aircraftCapacity ?? Infinity), 0) : undefined;
 }
 
+/** Ships in a naval formation's physical tree, or the ship itself. */
+export function shipsOf(host: MilitaryRecord, records: MilitaryRecord[]) {
+  if (host.kind === 'ship') return [host];
+  if (host.kind !== 'naval') return [];
+  const children = new Map<string, MilitaryRecord[]>();
+  for (const item of records) if (isEntity(item) && item.position.mode === 'formation-relative')
+    children.set(item.position.formationId, [...(children.get(item.position.formationId) ?? []), item]);
+  const out: Extract<MilitaryRecord, { kind: 'ship' }>[] = [], queue = [host.id], seen = new Set<string>();
+  while (queue.length) {
+    const id = queue.shift()!;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    for (const child of children.get(id) ?? []) { if (child.kind === 'ship') out.push(child); if (child.kind === 'naval') queue.push(child.id); }
+  }
+  return out;
+}
+/** Whether an air unit on this host is operated (aviation hosting) rather than carried as cargo. */
+export const operatesAircraft = (host: MilitaryRecord, index: Map<string, MilitaryRecord>) => host.kind === 'installation' || aviationCapacity(host, index) !== undefined;
+
 export function physicalCandidates(entity: MilitaryEntity, records: MilitaryRecord[], mode: 'hosted' | 'formation-relative') {
   const index = new Map(records.map((item) => [item.id, item]));
   return records.filter((other) => other.id !== entity.id && (mode === 'hosted'
-    ? entity.kind === 'air' && aviationCapacity(other, index) !== undefined
+    ? (entity.kind === 'air' && (aviationCapacity(other, index) !== undefined || other.kind === 'naval' || other.kind === 'ship')) ||
+      (entity.kind === 'ground' && (other.kind === 'naval' || other.kind === 'ship'))
     : (entity.kind === 'ground' && other.kind === 'ground') ||
       ((entity.kind === 'ship' || entity.kind === 'naval') && other.kind === 'naval')));
 }
@@ -60,7 +89,8 @@ export function validateMilitary(state: Military): string[] {
   };
   const warnings: string[] = [];
   const diplomaticPairs = new Set<string>();
-  const hosted = new Map<string, { amount: number; limit: number }>();
+  const hosted = new Map<string, { amount: number; limit: number; label: string }>();
+  const embarked = new Map<string, { troops: number; unknown: string[] }>();
   const resources = state.settings?.resources ?? [];
   const layouts = state.settings?.layouts ?? [];
   if (new Set(layouts.map((layout) => layout.id)).size !== layouts.length)
@@ -187,26 +217,72 @@ export function validateMilitary(state: Military): string[] {
       if (item.position.frame !== 'formation-local' && (offset?.forward !== undefined || offset?.starboard !== undefined))
         throw Error(item.name + ': geographic offsets use east and north.');
     } else if (item.position.mode === 'hosted') {
-      const host = check(item, item.position.hostId, ['ship', 'installation'], 'host');
-      const limit = host && aviationCapacity(host, index);
-      if (!host || item.kind !== 'air' || limit === undefined) throw Error(`${item.name}: select a compatible aviation host.`);
-      if (host.kind === 'ship' && item.aircraft.some((part) => {
-        const type = index.get(part.templateId);
-        return type?.kind === 'aircraft-type' && type.specs.carrierCapable === false && (part.present ?? part.quantity ?? 1) > 0;
-      })) throw Error(item.name + ': a listed aircraft type is incompatible with carriers.');
+      const host = check(item, item.position.hostId, ['ship', 'installation', 'naval'], 'host');
+      if (!host) throw Error(`${item.name}: select a compatible host.`);
+      if (item.kind === 'ground') {
+        // Embarked troops: counted against the troop capacity of the ship or of every ship in the naval formation.
+        if (host.kind === 'installation') throw Error(item.name + ': ground units embark on ships or naval formations.');
+        const troops = item.strength.present ?? item.strength.reportedPresent;
+        const entry = embarked.get(host.id) ?? { troops: 0, unknown: [] };
+        if (troops === undefined) entry.unknown.push(item.name); else entry.troops += troops;
+        embarked.set(host.id, entry);
+        continue;
+      }
+      if (item.kind !== 'air') throw Error(`${item.name}: only air and ground units can be hosted or embarked.`);
+      if (!operatesAircraft(host, index)) continue; // Carried as cargo by a transport ship or convoy; not operated.
+      const limit = aviationCapacity(host, index);
+      if (limit === undefined) throw Error(`${item.name}: select a compatible aviation host.`);
+      const count = (part: { present?: number; quantity?: number }) => part.present ?? part.quantity ?? 0;
       if (present === undefined) warnings.push(item.name + ': present aircraft are unknown for host capacity.');
+      if (host.kind === 'ship') {
+        const slots = shipAviation(host, index);
+        let seaplanes = 0, conventional = 0;
+        for (const part of item.aircraft) {
+          const type = index.get(part.templateId);
+          if (type?.kind !== 'aircraft-type' || !(part.present ?? part.quantity ?? 1)) continue;
+          if (type.specs.seaplane) {
+            if (slots.seaplanes === undefined) throw Error(item.name + ': ' + host.name + ' cannot operate seaplanes.');
+            seaplanes += count(part);
+          } else {
+            if (slots.conventional === undefined) throw Error(item.name + ': ' + host.name + ' operates seaplanes only; ' + type.name + ' is not a seaplane.');
+            if (type.specs.carrierCapable === false) throw Error(item.name + ': a listed aircraft type is incompatible with carriers.');
+            conventional += count(part);
+          }
+        }
+        for (const [key, amount, slot, label] of [['conventional', conventional, slots.conventional, 'aircraft'], ['seaplanes', seaplanes, slots.seaplanes, 'seaplanes']] as const) {
+          if (slot === undefined || !amount) continue;
+          const previous = hosted.get(host.id + '|' + key);
+          hosted.set(host.id + '|' + key, { limit: slot, amount: (previous?.amount ?? 0) + amount, label });
+        }
+        continue;
+      }
       const amount = (hosted.get(host.id)?.amount ?? 0) + (present ?? aircraftStrength(item).present.detailed ?? 0);
-      hosted.set(host.id, { limit, amount });
+      hosted.set(host.id, { limit, amount, label: 'aircraft' });
     }
   }
   assertAcyclic(index, (item) => 'parentId' in item ? item.parentId : undefined, 'Organizational');
   assertAcyclic(index, (item) => 'operationalId' in item ? item.operationalId : undefined, 'Operational');
   assertAcyclic(index, (item) => 'commandId' in item ? item.commandId : undefined, 'Command');
   assertAcyclic(index, positionParent, 'Physical position');
-  for (const [id, { amount, limit }] of hosted) if (amount > limit) {
-    const warning = `${index.get(id)!.name}: ${amount} aircraft exceed the host capacity of ${limit}.`;
+  for (const [key, { amount, limit, label }] of hosted) if (amount > limit) {
+    const warning = `${index.get(key.split('|')[0])!.name}: ${amount} ${label} exceed the host capacity of ${limit}.`;
     if (state.capacityPolicy === 'Enforce') throw Error(warning);
     warnings.push(warning);
+  }
+  for (const [id, { troops, unknown }] of embarked) {
+    const host = index.get(id)!, ships = shipsOf(host, state.records);
+    const capacities = ships.map((ship) => effectiveShip(ship, index.get(ship.templateId ?? '')).troopCapacity);
+    if (unknown.length) warnings.push(host.name + ': embarked strength is unknown for ' + unknown.join(', ') + '.');
+    if (!ships.length || capacities.some((value) => value === undefined)) {
+      warnings.push(host.name + ': troop capacity is unknown' + (ships.length ? ' for some ships' : '') + '; embarkation is unverified.');
+      continue;
+    }
+    const limit = capacities.reduce((sum, value) => sum! + value!, 0)!;
+    if (troops > limit) {
+      const warning = `${host.name}: ${troops} embarked troops exceed the troop capacity of ${limit}.`;
+      if (state.capacityPolicy === 'Enforce') throw Error(warning);
+      warnings.push(warning);
+    }
   }
   return warnings;
 }

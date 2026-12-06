@@ -11,6 +11,8 @@ import { applyGameplayPackage, removeGameplayPackage } from '../../../packages/d
 import { applyCatalog } from '../../../packages/domain/catalog/apply.js';
 import { parseCatalog } from '../../../packages/domain/catalog/catalog.js';
 import { assignMany } from '../../../packages/domain/military/organization.js';
+import { transferFuel } from '../../../packages/domain/military/replenishment.js';
+import { createConvoy, disembarkUnits, embarkUnits } from '../../../packages/domain/military/transport.js';
 import { mobilitySchema } from '../../../packages/domain/mobility/schema.js';
 import { approveAssumption, cancelExecution, pauseExecution, resumeExecution, startExecution } from '../../../packages/domain/movement/execution.js';
 import { assumptionSchema } from '../../../packages/domain/movement/records.js';
@@ -86,6 +88,16 @@ export const operationSchema = z.discriminatedUnion('kind', [
     note: z.string().max(1000).optional(), reason }),
   z.object({ kind: z.literal('resource.replenish'), entityId: id, resourceId: id, mode: z.enum(['set', 'add', 'fill']),
     quantity: z.number().finite().nonnegative().optional(), reason, expected: id }),
+  // Naval logistics: fuel transfer from an oiler, embarkation and convoys. `expected` maps every record touched to its revision.
+  z.object({ kind: z.literal('fuel.transfer'), oilerId: id, targetIds: z.array(id).min(1).max(500),
+    totalTonnes: z.number().finite().nonnegative().optional(), perShip: z.record(z.number().finite().nonnegative()).optional(),
+    expected: z.record(id), reason: reason.optional() }),
+  z.object({ kind: z.literal('transport.embark'), unitIds: z.array(id).min(1).max(5000), hostId: id, expected: z.record(id), reason: reason.optional() }),
+  z.object({ kind: z.literal('transport.disembark'), unitIds: z.array(id).min(1).max(5000), expected: z.record(id),
+    coordinates: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]).optional(), reason: reason.optional() }),
+  z.object({ kind: z.literal('transport.convoy'), unitIds: z.array(id).min(1).max(5000), name: z.string().trim().min(1).max(240),
+    cruisingKnots: z.number().finite().positive().optional(), expected: z.record(id),
+    coordinates: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]).optional(), reason: reason.optional() }),
 ]);
 export type SharedOperation = z.infer<typeof operationSchema>;
 
@@ -320,6 +332,21 @@ async function editScenario(s: Scenario, op: z.infer<typeof operationSchema>, ac
     case 'resource.replenish':
       checkRevision(record(s, op.entityId)?.revision, op.expected);
       return withMilitary(s, adjustInventory(s.military, op.entityId, op.resourceId, { mode: op.mode, quantity: op.quantity }), op.reason);
+    case 'fuel.transfer': {
+      for (const item of [op.oilerId, ...op.targetIds]) checkRevision(record(s, item)?.revision, op.expected[item] ?? null);
+      return withMilitary(s, transferFuel(s.military, { oilerId: op.oilerId, targetIds: op.targetIds, totalTonnes: op.totalTonnes,
+        perShip: op.perShip }).military, op.reason ?? 'Fuel transfer');
+    }
+    case 'transport.embark':
+      for (const item of [...op.unitIds, op.hostId]) checkRevision(record(s, item)?.revision, op.expected[item] ?? null);
+      return withMilitary(s, embarkUnits(s.military, op.unitIds, op.hostId), op.reason);
+    case 'transport.disembark':
+      for (const item of op.unitIds) checkRevision(record(s, item)?.revision, op.expected[item] ?? null);
+      return withMilitary(s, disembarkUnits(s.military, op.unitIds, op.coordinates), op.reason);
+    case 'transport.convoy':
+      for (const item of op.unitIds) checkRevision(record(s, item)?.revision, op.expected[item] ?? null);
+      return withMilitary(s, createConvoy(s.military, op.unitIds, { name: op.name, cruisingKnots: op.cruisingKnots,
+        at: op.coordinates }).military, op.reason);
     default: throw Error('Unknown operation.');
   }
 }

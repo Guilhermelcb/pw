@@ -38,7 +38,8 @@ test('Rejects cycles, unknown commands, incompatible hosts and invalid inventori
   const record = (id: string) => military.records.find((item) => item.id === id)!;
   expect(() => installRecord(military, { ...record('sundial'), parentId: 'morning' })).toThrow(/Organizational cycle/);
   expect(() => installRecord(military, { ...record('island-command'), commandId: 'missing' })).toThrow(/invalid command/);
-  expect(() => installRecord(military, { ...record('tanager-one'), position: { mode: 'hosted', hostId: 'petrel' } })).toThrow(/compatible aviation host/);
+  // A ship without aviation facilities carries an air unit as cargo instead of operating it.
+  expect(() => installRecord(military, { ...record('tanager-one'), position: { mode: 'hosted', hostId: 'petrel' } })).not.toThrow();
   expect(() => installRecord(military, { ...record('kelp'), inventories: [{ resource: 'Fuel', unit: 't', quantity: 2, capacity: 1 }] })).toThrow(/exceeds capacity/);
   const overcrowded = installRecord(military, { ...record('tanager-two'), presentAircraft: 24 });
   expect(validateMilitary(overcrowded).some((warning) => warning.includes('exceed the host capacity'))).toBe(true);

@@ -11,9 +11,9 @@
  * Revision of the characteristic set. Research format version 1 stays valid across revisions: retired characteristics
  * are still accepted as evidence. 1: initial; 2: aircraft external fuel and transport capacity, runway and
  * reconnaissance range retired; 3: naval revision (length, seaplanes, troops, cargo volume, aviation fuel, tanker
- * capacity, commissioning date; full load displacement and fuel type retired).
+ * capacity, commissioning date; full load displacement and fuel type retired); 4: aircraft seaplane flag.
  */
-export const dictionaryRevision = 3;
+export const dictionaryRevision = 4;
 
 /** Kinds of reference entries. Each maps onto an existing scenario template kind or configuration (see `targetOf`). */
 export const catalogEntityTypes = ['aircraft', 'ship-class', 'ground-formation', 'equipment', 'mobility-category', 'installation', 'resource'] as const;
@@ -101,6 +101,7 @@ export const characteristics: Characteristic[] = [
   { key: 'externalFuelCombatRadiusKm', label: 'Combat radius with external fuel', meaning: 'Documented combat radius with the external fuel configuration named in conditions.externalFuel. An absolute distance. Never derive it from a range; report Unknown instead.', entityTypes: air, type: 'number', unit: 'km', units: kilometres, minimum: 0, maximum: 10000, nature: 'Historical characteristic', research: true, requiredFor: [], simulation: true, target: 'specs.externalFuelCombatRadiusKm', condition: 'externalFuel' },
   { key: 'passengerCapacity', label: 'Passenger capacity', meaning: 'Passengers or troops carried, excluding crew. Not combined with cargo capacity or payload.', entityTypes: air, type: 'integer', unit: 'persons', minimum: 0, maximum: 500, nature: 'Historical characteristic', research: true, requiredFor: [], simulation: false, target: 'specs.passengerCapacity' },
   { key: 'cargoCapacityKg', label: 'Cargo capacity', meaning: 'Documented freight carrying capacity. Not combined with passenger capacity or payload.', entityTypes: air, type: 'number', unit: 'kg', units: kilograms, minimum: 0, maximum: 50000, nature: 'Historical characteristic', research: true, requiredFor: [], simulation: false, target: 'specs.cargoCapacityKg' },
+  { key: 'seaplane', label: 'Seaplane', meaning: 'Floatplane or flying boat. Seaplanes operate from ships with seaplane capacity; carrierCapable describes flight-deck operation.', entityTypes: air, type: 'boolean', nature: 'Historical characteristic', research: true, requiredFor: ['Airfield and carrier operations'], simulation: true, target: 'specs.seaplane' },
   { key: 'carrierCapable', label: 'Carrier capable', meaning: 'Aircraft: can operate from aircraft carriers. Ship class: conventional flight-deck launch and recovery. Seaplane capacity does not imply it.', entityTypes: [...air, ...ship], type: 'boolean', nature: 'Historical characteristic', research: true, requiredFor: ['Airfield and carrier operations'], simulation: true, target: 'specs.carrierCapable' },
   { key: 'serviceCeilingMeters', label: 'Service ceiling', meaning: 'Service ceiling. Evidence only.', entityTypes: air, type: 'number', unit: 'm', units: metres, minimum: 0, maximum: 20000, nature: 'Historical characteristic', research: true, requiredFor: [], simulation: false },
   { key: 'armamentNotes', label: 'Armament', meaning: 'Defensive and offensive armament, as text.', entityTypes: [...air, ...ship], type: 'text', nature: 'Historical characteristic', research: true, requiredFor: [], simulation: false, target: 'specs.armamentNotes' },

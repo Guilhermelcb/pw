@@ -113,6 +113,36 @@ describe('shared administration', () => {
     expect((rec(s, 'alpha') as { inventories: { quantity?: number }[] }).inventories[0].quantity).toBe(50);
   });
 
+  it('transfers oiler fuel, embarks units and forms convoys through server operations', async () => {
+    const { id } = await campaign();
+    const save = async (record: object) => expect((await op(id, { kind: 'military.save', expected: null, record: { ...recordMetadata('create'), ...record } })).status).toBe(200);
+    const fuel = (quantity: number) => [{ resourceId: 'ship-fuel', resource: 'Ship fuel', unit: 't', quantity }];
+    await save({ id: 'oiler-class', kind: 'ship-class', name: 'Fictional oiler class', specs: { fuelCapacityTonnes: 100, tankerCapacityTonnes: 900 } });
+    await save({ id: 'escort-class', kind: 'ship-class', name: 'Fictional escort class', specs: { fuelCapacityTonnes: 200, troopCapacity: 5000 } });
+    await save({ id: 'oiler', kind: 'ship', name: 'Fictional oiler', templateId: 'oiler-class', position: { mode: 'independent', coordinates: [150, 10] }, inventories: fuel(600) });
+    await save({ id: 'escort', kind: 'ship', name: 'Fictional escort', templateId: 'escort-class', position: { mode: 'independent', coordinates: [150, 10] }, inventories: fuel(50) });
+    let s = await load(id);
+    const revisions = (...ids: string[]) => Object.fromEntries(ids.map((item) => [item, rec(s, item).revision]));
+    const transfer = await op(id, { kind: 'fuel.transfer', oilerId: 'oiler', targetIds: ['escort'], expected: revisions('oiler', 'escort') });
+    expect(transfer.status, JSON.stringify(transfer.body)).toBe(200);
+    s = await load(id);
+    const quantity = (item: string) => (rec(s, item) as unknown as { inventories: { quantity: number }[] }).inventories[0].quantity;
+    expect([quantity('oiler'), quantity('escort')]).toEqual([450, 200]);
+    expect((await op(id, { kind: 'transport.embark', unitIds: ['bravo'], hostId: 'escort', expected: { bravo: 'stale' } })).status).toBe(409);
+    expect((await op(id, { kind: 'transport.embark', unitIds: ['bravo'], hostId: 'escort', expected: revisions('bravo', 'escort') })).status).toBe(200);
+    s = await load(id);
+    expect(rec(s, 'bravo').position).toEqual({ mode: 'hosted', hostId: 'escort' });
+    const convoy = await op(id, { kind: 'transport.convoy', unitIds: ['alpha-1'], name: 'Fictional convoy', cruisingKnots: 8, expected: revisions('alpha-1') });
+    expect(convoy.status, JSON.stringify(convoy.body)).toBe(200);
+    s = await load(id);
+    const convoyId = (rec(s, 'alpha-1').position as { hostId: string }).hostId;
+    expect(s.military.records.find((item) => item.id === convoyId)).toMatchObject({ kind: 'naval', name: 'Fictional convoy' });
+    expect((await op(id, { kind: 'transport.disembark', unitIds: ['alpha-1'], coordinates: [151, 11], expected: revisions('alpha-1') })).status).toBe(200);
+    s = await load(id);
+    expect(rec(s, 'alpha-1').position).toEqual({ mode: 'independent', coordinates: [151, 11] });
+    expect(s.military.records.some((item) => item.id === convoyId)).toBe(false);
+  });
+
   it('reverses a change on the server, journals it, and refuses conflicting or repeated reversals', async () => {
     const { id, scenario } = await campaign();
     const first = await op(id, { kind: 'military.reposition', recordId: 'bravo', coordinates: [151, 11], expected: rec(scenario, 'bravo').revision });

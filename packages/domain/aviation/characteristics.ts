@@ -1,4 +1,4 @@
-import { aviationCapacity, effectiveShip } from '../military/operations.js';
+import { aviationCapacity, effectiveShip, shipAviation } from '../military/operations.js';
 import { aircraftStrength } from '../military/statistics.js';
 import type { MilitaryRecord } from '../military/schema.js';
 
@@ -109,13 +109,18 @@ export function airfieldOf(installation: Installation, records: Records) {
   };
 }
 
-/** Carrier aviation of a ship, or undefined when the ship is not carrier capable. */
+/**
+ * Shipboard aviation of a ship: a flight deck (carrier capable) and/or seaplane facilities. Undefined when it has
+ * neither. Seaplane ships launch and recover seaplanes the same way carriers handle conventional aircraft.
+ */
 export function carrierOf(ship: Ship, records: Records) {
   const index = indexOf(records);
   const spec = effectiveShip(ship, index.get(ship.templateId ?? ''));
-  if (!spec.carrierCapable) return undefined;
+  const slots = shipAviation(ship, index);
+  if (slots.conventional === undefined && slots.seaplanes === undefined) return undefined;
   return { kind: 'Carrier' as const, condition: ship.status === 'Unavailable' ? 'Closed' as const : ship.status === 'Limited' ? 'Damaged' as const : 'Operational' as const,
-    note: ship.condition, capacity: spec.aircraftCapacity, launchPerHour: spec.launchPerHour, recoveryPerHour: spec.recoveryPerHour,
+    note: ship.condition, capacity: aviationCapacity(ship, index), launchPerHour: spec.launchPerHour, recoveryPerHour: spec.recoveryPerHour,
+    flightDeck: slots.conventional !== undefined, seaplanes: slots.seaplanes,
     runwayMeters: undefined, supported: undefined as Set<string> | undefined };
 }
 
@@ -154,7 +159,9 @@ export function hostEligibility(host: MilitaryRecord | undefined, type: Aircraft
   else if (facility.condition === 'Damaged') warnings.push(host.name + ' is damaged' + (facility.note ? ' (' + facility.note + ')' : '') + '; ' + use + ' remains permitted.');
   if (!type) return { errors, warnings, facility };
   if (facility.kind === 'Carrier') {
-    if (type.specs.carrierCapable === false) errors.push(type.name + ' is not carrier compatible.');
+    if (type.specs.seaplane) { if (facility.seaplanes === undefined) errors.push(host.name + ' cannot operate seaplanes.'); }
+    else if (!facility.flightDeck) errors.push(host.name + ' operates seaplanes only; ' + type.name + (type.specs.seaplane === false ? ' is not a seaplane.' : ' is not recorded as a seaplane.'));
+    else if (type.specs.carrierCapable === false) errors.push(type.name + ' is not carrier compatible.');
     else if (type.specs.carrierCapable === undefined) warnings.push(type.name + ': carrier compatibility is unknown.');
   } else {
     if (facility.supported && !facility.supported.has(type.id)) errors.push(host.name + ' does not support ' + type.name + '.');
