@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://pacific-atlas.invalid/schemas/research-dataset.v1.json",
-  "title": "Pacific Atlas research dataset, version 1",
+  "title": "Pacific Atlas research dataset, version 1 (characteristic dictionary revision 3)",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -37,6 +37,11 @@
     "inventoryVersion": {
       "type": "string",
       "minLength": 1
+    },
+    "dictionaryRevision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
     },
     "notes": {
       "type": "string",
@@ -247,13 +252,18 @@
                         "armamentNotes",
                         "category",
                         "standardTonnes",
-                        "fullLoadTonnes",
-                        "fuelType",
                         "fuelCapacityTonnes",
                         "enduranceNmi",
                         "fuelConsumptionTonnesPerHour",
                         "aircraftCapacity",
                         "cargoTonnes",
+                        "lengthOverallMeters",
+                        "seaplaneCapacity",
+                        "aviationFuelCapacityLitres",
+                        "troopCapacity",
+                        "cargoVolumeM3",
+                        "tankerCapacityTonnes",
+                        "commissioningDate",
                         "armor",
                         "sensors"
                       ]
@@ -449,13 +459,18 @@
             "availableOn",
             "category",
             "standardTonnes",
-            "fullLoadTonnes",
-            "fuelType",
             "fuelCapacityTonnes",
             "enduranceNmi",
             "fuelConsumptionTonnesPerHour",
             "aircraftCapacity",
             "cargoTonnes",
+            "lengthOverallMeters",
+            "seaplaneCapacity",
+            "aviationFuelCapacityLitres",
+            "troopCapacity",
+            "cargoVolumeM3",
+            "tankerCapacityTonnes",
+            "commissioningDate",
             "armor",
             "sensors",
             "echelon",
@@ -1255,44 +1270,6 @@
           "if": {
             "properties": {
               "characteristic": {
-                "const": "fullLoadTonnes"
-              },
-              "valueStatus": {
-                "enum": [
-                  "Reported",
-                  "Estimate"
-                ]
-              }
-            },
-            "required": [
-              "characteristic",
-              "valueStatus"
-            ]
-          },
-          "then": {
-            "required": [
-              "unit",
-              "value"
-            ],
-            "properties": {
-              "unit": {
-                "enum": [
-                  "t",
-                  "long ton",
-                  "short ton",
-                  "kg"
-                ]
-              },
-              "value": {
-                "type": "number"
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "characteristic": {
                 "const": "fuelCapacityTonnes"
               },
               "valueStatus": {
@@ -1439,6 +1416,225 @@
             "properties": {
               "characteristic": {
                 "const": "cargoTonnes"
+              },
+              "valueStatus": {
+                "enum": [
+                  "Reported",
+                  "Estimate"
+                ]
+              }
+            },
+            "required": [
+              "characteristic",
+              "valueStatus"
+            ]
+          },
+          "then": {
+            "required": [
+              "unit",
+              "value"
+            ],
+            "properties": {
+              "unit": {
+                "enum": [
+                  "t",
+                  "long ton",
+                  "short ton",
+                  "kg"
+                ]
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "characteristic": {
+                "const": "lengthOverallMeters"
+              },
+              "valueStatus": {
+                "enum": [
+                  "Reported",
+                  "Estimate"
+                ]
+              }
+            },
+            "required": [
+              "characteristic",
+              "valueStatus"
+            ]
+          },
+          "then": {
+            "required": [
+              "unit",
+              "value"
+            ],
+            "properties": {
+              "unit": {
+                "enum": [
+                  "m",
+                  "ft",
+                  "yd",
+                  "km"
+                ]
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "characteristic": {
+                "const": "seaplaneCapacity"
+              },
+              "valueStatus": {
+                "enum": [
+                  "Reported",
+                  "Estimate"
+                ]
+              }
+            },
+            "required": [
+              "characteristic",
+              "valueStatus"
+            ]
+          },
+          "then": {
+            "required": [
+              "unit",
+              "value"
+            ],
+            "properties": {
+              "unit": {
+                "enum": [
+                  "aircraft"
+                ]
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "characteristic": {
+                "const": "aviationFuelCapacityLitres"
+              },
+              "valueStatus": {
+                "enum": [
+                  "Reported",
+                  "Estimate"
+                ]
+              }
+            },
+            "required": [
+              "characteristic",
+              "valueStatus"
+            ]
+          },
+          "then": {
+            "required": [
+              "unit",
+              "value"
+            ],
+            "properties": {
+              "unit": {
+                "enum": [
+                  "L",
+                  "US gal",
+                  "imp gal"
+                ]
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "characteristic": {
+                "const": "troopCapacity"
+              },
+              "valueStatus": {
+                "enum": [
+                  "Reported",
+                  "Estimate"
+                ]
+              }
+            },
+            "required": [
+              "characteristic",
+              "valueStatus"
+            ]
+          },
+          "then": {
+            "required": [
+              "unit",
+              "value"
+            ],
+            "properties": {
+              "unit": {
+                "enum": [
+                  "persons"
+                ]
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "characteristic": {
+                "const": "cargoVolumeM3"
+              },
+              "valueStatus": {
+                "enum": [
+                  "Reported",
+                  "Estimate"
+                ]
+              }
+            },
+            "required": [
+              "characteristic",
+              "valueStatus"
+            ]
+          },
+          "then": {
+            "required": [
+              "unit",
+              "value"
+            ],
+            "properties": {
+              "unit": {
+                "enum": [
+                  "m3",
+                  "cu ft"
+                ]
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "characteristic": {
+                "const": "tankerCapacityTonnes"
               },
               "valueStatus": {
                 "enum": [

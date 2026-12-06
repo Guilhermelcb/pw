@@ -89,6 +89,19 @@ Aircraft-type `specs` change within version 7:
 
 **Migration.** Applied on every read, so files and IndexedDB rows upgrade without a version change. A stored `minimumRunwayMeters` or `reconnaissanceRangeKm` moves unchanged into `archivedCharacteristics`; when it was listed in `provisional`, the archive entry keeps `provisional: true` and the key leaves `provisional`. Gameplay packages that still name the retired fields load with those fields ignored. The shipped playable Japan scenario was updated directly: its 28 retired values were all provisional package values, so they were removed together with their package tags. Editors before this change drop the new fields and the archive when they save a file.
 
+## Ship characteristics revision (version 7, no version change)
+
+Ship-class `specs` and per-ship `overrides` share one schema:
+
+| Change | Contents |
+| --- | --- |
+| Removed | `fullLoadTonnes` (standard displacement is sufficient) and `fuelType` (propulsion uses the unified `ship-fuel` resource). |
+| Clarified | `standardTonnes` keeps its historical standard (Washington Treaty) definition. `fuelCapacityTonnes` is propulsion fuel. `carrierCapable` means conventional flight-deck operations. `aircraftCapacity` counts conventional aircraft. |
+| Added | `lengthOverallMeters`, `seaplaneCapacity`, `troopCapacity` (excluding crew), `cargoVolumeM3` (independent of `cargoTonnes`), `aviationFuelCapacityLitres`, `tankerCapacityTonnes` (transferable fuel cargo) and `commissioningDate` (class: first vessel; a ship override sets that vessel's own date). |
+| Added | `archivedCharacteristics`, as for aircraft. |
+
+All capacities describe the design. Current loads stay in inventories, which are unchanged. **Migration** works like the aircraft revision: on every read, a stored `fullLoadTonnes` or `fuelType`, on a class or a ship override, moves unchanged into `archivedCharacteristics`. No shipped scenario contained either field.
+
 ## Shared-campaign participation records (v0.9.0, server only)
 
 These collections exist only in shared campaigns, as `play.*` rows next to the scenario rows. They are never written to `.scenario.json`, so the portable format and its schema version are unchanged. Schemas are in `packages/shared-campaign/play.ts`, and `validate.ts` checks their invariants: unique IDs, one owner, grants that name members, and revisions numbered in order.

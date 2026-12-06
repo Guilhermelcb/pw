@@ -32,7 +32,8 @@ The pack is regenerated, never hand-edited. The inventories are stable for a giv
 - Units are converted to the canonical unit of the characteristic. Unknown units are refused.
 - Speed-dependent values (fuel consumption curves) carry `conditions.speedKnots`.
 - External fuel values (`externalFuelCapacityLitres`, `externalFuelRangeKm`, `externalFuelCombatRadiusKm`) carry `conditions.externalFuel` naming the tank configuration, one observation per configuration. Applying a catalog writes one consistent configuration to the template.
-- Retired characteristics (`minimumRunwayMeters`, `reconnaissanceRangeKm`) are accepted with a warning and kept as evidence only.
+- Retired characteristics (`minimumRunwayMeters`, `reconnaissanceRangeKm`, `fullLoadTonnes`, `fuelType`) are accepted with a warning and kept as evidence only.
+- Datasets may state `dictionaryRevision` (currently 3). An older revision imports with a warning; a newer one is refused.
 - Gameplay fields (multipliers, rule toggles) are refused: the format holds historical characteristics only.
 - CSV uses the columns in `csvColumns` (one observation per row). It is read into the same structure and validated the same way.
 

@@ -2,7 +2,7 @@
  * Fictional example research data. Every value is invented to show the format; none is a historical claim.
  */
 export const exampleDataset = {
-  format: 'pacific-atlas-research', formatVersion: 1, datasetId: 'example-fictional-aircraft',
+  format: 'pacific-atlas-research', formatVersion: 1, dictionaryRevision: 3, datasetId: 'example-fictional-aircraft',
   title: 'Fictional example dataset (format illustration only)', preparedBy: 'Example', preparedAt: '2026-12-05',
   inventoryVersion: 'example',
   sources: [
@@ -53,6 +53,10 @@ export const exampleDataset = {
         { characteristic: 'fuelCapacityTonnes', value: 400, unit: 't', valueStatus: 'Reported', sourceIds: ['S2'], confidence: 'Medium' },
         { characteristic: 'fuelConsumptionTonnesPerHour', value: 24, unit: 't/day', valueStatus: 'Reported', conditions: { speedKnots: 14 }, sourceIds: ['S2'], confidence: 'Medium' },
         { characteristic: 'enduranceNmi', value: 4000, unit: 'nmi', valueStatus: 'Reported', conditions: { speedKnots: 14 }, sourceIds: ['S2'], confidence: 'Medium' },
+        { characteristic: 'lengthOverallMeters', value: 360, unit: 'ft', valueStatus: 'Reported', sourceIds: ['S2'], confidence: 'High' },
+        { characteristic: 'commissioningDate', value: '1936-02-01', valueStatus: 'Reported', sourceIds: ['S2'], confidence: 'Medium', note: 'First vessel of the class.' },
+        { characteristic: 'seaplaneCapacity', value: null, valueStatus: 'Not applicable', sourceIds: [], confidence: 'High', note: 'No aircraft facilities.' },
+        { characteristic: 'troopCapacity', value: null, valueStatus: 'Unknown', sourceIds: [], confidence: 'Low', note: 'No documented troop lift; never 0.' },
       ],
     },
     {

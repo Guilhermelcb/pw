@@ -131,7 +131,12 @@ export function MilitaryInspector({ record, records, location, open, locate, rep
         {record.fuelReview && <><dt>Imported fuel review</dt><dd>Former fuel field {record.fuelReview.formerFuelTonnes} t</dd></>}
         <dt>Condition</dt><dd>{record.condition || 'Unspecified'}{record.damage !== undefined ? ' · ' + record.damage + '% damage' : ''}</dd>
         {ship?.maximumKnots !== undefined && <><dt>Class maximum speed</dt><dd>{ship.maximumKnots} kn</dd></>}
-        {ship?.aircraftCapacity !== undefined && <><dt>Aircraft capacity</dt><dd>{ship.aircraftCapacity}</dd></>}</>}
+        {ship?.aircraftCapacity !== undefined && <><dt>Aircraft capacity</dt><dd>{ship.aircraftCapacity}</dd></>}
+        {ship?.seaplaneCapacity !== undefined && <><dt>Seaplane capacity</dt><dd>{ship.seaplaneCapacity}</dd></>}
+        {ship?.commissioningDate !== undefined && <><dt>Commissioned</dt><dd>{ship.commissioningDate}{record.overrides.commissioningDate ? '' : ' (class, first vessel)'}</dd></>}
+        {[['Troop capacity', ship?.troopCapacity, ''], ['Cargo capacity', ship?.cargoTonnes, ' t'], ['Cargo volume', ship?.cargoVolumeM3, ' m³'],
+          ['Tanker cargo fuel capacity', ship?.tankerCapacityTonnes, ' t'], ['Aviation fuel capacity', ship?.aviationFuelCapacityLitres, ' L']]
+          .filter(([, value]) => value !== undefined).map(([label, value, unit]) => <React.Fragment key={String(label)}><dt>{label}</dt><dd>{String(value) + unit} (capacity)</dd></React.Fragment>)}</>}
       {record.kind === 'air' && air && <><dt>Aircraft present / operational</dt><dd>{air.present.value ?? 'Unknown'} / {air.operational.value ?? 'Unknown'}</dd>
         <dt>Composition</dt><dd>{air.present.complete ? 'Complete detail' : 'Partial detail'}{air.present.conflict ? ' · reported total ' + air.present.reported : ''}</dd>
         {record.aircraft.map((part, i) => { const template = index.get(part.templateId); return <React.Fragment key={i}>

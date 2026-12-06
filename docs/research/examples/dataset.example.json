@@ -1,6 +1,7 @@
 {
   "format": "pacific-atlas-research",
   "formatVersion": 1,
+  "dictionaryRevision": 3,
   "datasetId": "example-fictional-aircraft",
   "title": "Fictional example dataset (format illustration only)",
   "preparedBy": "Example",
@@ -333,6 +334,42 @@
             "S2"
           ],
           "confidence": "Medium"
+        },
+        {
+          "characteristic": "lengthOverallMeters",
+          "value": 360,
+          "unit": "ft",
+          "valueStatus": "Reported",
+          "sourceIds": [
+            "S2"
+          ],
+          "confidence": "High"
+        },
+        {
+          "characteristic": "commissioningDate",
+          "value": "1936-02-01",
+          "valueStatus": "Reported",
+          "sourceIds": [
+            "S2"
+          ],
+          "confidence": "Medium",
+          "note": "First vessel of the class."
+        },
+        {
+          "characteristic": "seaplaneCapacity",
+          "value": null,
+          "valueStatus": "Not applicable",
+          "sourceIds": [],
+          "confidence": "High",
+          "note": "No aircraft facilities."
+        },
+        {
+          "characteristic": "troopCapacity",
+          "value": null,
+          "valueStatus": "Unknown",
+          "sourceIds": [],
+          "confidence": "Low",
+          "note": "No documented troop lift; never 0."
         }
       ]
     },

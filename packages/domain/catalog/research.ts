@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { parseCsv } from '../military/interchange.js';
-import { catalogEntityTypes, characteristicByKey, characteristics, characteristicsFor, researchCharacteristicsFor, toCanonical, type CatalogEntityType } from './dictionary.js';
+import { catalogEntityTypes, characteristicByKey, dictionaryRevision, characteristics, characteristicsFor, researchCharacteristicsFor, toCanonical, type CatalogEntityType } from './dictionary.js';
 
 /**
  * The research interchange format (`pacific-atlas-research`, version 1). Research sessions return one dataset per
@@ -57,6 +57,8 @@ export const researchDatasetSchema = z.object({
   format: z.literal(researchFormat), formatVersion: z.literal(researchFormatVersion),
   datasetId: z.string().regex(/^[a-z0-9][a-z0-9._-]{0,119}$/, 'Use lowercase letters, digits, dots, underscores and hyphens.'),
   title: text, preparedBy: text.optional(), preparedAt: day.optional(), inventoryVersion: text.optional(),
+  /** Characteristic dictionary revision the dataset was prepared against (see `dictionaryRevision`). */
+  dictionaryRevision: z.number().int().positive().optional(),
   sources: z.array(researchSourceSchema).default([]),
   entries: z.array(researchEntrySchema).min(1),
   notes: text.optional(),
@@ -76,6 +78,11 @@ export function validateResearch(input: unknown): ValidatedDataset {
   const parsed = researchDatasetSchema.safeParse(input);
   if (!parsed.success) return { entries: [], issues: parsed.error.issues.map((item) => ({ level: 'error', path: item.path.join('.'), message: item.message })) };
   const dataset = parsed.data, issues: Issue[] = [];
+  if (dataset.dictionaryRevision !== undefined && dataset.dictionaryRevision < dictionaryRevision)
+    issues.push({ level: 'warning', path: 'dictionaryRevision', message: 'Prepared against characteristic dictionary revision ' + dataset.dictionaryRevision +
+      '; the current revision is ' + dictionaryRevision + '. Retired characteristics are kept as evidence only.' });
+  if (dataset.dictionaryRevision !== undefined && dataset.dictionaryRevision > dictionaryRevision)
+    issues.push({ level: 'error', path: 'dictionaryRevision', message: 'Prepared against characteristic dictionary revision ' + dataset.dictionaryRevision + ', newer than this application (' + dictionaryRevision + ').' });
   const sourceIds = new Set<string>();
   for (const [i, source] of dataset.sources.entries()) {
     if (sourceIds.has(source.id)) issues.push({ level: 'error', path: 'sources.' + i, message: 'Duplicate source ID ' + source.id + '.' });
@@ -225,13 +232,13 @@ export function researchJsonSchema() {
   return {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://pacific-atlas.invalid/schemas/research-dataset.v1.json',
-    title: 'Pacific Atlas research dataset, version 1',
+    title: 'Pacific Atlas research dataset, version 1 (characteristic dictionary revision ' + dictionaryRevision + ')',
     type: 'object', additionalProperties: false,
     required: ['format', 'formatVersion', 'datasetId', 'title', 'entries'],
     properties: {
       format: { const: researchFormat }, formatVersion: { const: researchFormatVersion },
       datasetId: { type: 'string', pattern: '^[a-z0-9][a-z0-9._-]{0,119}$' }, title: str, preparedBy: str,
-      preparedAt: { type: 'string', pattern: dayPattern }, inventoryVersion: str, notes: str,
+      preparedAt: { type: 'string', pattern: dayPattern }, inventoryVersion: str, dictionaryRevision: { type: 'integer', minimum: 1, maximum: dictionaryRevision }, notes: str,
       sources: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['id', 'citation'], properties: {
         id: str, citation: str, url: { type: 'string', format: 'uri' }, kind: { enum: [...sourceKinds] }, accessed: { type: 'string', pattern: dayPattern }, note: str } } },
       entries: { type: 'array', minItems: 1, items: { $ref: '#/$defs/entry' } },

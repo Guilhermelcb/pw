@@ -29,11 +29,14 @@ const strength = [
 const personnel = [field('veterancy', 'Veterancy'), num('fatigue', 'Fatigue (%)'), num('morale', 'Morale (%)')];
 const shipSpecs = (prefix: string) => [
   field(prefix + '.category', 'Ship category'), num(prefix + '.standardTonnes', 'Standard displacement (t)'),
-  num(prefix + '.fullLoadTonnes', 'Full-load displacement (t)'), num(prefix + '.maximumKnots', 'Maximum speed (kn)'),
-  num(prefix + '.cruisingKnots', 'Cruising speed (kn)'), field(prefix + '.fuelType', 'Fuel type'),
-  num(prefix + '.fuelCapacityTonnes', 'Fuel capacity (t)'), num(prefix + '.crew', 'Crew complement'),
-  field(prefix + '.carrierCapable', 'Carrier capable', 'boolean'), num(prefix + '.aircraftCapacity', 'Aircraft capacity'),
-  num(prefix + '.cargoTonnes', 'Cargo capacity (t)'), field(prefix + '.armor', 'Armor description'),
+  num(prefix + '.lengthOverallMeters', 'Length overall (m)'), field(prefix + '.commissioningDate', 'Commissioning date', 'date'),
+  num(prefix + '.maximumKnots', 'Maximum speed (kn)'), num(prefix + '.cruisingKnots', 'Cruising speed (kn)'),
+  num(prefix + '.fuelCapacityTonnes', 'Propulsion fuel capacity (t)'), num(prefix + '.crew', 'Crew complement'),
+  field(prefix + '.carrierCapable', 'Carrier capable (flight deck)', 'boolean'), num(prefix + '.aircraftCapacity', 'Aircraft capacity'),
+  num(prefix + '.seaplaneCapacity', 'Seaplane capacity'), num(prefix + '.aviationFuelCapacityLitres', 'Aviation fuel capacity (L)'),
+  num(prefix + '.troopCapacity', 'Troop capacity, excluding crew'), num(prefix + '.cargoTonnes', 'Cargo capacity (t)'),
+  num(prefix + '.cargoVolumeM3', 'Cargo volume (m³)'), num(prefix + '.tankerCapacityTonnes', 'Tanker cargo fuel capacity (t)'),
+  field(prefix + '.armor', 'Armor description'),
   field(prefix + '.sensors', 'Sensors'), field(prefix + '.armamentNotes', 'Armament notes', 'notes'),
   num(prefix + '.launchPerHour', 'Aircraft launch rate (per hour)'), num(prefix + '.recoveryPerHour', 'Aircraft recovery rate (per hour)'),
 ];

@@ -4,7 +4,7 @@ You will receive `inventories/mobility-category.json` (8 items, generated from `
 
 Mobility profile values are gameplay rules and are not requested. Supply documented march and convoy performance for each category (`roadMarchKmPerDay`, `roadSpeedKmh`, `offRoadSpeedKmh`) with conditions such as season, road class and formation size.
 
-Return one JSON file in the `pacific-atlas-research` format, version 1, with `entityType` `mobility-category` on every entry, or CSV rows using the columns in the specification. Set `inventoryVersion` to `2tw8-hnytc`.
+Return one JSON file in the `pacific-atlas-research` format, version 1, with `entityType` `mobility-category` on every entry, or CSV rows using the columns in the specification. Set `inventoryVersion` to `2tw8-hnytc` and `dictionaryRevision` to 3.
 
 Requested characteristics: `roadMarchKmPerDay`, `roadSpeedKmh`, `offRoadSpeedKmh`.
 

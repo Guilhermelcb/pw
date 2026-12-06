@@ -4,7 +4,7 @@ You will receive `inventories/installation.json` (82 items, generated from `japa
 
 Items with scope `Site` are individual installations. Confirm the historical site in `identification` and report runway length, width and surface at the campaign date. Aircraft capacity is optional. Launch and recovery rates are gameplay rules and are not requested.
 
-Return one JSON file in the `pacific-atlas-research` format, version 1, with `entityType` `installation` on every entry, or CSV rows using the columns in the specification. Set `inventoryVersion` to `2tw8-hnytc`.
+Return one JSON file in the `pacific-atlas-research` format, version 1, with `entityType` `installation` on every entry, or CSV rows using the columns in the specification. Set `inventoryVersion` to `2tw8-hnytc` and `dictionaryRevision` to 3.
 
 Requested characteristics: `aircraftCapacity`, `runwayMeters`, `runwayWidthMeters`, `runwaySurface`, `berths`, `storageTonnes`.
 

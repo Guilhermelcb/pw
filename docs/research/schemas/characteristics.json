@@ -1,6 +1,7 @@
 {
   "format": "pacific-atlas-characteristics",
   "formatVersion": 1,
+  "dictionaryRevision": 3,
   "characteristics": [
     {
       "key": "manufacturer",
@@ -381,7 +382,7 @@
     {
       "key": "carrierCapable",
       "label": "Carrier capable",
-      "meaning": "Aircraft: can operate from aircraft carriers. Ship class: can launch and recover aircraft.",
+      "meaning": "Aircraft: can operate from aircraft carriers. Ship class: conventional flight-deck launch and recovery. Seaplane capacity does not imply it.",
       "entityTypes": [
         "aircraft",
         "ship-class"
@@ -542,7 +543,7 @@
     {
       "key": "standardTonnes",
       "label": "Standard displacement",
-      "meaning": "Standard displacement.",
+      "meaning": "Standard displacement in its historical (Washington Treaty) definition: fully manned and equipped, without fuel and reserve feed water. Give other loadings only in notes.",
       "entityTypes": [
         "ship-class"
       ],
@@ -563,53 +564,9 @@
       "target": "specs.standardTonnes"
     },
     {
-      "key": "fullLoadTonnes",
-      "label": "Full load displacement",
-      "meaning": "Full load displacement.",
-      "entityTypes": [
-        "ship-class"
-      ],
-      "type": "number",
-      "unit": "t",
-      "units": {
-        "t": 1,
-        "long ton": 1.0160469088,
-        "short ton": 0.90718474,
-        "kg": 0.001
-      },
-      "minimum": 0,
-      "maximum": 100000,
-      "nature": "Historical characteristic",
-      "research": true,
-      "requiredFor": [],
-      "simulation": false,
-      "target": "specs.fullLoadTonnes"
-    },
-    {
-      "key": "fuelType",
-      "label": "Fuel type",
-      "meaning": "Fuel burned: oil, coal, mixed or diesel.",
-      "entityTypes": [
-        "ship-class"
-      ],
-      "type": "enum",
-      "enum": [
-        "Oil",
-        "Coal",
-        "Mixed",
-        "Diesel",
-        "Other"
-      ],
-      "nature": "Historical characteristic",
-      "research": true,
-      "requiredFor": [],
-      "simulation": false,
-      "target": "specs.fuelType"
-    },
-    {
       "key": "fuelCapacityTonnes",
       "label": "Fuel capacity",
-      "meaning": "Bunker capacity at full load.",
+      "meaning": "Propulsion fuel (bunker) capacity at full load. Not tanker cargo and not aviation fuel.",
       "entityTypes": [
         "ship-class"
       ],
@@ -681,7 +638,7 @@
     {
       "key": "aircraftCapacity",
       "label": "Aircraft capacity",
-      "meaning": "Aircraft normally embarked (ship) or accommodated (installation).",
+      "meaning": "Aircraft normally embarked (ship) or accommodated (installation). For ships, conventional aircraft only: seaplanes are seaplaneCapacity.",
       "entityTypes": [
         "ship-class",
         "installation"
@@ -701,7 +658,7 @@
     {
       "key": "cargoTonnes",
       "label": "Cargo capacity",
-      "meaning": "Cargo or troop-lift capacity in tonnes.",
+      "meaning": "Cargo mass capacity. Independent of cargo volume; troops are troopCapacity.",
       "entityTypes": [
         "ship-class"
       ],
@@ -720,6 +677,143 @@
       "requiredFor": [],
       "simulation": false,
       "target": "specs.cargoTonnes"
+    },
+    {
+      "key": "lengthOverallMeters",
+      "label": "Length overall",
+      "meaning": "Length overall.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "number",
+      "unit": "m",
+      "units": {
+        "m": 1,
+        "ft": 0.3048,
+        "yd": 0.9144,
+        "km": 1000
+      },
+      "minimum": 0,
+      "maximum": 500,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.lengthOverallMeters"
+    },
+    {
+      "key": "seaplaneCapacity",
+      "label": "Seaplane capacity",
+      "meaning": "Seaplanes carried. Independent of aircraftCapacity and of carrierCapable.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "integer",
+      "unit": "aircraft",
+      "minimum": 0,
+      "maximum": 100,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.seaplaneCapacity"
+    },
+    {
+      "key": "aviationFuelCapacityLitres",
+      "label": "Aviation fuel capacity",
+      "meaning": "Aviation fuel stowage for embarked aircraft. Not propulsion fuel. A capacity, not the current inventory.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "number",
+      "unit": "L",
+      "units": {
+        "L": 1,
+        "US gal": 3.785411784,
+        "imp gal": 4.54609
+      },
+      "minimum": 0,
+      "maximum": 5000000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.aviationFuelCapacityLitres"
+    },
+    {
+      "key": "troopCapacity",
+      "label": "Troop capacity",
+      "meaning": "Troops carried, excluding the ship's own crew.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "integer",
+      "unit": "persons",
+      "minimum": 0,
+      "maximum": 20000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.troopCapacity"
+    },
+    {
+      "key": "cargoVolumeM3",
+      "label": "Cargo volume",
+      "meaning": "Cargo volume capacity. Independent of cargo mass.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "number",
+      "unit": "m3",
+      "units": {
+        "m3": 1,
+        "cu ft": 0.028316846592
+      },
+      "minimum": 0,
+      "maximum": 200000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.cargoVolumeM3"
+    },
+    {
+      "key": "tankerCapacityTonnes",
+      "label": "Tanker capacity",
+      "meaning": "Transferable fuel cargo (oilers and tankers). Not propulsion fuel. A capacity, not the current inventory.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "number",
+      "unit": "t",
+      "units": {
+        "t": 1,
+        "long ton": 1.0160469088,
+        "short ton": 0.90718474,
+        "kg": 0.001
+      },
+      "minimum": 0,
+      "maximum": 100000,
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.tankerCapacityTonnes"
+    },
+    {
+      "key": "commissioningDate",
+      "label": "Commissioning date",
+      "meaning": "Class: commissioning date of the first vessel of the class. Individual ships may override it in the scenario.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "date",
+      "nature": "Historical characteristic",
+      "research": true,
+      "requiredFor": [],
+      "simulation": false,
+      "target": "specs.commissioningDate"
     },
     {
       "key": "armor",
@@ -748,6 +842,50 @@
       "requiredFor": [],
       "simulation": false,
       "target": "specs.sensors"
+    },
+    {
+      "key": "fullLoadTonnes",
+      "label": "Full load displacement (retired)",
+      "meaning": "Retired: standard displacement is sufficient. Older observations are kept as evidence.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "number",
+      "unit": "t",
+      "units": {
+        "t": 1,
+        "long ton": 1.0160469088,
+        "short ton": 0.90718474,
+        "kg": 0.001
+      },
+      "minimum": 0,
+      "maximum": 100000,
+      "nature": "Historical characteristic",
+      "research": false,
+      "requiredFor": [],
+      "simulation": false,
+      "retired": true
+    },
+    {
+      "key": "fuelType",
+      "label": "Fuel type (retired)",
+      "meaning": "Retired: naval propulsion uses one unified ship fuel resource. Older observations are kept as evidence.",
+      "entityTypes": [
+        "ship-class"
+      ],
+      "type": "enum",
+      "enum": [
+        "Oil",
+        "Coal",
+        "Mixed",
+        "Diesel",
+        "Other"
+      ],
+      "nature": "Historical characteristic",
+      "research": false,
+      "requiredFor": [],
+      "simulation": false,
+      "retired": true
     },
     {
       "key": "launchPerHour",

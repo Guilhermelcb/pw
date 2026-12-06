@@ -77,7 +77,6 @@ function write(record: Record<string, unknown>, path: string, value: unknown) {
 /** Catalog value in the shape the template stores. */
 function templateValue(record: MilitaryRecord, item: Characteristic, value: CatalogValue): unknown {
   if (item.curve) return value.curve?.map((point) => ({ knots: point.x, [item.curve!.y]: point.y }));
-  if (record.kind === 'ship-class' && item.key === 'fuelType' && typeof value.value === 'string') return value.value;
   return value.value;
 }
 /** Characteristics a record holds as provisional gameplay or test values rather than researched facts. */

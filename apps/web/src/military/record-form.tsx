@@ -188,10 +188,10 @@ export function RecordForm({ kind, original, initial, records, location, resolve
       field('provisional', 'Provisional', 'boolean'), field('note', 'Note')], {})}
     {kind === 'aircraft-type' && rows('specs.fuelProfile', 'Aircraft fuel profile', [field('knots', 'Speed (kn)', 'number'),
       field('litresPerHour', 'Fuel per aircraft (L/h)', 'number')], {})}
-    {kind === 'aircraft-type' && (() => {
-      const archived = readPath(draft, 'specs.archivedCharacteristics') as Record<string, { value: unknown; provisional?: boolean }> | undefined;
+    {(kind === 'aircraft-type' || kind === 'ship-class' || kind === 'ship') && (() => {
+      const archived = readPath(draft, (kind === 'ship' ? 'overrides' : 'specs') + '.archivedCharacteristics') as Record<string, { value: unknown; provisional?: boolean }> | undefined;
       return archived && Object.keys(archived).length ? <details className="mil-section"><summary>Retired characteristics (archival evidence)</summary>
-        <p className="hint">Kept from an older version. Not used by mission planning.</p>
+        <p className="hint">Kept from an older version as evidence. Not used by the simulation.</p>
         <dl>{Object.entries(archived).map(([key, item]) => <React.Fragment key={key}><dt>{key}</dt>
           <dd>{String(item.value)}{item.provisional ? ' (provisional gameplay value)' : ''}</dd></React.Fragment>)}</dl></details> : null;
     })()}

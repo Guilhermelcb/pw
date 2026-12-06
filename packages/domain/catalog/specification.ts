@@ -1,4 +1,4 @@
-import { catalogEntityTypes, characteristics, characteristicsFor, entityTypeLabels, requiredForType, targetOf, type CatalogEntityType, type Characteristic } from './dictionary.js';
+import { catalogEntityTypes, characteristics, dictionaryRevision, characteristicsFor, entityTypeLabels, requiredForType, targetOf, type CatalogEntityType, type Characteristic } from './dictionary.js';
 import type { Inventory } from './inventory.js';
 import { confidenceLevels, csvColumns, identificationStatuses, researchFormat, researchFormatVersion, sourceKinds, valueStatuses } from './research.js';
 
@@ -30,7 +30,7 @@ function inventorySummary(inventories: Record<CatalogEntityType, Inventory>) {
 
 const typeGuidance: Record<CatalogEntityType, string> = {
   aircraft: 'Identify the exact type and variant in service with each listed faction on the campaign date. Where the source name is generic ("Misc. Aircraft") or plural ("Bristol Blenheim IVs"), record identification `Generic` or `Probable` and explain. Give separate entries for distinct variants and link them with `variantOf`. Never derive combat radius from range: report it as `Unknown` when no documented radius exists. `fuelCapacityLitres` is internal fuel only. External tanks use `externalFuelCapacityLitres` (the tanks alone), `externalFuelRangeKm` and `externalFuelCombatRadiusKm` (absolute distances with the tanks, not increments), each with `conditions.externalFuel` naming the tank configuration; give one observation per configuration. `passengerCapacity` (excluding crew), `cargoCapacityKg` and `payloadKg` are separate figures: never combine or derive one from another. Reconnaissance types use the standard range and combat radius. Runway requirements are not requested for aircraft. Fuel consumption is a curve: one `fuelConsumptionLitresPerHour` observation per documented speed with `conditions.speedKnots`.',
-  'ship-class': 'Items with scope `Class` are classes already used by the scenario. Items with scope `Unclassified ship` are individual ships without a class: identify the class of each ship, give that class an entry, and list the ship inventory IDs in the entry\'s `inventoryIds`. Fuel consumption is a curve: one `fuelConsumptionTonnesPerHour` observation per documented speed. Endurance figures (`enduranceNmi` at a speed) are kept as evidence.',
+  'ship-class': 'Items with scope `Class` are classes already used by the scenario. Items with scope `Unclassified ship` are individual ships without a class: identify the class of each ship, give that class an entry, and list the ship inventory IDs in the entry\'s `inventoryIds`. Fuel consumption is a curve: one `fuelConsumptionTonnesPerHour` observation per documented speed. Endurance figures (`enduranceNmi` at a speed) are kept as evidence. `standardTonnes` is the historical standard displacement (fully equipped, without fuel and reserve feed water); full load displacement is no longer requested. Fuel type is no longer requested: naval propulsion uses one unified fuel resource. Report `aircraftCapacity` (conventional aircraft) and `seaplaneCapacity` separately; seaplanes do not make a ship `carrierCapable`. `fuelCapacityTonnes` is propulsion fuel, `tankerCapacityTonnes` is transferable fuel cargo and `aviationFuelCapacityLitres` is fuel for embarked aircraft: never combine them. `cargoTonnes` (mass) and `cargoVolumeM3` (volume) are independent. `troopCapacity` excludes the crew. `commissioningDate` for a class is the commissioning date of its first vessel; give individual ship dates only in notes or as separate ship research. All capacities describe the design, never the load carried on the campaign date.',
   'ground-formation': 'Items are groups of formations with the same faction, echelon, role and source type code (for Japan, the "Type" column of the source sheet). Define one entry per documented table of organization that applies, and list the groups it covers in `inventoryIds`. Authorized equipment uses one `authorizedEquipment` observation per equipment type with `conditions.equipmentId` naming an equipment entry. Do not adjust reported unit strengths: they are scenario data.',
   equipment: 'Items with scope `Source description` are the textual breakdowns in the order of battle ("x36 75mm Guns"). Identify the exact model where the source context allows and define one entry per model (for example `equipment:type-38-75mm-field-gun`), listing every description it identifies in `inventoryIds`. Spelling variants are listed separately on purpose and must be matched explicitly. Category items (Artillery, Armor, Vehicles, Animals) are aggregates and need no characteristics.',
   'mobility-category': 'Mobility profile values are gameplay rules and are not requested. Supply documented march and convoy performance for each category (`roadMarchKmPerDay`, `roadSpeedKmh`, `offRoadSpeedKmh`) with conditions such as season, road class and formation size.',
@@ -44,7 +44,7 @@ export function researchSpecification(inventories: Record<CatalogEntityType, Inv
   const retired = characteristics.filter((item) => item.retired);
   return `# Military characteristics research specification
 
-Generated from scenario **${from.scenarioName}** (\`${from.scenarioId}\`, campaign date ${from.campaignDate.slice(0, 10)}, ${from.records} military records, fingerprint \`${from.fingerprint}\`). Do not edit by hand: regenerate with \`pnpm research:pack\`.
+Generated from scenario **${from.scenarioName}** (\`${from.scenarioId}\`, campaign date ${from.campaignDate.slice(0, 10)}, ${from.records} military records, fingerprint \`${from.fingerprint}\`, characteristic dictionary revision ${dictionaryRevision}). Do not edit by hand: regenerate with \`pnpm research:pack\`.
 
 ## Purpose
 
@@ -53,7 +53,7 @@ Separate research sessions supply historical characteristics for the military ty
 ## Rules for research sessions
 
 1. Work from one inventory file. Each item names an existing scenario type, class, group or site, with a stable \`inventoryId\` and a suggested \`catalogId\`.
-2. Return one dataset file in the \`${researchFormat}\` format, version ${researchFormatVersion}, as JSON (\`schemas/research-dataset.v1.schema.json\`) or as CSV observation rows (\`examples/observations.example.csv\`) plus a source table (\`examples/sources.example.csv\`).
+2. Return one dataset file in the \`${researchFormat}\` format, version ${researchFormatVersion}, with \`"dictionaryRevision": ${dictionaryRevision}\`, as JSON (\`schemas/research-dataset.v1.schema.json\`) or as CSV observation rows (\`examples/observations.example.csv\`) plus a source table (\`examples/sources.example.csv\`).
 3. Keep the suggested \`catalogId\` when the item is one exact type. Define a more exact ID when it is not, and list the inventory items it identifies in \`inventoryIds\`. Catalog IDs are lowercase segments separated by colons and start with the entity type, for example \`aircraft:ki-43-i\`.
 4. Never merge distinct variants or classes because their names are similar. Use a separate entry with \`variantOf\`.
 5. Every value is an observation with a \`valueStatus\`: ${valueStatuses.map((v) => '`' + v + '`').join(', ')}. Unknown values use \`"valueStatus": "Unknown"\` and \`"value": null\`. Never write 0 for an unknown value. Omit characteristics you did not research.
@@ -109,7 +109,7 @@ You will receive \`inventories/${type}.json\` (${inventory.items.length} items, 
 
 ${typeGuidance[type]}
 
-Return one JSON file in the \`${researchFormat}\` format, version ${researchFormatVersion}, with \`entityType\` \`${type}\` on every entry, or CSV rows using the columns in the specification. Set \`inventoryVersion\` to \`${inventory.generatedFrom.fingerprint}\`.
+Return one JSON file in the \`${researchFormat}\` format, version ${researchFormatVersion}, with \`entityType\` \`${type}\` on every entry, or CSV rows using the columns in the specification. Set \`inventoryVersion\` to \`${inventory.generatedFrom.fingerprint}\` and \`dictionaryRevision\` to ${dictionaryRevision}.
 
 Requested characteristics: ${inventory.requestedCharacteristics.map((k) => '`' + k + '`').join(', ')}.
 

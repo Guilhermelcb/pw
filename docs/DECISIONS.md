@@ -65,3 +65,13 @@ These defaults were chosen without explicit project-owner guidance. Each is reve
 - **The research inventory fingerprint is unchanged** (`2tw8-hnytc`), because it fingerprints the scenario records, not the dictionary. The requested characteristic list in the aircraft inventory changed.
 - **Retired characteristics are still accepted on import** with a warning, as archival evidence, but are excluded from the JSON Schema for new research and are never applied.
 - **Provisional retired values in the shipped playable scenario were removed**, not archived, because they were package assumptions, not historical evidence.
+
+## Naval characteristics revision
+
+These defaults were chosen without explicit project-owner guidance. Each is reversible.
+
+- **A characteristic dictionary revision number** (`dictionaryRevision`, now 3) identifies the characteristic set. The research format stays `pacific-atlas-research` version 1 because older datasets still import: retired characteristics are accepted with a warning and kept as evidence with their sources. Datasets may declare the revision they were prepared against; an older revision warns and a newer one is refused.
+- **No new simulation behavior.** The seven new ship characteristics are stored, researched, applied and shown, but no movement, aviation or logistics rule reads them yet. Seaplane capacity does not make a ship an aviation host.
+- **The commissioning date override uses the existing ship `overrides`**, the same mechanism as other class characteristics.
+- **Cargo volume uses `m3` as the canonical unit symbol** (cubic feet accepted).
+- **Research inventory fingerprint unchanged** (`2tw8-hnytc`); only the requested characteristics of the ship-class inventory changed.

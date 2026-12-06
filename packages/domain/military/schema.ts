@@ -91,15 +91,39 @@ const capability = z.object({
   runwaySurface: optionalText, airfieldCondition: z.enum(airfieldConditions).optional(), conditionNote: optionalText,
   launchPerHour: numeric.optional(), recoveryPerHour: numeric.optional(), supportedAircraftTypeIds: z.array(recordId).optional(),
 });
-export const shipCharacteristics = z.object({
-  category: optionalText, standardTonnes: numeric.optional(), fullLoadTonnes: numeric.optional(), maximumKnots: numeric.optional(),
-  cruisingKnots: numeric.optional(), fuelType: optionalText, fuelCapacityTonnes: numeric.optional(), crew: count.optional(),
-  carrierCapable: z.boolean().optional(), aircraftCapacity: count.optional(), cargoTonnes: numeric.optional(),
+/** Characteristics retired from the ship model. Stored values move into `archivedCharacteristics`; fuel inventories are untouched. */
+export const retiredShipCharacteristics = ['fullLoadTonnes', 'fuelType'] as const;
+/** Retired values kept as evidence, each with its provisional marker. Not read by operational logic. */
+const archivedCharacteristics = z.record(z.object({ value: z.unknown(), provisional: z.boolean().optional() })).optional();
+/**
+ * Ship-class characteristics, also used for per-ship overrides: an override (for example `commissioningDate`) replaces
+ * the class value for that vessel. Capacities are what the class can carry, never current inventory.
+ */
+export const shipCharacteristics = z.preprocess((specs) => archiveRetired(specs, retiredShipCharacteristics), z.object({
+  category: optionalText,
+  /** Standard displacement in its historical (Washington Treaty) loading definition: fully equipped, without fuel and reserve feed water. */
+  standardTonnes: numeric.optional(), lengthOverallMeters: numeric.optional(), maximumKnots: numeric.optional(),
+  cruisingKnots: numeric.optional(), fuelCapacityTonnes: numeric.optional(), crew: count.optional(),
+  /** Conventional flight-deck carrier operations. Seaplane capacity does not imply it. */
+  carrierCapable: z.boolean().optional(), aircraftCapacity: count.optional(),
+  /** Seaplanes carried, independent of conventional aircraft capacity. */
+  seaplaneCapacity: count.optional(),
+  /** Aviation fuel for embarked aircraft, separate from propulsion fuel. */
+  aviationFuelCapacityLitres: numeric.optional(),
+  /** Troops carried, excluding the ship's own crew. */
+  troopCapacity: count.optional(),
+  /** Cargo mass and cargo volume are independent constraints. */
+  cargoTonnes: numeric.optional(), cargoVolumeM3: numeric.optional(),
+  /** Transferable fuel cargo (oilers), not propulsion fuel. */
+  tankerCapacityTonnes: numeric.optional(),
+  /** Class: first vessel commissioned. Ship override: that vessel's own date. */
+  commissioningDate: date.optional(),
   armor: optionalText, sensors: optionalText, armamentNotes: optionalText,
   fuelProfile: z.array(z.object({ knots: numeric, tonnesPerHour: numeric })).optional(),
   /** v7 carrier aviation: optional launch and recovery rates in aircraft per hour. */
   launchPerHour: numeric.optional(), recoveryPerHour: numeric.optional(),
-});
+  archivedCharacteristics,
+}));
 export const aircraftProfile = z.object({ label: recordId, radiusKm: numeric.optional(), enduranceHours: numeric.optional(), payloadKg: numeric.optional(),
   missionTypes: z.array(z.string()).optional(), cruisingKnots: numeric.optional(), ferryKm: numeric.optional(), reserveMinutes: numeric.optional(),
   litresPerHour: numeric.optional(), provisional: z.boolean().optional(), note: optionalText });
@@ -109,12 +133,13 @@ export const aircraftProfile = z.object({ label: recordId, radiusKm: numeric.opt
  */
 export const retiredAircraftCharacteristics = ['minimumRunwayMeters', 'reconnaissanceRangeKm'] as const;
 /** Move retired aircraft characteristics into the archive. Applied on every parse, so older scenarios load unchanged otherwise. */
-export function archiveRetiredAircraftCharacteristics(specs: unknown) {
-  if (!specs || typeof specs !== 'object' || !retiredAircraftCharacteristics.some((key) => key in specs)) return specs;
+export const archiveRetiredAircraftCharacteristics = (specs: unknown) => archiveRetired(specs, retiredAircraftCharacteristics);
+function archiveRetired(specs: unknown, retired: readonly string[]) {
+  if (!specs || typeof specs !== 'object' || !retired.some((key) => key in specs)) return specs;
   const next = { ...specs } as Record<string, unknown>;
   const provisional = new Set(Array.isArray(next.provisional) ? next.provisional as string[] : []);
   const archive = { ...(next.archivedCharacteristics as Record<string, unknown> | undefined) };
-  for (const key of retiredAircraftCharacteristics) {
+  for (const key of retired) {
     if (!(key in next)) continue;
     if (next[key] !== undefined) archive[key] = { value: next[key], ...(provisional.has(key) ? { provisional: true } : {}) };
     delete next[key];
