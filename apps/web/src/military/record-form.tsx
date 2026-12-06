@@ -85,9 +85,11 @@ export function RecordForm({ kind, original, initial, records, location, resolve
     rows={(readPath(draft, key) as Draft[] | undefined) ?? []} initial={initial} records={records} change={(value) => change(key, value)} />;
   const position = draft.position as { mode: string; frame?: string; coordinates?: (number | undefined)[] } | undefined;
   const hosts = useMemo(() => {
+    // Air units: aviation hosts, or any ship or naval formation that carries them as cargo. Ground units: embarked on ships.
+    if (kind === 'ground') return records.filter((record) => record.kind === 'ship' || record.kind === 'naval');
     if (kind !== 'air') return [];
     const index = new Map(records.map((record) => [record.id, record]));
-    return records.filter((record) => aviationCapacity(record, index) !== undefined);
+    return records.filter((record) => record.kind === 'ship' || record.kind === 'naval' || aviationCapacity(record, index) !== undefined);
   }, [kind, records]);
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -133,7 +135,8 @@ export function RecordForm({ kind, original, initial, records, location, resolve
         }}>
           <option value="independent">Independent</option>
           {kind !== 'air' && <option value="formation-relative">Formation relative</option>}
-          {kind === 'air' && <option value="hosted">Hosted</option>}
+          {kind === 'air' && <option value="hosted">Hosted or embarked</option>}
+          {kind === 'ground' && <option value="hosted">Embarked</option>}
         </select>
       </label>}
       {position.mode === 'independent' && <div className="mil-form-grid">
@@ -159,7 +162,8 @@ export function RecordForm({ kind, original, initial, records, location, resolve
       </>}
       {position.mode === 'hosted' && <Fields draft={draft} change={change}
         records={hosts}
-        fields={[ref('position.hostId', 'Aviation host', 'ship', 'installation')]} />}
+        fields={[kind === 'ground' ? ref('position.hostId', 'Ship or naval formation', 'ship', 'naval')
+          : ref('position.hostId', 'Aviation host or transport', 'ship', 'installation', 'naval')]} />}
     </fieldset>}
     {position && rows('inventories', 'Inventory', inventoryFields, { quantity: 0 })}
     {(position || templateKinds.some((entry) => entry === kind)) && <>

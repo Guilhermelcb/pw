@@ -13,6 +13,7 @@ import { aircraftStrength, fuelQuantity, shipFuelResource } from '../../../../pa
 import type { JournalEvent } from '../../../../packages/domain/military/journal.js';
 import { FormationPanel, type MilitaryCommit } from './formation-panel.js';
 import { ResourcePanel } from './resource-panel.js';
+import { applyLogistics, LogisticsPanel } from './logistics-panel.js';
 import { AggregatePanel, JournalPanel, MultiPanel, OrganizationSettings } from './organization-panels.js';
 import { BulkEditPanel } from './bulk-panel.js';
 import { GameplayPanel, type GameplayActions } from './gameplay-panel.js';
@@ -314,6 +315,8 @@ export function MilitaryWorkspace({ military, journal, profiles = [], gameplay, 
               open={() => setEdit({ kind: record.kind, original: record })} locate={() => { locate(record.id); close(); }}
               reposition={() => { reposition(record.id); close(); }} />
             {isEntity(record) && <ResourcePanel key={'resources:' + record.id} military={military} id={record.id} commit={commit} />}
+            {isEntity(record) && <LogisticsPanel key={'logistics:' + record.id} military={military} id={record.id} selection={[...batch]}
+              act={(action) => applyLogistics(military, action, commit)} />}
             {nested.length > 0 && <div>
               <p>{children.get(record.id)?.length ?? 0} immediate · {nested.length} total descendants</p>
               <button type="button" onClick={() => setBatch(new Set((children.get(record.id) ?? []).filter(isManaged).map((item) => item.id)))}>Select immediate subordinates</button>

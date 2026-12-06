@@ -16,6 +16,7 @@ import { defaultMilitaryMapPrefs, renderMilitary } from '../military/map.js';
 import { MilitaryInspector } from '../military/workspace.js';
 import { RecordForm } from '../military/record-form.js';
 import { ResourcePanel } from '../military/resource-panel.js';
+import { LogisticsPanel, touchedRecords } from '../military/logistics-panel.js';
 import { useRoutePlanner } from '../movement/planner.js';
 import { OrderInspector } from '../movement/panels.js';
 import { drawProgress } from '../movement/map.js';
@@ -316,6 +317,15 @@ function SharedMap({ snapshot, accept, connection, showLobby, preview, previewOf
             {isEntity(record) && <section><ResourcePanel key={record.id} military={s.military} id={record.id}
               setQuantity={editable ? async (entityId, resourceId, quantity, reason, expected) => {
                 await submit({ kind: 'resource.adjust', entityId, resourceId, quantity, reason, expected });
+              } : undefined} /></section>}
+            {isEntity(record) && <section><LogisticsPanel key={'logistics:' + record.id} military={s.military} id={record.id} selection={checked}
+              pick={editable ? (handler) => { picker.current = (point) => { picker.current = undefined; handler(point); }; } : undefined}
+              act={editable ? async (action) => {
+                const expected = Object.fromEntries(touchedRecords(action).flatMap((item) => {
+                  const revision = s.military.records.find((entry) => entry.id === item)?.revision;
+                  return revision ? [[item, revision]] : [];
+                }));
+                await submit({ ...action, expected });
               } : undefined} /></section>}
           </>}
         </>}

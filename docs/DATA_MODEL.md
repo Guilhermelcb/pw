@@ -100,7 +100,16 @@ Ship-class `specs` and per-ship `overrides` share one schema:
 | Added | `lengthOverallMeters`, `seaplaneCapacity`, `troopCapacity` (excluding crew), `cargoVolumeM3` (independent of `cargoTonnes`), `aviationFuelCapacityLitres`, `tankerCapacityTonnes` (transferable fuel cargo) and `commissioningDate` (class: first vessel; a ship override sets that vessel's own date). |
 | Added | `archivedCharacteristics`, as for aircraft. |
 
-All capacities describe the design. Current loads stay in inventories, which are unchanged. Validation warns, never blocks, when a ship's inventory exceeds a known design capacity: ship fuel against propulsion plus tanker capacity, aviation fuel against `aviationFuelCapacityLitres`, and general supplies against `cargoTonnes`. Unknown capacities set no limit. Seaplane hosting, troop embarkation and cargo volume are not modeled yet. **Migration** works like the aircraft revision: on every read, a stored `fullLoadTonnes` or `fuelType`, on a class or a ship override, moves unchanged into `archivedCharacteristics`. No shipped scenario contained either field.
+All capacities describe the design. Current loads stay in inventories, which are unchanged. Validation warns, never blocks, when a ship's inventory exceeds a known design capacity: ship fuel against propulsion plus tanker capacity, aviation fuel against `aviationFuelCapacityLitres`, and general supplies against `cargoTonnes`. Unknown capacities set no limit. Cargo volume is not checked yet. **Migration** works like the aircraft revision: on every read, a stored `fullLoadTonnes` or `fuelType`, on a class or a ship override, moves unchanged into `archivedCharacteristics`. No shipped scenario contained either field.
+
+### Naval logistics fields (dictionary revision 4)
+
+- Aircraft types: `specs.seaplane` (boolean, floatplane or flying boat). Seaplane types need `seaplaneCapacity` on a ship host; other types need `carrierCapable`.
+- Ground and air units: position mode `hosted` with a ship or naval formation `hostId` means embarked. Air units on a host without aviation capacity are carried, not operated.
+- Naval formations created as convoys carry `additional.convoy` (`{ convoy: true, createdAt, origin }`) and `classification: 'Convoy'`.
+- Ship fuel inventory capacity, when no inventory capacity is stated, is class `fuelCapacityTonnes` plus `tankerCapacityTonnes`.
+
+No migration is needed: all fields are optional and existing records read unchanged.
 
 ## Shared-campaign participation records (v0.9.0, server only)
 
